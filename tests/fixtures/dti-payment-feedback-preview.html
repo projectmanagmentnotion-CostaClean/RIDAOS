@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QA local — estados de pago DTI</title>
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      body { min-height: 100vh; padding: 2rem 1rem; background: #08090a; color: #f4f1e9; }
+      main { width: min(100%, 760px); margin: 0 auto; }
+      .qa-state { margin-block: 1rem; padding: 1rem; border: 1px solid #303437; border-radius: 1rem; background: #151719; }
+      .qa-state h2 { margin: 0 0 .75rem; font-size: 1rem; }
+      .qa-label { color: #10d8df; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="qa-label">Simulación local de UI</p>
+      <h1>Estados de resultado del checkout DTI</h1>
+      <p>Solo presenta mensajes de prueba. No conecta con Stripe ni con Supabase; no crea pedidos ni pagos.</p>
+      <div id="states"></div>
+    </main>
+    <script type="module" src="./dti-payment-feedback-preview.mjs"></script>
+  </body>
+</html>

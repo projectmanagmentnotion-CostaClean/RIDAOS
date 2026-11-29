@@ -23,7 +23,8 @@ Este informe actualiza la evidencia de QA observada el 28-11-2026 y la regresió
 | PASS | Guardas de idempotencia | Supabase tiene un intento con clave no nula y un PaymentIntent; hay índices únicos para clave e ID de PaymentIntent y una restricción parcial de un intento vivo por pedido. El código reutiliza el intento y su clave al reintentar la llamada Stripe. El webhook QA v6 valida la firma sobre el cuerpo y procesa por RPC; el registro de evento usa `stripe_event_id` como clave primaria y `ON CONFLICT DO NOTHING`. |
 | BLOCKED — FIXTURE PENDIENTE | Rechazo, duplicado e idempotencia PostgreSQL | `supabase/tests/dti-commerce.integration.sql` contempla rechazo reintentable, duplicado tardío, deduplicación por ID del evento, importe incorrecto y reintento de evento no procesado. El código define PK en `stripe_event_id` y `ON CONFLICT DO NOTHING`. La fixture aún no se ha ejecutado contra PostgreSQL: en este entorno no hay Supabase CLI, Docker ni `psql`. Las 74 pruebas JavaScript no se contabilizan como validación de base de datos. |
 | PASS — LIMITADO | Preview UI | Vercel registra build `READY` para el SHA de corrección y el proyecto mantiene SSO activo para dominios `vercel.app`. El checkout renderiza su estado vacío en una ventana estrecha y consola sin errores. |
-| BLOCKED | Estados visuales de pago | La pestaña de Preview no tenía línea DTI ni pedido pendiente; por eso Payment Element y sus mensajes no se mostraron. La función de presentación tiene cobertura unitaria para `succeeded`, `processing`, acción requerida, método faltante/cancelación y error. No se generó un pedido ni PaymentIntent adicional para forzar una vista E2E. |
+| PASS — DOM / TEST AISLADO | Feedback de pago | Los seis resultados simulados se renderizan mediante el mismo componente de estado accesible `role=status` usado por el checkout. La fixture local muestra los estados con aviso explícito de que no conecta con Stripe/Supabase ni crea pedidos/pagos. |
+| BLOCKED | Captura visual del feedback en navegador | El checkout de Preview no tenía línea DTI ni pedido pendiente, y el navegador no pudo acceder al servidor local de la fixture. No se capturó el componente con esos estados en navegador; no se creó un pedido ni PaymentIntent adicional para forzar una vista E2E. |
 | NOT VERIFIED | Pedido anterior | El estado de PaymentIntent/webhook del pedido `4d17e9cc-90b0-47ac-b4e1-d46c358ee1f6` no se volvió a consultar en esta sesión. |
 | NOT VERIFIED | Staff autenticado | Sin sesión Auth QA reutilizable no se ha demostrado el 403 autenticado para usuario sin permisos. La cuenta invitada sigue sin permisos DTI según la última lectura disponible. |
 | BLOCKED | Figma editable | La última respuesta de Figma MCP fue límite de llamadas del plan Starter. No se afirma que las pantallas enlazadas estén actualizadas. |
@@ -33,7 +34,8 @@ Este informe actualiza la evidencia de QA observada el 28-11-2026 y la regresió
 ## Pruebas de esta sesión — 29 de noviembre
 
 - `node --test tests/dtiNotifications.test.mjs tests/dtiNotificationWorker.test.mjs tests/dtiNotificationOutboxSql.test.mjs`: 15 aprobadas, 0 fallidas.
-- `npm test`: 74 aprobadas, 0 fallidas.
+- `npm test`: 75 aprobadas, 0 fallidas.
+- Regresión enfocada de Stripe/feedback: 7 aprobadas, 0 fallidas; renderiza los mensajes simulados en el markup accesible del componente compartido.
 - `npm run lint`: aprobado.
 - `npm run build`: aprobado.
 - `git diff --check`: aprobado (solo avisos Git de conversión LF/CRLF en dos archivos).
@@ -41,7 +43,8 @@ Este informe actualiza la evidencia de QA observada el 28-11-2026 y la regresió
 - Verificación específica de firma y lógica comercial: `node --test tests/dtiCommerceBackend.test.mjs`: 9 aprobadas, 0 fallidas. Incluye la firma HMAC Stripe; no simula ni prueba el webhook real del pedido QA.
 - Supabase QA (solo lectura): el pedido está `paid_awaiting_technical_review` / `paid`, 2.000 EUR céntimos; 1 intento, 1 PaymentIntent y 1 evento `payment_intent.succeeded` procesado. No se volvió a confirmar ni se creó un PaymentIntent nuevo.
 - Preview de corrección: Vercel confirma `READY`, rama `feat/dti-performance-lab-v1-6`, SHA `01017a6f16a35a26e38133aa9acabb260be7a29c`. Proyecto `ridaos` con SSO habilitado para despliegues `vercel.app`; el checkout se abrió en Chrome.
-- Inspección visual del checkout: viewport estrecho, página y estado vacío renderizados, consola sin errores. No fue posible ver mensajes del Payment Element con el carrito vacío; esa observación queda bloqueada y no se sustituye por una prueba con datos inventados.
+- Inspección visual del checkout: viewport estrecho, página y estado vacío renderizados, consola sin errores. No fue posible ver mensajes del Payment Element con el carrito vacío.
+- Feedback de pago: el componente de estado compartido se renderizó y probó con seis resultados sintéticos, etiquetados como simulación y sin red a Stripe/Supabase. La fixture visual local está en `tests/fixtures/dti-payment-feedback-preview.html`; el browser no pudo abrir el host loopback desde este entorno, por lo que no se afirma captura visual de esos escenarios.
 - Se confirmó por MCP que `uzldkpnenmfjfwqfkhre` corresponde a **Ridaos DTI QA**, activo en `eu-west-3`. También se leyeron los seis despliegues activos y se verificó la lógica exacta de CORS en cada código remoto. La comprobación HTTP directa no pudo resolverse desde este entorno (`Host desconocido`); por tanto, no cuenta como verificación de respuesta CORS en vivo ni del 403 autenticado.
 
 ## Próximos pasos

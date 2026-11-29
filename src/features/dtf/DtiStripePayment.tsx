@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { callDtiFunction, dtiStripePublishableKey, dtiStripeTestConfigured } from './dtiCheckout'
 import { createStripeClientCache } from './stripeClientCache.mjs'
 import { getDtiPaymentResultMessage } from './dtiPaymentResult.mjs'
+import { DtiPaymentFeedback } from './DtiPaymentFeedback.mjs'
 
 type StripeElement = { mount(target: HTMLElement): void; unmount(): void }
 type StripeElements = { create(type: 'payment', options?: Record<string, unknown>): StripeElement; submit(): Promise<{ error?: { message?: string } }> }
@@ -96,5 +97,5 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
   }
 
   if (!dtiStripeTestConfigured()) return <p className="inline-notice">Pago test no configurado. Añade una clave pública `pk_test_` junto con los secretos test del backend para habilitar el Payment Element.</p>
-  return <div className="dti-stripe-payment"><div ref={mountRef} />{message ? <p className="inline-notice" role="status">{message}</p> : null}<button className="action-button" disabled={!ready || busy} onClick={pay} type="button">{busy ? 'Procesando…' : 'Pagar en entorno de prueba'}</button></div>
+  return <div className="dti-stripe-payment"><div ref={mountRef} /><DtiPaymentFeedback message={message} /><button className="action-button" disabled={!ready || busy} onClick={pay} type="button">{busy ? 'Procesando…' : 'Pagar en entorno de prueba'}</button></div>
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { callDtiFunction, dtiStripePublishableKey, dtiStripeTestConfigured } from './dtiCheckout'
 import { createStripeClientCache } from './stripeClientCache.mjs'
+import { getDtiPaymentResultMessage } from './dtiPaymentResult.mjs'
 
 type StripeElement = { mount(target: HTMLElement): void; unmount(): void }
 type StripeElements = { create(type: 'payment', options?: Record<string, unknown>): StripeElement; submit(): Promise<{ error?: { message?: string } }> }
@@ -87,8 +88,9 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
       const validation = await elements.submit()
       if (validation.error) throw new Error(validation.error.message ?? 'Revisa los datos de pago.')
       const result = await stripe.confirmPayment({ elements, confirmParams: { return_url: window.location.href }, redirect: 'if_required' })
-      if (result.error) throw new Error(result.error.message ?? 'Stripe no pudo confirmar el intento.')
-      setMessage('Stripe recibió el intento. El pedido solo aparecerá pagado cuando el webhook de prueba confirme el importe y la moneda.')
+      const confirmation = getDtiPaymentResultMessage(result)
+      if (confirmation.kind === 'error') throw new Error(confirmation.message)
+      setMessage(confirmation.message)
     } catch (cause) { setMessage(cause instanceof Error ? cause.message : 'No se pudo completar el intento de prueba.') }
     finally { setBusy(false) }
   }

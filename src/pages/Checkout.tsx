@@ -481,7 +481,7 @@ function Checkout() {
                     } catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo aceptar la versión.') }
                   }}>Aceptar esta versión de archivo</button> : null}
                   {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && dtiStripeTestConfigured()
-                    ? <DtiStripePayment orderId={dtiOrderAccess.orderId} orderToken={dtiOrderAccess.token} />
+                    ? <DtiStripePayment key={dtiOrderAccess.orderId} orderId={dtiOrderAccess.orderId} orderToken={dtiOrderAccess.token} />
                     : null}
                   {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && !dtiStripeTestConfigured()
                     ? <p className="inline-notice">Archivo validado y aceptado. El pago test está desactivado porque falta configurar la clave pública `pk_test_`.</p>

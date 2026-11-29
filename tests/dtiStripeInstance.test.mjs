@@ -4,6 +4,7 @@ import test from 'node:test'
 import { createStripeClientCache } from '../src/features/dtf/stripeClientCache.mjs'
 
 const componentSource = await readFile(new URL('../src/features/dtf/DtiStripePayment.tsx', import.meta.url), 'utf8')
+const checkoutSource = await readFile(new URL('../src/pages/Checkout.tsx', import.meta.url), 'utf8')
 
 test('Stripe client cache shares one instance for Payment Element creation and confirmation', async () => {
   const getOrCreateStripe = createStripeClientCache()
@@ -49,4 +50,8 @@ test('Stripe client cache separates keys and retries a rejected load', async () 
     return recoveredClient
   }), recoveredClient)
   assert.equal(attempts, 2)
+})
+
+test('Payment Element remounts when checkout switches to a different DTI order', () => {
+  assert.match(checkoutSource, /<DtiStripePayment key=\{dtiOrderAccess\.orderId\}/)
 })

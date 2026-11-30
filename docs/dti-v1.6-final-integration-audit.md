@@ -57,7 +57,7 @@ El ZIP contiene 13 `code.html` y 13 capturas estáticas: `00`–`11` y `05a`. Es
 
 ## Preview protegida y alcance de publicación
 
-La Preview protegida conocida apunta al SHA base `720dbfdc5e645e1dfdde4267a5e3c5ceeb77e41e`. La corrección local de checkout y este informe requieren commit/push para generar una Preview protegida nueva; comprobaré que sea Preview, protegida por Vercel Authentication y que el alias QA continúe restringido a DTI Only. No se publica Production, no se toca `main`, DNS, Stripe Live, Supabase ni sus datos.
+La rama se publica en Vercel como Preview (`target: null`); el proyecto `ridaos` está marcado `live: false` y mantiene `ssoProtection.enabled: true`. La URL de entrega se vincula al último SHA de esta rama y queda protegida por Vercel Authentication. No se han reasignado aliases ni cambiado dominios o políticas de publicación. No se publica Production, no se toca `main`, DNS, Stripe Live, Supabase ni sus datos.
 
 ## QA final — condiciones de entrada
 

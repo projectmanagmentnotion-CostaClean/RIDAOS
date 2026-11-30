@@ -77,6 +77,16 @@ function DTFPage() {
   const handleArtworkStateChange = useCallback((state: Pick<ArtworkUploadFlowState, 'metadata' | 'summary' | 'acceptance'>) => {
     setArtworkState({ metadata: state.metadata, summary: state.summary, acceptance: state.acceptance })
   }, [])
+  const adjustMeters = (delta: number) => {
+    setMetersInput((currentValue) => {
+      const currentMeters = Number(currentValue)
+      const nextMeters = Math.max(
+        DTI_INNURO_MINIMUM_METERS,
+        (Number.isFinite(currentMeters) ? currentMeters : DTI_INNURO_MINIMUM_METERS) + delta,
+      )
+      return String(Number(nextMeters.toFixed(1)))
+    })
+  }
 
   useEffect(() => {
     const page = pageRef.current
@@ -171,9 +181,12 @@ function DTFPage() {
     <PageShell className="premium-page dti-innuro-page" ref={pageRef}>
       <section className="dti-hero" data-animate="hero">
         <div className="dti-hero__copy">
-          <p className="dti-eyebrow"><span /> RIDAOS PRINT BCN · TRANSFER TEXTIL</p>
-          <h1>DTI Innuro<span>por metro.</span></h1>
-          <p className="dti-hero__intro">Color, detalle y libertad de aplicación para marcas que producen a su manera.</p>
+          <div className="dti-hero__eyebrow-row">
+            <p className="dti-eyebrow"><span /> DTI INNURO</p>
+            <span className="dti-search-term">Búsqueda: DTF por metro</span>
+          </div>
+          <h1>DTI Innuro <span>por metro.</span></h1>
+          <p className="dti-hero__intro">DTI Innuro: transfer textil a 15 €/m IVA incluido.</p>
           <div className="dti-hero__price"><strong>15 €</strong><span>/ metro<br />IVA incluido</span></div>
           <div className="dti-hero__actions">
             <a className="dti-button dti-button--accent" href="#dti-configurator" onClick={(event) => { event.preventDefault(); scrollToSection('dti-configurator') }}>Configurar mi rollo <span aria-hidden="true">↘</span></a>
@@ -184,6 +197,29 @@ function DTFPage() {
         <div className="dti-hero__visual" aria-label="Representación ilustrativa del rollo DTI Innuro; no es una fotografía real del producto" role="img">
           <div className="dti-visual__glow" />
           <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>
+          <svg className="dti-roll-diagram" aria-hidden="true" viewBox="0 0 320 120">
+            <defs>
+              <linearGradient id="dti-film-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                <stop offset="0%" stopColor="#292a2d" />
+                <stop offset="60%" stopColor="#1f1f23" />
+                <stop offset="100%" stopColor="#0d0e11" />
+              </linearGradient>
+              <linearGradient id="dti-accent-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                <stop offset="0%" stopColor="#d2f835" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#00daf3" stopOpacity="0.7" />
+              </linearGradient>
+            </defs>
+            <path d="M95 28h180l-20 64H75z" fill="url(#dti-film-gradient)" stroke="#454934" strokeWidth="1.2" />
+            <path d="M108 42h148" stroke="url(#dti-accent-gradient)" strokeDasharray="4 3" strokeWidth="1.5" />
+            <path d="M100 60h148" stroke="#e3e2e6" strokeOpacity=".2" />
+            <path d="M92 78h148" stroke="#00daf3" strokeOpacity=".45" strokeWidth="1.2" />
+            <ellipse cx="78" cy="60" fill="#1b1b1f" rx="22" ry="34" stroke="#8f937a" strokeWidth="1.4" />
+            <ellipse cx="78" cy="60" fill="#121316" rx="14" ry="22" stroke="#454934" />
+            <ellipse cx="78" cy="60" fill="#0d0e11" rx="6" ry="10" stroke="#d2f835" strokeWidth="1.4" />
+            <path d="m286 28-20 64" stroke="#00daf3" strokeWidth="1.2" />
+            <circle cx="286" cy="28" r="2" fill="#00daf3" />
+            <circle cx="266" cy="92" r="2" fill="#00daf3" />
+          </svg>
           <div className="dti-film-roll"><div className="dti-film-roll__core" /><div className="dti-film-roll__edge" /></div>
           <div className="dti-visual__stamp"><span>DTI</span><small>MADE FOR<br />YOUR NEXT MOVE</small></div>
           <div className="dti-visual__caption"><span>Representación ilustrativa · no fotografía real</span><strong>DTI INNURO</strong></div>
@@ -191,9 +227,9 @@ function DTFPage() {
       </section>
 
       <section className="dti-spec-strip" id="dti-specifications" tabIndex={-1} data-animate="reveal">
-        <article><span>01 — PRECISIÓN</span><strong>55 cm</strong><p>Ancho útil fijo para cada metro Innuro.</p></article>
-        <article><span>02 — PRECIO CLARO</span><strong>15 €/m</strong><p>IVA incluido. Desde un metro.</p></article>
-        <article><span>03 — PRODUCCIÓN</span><strong>{preparation.label}</strong><p>{cutoffCopy}</p></article>
+        <article><span>PRECIO</span><strong>15 €/m</strong><p>IVA incluido</p></article>
+        <article><span>ANCHO ÚTIL</span><strong>55 cm</strong><p>Continuo</p></article>
+        <article><span>MÍNIMO</span><strong>1 m</strong><p>Por pedido</p></article>
       </section>
 
       <section className="dti-lead-times" data-animate="reveal">
@@ -215,14 +251,19 @@ function DTFPage() {
 
         <div className="dti-configurator__grid">
           <div className="dti-configurator__form">
-            <article className="dti-glass-panel dti-step-panel">
+            <article className="dti-glass-panel dti-step-panel dti-meter-step">
               <div className="dti-step-panel__title"><span>01</span><div><h3>¿Cuánto necesitas?</h3><p>DTI Innuro por metros lineales.</p></div></div>
-              <label className="dti-meter-field" htmlFor="dti-meters">
+              <div className="dti-meter-step__meta"><span>METROS LINEALES</span><span>15 €/m · IVA incl.</span></div>
+              <div className="dti-meter-field">
+                <button aria-label="Disminuir metros" disabled={meters <= DTI_INNURO_MINIMUM_METERS} onClick={() => adjustMeters(-0.1)} type="button">−</button>
+                <label className="dti-visually-hidden" htmlFor="dti-meters">Metros lineales de DTI Innuro</label>
                 <input id="dti-meters" inputMode="decimal" min={DTI_INNURO_MINIMUM_METERS} onChange={(event) => setMetersInput(event.target.value)} step="0.1" type="number" value={metersInput} />
-                <span>METROS</span>
-              </label>
+                <span>m</span>
+                <button aria-label="Aumentar metros" onClick={() => adjustMeters(0.1)} type="button">+</button>
+              </div>
               {!price.valid ? <p className="dti-field-error" role="alert">El pedido mínimo es de 1 m.</p> : null}
               <p className="dti-field-hint">Ancho útil fijo: <strong>55 cm</strong> · 15 €/m IVA incluido</p>
+              <div className="dti-meter-subtotal" aria-live="polite"><span>Subtotal (IVA incluido)</span><strong>{currency.format(price.total)}</strong></div>
             </article>
 
             <article className="dti-glass-panel dti-step-panel">
@@ -233,7 +274,7 @@ function DTFPage() {
               </div>
             </article>
 
-            <article className="dti-glass-panel dti-step-panel">
+            <article className="dti-glass-panel dti-step-panel dti-artwork-step" id="dti-artwork-step" tabIndex={-1}>
               <div className="dti-step-panel__title"><span>03</span><div><h3>Prepara tu archivo</h3><p>PNG y PDF con comprobación inicial. Otros formatos pasan a revisión.</p></div></div>
               <ArtworkUploadFlow
                 acceptedFormats=".png,.pdf,.ai,.psd,.svg,.cdr"
@@ -283,6 +324,17 @@ function DTFPage() {
         <p>Si buscas DTF por metro, has llegado al producto correcto: DTI Innuro de Ridaos Print, preparado en Barcelona.</p>
         <a className="dti-text-link" href="#dti-configurator" onClick={(event) => { event.preventDefault(); scrollToSection('dti-configurator') }}>Volver al configurador ↑</a>
       </section>
+
+      <div className="dti-mobile-cta" aria-label="Acceso rápido al configurador DTI">
+        <div className="dti-mobile-cta__price" aria-live="polite">
+          <span>TOTAL ESTIMADO</span>
+          <strong>{price.valid ? currency.format(total) : 'Pendiente'}</strong>
+          {adaptationRequested ? <small>Adaptación con presupuesto previo</small> : null}
+        </div>
+        <button className="dti-button dti-button--accent" onClick={() => scrollToSection('dti-artwork-step')} type="button">
+          <span aria-hidden="true">↑</span> Subir diseño / pedir DTI
+        </button>
+      </div>
     </PageShell>
   )
 }

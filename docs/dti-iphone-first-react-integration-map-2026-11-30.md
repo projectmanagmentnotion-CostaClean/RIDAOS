@@ -86,22 +86,20 @@ Fuera de Figma: quitar `user-scalable=no` de los prototipos HTML (13/13 lo decla
 | React DTI actual | `src/pages/DTFPage.css`: `--dti-accent:#D9FF00`; borde `rgba(244,244,241,.13)`; glass gradiente propio, blur 20 px; card 20 px, controles 13–14 px, pill 999 px; algunos elementos 4/8 px | Ya está encapsulado en `.dti-innuro-page`; no tocar `App.css` ni tokens compartidos. Sustituir/refinar sus variables locales al acordar el tema, mantener safe-area actual y añadir la CTA fija solo en móvil si se aprueba el diseño. |
 | Tipografía y layout | Space Grotesk titulares, Inter cuerpo; los labels son JetBrains Mono en theme/HTML y Public Sans en prosa de `DESIGN.md`; gutter móvil 16 px, margen móvil 20 px, escala 4/8, touch target 48 px | No hay fuentes WOFF2/TTF/OTF locales; el HTML llama Google Fonts. Figma mostraba aviso `Missing fonts`. Confirmar una familia para labels y estrategia de carga; no importar CDN literalmente al React. |
 
-### Tokens de Obsidian Atelier reutilizables como candidatos locales (no aprobados)
+### Tokens Obsidian Atelier usados en la candidata (solo alcance DTI)
 
 | Alias DTI posible | Fuente candidata |
 |---|---|
-| Canvas `#0D0E11`; base alterna `#0C0D10` | Relleno del frame landing Figma / `surface-container-lowest`; neutral de la prosa |
-| Surface `#1B1E26`; recessed `#14161B`; glass `rgba(27,30,38,.72)` | Prosa de `DESIGN.md`; capas de elevación y cards |
-| Accent `#D2F835`; technical `#00E5FF`; text `#E3E2E6`; muted `#C5C9AE` | Prosa/overrides de marca; el YAML usa `#CCF22E` y `#00E3FD` |
-| Edge `rgba(255,255,255,.08)` (línea superior `.12`) | Borde metálico descrito para Liquid Glass |
-| Radius control 4 px; card 8 px; dialog 12 px; pill 9999 px | Prosa `Shapes`; elegir tokens concretos al resolver discrepancias |
+| Canvas `#0D0E11`; surfaces `#121316`, `#1B1B1F`, `#292A2D` | Tokens del HTML iPhone First 01 de Stitch |
+| Accent `#D2F835`; technical `#00DAF3`; text `#E3E2E6`; muted `#C5C9AE`; outline `#454934` | Tokens del HTML iPhone First 01; acento cian de su gradiente |
+| Radius control 4 px; card 8 px; panel 12 px; pill 9999 px | Escala local para la presentación móvil; los paneles desktop actuales se conservan |
 | Gutter móvil 16 px; margen 20 px; ritmo 4/8; touch target ≥48 px | Tokens `gutter-mobile`, `margin-mobile`, spacing y layout de `DESIGN.md` |
 
-Estos aliases son una propuesta para un futuro bloque de variables **solo dentro de `.dti-innuro-page`**. Deben sincronizarse antes con Figma/Stitch y no fijan una aprobación ni autorizan tocar la implementación.
+Los alias CSS viven en `.dti-innuro-page` y no alteran `:root`, `body`, `App.css` ni otros productos. Esta elección reproduce los tokens de la referencia móvil corregida; no sincroniza los temas discrepantes de Stitch/Figma y no constituye aprobación visual. Space Grotesk, Inter y JetBrains Mono son familias de preferencia con fallback del sistema: no se incorporaron fuentes remotas ni archivos de fuente.
 
-No hay un token canónico seguro para fijar en CSS hasta resolver esta contradicción. La implementación inicial debe limitarse a selectores `.dti-innuro-page` y variables locales, sin tocar `:root`, `body`, `App.css` ni estilos compartidos del e-commerce.
+La contradicción global de tokens sigue pendiente para las fases posteriores; esta fase fija solo un tema candidato local al DTI.
 
-## Primer bloque implementable (sin cambios todavía)
+## Implementación candidata — fase 1 (landing y configurador)
 
 **Pantalla 01 — Landing + metros**, solo capa visual móvil en `src/pages/DTFPage.tsx` y `src/pages/DTFPage.css`. Conservar el estado controlado de `metersInput`, `calculateDtiInnuroPrice`, mínimo, envío/recogida, preparación, notas, `ArtworkUploadFlow`, `dtiArtworkCanEnterCart`, `addToCart` y la aceptación existente. La barra CTA fija debe desplazarse al paso de archivo existente; nunca debe saltarse validación ni añadir directamente un artículo.
 
@@ -109,12 +107,17 @@ Recomposición sugerida: encabezado móvil de DTI Only, hero e ilustración conc
 
 GSAP/ScrollTrigger existentes están en `src/features/motion/scrollMotion.ts` y `src/features/motion/revealAnimations.ts`. `DTFPage.tsx` ya limita sus revelaciones a ≥921 px y `prefers-reduced-motion: no-preference`; conservar esa guarda y no añadir otro motor ni animación forzada a iPhone.
 
-**Preparación de integración (sin cambios React):** el bloque 01 queda listo para implementarse de forma incremental con los límites y reutilización descritos arriba. No hay un impedimento técnico adicional para iniciar la capa visual de landing/configurador; sí falta aprobación visual para afirmar fidelidad al diseño canónico. Antes de cerrar aceptación visual, escoger tokens canónicos (paleta, radios y fuentes), corregir el copy 02 en el archivo original y generar una captura coincidente. Continuar luego con 02/03/04 y checkout/estados; reservar Safari/iPhone físico para QA final.
+La candidata actual aplica la jerarquía iPhone First de la pantalla 01: búsqueda «DTF por metro» frente al producto «DTI Innuro», diagrama SVG conceptual, tarjetas de precio/ancho/mínimo, stepper táctil decimal, subtotal, selector de entrega existente y CTA fija con safe area. La CTA solo enfoca/desplaza a la carga de archivo existente; no añade al carrito ni crea solicitudes. El resumen fijo muestra «Pendiente» si el metraje es inválido y separa la adaptación, que requiere presupuesto previo. El configurador continúa en scroll y conserva sus cuatro pasos, gates, estados y resumen actual. No se cambiaron reglas, carrito, checkout, Stripe ni administración. GSAP/ScrollTrigger sigue reutilizado solo en la guarda actual de ≥921 px y `prefers-reduced-motion: no-preference`; no se añade movimiento a iPhone.
+
+**Comparación con Stitch:** coinciden en 390 px la jerarquía compacta, la ilustración técnica, las tres tarjetas clave, el metraje editable y la acción inferior fija. La implementación React continúa mostrando selección de envío/recogida y pasos operativos reales dentro del configurador; Stitch aplana esos elementos y su selector de metros es estático. La CTA de Stitch es ilustrativa, mientras la React lleva al upload existente. El calendario de preparación se conserva como información real en una sección posterior. No se trasladaron afirmaciones del prototipo sobre especificaciones técnicas ni un límite máximo de metros.
+
+Esta implementación es candidata, no aprobación final de diseño. El copy de pantalla 02, los tokens canónicos globales y las fuentes siguen pendientes para fidelidad completa; Safari/iPhone físico sigue pendiente de QA.
 
 ## Verificación de esta revisión
 
 - Inventario del ZIP: 13 HTML, 13 PNG, `DESIGN.md` y `AUDITORIA_Y_MAPEO.md`.
 - SHA-256 del ZIP coincide con el paquete documentado; verificados 13 `code.html` y 13 `screen.png`.
 - Lectura estática local: `user-scalable=no` aparece en 13/13 HTML; no hay coincidencias para `fetch`, XHR, Stripe.js o REST de Supabase. Los archivos son prototipos, no lógica funcional.
-- Revisados los módulos React activos y endpoints citados en el mapeo. `git diff --check` limpio. No se ejecutaron pruebas porque no se modificó código: el diff es solo documental.
-- Cierre visual: la pantalla 02 no se editó; no se concede aprobación a ninguna pantalla con la evidencia disponible. Integración React no iniciada; el primer bloque 01 está preparado y no tiene bloqueo técnico adicional, aunque la fidelidad visual queda pendiente de resolver tokens y copy.
+- Revisión visual local a 390×844: contenido sin desbordamiento horizontal; CTA fija visible; activación por teclado enfoca la carga de archivo bajo la navegación; el input decimal recalcula subtotal y total. No equivale a prueba física de iPhone.
+- Verificación automatizada final: `npm test` pasa 75/75; regresiones DTI focalizadas pasan 28/28; `npm run lint` pasa; `npm run build` pasa (`tsc -b` y Vite, 473 módulos). `git diff --check` limpio.
+- Cierre visual: pantalla 02 no editada; ninguna pantalla Figma aprobada. La fase 1 React se implementa como candidata y permanece pendiente la aprobación visual global y las pruebas físicas iPhone.

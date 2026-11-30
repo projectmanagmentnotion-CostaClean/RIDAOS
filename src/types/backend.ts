@@ -40,6 +40,8 @@ export type OrderItem = {
     areaM2?: number
     meters?: number
     adaptationRequested?: boolean
+    adaptationBrief?: string
+    adaptationConsentAccepted?: boolean
     quality?: DTFQuality
     urgency?: DTFUrgency
     turnaroundPreference?: string

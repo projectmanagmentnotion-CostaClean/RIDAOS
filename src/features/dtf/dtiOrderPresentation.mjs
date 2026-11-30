@@ -97,11 +97,12 @@ export function getDtiAdaptationQuoteStatusLabel(status) {
   return labels[status] ?? 'Estado del presupuesto actualizado'
 }
 
-export function getDtiCheckoutTotalCents(orderTotalCents, adaptationQuote) {
-  const baseTotal = Number(orderTotalCents)
-  const quoteTotal = adaptationQuote?.status === 'approved' ? Number(adaptationQuote.total_cents) : 0
-  if (!Number.isSafeInteger(baseTotal) || baseTotal < 0) return null
-  if (!Number.isSafeInteger(quoteTotal) || quoteTotal < 0) return null
-  const total = baseTotal + quoteTotal
-  return Number.isSafeInteger(total) ? total : null
+export function getDtiCheckoutTotalCents(orderTotalCents, productTotalCents, shippingTotalCents, adaptationQuote) {
+  const total = Number(orderTotalCents)
+  const product = Number(productTotalCents)
+  const shipping = Number(shippingTotalCents)
+  const quote = adaptationQuote?.status === 'approved' ? Number(adaptationQuote.total_cents) : 0
+  if (![total, product, shipping, quote].every(Number.isSafeInteger) || [total, product, shipping, quote].some((value) => value < 0)) return null
+  const expected = product + shipping + quote
+  return Number.isSafeInteger(expected) && total === expected ? total : null
 }

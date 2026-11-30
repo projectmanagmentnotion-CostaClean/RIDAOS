@@ -10,7 +10,10 @@ const qaHost = 'ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.
 const origin = 'http://127.0.0.1:5173'
 const chromePath = process.env.CHROME_PATH || String.raw`C:\Program Files\Google\Chrome\Application\chrome.exe`
 const profile = await mkdtemp(path.join(os.tmpdir(), 'ridaos-dti-cart-checkout-'))
+const screenshotRoot = await mkdtemp(path.join(os.tmpdir(), 'ridaos-dti-checkout-artifacts-'))
 const fixturePath = path.join(profile, 'local-review-art.svg')
+let dtiDecisionCalls = 0
+let dtiFixtureOrderTokenSeen = false
 const vite = await createServer({
   configFile: path.join(root, 'vite.config.ts'),
   server: { host: '0.0.0.0', port: 5173, strictPort: true },
@@ -18,7 +21,25 @@ const vite = await createServer({
     name: 'dti-qa-host-policy-fixture',
     enforce: 'pre',
     transform(code, id) {
-      return id.endsWith('/src/App.tsx') ? code.replace('useResolvedPublicationPolicy(window.location.hostname)', `useResolvedPublicationPolicy('${qaHost}')`) : null
+      if (id.endsWith('/src/App.tsx')) return code.replace('useResolvedPublicationPolicy(window.location.hostname)', `useResolvedPublicationPolicy('${qaHost}')`)
+      if (id.endsWith('/src/features/dtf/dtiCheckout.ts')) {
+        return code.replace(
+          /const env = import\.meta\.env as ImportMetaEnv[^\r\n]+/,
+          `const env = { VITE_DTI_SUPABASE_URL: '${origin}/__dti_local_fixture', VITE_DTI_SUPABASE_ANON_KEY: 'fixture-only-key', VITE_DTI_STRIPE_PUBLISHABLE_KEY: '' }`,
+        )
+      }
+      return null
+    },
+    configureServer(server) {
+      server.middlewares.use('/__dti_local_fixture/functions/v1/dti-adaptation-quotes', (request, response, next) => {
+        if (request.method !== 'POST') return next()
+        dtiDecisionCalls += 1
+        dtiFixtureOrderTokenSeen ||= request.headers['x-dti-order-token'] === 'local-synthetic-order-token-for-fixture'
+        response.statusCode = 200
+        response.setHeader('Content-Type', 'application/json; charset=utf-8')
+        response.setHeader('Cache-Control', 'no-store')
+        response.end(JSON.stringify({ quoteId: 'local-synthetic-quote-fixture', decision: 'approved', approvedBeforePayment: true }))
+      })
     },
   }],
 })
@@ -90,6 +111,26 @@ try {
   }
   await waitFor(`Boolean(document.querySelector('#dti-meters'))`)
   await evaluate(`document.querySelector('#dti-meters').value = '1'; document.querySelector('#dti-meters').dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#dti-meters').dispatchEvent(new Event('change', { bubbles: true }))`)
+  await evaluate(`document.querySelector('.dti-adaptation-toggle input').click()`)
+  await waitFor(`Boolean(document.querySelector('.dti-adaptation-request-info'))`)
+  const adaptationRequestViewports = []
+  for (const width of [375, 390, 393, 430]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true })
+    const metrics = await evaluate(`(() => { const card = document.querySelector('.dti-adaptation-request-info'); const toggle = document.querySelector('.dti-adaptation-toggle'); return { viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, cardWidth: card?.getBoundingClientRect().width, toggleHeight: toggle?.getBoundingClientRect().height, text: card?.innerText ?? '' } })()`)
+    assert.equal(metrics.viewport, width)
+    assert.ok(metrics.documentWidth <= width, `La solicitud de adaptación desborda en ${width}px`)
+    assert.ok(metrics.toggleHeight >= 48, `El selector de adaptación no alcanza el área táctil en ${width}px`)
+    assert.match(metrics.text, /Descripción del ajuste/)
+    assert.match(metrics.text, /archivo principal que ya has subido/)
+    assert.match(metrics.text, /Autorizo a Ridaos Print/)
+    adaptationRequestViewports.push({ width, documentWidth: metrics.documentWidth, toggleHeight: metrics.toggleHeight })
+  }
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  await evaluate(`(() => { const input = document.querySelector('#dti-adaptation-brief'); const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(input, 'Preparar el arte y limpiar el fondo.'); input.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.dti-adaptation-consent input').click() })()`)
+  await waitFor(`document.querySelector('.dti-adaptation-consent input')?.checked === true`)
+  await evaluate(`(() => { const input = document.querySelector('#dti-adaptation-brief'); const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(input, 'Preparar el arte, limpiar el fondo y separar elementos.'); input.dispatchEvent(new Event('input', { bubbles: true })) })()`)
+  await waitFor(`document.querySelector('.dti-adaptation-consent input')?.checked === false`)
+  await evaluate(`document.querySelector('.dti-adaptation-consent input').click()`)
   await writeFile(fixturePath, '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#d9ff00"/></svg>')
   await send('DOM.enable')
   let documentTree = await send('DOM.getDocument', { depth: -1 })
@@ -136,9 +177,9 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   await evaluate(`document.querySelector('.dti-cart-item').scrollIntoView({ behavior: 'instant', block: 'start' })`)
   await new Promise((resolve) => setTimeout(resolve, 300))
-  await mkdir(path.join(root, 'docs', 'artifacts'), { recursive: true })
+  await mkdir(screenshotRoot, { recursive: true })
   const cartShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true })
-  await writeFile(path.join(root, 'docs', 'artifacts', 'dti-cart-390.png'), Buffer.from(cartShot.data, 'base64'))
+  await writeFile(path.join(screenshotRoot, 'dti-cart-390.png'), Buffer.from(cartShot.data, 'base64'))
   const desktopResults = []
   for (const width of [768, 1024, 1440]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
@@ -173,13 +214,63 @@ try {
   assert.equal(checkout.paymentsMounted, false, 'Payment Element no debe montarse sin un pedido/intent QA')
   assert.equal(await evaluate(`Boolean(document.querySelector('.dti-checkout-page') && document.querySelector('.dti-checkout-summary-strip'))`), true)
   const checkoutShot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true })
-  await writeFile(path.join(root, 'docs', 'artifacts', 'dti-checkout-error-390.png'), Buffer.from(checkoutShot.data, 'base64'))
-  console.log(JSON.stringify({ status: 'PASS', isolatedBrowser: true, supabaseAndStripeRequestsBlocked: true, ordersCreated: false, paymentsCreated: false, cartViewports: viewportResults, desktopViewports: desktopResults, checkout: { viewport: 390, documentWidth: checkout.width, contactErrorAccessible: checkout.emailErrorConnected, paymentElementNotMounted: !checkout.paymentsMounted }, reducedMotion: 'PASS', screenshots: ['docs/artifacts/dti-cart-390.png', 'docs/artifacts/dti-checkout-error-390.png'] }, null, 2))
+  await writeFile(path.join(screenshotRoot, 'dti-checkout-error-390.png'), Buffer.from(checkoutShot.data, 'base64'))
+
+  await send('Page.navigate', { url: `${origin}/tests/fixtures/dti-adaptation-quote-responsive.html` })
+  await waitFor(`Boolean(document.querySelector('.dti-adaptation-quote'))`)
+  const quoteStates = []
+  for (const state of ['awaiting_customer_approval', 'approved', 'rejected', 'pending-valuation', 'not-requested']) {
+    await send('Page.navigate', { url: `${origin}/tests/fixtures/dti-adaptation-quote-responsive.html?state=${state}` })
+    await waitFor(`document.querySelector('.dti-adaptation-quote') !== null || new URLSearchParams(location.search).get('state') === 'not-requested'`)
+    if (state === 'not-requested') {
+      assert.equal(await evaluate(`Boolean(document.querySelector('.dti-adaptation-quote'))`), false, 'No se muestra una cotización si no se pidió adaptación')
+      continue
+    }
+    const metrics = await evaluate(`(() => { const card = document.querySelector('.dti-adaptation-quote'); const buttons = [...(card?.querySelectorAll('button') ?? [])]; return { width: document.documentElement.scrollWidth, viewport: innerWidth, text: card?.innerText ?? '', actions: buttons.map((button) => ({ text: button.innerText, height: button.getBoundingClientRect().height, disabled: button.disabled })) } })()`)
+    assert.ok(metrics.width <= metrics.viewport, `Tarjeta de presupuesto desborda en ${metrics.viewport}px (${metrics.width}px)`)
+    if (state === 'awaiting_customer_approval') {
+      assert.match(metrics.text, /Pendiente de aprobación del cliente/)
+      assert.match(metrics.text, /70,00\s*€/)
+      assert.match(metrics.text, /14,70\s*€/)
+      assert.match(metrics.text, /84,70\s*€/)
+      assert.equal(metrics.actions.length, 2, 'Solo la cotización pendiente ofrece aprobar/rechazar')
+      assert.ok(metrics.actions.every((button) => button.height >= 48), 'Acciones de presupuesto con área táctil de 48px')
+      const quoteWidths = []
+      for (const width of [375, 390, 393, 430]) {
+        await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true })
+        const layout = await evaluate(`({ viewport: innerWidth, documentWidth: document.documentElement.scrollWidth, actionHeight: document.querySelector('.dti-adaptation-quote__actions button')?.getBoundingClientRect().height })`)
+        assert.equal(layout.viewport, width)
+        assert.ok(layout.documentWidth <= width, `Presupuesto desborda en ${width}px`)
+        assert.ok(layout.actionHeight >= 48, `Acción de presupuesto demasiado pequeña en ${width}px`)
+        quoteWidths.push({ width, documentWidth: layout.documentWidth, actionHeight: layout.actionHeight })
+      }
+      quoteStates.push({ state, widths: quoteWidths, actionCount: metrics.actions.length })
+      await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+      await evaluate(`(() => { const button = [...document.querySelectorAll('.dti-adaptation-quote__actions button')].find((item) => item.textContent.includes('Aprobar')); button.click(); button.click(); return true })()`)
+      await waitFor(`Boolean(document.querySelector('.dti-adaptation-quote__feedback')?.innerText.includes('Presupuesto aprobado'))`)
+      assert.equal(dtiDecisionCalls, 1, 'El doble clic no duplica la decisión')
+      assert.equal(dtiFixtureOrderTokenSeen, true, 'La petición conserva el token de invitado del pedido')
+    } else if (state === 'approved') {
+      assert.match(metrics.text, /Aprobado/)
+      assert.match(metrics.text, /El presupuesto está aprobado/)
+      assert.equal(metrics.actions.length, 0)
+    } else if (state === 'rejected') {
+      assert.match(metrics.text, /Rechazado/)
+      assert.match(metrics.text, /No se iniciará un pago/)
+      assert.equal(metrics.actions.length, 0)
+    } else {
+      assert.match(metrics.text, /Pendiente de valoración/)
+      assert.equal(metrics.actions.length, 0)
+    }
+    if (state !== 'awaiting_customer_approval') quoteStates.push({ state, width: metrics.width, actionCount: metrics.actions.length })
+  }
+  console.log(JSON.stringify({ status: 'PASS', isolatedBrowser: true, supabaseAndStripeRequestsBlocked: true, adaptationApiLocalFixtureOnly: true, ordersCreated: false, paymentsCreated: false, cartViewports: viewportResults, adaptationRequestViewports, desktopViewports: desktopResults, checkout: { viewport: 390, documentWidth: checkout.width, contactErrorAccessible: checkout.emailErrorConnected, paymentElementNotMounted: !checkout.paymentsMounted }, quoteStates, quoteDecisionRequests: dtiDecisionCalls, guestOrderTokenForwarded: dtiFixtureOrderTokenSeen, reducedMotion: 'PASS', screenshots: 'ephemeral temp directory; tracked evidence preserved' }, null, 2))
 } finally {
   if (socket?.readyState === WebSocket.OPEN) socket.close()
   chrome.kill()
   await new Promise((resolve) => setTimeout(resolve, 150))
   const tempRoot = path.resolve(os.tmpdir())
   if (path.resolve(profile).startsWith(`${tempRoot}${path.sep}`)) await rm(profile, { recursive: true, force: true })
+  if (path.resolve(screenshotRoot).startsWith(`${tempRoot}${path.sep}`)) await rm(screenshotRoot, { recursive: true, force: true })
   await vite.close()
 }

@@ -21,7 +21,7 @@ Deno.serve(async (request) => {
     if (request.method === 'GET') {
       const orderId = new URL(request.url).searchParams.get('orderId')
       if (!orderId || !/^[0-9a-f-]{36}$/i.test(orderId)) return reply(request, { error: 'invalid_order' }, 400)
-      const { data: order, error } = await admin.from('dti_orders').select('id,owner_id,guest_access_token_hash,meters,useful_width_mm,product_total_cents,product_vat_cents,shipping_method,shipping_total_cents,shipping_vat_cents,total_cents,currency_code,status,payment_status,adaptation_requested,estimated_dispatch_date,preparation_working_days,confirmed_lead_time,lead_time_confirmed_at,production_started_at,quality_control_completed_at,dispatch_ready_at,dispatched_at,picked_up_at,tracking_reference,created_at').eq('id', orderId).maybeSingle()
+      const { data: order, error } = await admin.from('dti_orders').select('id,owner_id,guest_access_token_hash,meters,useful_width_mm,product_total_cents,product_vat_cents,shipping_method,shipping_total_cents,shipping_vat_cents,total_cents,currency_code,status,payment_status,adaptation_requested,adaptation_brief,adaptation_consent_at,adaptation_consent_version,estimated_dispatch_date,preparation_working_days,confirmed_lead_time,lead_time_confirmed_at,production_started_at,quality_control_completed_at,dispatch_ready_at,dispatched_at,picked_up_at,tracking_reference,created_at').eq('id', orderId).maybeSingle()
       if (error) throw error
       if (!order) return reply(request, { error: 'order_not_found' }, 404)
       let allowed = Boolean(authData.user && order.owner_id === authData.user.id)
@@ -48,6 +48,8 @@ Deno.serve(async (request) => {
           shippingVatCents: order.shipping_vat_cents, totalCents: order.total_cents,
           currency: order.currency_code, status: order.status, paymentStatus: order.payment_status,
           adaptationRequested: order.adaptation_requested, estimatedDispatchDate: order.estimated_dispatch_date,
+          adaptationBrief: order.adaptation_brief, adaptationConsentAt: order.adaptation_consent_at,
+          adaptationConsentVersion: order.adaptation_consent_version,
           preparationWorkingDays: order.preparation_working_days, confirmedLeadTime: order.confirmed_lead_time,
           leadTimeConfirmedAt: order.lead_time_confirmed_at, productionStartedAt: order.production_started_at,
           qualityControlCompletedAt: order.quality_control_completed_at, dispatchReadyAt: order.dispatch_ready_at,
@@ -77,6 +79,14 @@ Deno.serve(async (request) => {
     } catch {
       return reply(request, { error: 'invalid_order_configuration' }, 400)
     }
+    const adaptationBrief = typeof body.adaptationBrief === 'string' ? body.adaptationBrief.trim() : ''
+    const adaptationConsent = body.adaptationConsent === true
+    if (totals.adaptationRequested && (adaptationBrief.length < 10 || adaptationBrief.length > 2000 || !adaptationConsent)) {
+      return reply(request, { error: 'adaptation_brief_and_consent_required' }, 400)
+    }
+    if (!totals.adaptationRequested && (adaptationBrief || adaptationConsent)) {
+      return reply(request, { error: 'unexpected_adaptation_details' }, 400)
+    }
     let shippingAddress
     try {
       shippingAddress = normalizeDtiShippingAddress(totals.shippingMethod, body.shippingAddress)
@@ -88,7 +98,7 @@ Deno.serve(async (request) => {
     if (!ownerId && (!recoveryKey || !/^[A-Za-z0-9_-]{43,128}$/.test(recoveryKey))) return reply(request, { error: 'guest_recovery_key_required' }, 400)
     const guestToken = ownerId ? null : await deriveGuestOrderToken(tokenSecret!, idempotencyKey, recoveryKey!)
     const guestTokenHash = guestToken ? await sha256Hex(guestToken) : null
-    const requestHash = await sha256Hex(JSON.stringify({ customerName, email, phone, shippingAddress, meters: totals.meters, shippingMethod: totals.shippingMethod, adaptationRequested: totals.adaptationRequested }))
+    const requestHash = await sha256Hex(JSON.stringify({ customerName, email, phone, shippingAddress, meters: totals.meters, shippingMethod: totals.shippingMethod, adaptationRequested: totals.adaptationRequested, ...(totals.adaptationRequested ? { adaptationBrief, adaptationConsent } : {}) }))
     const { data: existing, error: lookupError } = await admin.from('dti_orders').select('id,owner_id,request_hash,guest_access_token_hash,status,total_cents,estimated_dispatch_date,confirmed_lead_time').eq('idempotency_key', idempotencyKey).maybeSingle()
     if (lookupError) throw lookupError
     if (existing) {
@@ -101,7 +111,9 @@ Deno.serve(async (request) => {
       p_guest_access_token_hash: guestTokenHash, p_customer_name: customerName, p_customer_email: email,
       p_customer_phone: phone, p_shipping_address: shippingAddress,
       p_meters: totals.meters, p_shipping_method: totals.shippingMethod,
-      p_adaptation_requested: totals.adaptationRequested, p_estimated_dispatch_date: totals.estimatedDispatchDate,
+      p_adaptation_requested: totals.adaptationRequested, p_adaptation_brief: totals.adaptationRequested ? adaptationBrief : null,
+      p_adaptation_consent: totals.adaptationRequested ? adaptationConsent : false,
+      p_estimated_dispatch_date: totals.estimatedDispatchDate,
     })
     if (error) {
       if (error.code === '23505' || error.message.includes('idempotency')) return reply(request, { error: 'retry_with_same_idempotency_key' }, 409)

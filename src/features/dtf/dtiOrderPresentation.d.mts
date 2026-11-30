@@ -13,4 +13,4 @@ export function getDtiStatusLabel(status: string): string
 export function getDtiArtworkValidationLabel(validation: string): string
 export function getDtiArtworkValidationNotes(summary: DtiArtworkValidationSummary): string[]
 export function getDtiAdaptationQuoteStatusLabel(status: string): string
-export function getDtiCheckoutTotalCents(orderTotalCents: number, adaptationQuote: Record<string, unknown> | null | undefined): number | null
+export function getDtiCheckoutTotalCents(orderTotalCents: number, productTotalCents: number, shippingTotalCents: number, adaptationQuote: Record<string, unknown> | null | undefined): number | null

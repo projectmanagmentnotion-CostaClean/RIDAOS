@@ -97,10 +97,12 @@ test('maps adaptation quote states without treating a pending quote as approved'
   assert.equal(getDtiAdaptationQuoteStatusLabel('approved'), 'Aprobado')
 })
 
-test('adds an approved adaptation quote to the visible order total only after approval', () => {
-  assert.equal(getDtiCheckoutTotalCents(2000, { status: 'awaiting_customer_approval', total_cents: 4200 }), 2000)
-  assert.equal(getDtiCheckoutTotalCents(2000, { status: 'approved', total_cents: 4200 }), 6200)
-  assert.equal(getDtiCheckoutTotalCents(2000, null), 2000)
-  assert.equal(getDtiCheckoutTotalCents(Number.NaN, { status: 'approved', total_cents: 4200 }), null)
-  assert.equal(getDtiCheckoutTotalCents(Number.MAX_SAFE_INTEGER, { status: 'approved', total_cents: 1 }), null)
+test('validates the canonical server order total without adding an approved quote twice', () => {
+  assert.equal(getDtiCheckoutTotalCents(2000, 1500, 500, { status: 'awaiting_customer_approval', total_cents: 4235 }), 2000)
+  assert.equal(getDtiCheckoutTotalCents(6235, 1500, 500, { status: 'approved', total_cents: 4235 }), 6235)
+  assert.equal(getDtiCheckoutTotalCents(2000, 1500, 500, { status: 'approved', total_cents: 4235 }), null)
+  assert.equal(getDtiCheckoutTotalCents(2000, 1500, 500, null), 2000)
+  assert.equal(getDtiCheckoutTotalCents(Number.NaN, 1500, 500, null), null)
+  assert.equal(getDtiCheckoutTotalCents(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, 1, null), null)
+  assert.equal(getDtiCheckoutTotalCents(2000, 1400, 500, null), null)
 })

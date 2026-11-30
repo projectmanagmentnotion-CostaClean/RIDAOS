@@ -27,7 +27,7 @@ El ZIP contiene 13 `code.html` y 13 capturas estáticas: `00`–`11` y `05a`. Es
 
 ## Correcciones de integración reproducibles
 
-- El resumen de checkout no sumaba al total base una cotización de adaptación ya aprobada, aunque el backend incluye esa cotización al calcular el PaymentIntent. Ahora el total visible suma el importe aprobado y solo ese estado; se agregó regresión para cotización pendiente, aprobada y dato inválido.
+- El total canónico de `dti_orders.total_cents` ya incluye la cotización aprobada (la función SQL de decisión y `dti-payment-intent` lo calculan así). Checkout y Detalle validan `producto + envío + adaptación aprobada` contra ese total y lo muestran sin sumar otra vez; los estados pendiente y dato inconsistente tienen regresión.
 - El estado de cotización se mostraba como código inglés; ahora usa el etiquetado español existente.
 - Aprobar/rechazar no bloqueaba la acción durante la petición. Ahora ambas opciones se deshabilitan mientras se guarda y una referencia síncrona evita doble envío por doble clic.
 - Se mantiene el gate existente: AI/PSD/SVG/CDR (y cualquier resultado `manual_review`) no pueden pagar hasta aprobación profesional; la aceptación del cliente no es revisión técnica. La cotización solicitada se aprueba antes de pagar. No se modificó backend, política ni esquema.

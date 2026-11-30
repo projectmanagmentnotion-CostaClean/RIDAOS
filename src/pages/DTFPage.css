@@ -247,6 +247,15 @@
 .dti-adaptation-toggle strong, .dti-adaptation-toggle small { display: block; }
 .dti-adaptation-toggle strong { color: #f4f4f1; font-size: .84rem; }
 .dti-adaptation-toggle small { margin-top: 6px; color: rgba(244,244,241,.54); font-size: .73rem; line-height: 1.6; }
+.dti-adaptation-request-info { display: grid; gap: 7px; margin-top: 12px; padding: 14px; border: 1px solid rgba(0,216,224,.2); border-radius: 13px; background: rgba(0,216,224,.055); }
+.dti-adaptation-request-info strong { color: #a5f7fa; font-size: .8rem; }
+.dti-adaptation-request-info p, .dti-adaptation-request-info small { margin: 0; color: rgba(244,244,241,.68); font-size: .75rem; line-height: 1.55; }
+.dti-adaptation-request-info small { color: rgba(244,244,241,.47); font-size: .68rem; }
+.dti-adaptation-request-info label { color: rgba(244,244,241,.82); font-size: .74rem; font-weight: 650; }
+.dti-adaptation-request-info textarea { width: 100%; min-height: 104px; resize: vertical; padding: 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; color: #f4f4f1; background: rgba(0,0,0,.24); font: inherit; font-size: .82rem; line-height: 1.5; }
+.dti-adaptation-request-info textarea:focus-visible, .dti-adaptation-consent input:focus-visible { outline: 2px solid #00d8e0; outline-offset: 3px; }
+.dti-adaptation-consent { display: grid; grid-template-columns: 24px 1fr; align-items: start; gap: 10px; padding: 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(255,255,255,.035); line-height: 1.5; }
+.dti-adaptation-consent input { width: 24px; height: 24px; margin: 0; accent-color: #a3d900; }
 .dti-notes-field { display: grid; gap: 8px; margin-top: 20px; }
 .dti-notes-field > span { color: rgba(244,244,241,.82); font-size: .78rem; font-weight: 700; }
 .dti-notes-field > span small { margin-left: 7px; color: rgba(244,244,241,.38); font-size: .57rem; letter-spacing: .1em; }

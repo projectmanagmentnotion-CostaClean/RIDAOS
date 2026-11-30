@@ -20,7 +20,9 @@ import type { CartItem, CustomerData, SimulatedOrder } from '../types/ecommerce'
 import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripeTestConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { DtiStripePayment } from '../features/dtf/DtiStripePayment'
 import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
-import { getDtiAdaptationQuoteStatusLabel, getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
+import { getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
+import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptationQuoteCard'
+import type { DtiAdaptationQuote } from '../features/dtf/useDtiGuestOrder'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { isPublicationRouteAllowed } from '../config/publicationPolicy.mjs'
 import { getDtiArtworkAcceptanceError, isValidDtiDeliveryAddress, validateCheckoutContact } from '../features/cart/utils/checkoutValidation.mjs'
@@ -32,6 +34,7 @@ type PaymentMockId = (typeof paymentMocks)[number]['id']
 type CheckoutErrorKey = keyof CustomerData | 'cart' | 'artwork'
 type DtiAddress = { line1: string; city: string; province: string; postalCode: string }
 type DtiOrderAccess = { orderId: string; token: string; itemId: string }
+type DtiRemoteOrderResponse = { order: Record<string, unknown>; latestArtwork: Record<string, unknown> | null; adaptationQuote: DtiAdaptationQuote | null }
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat(pricingContent.locale, {
@@ -135,9 +138,10 @@ function Checkout() {
       return getDtiArtwork(orderAccess.itemId) ?? null
     } catch { return null }
   })
-  const [dtiRemoteOrder, setDtiRemoteOrder] = useState<{ order?: Record<string, unknown>; latestArtwork?: Record<string, unknown> | null; adaptationQuote?: Record<string, unknown> | null } | null>(null)
-  const [dtiQuoteDecisionPending, setDtiQuoteDecisionPending] = useState(false)
-  const dtiQuoteDecisionBusy = useRef(false)
+  const [dtiRemoteOrder, setDtiRemoteOrder] = useState<DtiRemoteOrderResponse | null>(null)
+  const dtiValidatedServerTotalCents = dtiRemoteOrder?.order
+    ? getDtiCheckoutTotalCents(Number(dtiRemoteOrder.order.totalCents), Number(dtiRemoteOrder.order.productTotalCents), Number(dtiRemoteOrder.order.shippingTotalCents), dtiRemoteOrder.adaptationQuote)
+    : null
 
   const canAdvance = useMemo(() => cartItems.length > 0 && unpublishedCartItems.length === 0, [cartItems.length, unpublishedCartItems.length])
 
@@ -178,6 +182,10 @@ function Checkout() {
 
     if (dtiOnly && !hasOnlyOneDtiLine(cartItems)) nextErrors.cart = 'Para usar el checkout DTI de pruebas, tramita una sola línea DTI por pedido y separa otros productos.'
     if (dtiOnly && !dtiBackendConfigured()) nextErrors.cart = 'Checkout DTI desactivado: falta conectar un proyecto Supabase QA aislado.'
+    if (dtiOnly && (cartItems[0]?.configuration.adaptationRequested || cartItems[0]?.pricing.quoteRequired)
+      && (String(cartItems[0]?.configuration.adaptationBrief ?? '').trim().length < 10 || cartItems[0]?.configuration.adaptationConsentAccepted !== true)) {
+      nextErrors.cart = 'Vuelve al configurador DTI para completar la descripción y el consentimiento de la solicitud de adaptación.'
+    }
     if (dtiOnly && cartShippingMethod !== 'pickup') {
       if (!isValidDtiDeliveryAddress(dtiAddress)) nextErrors.cart = 'Completa dirección, municipio, provincia y código postal peninsular.'
     }
@@ -214,6 +222,8 @@ function Checkout() {
           customerName: customer.name, email: customer.email, phone: customer.phone,
           meters: Number(item.configuration.meters), shippingMethod: cartShippingMethod === 'pickup' ? 'pickup' : 'standard',
           adaptationRequested: Boolean(item.configuration.adaptationRequested || item.pricing.quoteRequired),
+          adaptationBrief: item.configuration.adaptationBrief ?? null,
+          adaptationConsent: item.configuration.adaptationConsentAccepted === true,
           shippingAddress: cartShippingMethod === 'pickup' ? null : { line1: dtiAddress.line1, city: dtiAddress.city, province: dtiAddress.province, postalCode: dtiAddress.postalCode, countryCode: 'ES' },
         }, { idempotencyKey: dtiOrderKey(), recoveryKey: dtiRecoveryKey() })
         const token = order.guestAccessToken
@@ -229,7 +239,7 @@ function Checkout() {
         setDtiStatus(upload.reviewRequired || upload.validation === 'manual_review'
           ? `Pedido ${order.orderId} recibido. El archivo requiere revisión profesional. La aceptación del cliente queda registrada por separado y no equivale a aprobación técnica.`
           : `Pedido ${order.orderId} y archivo recibidos. ${dtiClientAccepted ? 'Aceptación del cliente registrada por separado. ' : 'Aún falta la aceptación del cliente. '}${item.configuration.adaptationRequested || item.pricing.quoteRequired ? 'El pago espera un presupuesto profesional y su aprobación.' : 'No se ha realizado ningún cobro.'}`)
-        const remote = await callDtiFunction<{ order: Record<string, unknown>; latestArtwork: Record<string, unknown> | null; adaptationQuote: Record<string, unknown> | null }>('dti-orders', { orderId: order.orderId }, { method: 'GET', orderToken: token })
+        const remote = await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: order.orderId }, { method: 'GET', orderToken: token })
         setDtiRemoteOrder(remote)
         setErrors({})
         return
@@ -290,7 +300,7 @@ function Checkout() {
       }
       forgetDtiArtwork(dtiOrderAccess.itemId)
       setDtiRetryFile(null)
-      setDtiRemoteOrder(await callDtiFunction('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
+      setDtiRemoteOrder(await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
       setDtiStatus(upload.reviewRequired || upload.validation === 'manual_review'
         ? 'El archivo llegó al mismo pedido y requiere revisión profesional. Aún no se ha iniciado ningún pago.'
         : `Archivo recibido y validado en el mismo pedido QA. ${dtiClientAccepted ? 'Aceptación del cliente registrada. ' : 'La aceptación del cliente sigue pendiente. '}Aún no se ha iniciado ningún pago.`)
@@ -475,7 +485,7 @@ function Checkout() {
                     </button>
                   </> : <p className="inline-notice">La referencia de archivo ya está vinculada a un intento de pago; no se puede sustituir mientras el pedido esté en esta fase.</p>}
                   <button className="action-button action-button-muted" type="button" onClick={async () => {
-                    try { setDtiRemoteOrder(await callDtiFunction('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token })) }
+                    try { setDtiRemoteOrder(await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token })) }
                     catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo actualizar el pedido.') }
                   }}>Consultar estado y presupuesto</button>
                   {typeof dtiRemoteOrder?.order?.status === 'string' ? <div className="inline-notice" role="status">
@@ -484,29 +494,24 @@ function Checkout() {
                     {typeof dtiRemoteOrder.order.dispatchedAt === 'string' ? <p>Despachado el {new Date(dtiRemoteOrder.order.dispatchedAt).toLocaleDateString('es-ES')}</p> : null}
                     {typeof dtiRemoteOrder.order.pickedUpAt === 'string' ? <p>Recogido el {new Date(dtiRemoteOrder.order.pickedUpAt).toLocaleDateString('es-ES')}</p> : null}
                   </div> : null}
-                  {dtiRemoteOrder?.adaptationQuote ? <>
-                    <p>Presupuesto de adaptación: {Number(dtiRemoteOrder.adaptationQuote.hours)} h · {formatCurrency(Number(dtiRemoteOrder.adaptationQuote.total_cents) / 100)} IVA incluido · estado: {getDtiAdaptationQuoteStatusLabel(String(dtiRemoteOrder.adaptationQuote.status))}</p>
-                    {dtiRemoteOrder.adaptationQuote.status === 'awaiting_customer_approval' ? <div className="form-actions">
-                      {(['approved', 'rejected'] as const).map((decision) => <button key={decision} className="action-button" disabled={dtiQuoteDecisionPending} type="button" onClick={async () => {
-                        if (dtiQuoteDecisionBusy.current) return
-                        dtiQuoteDecisionBusy.current = true
-                        setDtiQuoteDecisionPending(true)
-                        try {
-                          await callDtiFunction('dti-adaptation-quotes', { action: 'decide', quoteId: dtiRemoteOrder.adaptationQuote!.id, decision }, { orderToken: dtiOrderAccess.token })
-                          setDtiRemoteOrder(await callDtiFunction('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
-                          setDtiStatus(decision === 'approved' ? 'Presupuesto aprobado antes del pago. La aprobación técnica para producción sigue pendiente.' : 'Presupuesto rechazado; no se realizará ningún cobro.')
-                        } catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo guardar la decisión del presupuesto.') }
-                        finally {
-                          dtiQuoteDecisionBusy.current = false
-                          setDtiQuoteDecisionPending(false)
-                        }
-                      }}>{dtiQuoteDecisionPending ? 'Guardando decisión…' : decision === 'approved' ? 'Aprobar presupuesto' : 'Rechazar presupuesto'}</button>)}
-                    </div> : null}
-                  </> : null}
+                  <DtiAdaptationQuoteCard
+                    requested={dtiRemoteOrder?.order?.adaptationRequested === true}
+                    quote={dtiRemoteOrder?.adaptationQuote}
+                    orderToken={dtiOrderAccess?.token}
+                    onRefresh={async () => {
+                      if (!dtiOrderAccess) return
+                      setDtiRemoteOrder(await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
+                    }}
+                  />
+                  {dtiRemoteOrder?.order?.adaptationRequested === true && typeof dtiRemoteOrder.order.adaptationBrief === 'string' ? <div className="inline-notice">
+                    <strong>Descripción de adaptación registrada</strong>
+                    <p>{dtiRemoteOrder.order.adaptationBrief}</p>
+                    {typeof dtiRemoteOrder.order.adaptationConsentAt === 'string' ? <small>Consentimiento registrado el {new Date(dtiRemoteOrder.order.adaptationConsentAt).toLocaleString('es-ES')}.</small> : null}
+                  </div> : null}
                   {dtiRemoteOrder?.latestArtwork?.versionId && ['passed', 'manual_review'].includes(String(dtiRemoteOrder.latestArtwork.validation)) && !dtiRemoteOrder.latestArtwork.clientAcceptedAt ? <button className="action-button action-button-muted" type="button" onClick={async () => {
                     try {
                       await callDtiFunction('dti-accept-artwork', { orderId: dtiOrderAccess.orderId, versionId: dtiRemoteOrder.latestArtwork!.versionId }, { orderToken: dtiOrderAccess.token })
-                      setDtiRemoteOrder(await callDtiFunction('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
+                      setDtiRemoteOrder(await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
                       setDtiStatus('Aceptación del cliente registrada. Esto no sustituye la revisión técnica ni autoriza producción.')
                     } catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo aceptar la versión.') }
                   }}>Aceptar esta versión de archivo</button> : null}
@@ -622,12 +627,7 @@ function Checkout() {
               </> : null}
               <div className="summary-row summary-row-total">
                 <span>Total estimado</span>
-                <strong>{dtiRemoteOrder?.adaptationQuote?.status === 'approved' && typeof dtiRemoteOrder.order?.totalCents === 'number'
-                  && getDtiCheckoutTotalCents(dtiRemoteOrder.order.totalCents, dtiRemoteOrder.adaptationQuote) === null
-                  ? '—'
-                  : formatCurrency((typeof dtiRemoteOrder?.order?.totalCents === 'number'
-                    ? getDtiCheckoutTotalCents(dtiRemoteOrder.order.totalCents, dtiRemoteOrder.adaptationQuote) ?? dtiRemoteOrder.order.totalCents
-                    : activeSummary.total * 100) / 100)}</strong>
+                <strong>{dtiRemoteOrder ? dtiValidatedServerTotalCents === null ? '—' : formatCurrency(dtiValidatedServerTotalCents / 100) : formatCurrency(activeSummary.total)}</strong>
               </div>
             </div>}
             {cartItems.length > 0 ? <ul className="hint-list">

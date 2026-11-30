@@ -5,8 +5,9 @@ import { publicRoutes } from '../lib/navigation'
 import { getOrderItemSummary } from '../lib/products'
 import { useOrderStore } from '../store/useOrderStore'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
+import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptationQuoteCard'
 import { usePublicationPolicy } from '../config/publicationContext'
-import { getDtiAdaptationQuoteStatusLabel, getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiConfirmedMilestones, getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
+import { getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiCheckoutTotalCents, getDtiConfirmedMilestones, getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
 import './DtiOrders.css'
 
 const formatCurrency = (value: number) =>
@@ -62,7 +63,10 @@ function DetallePedido() {
             <div><dt>Entrega · IVA incluido</dt><dd>{formatCurrency(remoteOrder.shippingTotalCents / 100)}</dd></div>
             <div><dt>IVA entrega</dt><dd>{formatCurrency(remoteOrder.shippingVatCents / 100)}</dd></div>
             {dti.order?.adaptationQuote?.status === 'approved' ? <div><dt>Adaptación · IVA incluido</dt><dd>{formatCurrency(dti.order.adaptationQuote.total_cents / 100)}</dd></div> : null}
-            <div className="dti-order-facts__total"><dt>Total del pedido</dt><dd>{formatCurrency(remoteOrder.totalCents / 100)}</dd></div>
+            <div className="dti-order-facts__total"><dt>Total del pedido</dt><dd>{(() => {
+              const totalCents = getDtiCheckoutTotalCents(remoteOrder.totalCents, remoteOrder.productTotalCents, remoteOrder.shippingTotalCents, dti.order?.adaptationQuote)
+              return totalCents === null ? '—' : formatCurrency(totalCents / 100)
+            })()}</dd></div>
             <div><dt>Pago</dt><dd>{remoteOrder.paymentStatus === 'paid' ? 'Confirmado' : 'Pendiente de confirmación'}</dd></div>
           </dl>
           {remoteOrder.paymentStatus === 'paid' ? <p className="dti-status-note">El pago confirmado no sustituye la revisión técnica ni autoriza producción por sí solo.</p> : null}
@@ -98,7 +102,17 @@ function DetallePedido() {
           </article>
         </div>
 
-        {dti.order?.adaptationQuote ? <article className="dti-detail-panel"><p className="dti-orders-kicker">Adaptación profesional</p><h2>Presupuesto · {formatCurrency(dti.order.adaptationQuote.total_cents / 100)}</h2><p className="dti-muted-copy">{dti.order.adaptationQuote.hours} h · {getDtiAdaptationQuoteStatusLabel(dti.order.adaptationQuote.status)}</p><dl className="dti-order-facts dti-order-facts--compact"><div><dt>Base imponible</dt><dd>{formatCurrency(dti.order.adaptationQuote.net_cents / 100)}</dd></div><div><dt>IVA</dt><dd>{formatCurrency(dti.order.adaptationQuote.vat_cents / 100)}</dd></div><div><dt>Tarifa por hora</dt><dd>{formatCurrency(dti.order.adaptationQuote.hourly_rate_cents / 100)} + IVA</dd></div></dl><p className="dti-private-file-note">Cuando la adaptación es necesaria, el presupuesto debe aprobarse antes del pago.</p></article> : null}
+        <DtiAdaptationQuoteCard
+          requested={remoteOrder.adaptationRequested}
+          quote={dti.order?.adaptationQuote}
+          orderToken={dti.access?.token}
+          onRefresh={dti.refresh}
+        />
+        {remoteOrder.adaptationRequested && remoteOrder.adaptationBrief ? <article className="dti-detail-panel dti-adaptation-request-info">
+          <strong>Solicitud de adaptación registrada</strong>
+          <p>{remoteOrder.adaptationBrief}</p>
+          {remoteOrder.adaptationConsentAt ? <small>Consentimiento registrado el {formatOrderDate(remoteOrder.adaptationConsentAt)} · {remoteOrder.adaptationConsentVersion}</small> : <small>Este pedido es anterior al registro de consentimiento de adaptación.</small>}
+        </article> : null}
 
         <article className="dti-detail-panel dti-timeline-panel"><div className="dti-order-card__header"><div><p className="dti-orders-kicker">Actividad registrada</p><h2>Estado del pedido</h2></div><button className="action-button action-button-muted" disabled={dti.loading} onClick={() => void dti.refresh()} type="button">{dti.loading ? 'Actualizando…' : 'Actualizar'}</button></div>
           <ol className="dti-confirmed-timeline">{getDtiConfirmedMilestones(remoteOrder).map((milestone) => <li className={milestone.current ? 'is-current' : ''} key={milestone.id}><span className="dti-confirmed-timeline__dot" aria-hidden="true" /><div><strong>{milestone.label}</strong>{milestone.date ? <time dateTime={milestone.date}>{formatOrderDate(milestone.date)}</time> : null}</div>{milestone.current ? <span className="dti-current-label">Actual</span> : null}</li>)}</ol>

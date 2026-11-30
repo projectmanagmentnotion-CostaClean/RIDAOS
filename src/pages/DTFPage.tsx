@@ -41,8 +41,9 @@ function DTFPage() {
   const [metersInput, setMetersInput] = useState('1')
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [adaptationRequested, setAdaptationRequested] = useState(false)
+  const [adaptationBrief, setAdaptationBrief] = useState('')
+  const [adaptationConsentAccepted, setAdaptationConsentAccepted] = useState(false)
   const [addedToCart, setAddedToCart] = useState(false)
-  const [notes, setNotes] = useState('')
   const [artworkState, setArtworkState] = useState<{
     metadata: ArtworkUploadFlowState['metadata']
     summary: ArtworkPreviewSummary | null
@@ -122,6 +123,10 @@ function DTFPage() {
       error('Revisa el archivo', 'Sube el arte y acepta la referencia o solicita ayuda de diseño.')
       return
     }
+    if (adaptationRequested && (adaptationBrief.trim().length < 10 || !adaptationConsentAccepted)) {
+      error('Completa la solicitud de adaptación', 'Describe el ajuste (10 caracteres como mínimo) y acepta el uso de esta información para preparar el presupuesto.')
+      return
+    }
 
     const itemId = `dti-innuro-${Date.now()}`
     const manualReview = Boolean(artworkState.acceptance.manualReviewRequired)
@@ -134,7 +139,8 @@ function DTFPage() {
       configuration: {
         meters,
         adaptationRequested,
-        notes: notes.trim(),
+        ...(adaptationRequested ? { adaptationBrief: adaptationBrief.trim(), adaptationConsentAccepted } : {}),
+        notes: '',
         productHref: publicRoutes.dtf,
         extras: adaptationRequested ? [adaptationLabel] : [],
         summary: [
@@ -165,7 +171,6 @@ function DTFPage() {
         formatLabel: artworkState.metadata?.formatLabel ?? selectedFile.name.split('.').pop()?.toUpperCase() ?? 'ARCHIVO',
         status: 'pending_review',
         uploadedAt: new Date().toISOString(),
-        notes: notes.trim(),
         acceptance: artworkState.acceptance,
         previewSummary: artworkState.summary ?? undefined,
       },
@@ -294,9 +299,15 @@ function DTFPage() {
               <div className="dti-step-panel__title"><span>04</span><div><h3>¿Necesitas adaptación?</h3><p>Solicita apoyo profesional antes de preparar el archivo.</p></div></div>
               <label className="dti-adaptation-toggle">
                 <input checked={adaptationRequested} onChange={(event) => setAdaptationRequested(event.target.checked)} type="checkbox" />
-                <span><strong>Quiero solicitar adaptación profesional</strong><small>35 €/hora + IVA ({currency.format(adaptationRate.total)}/h IVA incluido). Prepararemos un presupuesto para aprobar antes de cualquier pago.</small></span>
+                <span><strong>Solicitar adaptación profesional</strong><small>35 €/hora + IVA ({currency.format(adaptationRate.total)}/h IVA incluido). El equipo preparará un presupuesto, que deberás aprobar antes de cualquier pago.</small></span>
               </label>
-              <label className="dti-notes-field" htmlFor="dti-notes"><span>Notas del proyecto <small>OPCIONAL</small></span><textarea id="dti-notes" onChange={(event) => setNotes(event.target.value)} placeholder="Cuéntanos qué necesitas preparar…" rows={3} value={notes} /></label>
+              {adaptationRequested ? <div className="dti-adaptation-request-info">
+                <strong>Cuéntanos qué necesitas</strong>
+                <label htmlFor="dti-adaptation-brief">Descripción del ajuste</label>
+                <textarea id="dti-adaptation-brief" maxLength={2000} onChange={(event) => { setAdaptationBrief(event.target.value); setAdaptationConsentAccepted(false) }} placeholder="Por ejemplo: limpiar el fondo, separar elementos y preparar el arte para impresión…" value={adaptationBrief} />
+                <small>{adaptationBrief.length}/2000 · El archivo principal que ya has subido será la referencia para el presupuesto.</small>
+                <label className="dti-adaptation-consent"><input checked={adaptationConsentAccepted} onChange={(event) => setAdaptationConsentAccepted(event.target.checked)} type="checkbox" /><span>Autorizo a Ridaos Print a utilizar esta descripción y el archivo principal para valorar la adaptación solicitada. La producción y cualquier pago requieren un presupuesto previo aprobado.</span></label>
+              </div> : null}
             </article>
           </div>
 

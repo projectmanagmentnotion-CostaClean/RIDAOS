@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { callDtiFunction } from './dtiCheckout'
 
+export type DtiAdaptationQuote = { id: string; quote_version: number; total_cents: number; net_cents: number; vat_cents: number; status: string; hours: number; hourly_rate_cents: number; created_at: string }
+
 export type DtiGuestOrder = {
   order: {
     id: string
@@ -16,6 +18,9 @@ export type DtiGuestOrder = {
     shippingTotalCents: number
     shippingVatCents: number
     adaptationRequested: boolean
+    adaptationBrief: string | null
+    adaptationConsentAt: string | null
+    adaptationConsentVersion: string | null
     estimatedDispatchDate: string | null
     preparationWorkingDays: number | null
     confirmedLeadTime: string | null
@@ -29,7 +34,7 @@ export type DtiGuestOrder = {
     createdAt: string
   }
   latestArtwork: null | { versionId: string; version: number; fileName: string; format: string; sizeBytes: number; validation: string; validationSummary: { reason?: unknown; dimensions?: unknown; reviewRequired?: unknown }; clientAcceptedAt: string | null }
-  adaptationQuote: null | { id: string; quote_version: number; total_cents: number; net_cents: number; vat_cents: number; status: string; hours: number; hourly_rate_cents: number; created_at: string }
+  adaptationQuote: DtiAdaptationQuote | null
 }
 
 type StoredAccess = { orderId: string; token: string; itemId: string }

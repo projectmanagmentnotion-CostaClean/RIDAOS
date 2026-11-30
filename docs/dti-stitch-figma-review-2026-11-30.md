@@ -52,7 +52,7 @@ El código HTML declara `viewport-fit=cover` y safe areas en las pantallas inspe
 - Estados de carga: indicador discreto, sin bucles cuando `prefers-reduced-motion` está activo.
 - Liquid Glass: evitar blur expansivo, parallax, partículas y vídeo de fondo; reservar blur para superficies pequeñas y estáticas.
 - En `prefers-reduced-motion: reduce`, eliminar traslación y bucles, y presentar los cambios de estado de forma inmediata. En pantallas táctiles, no depender de hover.
-- Estas son especificaciones de diseño; GSAP no se añadió ni se ejecutó.
+- El repositorio ya contiene GSAP + ScrollTrigger en `src/features/motion/scrollMotion.ts`, con `initStorefrontRevealAnimations` reutilizado por `DTFPage.tsx` y `Checkout.tsx`. Estas pautas aún no se han aplicado como nuevas animaciones al rediseño; reutilizar el motor y el soporte de movimiento reducido existentes cuando Figma quede aprobado, sin añadir un segundo motor.
 
 ## Verificaciones y límites
 
@@ -76,9 +76,9 @@ El mapeo se deriva del código actual y sirve para la siguiente revisión; no im
 | Pantalla Stitch | Componentes React existentes para reutilizar | Estado de cobertura |
 |---|---|---|
 | 00 Menú DTI-only | `src/App.tsx`, `src/components/PageShell.tsx`, `src/config/publicationContext` | Enrutado/modo DTI existe; el menú de pantalla aún necesita un componente comercial reutilizable. |
-| 01 Landing + metros | `src/pages/DTFPage.tsx`, `src/config/pricing/dtiInnuroPricing.mjs`, `src/features/dtf/hooks/useDtfConfiguratorState.ts` | Producto, selector, precios, archivo y CTA existen; es el destino principal del rediseño. |
+| 01 Landing + metros | `src/pages/DTFPage.tsx`, `src/config/pricing/dtiInnuroPricing.mjs`, `src/features/artwork-upload/components/ArtworkUploadFlow.tsx`, `src/features/motion/revealAnimations.ts` | `DTFPage.tsx` es la implementación activa: mantiene cantidad, entrega, precio, estado de arte y CTA. El hook `useDtfConfiguratorState.ts` no tiene consumidores en `src`; no mapearlo como fuente activa ni crear otro configurador. |
 | 02 Archivo y validación | `src/features/artwork-upload/components/ArtworkUploadFlow.tsx`, `ArtworkReferenceApprovalCard.tsx`, `ArtworkIssueModal.tsx` | Reutilizar la máquina de estados de subida/aceptación y sus variantes visuales. |
-| 03 Entrega y plazos | `src/pages/DTFPage.tsx`, `src/features/cart/utils/cartShipping.mjs`, `src/config/pricing/dtiInnuroPricing.mjs` | Opciones y lógica comercial existen; el diseño separa este paso como pantalla dedicada. |
+| 03 Entrega y plazos | `src/pages/DTFPage.tsx`, `src/features/cart/utils/cartShipping.mjs`, `src/config/pricing/dtiInnuroPricing.mjs` | La selección de entrega y el precio se administran en la página/configuración activa y el store del carrito; el diseño separa este paso como pantalla dedicada. |
 | 04 Carrito | `src/pages/Carrito.tsx`, `src/features/cart/components/CartLineItem.tsx`, `CartSummaryPanel.tsx`, `QuantityStepper.tsx` | Componentes reutilizables ya presentes. |
 | 05 Checkout Stripe TEST | `src/pages/Checkout.tsx`, `src/features/cart/components/CheckoutStepRail.tsx`, `src/features/dtf/DtiStripePayment.tsx` | Flujo real de prueba existente; mantener estados de pedido y confirmación webhook diferenciados. |
 | 05a Teclado iOS | Los mismos `Checkout.tsx` y campos de formulario; variante responsive/estado de foco | Es una especificación visual del teclado Safari, no un teclado propio que haya que implementar. |

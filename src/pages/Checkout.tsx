@@ -23,6 +23,8 @@ import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { isPublicationRouteAllowed } from '../config/publicationPolicy.mjs'
 import { getDtiArtworkAcceptanceError, isValidDtiDeliveryAddress, validateCheckoutContact } from '../features/cart/utils/checkoutValidation.mjs'
+import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
+import './DtiCartCheckout.css'
 
 type CheckoutStep = (typeof checkoutSteps)[number]['id']
 type PaymentMockId = (typeof paymentMocks)[number]['id']
@@ -53,13 +55,6 @@ const dtiOrderStatusLabels: Record<string, string> = {
   picked_up: 'Recogido',
   cancelled: 'Cancelado',
 }
-
-const dtiCheckoutNoticeItems = [
-  'DTI Innuro: 15 €/m IVA incluido; envío peninsular: 5 € IVA incluido.',
-  'El pago se habilita después de validar técnicamente el archivo; no se cobra al crear la solicitud.',
-  'Si solicitas adaptación, el presupuesto de 35 €/hora + IVA debe aprobarse antes del pago.',
-  'La producción y los plazos se confirman tras la revisión técnica; el transporte se suma al tiempo de preparación.',
-]
 
 function needsArtworkApproval(item: CartItem) {
   const acceptance = item.artwork.acceptance
@@ -107,6 +102,19 @@ function Checkout() {
     [cartItems, publicationPolicy],
   )
   const dtiOnly = isDtiCart(cartItems)
+  const dtiMeters = dtiOnly && cartItems.length === 1 ? Number(cartItems[0].configuration.meters) : 0
+  const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
+  const dtiCutoff = getDtiCutoffStatus()
+  const dtiCutoffCopy = dtiCutoff.startsNextWorkingDay
+    ? 'Los pedidos recibidos ahora pasan al siguiente día laborable.'
+    : 'Los pedidos antes de las 18:30 (Europe/Madrid) cuentan desde el mismo día laborable.'
+  const dtiCheckoutNoticeItems = [
+    'DTI Innuro: 15 €/m IVA incluido; envío peninsular: 5 € IVA incluido.',
+    'PNG y PDF: impresión directa solo después de la validación técnica del servidor. AI, PSD, SVG y CDR: revisión profesional obligatoria antes de aprobar producción.',
+    'El pago TEST se habilita después de validar técnicamente el archivo; el pedido de QA no activa producción.',
+    'Si solicitas adaptación, el presupuesto de 35 €/hora + IVA debe aprobarse antes del pago.',
+    `Preparación: ${dtiPreparation?.label ?? 'bajo consulta'}. ${dtiCutoffCopy} El transporte se suma al tiempo de preparación.`,
+  ]
   const [dtiAddress, setDtiAddress] = useState<DtiAddress>({ line1: '', city: '', province: '', postalCode: '' })
   const [dtiStatus, setDtiStatus] = useState('')
   const [dtiClientAccepted, setDtiClientAccepted] = useState(false)
@@ -300,19 +308,31 @@ function Checkout() {
   )
 
   return (
-    <section className="page" ref={pageRef}>
+    <section className={`page${dtiOnly ? ' dti-checkout-page' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
         <p className="eyebrow">{pricingContent.checkout.heroEyebrow}</p>
         <h1>{pricingContent.checkout.heroTitle}</h1>
         <p>{pricingContent.checkout.heroDescription}</p>
       </div>
 
-      <p className="inline-notice" role="note">{dtiOnly ? 'Checkout DTI conectado únicamente al backend QA configurado. No se realizará ningún cobro desde esta versión.' : 'Entorno de prueba local: esta pantalla no envía pedidos reales ni realiza cobros. Los archivos no salen de este navegador.'}</p>
+      <p className="inline-notice" role="note">{dtiOnly ? 'Checkout DTI conectado al backend QA configurado. Stripe está limitado al modo TEST; no se procesan pagos reales.' : 'Entorno de prueba local: esta pantalla no envía pedidos reales ni realiza cobros. Los archivos no salen de este navegador.'}</p>
       {dtiStatus ? <p className="inline-notice" role="status">{dtiStatus}</p> : null}
 
       <div data-animate="reveal">
         <CheckoutStepRail activeStep={step} steps={checkoutSteps} />
       </div>
+
+      {dtiOnly && cartItems.length > 0 ? <>
+        <div className="dti-checkout-summary-strip" aria-live="polite">
+          <div><span>DTI INNURO</span><strong>{dtiMeters > 0 ? `${dtiMeters} m · 55 cm útil` : 'Metraje pendiente'}</strong></div>
+          <div><span>TOTAL · IVA INCLUIDO</span><strong>{formatCurrency(activeSummary.total)}</strong></div>
+        </div>
+        <div className="dti-checkout-facts">
+          <p><strong>PNG / PDF</strong><span>Se imprimen directamente solo después de superar la validación técnica del servidor.</span></p>
+          <p><strong>AI / PSD / SVG / CDR</strong><span>Requieren revisión profesional antes de aprobar producción.</span></p>
+          <p><strong>Preparación y transporte</strong><span>{dtiPreparation?.label ?? 'Plazo bajo consulta'} · transporte adicional. {dtiCutoffCopy}</span></p>
+        </div>
+      </> : null}
 
       <div className="split-grid cart-layout checkout-layout--premium" data-animate="reveal">
         <article className="content-card" data-animate="panel" data-cursor-zone="conversion">
@@ -380,24 +400,24 @@ function Checkout() {
               <div className="configurator-form">
                 <label className="field-group" htmlFor="checkout-name">
                   <span className="field-label">Nombre</span>
-                  <input aria-describedby={errors.name ? 'checkout-name-error' : undefined} aria-invalid={Boolean(errors.name)} className="form-input" id="checkout-name" onChange={handleFieldChange('name')} required type="text" value={customer.name} />
+                  <input aria-describedby={errors.name ? 'checkout-name-error' : undefined} aria-invalid={Boolean(errors.name)} autoComplete="name" autoCapitalize="words" className="form-input" id="checkout-name" name="name" onChange={handleFieldChange('name')} required type="text" value={customer.name} />
                   {errors.name ? <span className="field-error" id="checkout-name-error" role="alert">{errors.name}</span> : null}
                 </label>
                 <label className="field-group" htmlFor="checkout-email">
                   <span className="field-label">Email</span>
-                  <input aria-describedby={errors.email ? 'checkout-email-error' : undefined} aria-invalid={Boolean(errors.email)} className="form-input" id="checkout-email" onChange={handleFieldChange('email')} required type="email" value={customer.email} />
+                  <input aria-describedby={errors.email ? 'checkout-email-error' : undefined} aria-invalid={Boolean(errors.email)} autoComplete="email" autoCapitalize="none" className="form-input" id="checkout-email" inputMode="email" name="email" onChange={handleFieldChange('email')} required type="email" value={customer.email} />
                   {errors.email ? <span className="field-error" id="checkout-email-error" role="alert">{errors.email}</span> : null}
                 </label>
                 <label className="field-group" htmlFor="checkout-phone">
                   <span className="field-label">Telefono</span>
-                  <input aria-describedby={errors.phone ? 'checkout-phone-error' : undefined} aria-invalid={Boolean(errors.phone)} className="form-input" id="checkout-phone" onChange={handleFieldChange('phone')} required type="tel" value={customer.phone} />
+                  <input aria-describedby={errors.phone ? 'checkout-phone-error' : undefined} aria-invalid={Boolean(errors.phone)} autoComplete="tel" className="form-input" id="checkout-phone" inputMode="tel" name="tel" onChange={handleFieldChange('phone')} required type="tel" value={customer.phone} />
                   {errors.phone ? <span className="field-error" id="checkout-phone-error" role="alert">{errors.phone}</span> : null}
                 </label>
                 {dtiOnly && cartShippingMethod !== 'pickup' ? <>
-                  <label className="field-group" htmlFor="dti-address"><span className="field-label">Dirección de envío</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} className="form-input" id="dti-address" required value={dtiAddress.line1} onChange={(event) => setDtiAddress((current) => ({ ...current, line1: event.target.value }))} /></label>
-                  <label className="field-group" htmlFor="dti-city"><span className="field-label">Municipio</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} className="form-input" id="dti-city" required value={dtiAddress.city} onChange={(event) => setDtiAddress((current) => ({ ...current, city: event.target.value }))} /></label>
-                  <label className="field-group" htmlFor="dti-province"><span className="field-label">Provincia</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} className="form-input" id="dti-province" required value={dtiAddress.province} onChange={(event) => setDtiAddress((current) => ({ ...current, province: event.target.value }))} /></label>
-                  <label className="field-group" htmlFor="dti-postal"><span className="field-label">Código postal peninsular</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} className="form-input" inputMode="numeric" maxLength={5} id="dti-postal" pattern="[0-9]{5}" required value={dtiAddress.postalCode} onChange={(event) => setDtiAddress((current) => ({ ...current, postalCode: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-address"><span className="field-label">Dirección de envío</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="street-address" className="form-input" id="dti-address" name="street-address" required value={dtiAddress.line1} onChange={(event) => setDtiAddress((current) => ({ ...current, line1: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-city"><span className="field-label">Municipio</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level2" className="form-input" id="dti-city" name="address-level2" required value={dtiAddress.city} onChange={(event) => setDtiAddress((current) => ({ ...current, city: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-province"><span className="field-label">Provincia</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level1" className="form-input" id="dti-province" name="address-level1" required value={dtiAddress.province} onChange={(event) => setDtiAddress((current) => ({ ...current, province: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-postal"><span className="field-label">Código postal peninsular</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="postal-code" className="form-input" inputMode="numeric" maxLength={5} id="dti-postal" name="postal-code" pattern="[0-9]{5}" required value={dtiAddress.postalCode} onChange={(event) => setDtiAddress((current) => ({ ...current, postalCode: event.target.value }))} /></label>
                 </> : null}
                 {errors.cart ? <p className="field-error" id="dti-delivery-error" role="alert">{errors.cart}</p> : null}
                 {errors.artwork ? <p className="field-error">{errors.artwork}</p> : null}

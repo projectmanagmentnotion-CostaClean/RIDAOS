@@ -9,7 +9,7 @@ export function CheckoutStepRail({ steps, activeStep }: CheckoutStepRailProps) {
   return (
     <div className="checkout-step-rail" aria-label="Progreso del checkout">
       {steps.map((step, index) => (
-        <div className={`checkout-step${index <= activeIndex ? ' is-active' : ''}`} key={step.id}>
+        <div aria-current={step.id === activeStep ? 'step' : undefined} className={`checkout-step${index <= activeIndex ? ' is-active' : ''}`} key={step.id}>
           <span className="checkout-step__index">{index + 1}</span>
           <span className="checkout-step__label">{step.label}</span>
         </div>

@@ -1,0 +1,345 @@
+.dti-cart-page,
+.dti-checkout-page {
+  --dti-glass: rgba(17, 21, 23, 0.88);
+  --dti-glass-edge: rgba(220, 255, 0, 0.18);
+  --dti-cyan-edge: rgba(26, 217, 226, 0.22);
+  --dti-ink: #f4f4f1;
+  --dti-muted: rgba(244, 244, 241, 0.72);
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.dti-cart-page .page-hero,
+.dti-checkout-page .page-hero {
+  max-width: 900px;
+}
+
+.dti-cart-page .premium-cart-item,
+.dti-cart-page .premium-cart-summary,
+.dti-cart-page .premium-cart-cta,
+.dti-checkout-page .content-card,
+.dti-checkout-page .premium-cart-summary {
+  border-color: rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(26, 217, 226, 0.075), transparent 42%),
+    linear-gradient(145deg, rgba(30, 34, 35, 0.9), var(--dti-glass));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255, 255, 255, 0.045);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.dti-cart-page .dti-cart-item {
+  gap: 20px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 24px;
+}
+
+.dti-cart-item .dti-cart-item__meter {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--dti-cyan-edge);
+  border-radius: 14px;
+  background: rgba(26, 217, 226, 0.065);
+  color: var(--dti-muted);
+}
+
+.dti-cart-item__meter strong {
+  color: var(--dti-ink);
+  font-size: 1.15rem;
+}
+
+.dti-cart-item .summary-row strong,
+.dti-checkout-page .summary-row strong {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.dti-cart-item .cart-notes {
+  color: var(--dti-muted);
+  line-height: 1.55;
+}
+
+.dti-cart-item .action-button {
+  min-height: 48px;
+}
+
+.dti-cart-timeline,
+.dti-checkout-facts {
+  display: grid;
+  gap: 7px;
+  padding: 17px 19px;
+  border: 1px solid var(--dti-glass-edge);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(217, 255, 0, 0.055), rgba(26, 217, 226, 0.045));
+}
+
+.dti-cart-timeline__eyebrow,
+.dti-checkout-summary-strip span {
+  color: rgba(244, 244, 241, 0.62);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.dti-cart-timeline > strong {
+  font-size: 1.1rem;
+}
+
+.dti-cart-timeline p {
+  margin: 0;
+  color: var(--dti-muted);
+  line-height: 1.5;
+}
+
+.dti-cart-page .dti-cart-summary .summary-row-total strong,
+.dti-checkout-page .summary-row-total strong {
+  color: var(--ridaos-cyan, #1ad9e2);
+  font-size: 1.22rem;
+}
+
+.dti-cart-page .shipping-option,
+.dti-checkout-page .shipping-option,
+.dti-cart-page .coupon-row .action-button,
+.dti-cart-page .form-actions .action-button,
+.dti-cart-page .form-actions .action-link-button,
+.dti-checkout-page .form-actions .action-button,
+.dti-checkout-page .form-actions .action-link-button,
+.dti-checkout-page .dti-stripe-payment > .action-button {
+  min-height: 48px;
+}
+
+.dti-cart-page .dti-cart-summary,
+.dti-checkout-page .premium-cart-summary {
+  position: sticky;
+  top: max(18px, env(safe-area-inset-top));
+}
+
+.dti-checkout-summary-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--dti-cyan-edge);
+  border-radius: 20px;
+  background: linear-gradient(115deg, rgba(26, 217, 226, 0.09), rgba(20, 22, 23, 0.88) 55%, rgba(217, 255, 0, 0.055));
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dti-checkout-summary-strip > div {
+  display: grid;
+  gap: 5px;
+}
+
+.dti-checkout-summary-strip > div:last-child {
+  text-align: right;
+}
+
+.dti-checkout-summary-strip strong {
+  font-size: clamp(1rem, 2.5vw, 1.28rem);
+}
+
+.dti-checkout-summary-strip > div:last-child strong {
+  color: var(--ridaos-cyan, #1ad9e2);
+}
+
+.dti-checkout-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+
+.dti-checkout-facts p {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dti-checkout-facts p + p {
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dti-checkout-facts strong {
+  color: var(--ridaos-neon-green, #d9ff00);
+}
+
+.dti-checkout-facts span {
+  color: var(--dti-muted);
+}
+
+.dti-checkout-page .checkout-step-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dti-checkout-page .checkout-step {
+  min-width: 0;
+  min-height: 52px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.dti-checkout-page .checkout-step.is-active {
+  border-color: var(--dti-cyan-edge);
+  background: rgba(26, 217, 226, 0.08);
+}
+
+.dti-checkout-page .checkout-step__label {
+  overflow-wrap: anywhere;
+}
+
+.dti-checkout-page .configurator-form .form-input,
+.dti-cart-page .coupon-row .form-input {
+  min-height: 50px;
+  font-size: 16px;
+}
+
+.dti-checkout-page .configurator-form .form-input:focus-visible,
+.dti-cart-page .coupon-row .form-input:focus-visible {
+  outline: 2px solid var(--ridaos-cyan, #1ad9e2);
+  outline-offset: 2px;
+}
+
+.dti-checkout-page .dti-stripe-payment {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dti-checkout-page .dti-stripe-payment > .action-button,
+.dti-checkout-page .form-actions > .action-button:not(.action-button-muted) {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.dti-commerce-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .dti-cart-page,
+  .dti-checkout-page {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .dti-cart-page .cart-layout,
+  .dti-checkout-page .checkout-layout--premium {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dti-cart-page .dti-cart-summary,
+  .dti-checkout-page .premium-cart-summary {
+    position: static;
+  }
+
+  .dti-checkout-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .dti-checkout-facts p + p {
+    padding: 12px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 0;
+  }
+
+  .dti-commerce-mobile-bar {
+    position: fixed;
+    z-index: 30;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(26, 217, 226, 0.24);
+    background: rgba(10, 12, 13, 0.94);
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.36);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .dti-commerce-mobile-bar__amount {
+    display: grid;
+    gap: 3px;
+  }
+
+  .dti-commerce-mobile-bar__amount span {
+    color: var(--dti-muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+
+  .dti-commerce-mobile-bar__amount strong {
+    color: var(--ridaos-cyan, #1ad9e2);
+    font-size: 1.2rem;
+  }
+
+  .dti-commerce-mobile-bar__action {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 18px;
+    border: 1px solid rgba(217, 255, 0, 0.34);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(217, 255, 0, 0.17), rgba(26, 217, 226, 0.13));
+    color: var(--dti-ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .dti-checkout-page .checkout-step-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .dti-checkout-summary-strip {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .dti-checkout-summary-strip span {
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+  }
+
+  .dti-checkout-page .checkout-step {
+    padding: 9px;
+  }
+
+  .dti-cart-page .premium-panel-header {
+    align-items: flex-start;
+  }
+
+  .dti-commerce-mobile-bar {
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dti-cart-page *,
+  .dti-checkout-page *,
+  .dti-commerce-mobile-bar {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

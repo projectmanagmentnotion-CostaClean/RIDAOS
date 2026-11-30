@@ -13,6 +13,7 @@ type CartLineItemProps = {
   formatCurrency: (value: number) => string
   onQuantityChange: (quantity: number) => void
   onRemove: () => void
+  dtiPresentation?: boolean
 }
 
 export function CartLineItem({
@@ -20,26 +21,33 @@ export function CartLineItem({
   formatCurrency,
   onQuantityChange,
   onRemove,
+  dtiPresentation = false,
 }: CartLineItemProps) {
   const quantity = getItemLineQuantity(item)
   const acceptance = item.artwork.acceptance
-  const acceptanceStatus = formatArtworkAcceptanceStatus(acceptance)
+  const acceptanceStatus = dtiPresentation
+    ? acceptance?.manualReviewRequired
+      ? 'Revisión profesional pendiente'
+      : 'Validación técnica del servidor pendiente'
+    : formatArtworkAcceptanceStatus(acceptance)
   const reviewHref = item.configuration.productHref ?? '#/checkout'
 
   return (
-    <article className="cart-item-card premium-cart-item" data-cursor="interest">
+    <article className={`cart-item-card premium-cart-item${dtiPresentation ? ' dti-cart-item' : ''}`} data-cursor="interest">
       <div className="cart-item-header">
         <div>
           <p className="section-label">{item.productName}</p>
           <h3>{formatCurrency(getCartItemLineTotal(item))}</h3>
         </div>
-        <button className="action-button action-button-muted action-button-small" onClick={onRemove} type="button">
-          Quitar
+        <button aria-label={dtiPresentation ? 'Quitar línea DTI Innuro' : `Quitar ${item.productName}`} className="action-button action-button-muted action-button-small" onClick={onRemove} type="button">
+          {dtiPresentation ? 'Quitar línea' : 'Quitar'}
         </button>
       </div>
 
       <div className="premium-cart-item__topline">
-        <QuantityStepper onChange={onQuantityChange} value={quantity} />
+        {dtiPresentation
+          ? <span className="dti-cart-item__meter">Metraje configurado <strong>{Number(item.configuration.meters)} m</strong></span>
+          : <QuantityStepper onChange={onQuantityChange} value={quantity} />}
         <div className="premium-pill-row">
           {item.configuration.urgency ? (
             <span className="premium-pill">{item.configuration.urgency === 'express' ? 'Urgente' : 'Normal'}</span>
@@ -66,28 +74,30 @@ export function CartLineItem({
           <strong>{acceptanceStatus}</strong>
         </div>
         <div className="summary-row">
-          <span>Confirmacion</span>
-          <strong>{getArtworkAcceptanceDecisionLabel(acceptance)}</strong>
+          <span>{dtiPresentation ? 'Referencia del cliente' : 'Confirmacion'}</span>
+          <strong>{dtiPresentation
+            ? acceptance?.clientAccepted ? 'Confirmada' : acceptance?.designerHelpRequested ? 'Ayuda solicitada' : 'Pendiente'
+            : getArtworkAcceptanceDecisionLabel(acceptance)}</strong>
         </div>
       </div>
 
       {item.artwork.previewSummary?.recommendations.length ? (
         <div className="summary-list compact-summary">
           <div className="summary-row">
-            <span>Guia de archivo</span>
+            <span>{dtiPresentation ? 'Orientación local · no es validación' : 'Guia de archivo'}</span>
             <strong>{item.artwork.previewSummary.estimatedPhysicalSizeLabel}</strong>
           </div>
-          <p className="cart-notes">{item.artwork.previewSummary.recommendations[0]?.message}</p>
+          {dtiPresentation ? <p className="cart-notes">Esta sugerencia procede de la vista previa local. La validación técnica real sigue pendiente.</p> : <p className="cart-notes">{item.artwork.previewSummary.recommendations[0]?.message}</p>}
         </div>
       ) : null}
 
       {acceptance?.issues.length ? (
         <div className="summary-list compact-summary">
           <div className="summary-row">
-            <span>Advertencia principal</span>
+            <span>{dtiPresentation ? 'Aviso de pre-revisión local' : 'Advertencia principal'}</span>
             <strong>{acceptance.issues[0]?.title}</strong>
           </div>
-          <p className="cart-notes">{acceptance.issues[0]?.correctionHint}</p>
+          <p className="cart-notes">{dtiPresentation ? 'Orientación local; no constituye aprobación ni rechazo técnico.' : acceptance.issues[0]?.correctionHint}</p>
         </div>
       ) : null}
 
@@ -102,8 +112,8 @@ export function CartLineItem({
 
       <div className="summary-list compact-summary">
         <div className="summary-row">
-          <span>Base</span>
-          <strong>{formatCurrency(item.pricing.unitPrice)}{item.pricing.vatIncluded ? ' · IVA incl.' : ''}</strong>
+          <span>{dtiPresentation ? 'Precio por metro' : 'Base'}</span>
+          <strong>{formatCurrency(item.pricing.unitPrice)}{dtiPresentation ? ' / m' : ''}{item.pricing.vatIncluded ? ' · IVA incl.' : ''}</strong>
         </div>
         <div className="summary-row">
           <span>Subtotal linea</span>
@@ -118,7 +128,7 @@ export function CartLineItem({
       {!acceptance?.clientAccepted ? (
         <div className="catalog-cta-row">
           <a className="card-link" href={reviewHref}>
-            {getArtworkAcceptanceCtaLabel(acceptance)}
+            {dtiPresentation ? 'Volver al configurador DTI' : getArtworkAcceptanceCtaLabel(acceptance)}
           </a>
         </div>
       ) : null}

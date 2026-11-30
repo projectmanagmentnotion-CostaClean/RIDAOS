@@ -69,7 +69,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
         if (!response.clientSecret) throw new Error('Stripe no devolvió una sesión de pago de prueba.')
         const stripe = await getStripe()
         if (disposed || !mountRef.current) return
-        const elements = stripe.elements({ clientSecret: response.clientSecret, appearance: { theme: 'night', variables: { colorPrimary: '#d6a85c', colorBackground: '#151719', colorText: '#f4f1e9', borderRadius: '12px' } } })
+        const elements = stripe.elements({ clientSecret: response.clientSecret, appearance: { theme: 'night', variables: { colorPrimary: '#d9ff00', colorBackground: '#111517', colorText: '#f4f4f1', colorDanger: '#ff7777', borderRadius: '14px' } } })
         stripeRef.current = stripe
         elementsRef.current = elements
         paymentElement = elements.create('payment', { layout: 'tabs' })

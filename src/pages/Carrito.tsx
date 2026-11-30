@@ -9,6 +9,8 @@ import { initStorefrontRevealAnimations } from '../features/motion/revealAnimati
 import { getContinueShoppingHref, publicRoutes } from '../lib/navigation'
 import { useCartStore } from '../store/useCartStore'
 import { usePublicationPolicy } from '../config/publicationContext'
+import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
+import './DtiCartCheckout.css'
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat(pricingContent.locale, {
@@ -35,6 +37,12 @@ function Carrito() {
   const setCouponCode = useCartStore((state) => state.setCouponCode)
   const setShippingMethod = useCartStore((state) => state.setShippingMethod)
   const summary = useCartSummary()
+  const dtiMeters = dtiOnly && items.length === 1 ? Number(items[0].configuration.meters) : 0
+  const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
+  const dtiCutoff = getDtiCutoffStatus()
+  const dtiCutoffCopy = dtiCutoff.startsNextWorkingDay
+    ? 'Los pedidos recibidos ahora pasan al siguiente día laborable.'
+    : 'Los pedidos antes de las 18:30 (Europe/Madrid) cuentan desde el mismo día laborable.'
   const [couponDraft, setCouponDraft] = useState(couponCode)
   const { confirm, info, success, toast, warning } = useLiveToast()
   const pendingArtworkItems = items.filter(
@@ -103,22 +111,22 @@ function Carrito() {
   }
 
   return (
-    <section className="page" ref={pageRef}>
+    <section className={`page${dtiOnly ? ' dti-cart-page' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
-        <p className="eyebrow">{pricingContent.cart.heroEyebrow}</p>
-        <h1>{pricingContent.cart.heroTitle}</h1>
-        <p>{pricingContent.cart.heroDescription}</p>
+        <p className="eyebrow">{dtiOnly ? 'DTI INNURO · CARRITO' : pricingContent.cart.heroEyebrow}</p>
+        <h1>{dtiOnly ? 'Tu pedido, claro antes de continuar.' : pricingContent.cart.heroTitle}</h1>
+        <p>{dtiOnly ? 'Revisa metraje, archivo, preparación y entrega. El total con IVA permanece visible antes del checkout.' : pricingContent.cart.heroDescription}</p>
       </div>
 
       <div className="split-grid cart-layout cart-layout--premium" data-animate="reveal">
         <article className="content-card" data-animate="panel">
           <div className="premium-panel-header">
             <div>
-              <p className="section-label">Items</p>
-              <h2>Lineas listas para revisar y confirmar.</h2>
+              <p className="section-label">{dtiOnly ? 'Línea DTI' : 'Items'}</p>
+              <h2>{dtiOnly ? 'DTI Innuro listo para revisar.' : 'Lineas listas para revisar y confirmar.'}</h2>
             </div>
             <span className="premium-caption">
-              {summary.lineCount} unidades en el pedido
+              {dtiOnly ? `${summary.itemCount} línea · ${dtiMeters || '—'} m configurados` : `${summary.lineCount} unidades en el pedido`}
             </span>
           </div>
 
@@ -133,6 +141,7 @@ function Carrito() {
             <div className="cart-items">
               {items.map((item) => (
                 <CartLineItem
+                  dtiPresentation={dtiOnly}
                   formatCurrency={formatCurrency}
                   item={item}
                   key={item.id}
@@ -145,6 +154,11 @@ function Carrito() {
               ))}
             </div>
           )}
+          {dtiOnly && items.length > 0 ? <div className="dti-cart-timeline" aria-label="Plazo estimado de preparación">
+            <span className="dti-cart-timeline__eyebrow">PREPARACIÓN DEL TALLER</span>
+            <strong>{dtiPreparation?.label ?? 'Plazo bajo consulta'}</strong>
+            <p>{dtiCutoffCopy} El transporte se suma al tiempo de preparación.</p>
+          </div> : null}
         </article>
 
         <div className="summary-stack" data-animate="reveal">
@@ -155,15 +169,22 @@ function Carrito() {
             onCouponDraftChange={setCouponDraft}
             onShippingChange={setShippingMethod}
             summary={summary}
+            dtiPresentation={dtiOnly}
           />
 
           <article className="content-card premium-cart-cta" data-animate="panel" data-cursor-zone="conversion">
             <p className="section-label">Siguiente paso</p>
-            <h3>Confirma tu pedido sin perder contexto.</h3>
+            <h3>{dtiOnly ? 'Archivo, revisión y pago siguen siendo pasos distintos.' : 'Confirma tu pedido sin perder contexto.'}</h3>
             <ul className="hint-list">
+              {dtiOnly ? <>
+                <li>PNG y PDF pasan validación técnica en servidor antes de impresión directa.</li>
+                <li>AI, PSD, SVG y CDR requieren revisión profesional antes de aprobar producción.</li>
+                <li>La preparación del taller y el transporte mantienen plazos separados.</li>
+              </> : <>
               <li>El checkout mantiene entrega, cupon y lectura del pedido sin rehacer tu configuracion.</li>
               <li>La comprobacion tecnica sigue siendo el paso previo a cualquier produccion real.</li>
-              <li>{dtiOnly ? 'DTI Innuro por metro · archivo y revisión técnica separados del pago.' : footerContent.description}</li>
+              <li>{footerContent.description}</li>
+              </>}
             </ul>
             {pendingArtworkItems.length ? (
               <p className="inline-notice">
@@ -197,7 +218,7 @@ function Carrito() {
                 }}
                 href={items.length === 0 ? publicRoutes.carrito : publicRoutes.checkout}
               >
-                {pricingContent.cart.checkoutLabel}
+                {dtiOnly ? 'Continuar al checkout' : pricingContent.cart.checkoutLabel}
               </a>
             </div>
           </article>
@@ -207,6 +228,10 @@ function Carrito() {
       <div data-animate="reveal">
         <CartRecommendations />
       </div>
+      {dtiOnly && items.length > 0 ? <div className="dti-commerce-mobile-bar" role="region" aria-label="Total del pedido y acceso al checkout">
+        <div className="dti-commerce-mobile-bar__amount"><span>TOTAL · IVA INCLUIDO</span><strong>{formatCurrency(summary.total)}</strong></div>
+        <a className="dti-commerce-mobile-bar__action" href={publicRoutes.checkout}>Continuar <span aria-hidden="true">→</span></a>
+      </div> : null}
     </section>
   )
 }

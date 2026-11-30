@@ -8,6 +8,7 @@ type CartSummaryPanelProps = {
   onCouponDraftChange: (value: string) => void
   onCouponApply: () => void
   onShippingChange: (methodId: string) => void
+  dtiPresentation?: boolean
 }
 
 export function CartSummaryPanel({
@@ -17,32 +18,36 @@ export function CartSummaryPanel({
   onCouponDraftChange,
   onCouponApply,
   onShippingChange,
+  dtiPresentation = false,
 }: CartSummaryPanelProps) {
   const vatAlreadyIncluded = summary.items.length > 0 && summary.items.every((item) => item.pricing.vatIncluded) && summary.shipping.vatIncluded
+  const configuredMeters = dtiPresentation
+    ? summary.items.reduce((total, item) => total + Number(item.configuration.meters ?? 0), 0)
+    : 0
 
   return (
     <div className="summary-stack">
-      <article className="content-card premium-cart-summary" data-cursor-zone="conversion">
-        <p className="section-label">Resumen del pedido</p>
+      <article className={`content-card premium-cart-summary${dtiPresentation ? ' dti-cart-summary' : ''}`} data-cursor-zone="conversion">
+        <p className="section-label">{dtiPresentation ? 'Resumen DTI Innuro' : 'Resumen del pedido'}</p>
         <div className="summary-list">
           <div className="summary-row">
             <span>Lineas</span>
             <strong>{summary.itemCount}</strong>
           </div>
           <div className="summary-row">
-            <span>Unidades de carrito</span>
-            <strong>{summary.lineCount}</strong>
+            <span>{dtiPresentation ? 'Metros configurados' : 'Unidades de carrito'}</span>
+            <strong>{dtiPresentation ? `${configuredMeters} m` : summary.lineCount}</strong>
           </div>
           <div className="summary-row">
-            <span>{vatAlreadyIncluded ? 'Productos · IVA incluido' : 'Subtotal productos'}</span>
+            <span>{dtiPresentation ? 'DTI Innuro · IVA incluido' : vatAlreadyIncluded ? 'Productos · IVA incluido' : 'Subtotal productos'}</span>
             <strong>{formatCurrency(summary.subtotal)}</strong>
           </div>
           <div className="summary-row">
-            <span>Entrega</span>
+            <span>{dtiPresentation ? summary.shipping.id === 'pickup' ? 'Recogida en BCN' : 'Envío peninsular · IVA incl.' : 'Entrega'}</span>
             <strong>{formatCurrency(summary.shipping.price)}</strong>
           </div>
           <div className="summary-row">
-            <span>{vatAlreadyIncluded ? 'IVA incluido' : 'IVA incluido + adicional'}</span>
+            <span>{dtiPresentation ? 'IVA incluido en producto y entrega' : vatAlreadyIncluded ? 'IVA incluido' : 'IVA incluido + adicional'}</span>
             <strong>{formatCurrency(summary.taxes)}</strong>
           </div>
           <div className="summary-row">
@@ -52,7 +57,7 @@ export function CartSummaryPanel({
             </strong>
           </div>
           <div className="summary-row summary-row-total">
-            <span>Total estimado</span>
+            <span>{dtiPresentation ? 'Total del pedido' : 'Total estimado'}</span>
             <strong>{formatCurrency(summary.total)}</strong>
           </div>
         </div>
@@ -104,8 +109,13 @@ export function CartSummaryPanel({
 
         <ul className="hint-list">
           <li>Los totales se actualizan al instante para que no pierdas contexto durante la compra.</li>
-          <li>La urgencia del configurador se refleja en cada linea, no en un checkout opaco.</li>
-          <li>Entrega, impuestos y descuentos se mantienen visibles antes de confirmar la solicitud.</li>
+          {dtiPresentation ? <>
+            <li>El precio por metro y el envío muestran el IVA incluido antes de continuar.</li>
+            <li>El transporte se añade al tiempo de preparación del taller.</li>
+          </> : <>
+            <li>La urgencia del configurador se refleja en cada linea, no en un checkout opaco.</li>
+            <li>Entrega, impuestos y descuentos se mantienen visibles antes de confirmar la solicitud.</li>
+          </>}
         </ul>
       </article>
     </div>

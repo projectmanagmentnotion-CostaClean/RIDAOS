@@ -275,19 +275,19 @@ function DTFPage() {
             </article>
 
             <article className="dti-glass-panel dti-step-panel dti-artwork-step" id="dti-artwork-step" tabIndex={-1}>
-              <div className="dti-step-panel__title"><span>03</span><div><h3>Prepara tu archivo</h3><p>PNG y PDF con comprobación inicial. Otros formatos pasan a revisión.</p></div></div>
+              <div className="dti-step-panel__title"><span>03</span><div><h3>Sube tu diseño</h3><p>Selecciona el arte final para preparar tu pedido.</p></div></div>
               <ArtworkUploadFlow
                 acceptedFormats=".png,.pdf,.ai,.psd,.svg,.cdr"
                 description="La comprobación del navegador es orientativa. AI, PSD, SVG y CDR requieren revisión manual antes de producir o cobrar."
+                dtiPresentation
                 file={selectedFile}
                 onFileChange={handleArtworkFileChange}
                 onStateChange={handleArtworkStateChange}
                 ruleKey="dtf_meter"
                 summaryItems={dtiSummaryItems}
-                title="Sube el arte final"
+                title="Sube tu diseño"
                 validationContext={dtiValidationContext}
               />
-              <p className="dti-format-note"><strong>PNG / PDF</strong> · comprobación inicial y aceptación de referencia<br /><strong>AI / PSD / SVG / CDR</strong> · revisión manual antes de producir</p>
             </article>
 
             <article className="dti-glass-panel dti-step-panel">

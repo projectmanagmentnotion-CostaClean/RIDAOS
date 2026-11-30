@@ -17,6 +17,7 @@ type ArtworkReferenceApprovalCardProps = {
   onApprove: () => void
   onReset: () => void
   onRequestDesignerHelp: () => void
+  dtiPresentation?: boolean
 }
 
 function formatTimestamp(value?: string) {
@@ -37,15 +38,16 @@ export function ArtworkReferenceApprovalCard({
   onApprove,
   onReset,
   onRequestDesignerHelp,
+  dtiPresentation = false,
 }: ArtworkReferenceApprovalCardProps) {
   const checkboxId = useId()
   const canAccept = acceptance.status === 'ready-for-approval' && approvalChecked
-  const reviewTimestamp = formatTimestamp(acceptance.lastCheckedAt)
+  const reviewTimestamp = dtiPresentation ? null : formatTimestamp(acceptance.lastCheckedAt)
   const acceptedTimestamp = formatTimestamp(acceptance.acceptedAt)
 
   return (
     <article className="content-card artwork-upload-flow__panel" data-cursor="interactive">
-      <p className="section-label">Referencia final de impresion</p>
+      <p className="section-label">{dtiPresentation ? 'Confirmación de referencia' : 'Referencia final de impresion'}</p>
       <div className="summary-list compact-summary">
         <div className="summary-row">
           <span>Archivo</span>
@@ -63,10 +65,14 @@ export function ArtworkReferenceApprovalCard({
           <span>Producto</span>
           <strong>{productLabel}</strong>
         </div>
-        <div className="summary-row">
+        {!dtiPresentation ? <div className="summary-row">
           <span>Estado</span>
           <strong>{getArtworkAcceptanceDisplayStatus(acceptance)}</strong>
-        </div>
+        </div> : null}
+        {dtiPresentation ? <div className="summary-row">
+          <span>Estado técnico</span>
+          <strong>{acceptance.manualReviewRequired ? 'Revisión profesional pendiente' : 'Pendiente de validación en servidor'}</strong>
+        </div> : null}
         {reviewTimestamp ? (
           <div className="summary-row">
             <span>Revision visible</span>
@@ -75,7 +81,7 @@ export function ArtworkReferenceApprovalCard({
         ) : null}
         {acceptedTimestamp ? (
           <div className="summary-row">
-            <span>Aceptado</span>
+            <span>{dtiPresentation ? 'Confirmación cliente' : 'Aceptado'}</span>
             <strong>{acceptedTimestamp}</strong>
           </div>
         ) : null}
@@ -96,12 +102,14 @@ export function ArtworkReferenceApprovalCard({
       ) : null}
 
       <p className="inline-notice">
-        Revisa este archivo antes de continuar. Esta version se usara como referencia para preparar la impresion.
+        {dtiPresentation
+          ? 'Confirma que este es el archivo que quieres enviar. Esta confirmación del cliente no equivale a validación técnica ni aprobación de producción.'
+          : 'Revisa este archivo antes de continuar. Esta version se usara como referencia para preparar la impresion.'}
       </p>
 
       {acceptance.issues.length ? (
         <>
-          <p className="section-label">Advertencias</p>
+          <p className="section-label">{dtiPresentation ? 'Avisos de pre-revisión local · orientativos' : 'Advertencias'}</p>
           <ul className="hint-list">
             {acceptance.issues.slice(0, 3).map((issue) => (
               <li key={issue.id}>{issue.correctionHint}</li>
@@ -109,16 +117,19 @@ export function ArtworkReferenceApprovalCard({
           </ul>
         </>
       ) : acceptance.warnings.length ? (
+        <>
+        {dtiPresentation ? <p className="section-label">Orientación local · no es validación técnica</p> : null}
         <ul className="hint-list">
           {acceptance.warnings.slice(0, 3).map((warning) => (
             <li key={warning}>{warning}</li>
           ))}
         </ul>
+        </>
       ) : null}
 
       {acceptance.acceptanceRequired && !acceptance.clientAccepted && !acceptance.designerHelpRequested ? (
         <label className="field-group" htmlFor={checkboxId}>
-          <span className="field-label">Aceptacion explicita</span>
+          <span className="field-label">{dtiPresentation ? 'Confirmación del cliente' : 'Aceptacion explicita'}</span>
           <div className="checkbox-row">
             <input
               checked={approvalChecked}
@@ -126,7 +137,7 @@ export function ArtworkReferenceApprovalCard({
               onChange={(event) => onApprovalCheckedChange(event.target.checked)}
               type="checkbox"
             />
-            <span>He revisado el archivo y acepto que esta es la version que se usara para preparar la impresion.</span>
+            <span>{dtiPresentation ? 'Confirmo que este es el archivo de referencia de mi pedido.' : 'He revisado el archivo y acepto que esta es la version que se usara para preparar la impresion.'}</span>
           </div>
         </label>
       ) : null}
@@ -134,7 +145,7 @@ export function ArtworkReferenceApprovalCard({
       <div className="catalog-cta-row">
         {!acceptance.designerHelpRequested ? (
           <button className="action-button" disabled={!canAccept} onClick={onApprove} type="button">
-            Aceptar archivo
+            {dtiPresentation ? 'Confirmar referencia' : 'Aceptar archivo'}
           </button>
         ) : null}
         <button className="action-button action-button-muted" onClick={onReset} type="button">
@@ -146,7 +157,9 @@ export function ArtworkReferenceApprovalCard({
       </div>
 
       {acceptance.clientAccepted ? (
-        <p className="inline-notice">Archivo aceptado. Usaremos esta version como referencia para preparar la impresion.</p>
+        <p className="inline-notice">{dtiPresentation
+          ? 'Referencia confirmada por el cliente. La validación técnica sigue pendiente; no se ha aprobado la producción.'
+          : 'Archivo aceptado. Usaremos esta version como referencia para preparar la impresion.'}</p>
       ) : null}
       {acceptance.designerHelpRequested ? (
         <p className="inline-notice">

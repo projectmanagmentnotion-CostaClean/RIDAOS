@@ -217,8 +217,31 @@
 .dti-step-panel .artwork-upload-flow { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .dti-step-panel .artwork-upload-flow > .premium-panel-header { display: none; }
 .dti-step-panel .artwork-upload-flow .content-card { border-color: rgba(255,255,255,.1); background: rgba(0,0,0,.14); }
-.dti-format-note { margin: 16px 0 0; padding: 13px 14px; border-left: 2px solid var(--dti-accent); background: rgba(217,255,0,.055); color: rgba(244,244,241,.65); font-size: .74rem; line-height: 1.8; }
-.dti-format-note strong { color: #f4f4f1; }
+.dti-artwork-picker { position: relative; display: grid; min-height: 178px; align-content: center; justify-items: center; gap: 10px; margin: 0 0 14px; padding: 22px 18px; overflow: hidden; border: 1px dashed rgba(217,255,0,.48); border-radius: 18px; background: radial-gradient(ellipse at 50% 0, rgba(217,255,0,.08), transparent 64%), rgba(0,0,0,.24); text-align: center; cursor: pointer; transition: border-color .18s ease, background-color .18s ease, transform .18s ease; }
+.dti-artwork-picker:hover { border-color: var(--dti-accent); background-color: rgba(217,255,0,.045); }
+.dti-artwork-picker:focus-within { outline: 2px solid var(--dti-cyan); outline-offset: 3px; }
+.dti-artwork-picker .field-label { margin: 0; color: rgba(244,244,241,.52); font: 500 .62rem var(--dti-font-mono); letter-spacing: .13em; text-transform: uppercase; }
+.dti-artwork-picker__input { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.dti-artwork-picker__action { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 6px; padding: 0 21px; border: 1px solid rgba(217,255,0,.62); border-radius: 999px; background: linear-gradient(140deg, rgba(217,255,0,.15), rgba(217,255,0,.045)); color: #f4f4f1; font-size: .88rem; font-weight: 700; }
+.dti-artwork-picker__filename { max-width: 100%; overflow-wrap: anywhere; color: #f4f4f1; font-size: .78rem; }
+.dti-artwork-picker .file-meta { max-width: 500px; margin: 0; color: rgba(244,244,241,.5); font-size: .68rem; line-height: 1.55; }
+.dti-artwork-picker__formats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.dti-artwork-picker__formats span { display: inline-grid; min-width: 40px; min-height: 28px; place-items: center; padding: 0 7px; border: 1px solid rgba(255,255,255,.11); border-radius: 7px; background: rgba(255,255,255,.035); color: rgba(244,244,241,.68); font: 500 .57rem var(--dti-font-mono); }
+.dti-upload-guidance { display: grid; gap: 9px; padding: 14px; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: linear-gradient(145deg, rgba(24,25,27,.74), rgba(10,11,12,.5)); }
+.dti-upload-guidance > p:not(.dti-upload-guidance__state) { display: grid; gap: 3px; margin: 0; }
+.dti-upload-guidance > p > strong { color: #f4f4f1; font-size: .72rem; }
+.dti-upload-guidance > p > span { color: rgba(244,244,241,.55); font-size: .68rem; line-height: 1.5; }
+.dti-upload-guidance__state { display: flex; min-height: 42px; align-items: center; gap: 9px; margin: 0 0 2px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.09); color: var(--dti-cyan); }
+.dti-upload-guidance__state > span { font-size: .8rem; }
+.dti-upload-guidance__state > strong { color: #f4f4f1; font-size: .72rem; line-height: 1.45; }
+.dti-upload-guidance > small { margin-top: 2px; color: rgba(244,244,241,.43); font-size: .62rem; line-height: 1.5; }
+.artwork-upload-flow--dti .artwork-upload-flow__preview, .artwork-upload-flow--dti .summary-stack { display: none; }
+.artwork-upload-flow--dti > .artwork-upload-flow__panel { margin-top: 14px; }
+.artwork-upload-flow--dti .catalog-cta-row { display: grid; grid-template-columns: minmax(0,1fr); }
+.artwork-upload-flow--dti .catalog-cta-row .action-button { min-height: 48px; }
+.artwork-upload-flow--dti .field-group { min-width: 0; }
+.artwork-upload-flow--dti .summary-row strong { overflow-wrap: anywhere; text-align: right; }
+.artwork-upload-flow--dti :focus-visible { outline: 2px solid var(--dti-cyan); outline-offset: 3px; }
 .dti-adaptation-toggle { display: flex; align-items: flex-start; gap: 12px; padding: 15px; border: 1px solid rgba(255,255,255,.11); border-radius: 13px; background: rgba(0,0,0,.16); cursor: pointer; }
 .dti-adaptation-toggle input { width: 20px; height: 20px; flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--dti-accent); }
 .dti-adaptation-toggle strong, .dti-adaptation-toggle small { display: block; }
@@ -346,5 +369,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dti-button { transition: none; }
+  .dti-button, .dti-artwork-picker { transition: none; }
 }

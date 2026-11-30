@@ -35,6 +35,7 @@ type ArtworkUploadFlowProps = {
     acceptance: ArtworkUploadFlowState['acceptance']
     confirmed: boolean
   }) => void
+  dtiPresentation?: boolean
 }
 
 function getStatusTone(summary: ArtworkPreviewSummary | null) {
@@ -95,6 +96,7 @@ export function ArtworkUploadFlow({
   validationContext,
   summaryItems = [],
   onStateChange,
+  dtiPresentation = false,
 }: ArtworkUploadFlowProps) {
   const [approvalChecked, setApprovalChecked] = useState(false)
   const [issueModalOpen, setIssueModalOpen] = useState(false)
@@ -133,8 +135,14 @@ export function ArtworkUploadFlow({
     }
 
     lastReceivedToastTokenRef.current = fileToken
-    info('Archivo recibido', `${metadata.fileName} ya esta listo para la comprobacion inicial.`, 2200)
-  }, [fileToken, info, metadata?.fileName])
+    info(
+      dtiPresentation ? 'Archivo seleccionado' : 'Archivo recibido',
+      dtiPresentation
+        ? 'La vista previa es local. La validación técnica se hará al enviar el pedido.'
+        : `${metadata.fileName} ya esta listo para la comprobacion inicial.`,
+      2200,
+    )
+  }, [dtiPresentation, fileToken, info, metadata?.fileName])
 
   useEffect(() => {
     if (!summary || !acceptance) {
@@ -147,10 +155,17 @@ export function ArtworkUploadFlow({
       }
 
       lastWarningToastTokenRef.current = fileToken
-      warning('El archivo necesita revision', acceptance.guidanceLabel, 3200)
+      warning(
+        dtiPresentation ? 'Aviso de pre-revisión local' : 'El archivo necesita revision',
+        dtiPresentation
+          ? 'La vista previa local sugiere comprobar algunos puntos; no es validación técnica del servidor.'
+          : acceptance.guidanceLabel,
+        3200,
+      )
       return
     }
 
+    if (dtiPresentation) return
     if (acceptance.status === 'ready-for-approval') {
       if (lastReadyToastTokenRef.current === fileToken) {
         return
@@ -159,7 +174,7 @@ export function ArtworkUploadFlow({
       lastReadyToastTokenRef.current = fileToken
       success('Archivo listo para revisar', 'Ya puedes validar la referencia final antes de continuar.', 2200)
     }
-  }, [acceptance, fileToken, success, summary, warning])
+  }, [acceptance, dtiPresentation, fileToken, success, summary, warning])
 
   useEffect(() => {
     if (!acceptance || !fileToken) {
@@ -178,13 +193,25 @@ export function ArtworkUploadFlow({
     queueMicrotask(() => {
       setIssueModalOpen(true)
     })
-    error('Tu archivo necesita un ajuste', 'Hemos abierto una revision con las correcciones recomendadas.', 3200)
-  }, [acceptance, error, fileToken])
+    error(
+      dtiPresentation ? 'Aviso de pre-revisión local' : 'Tu archivo necesita un ajuste',
+      dtiPresentation
+        ? 'La vista previa local sugiere revisar algunos puntos; no es una decisión técnica del servidor.'
+        : 'Hemos abierto una revision con las correcciones recomendadas.',
+      3200,
+    )
+  }, [acceptance, dtiPresentation, error, fileToken])
 
   const handleApprove = () => {
     setConfirmed(true)
     setApprovalChecked(false)
-    success('Archivo aceptado', 'Usaremos esta version como referencia para preparar la impresion.', 2400)
+    success(
+      dtiPresentation ? 'Referencia confirmada' : 'Archivo aceptado',
+      dtiPresentation
+        ? 'La comprobación técnica del archivo se hará en el servidor al enviar el pedido.'
+        : 'Usaremos esta version como referencia para preparar la impresion.',
+      2400,
+    )
   }
 
   const handleReset = () => {
@@ -213,10 +240,10 @@ export function ArtworkUploadFlow({
 
   return (
     <>
-      <article className="content-card artwork-upload-flow" data-cursor="interest">
+      <article className={`content-card artwork-upload-flow${dtiPresentation ? ' artwork-upload-flow--dti' : ''}`} data-cursor="interest">
         <div className="premium-panel-header">
           <div>
-            <p className="section-label">Subida de archivo</p>
+            <p className="section-label">{dtiPresentation ? 'Archivo de impresión' : 'Subida de archivo'}</p>
             <h3>{title}</h3>
             <p>{description}</p>
           </div>
@@ -225,7 +252,7 @@ export function ArtworkUploadFlow({
           </span>
         </div>
 
-        <ol className="artwork-upload-flow__steps">
+        {!dtiPresentation ? <ol className="artwork-upload-flow__steps">
           {steps.map((step, index) => {
             const isComplete =
               (metadata && index < 5) ||
@@ -238,28 +265,55 @@ export function ArtworkUploadFlow({
               </li>
             )
           })}
-        </ol>
+        </ol> : null}
 
-        <ProductTemplateDownloads
+        {!dtiPresentation ? <ProductTemplateDownloads
           compact
           description="Prepara tu archivo con una base clara de sangrado, corte y zona segura antes de exportarlo."
           ruleKey={ruleKey}
           title="Plantilla recomendada antes de subir el archivo"
-        />
+        /> : null}
 
         {showUploadField ? (
-          <label className="field-group" htmlFor={`artwork-upload-${ruleKey}`}>
+          <label className={`field-group${dtiPresentation ? ' dti-artwork-picker' : ''}`} htmlFor={`artwork-upload-${ruleKey}`}>
             <span className="field-label">Archivo</span>
             <input
               accept={acceptedFormats}
-              className="form-input form-input-file"
+              aria-describedby={dtiPresentation ? 'dti-upload-guidance' : undefined}
+              className={`form-input form-input-file${dtiPresentation ? ' dti-artwork-picker__input' : ''}`}
               id={`artwork-upload-${ruleKey}`}
               onChange={(event) => handleFileSelection(event.target.files?.[0] ?? null)}
               type="file"
             />
-            <span className="file-meta">{metadata?.fileName ?? 'Todavia no has cargado un archivo.'}</span>
-            <span className="file-meta">{rule.helperCopy}</span>
+            {dtiPresentation ? <span className="dti-artwork-picker__action">{metadata?.fileName ? 'Cambiar archivo' : 'Elegir archivo'}<span aria-hidden="true"> ↗</span></span> : null}
+            <span className={dtiPresentation ? 'dti-artwork-picker__filename' : 'file-meta'}>{metadata?.fileName ?? (dtiPresentation ? 'Selecciona un archivo de tu dispositivo' : 'Todavia no has cargado un archivo.')}</span>
+            <span className="file-meta">{dtiPresentation
+              ? 'Selección y vista previa local; la validación técnica se realizará al enviar el pedido.'
+              : rule.helperCopy}</span>
+            {dtiPresentation ? <span aria-hidden="true" className="dti-artwork-picker__formats"><span>PNG</span><span>PDF</span><span>AI</span><span>PSD</span><span>SVG</span><span>CDR</span></span> : null}
           </label>
+        ) : null}
+
+        {dtiPresentation ? (
+          <div className="dti-upload-guidance" id="dti-upload-guidance">
+            <p aria-live="polite" className="dti-upload-guidance__state">
+              <span aria-hidden="true">{isLoading ? '◌' : metadata ? '●' : '○'}</span>
+              <strong>{isLoading
+                ? 'Preparando vista previa local'
+                : !metadata
+                  ? 'Archivo pendiente'
+                  : acceptance?.manualReviewRequired
+                    ? 'Revisión profesional pendiente'
+                    : acceptance?.clientAccepted
+                      ? 'Referencia confirmada · validación técnica pendiente'
+                      : acceptance?.status === 'needs-correction'
+                        ? 'Pre-revisión local sugiere revisar · sin validación técnica'
+                      : 'Archivo seleccionado · validación técnica pendiente'}</strong>
+            </p>
+            <p><strong>PNG y PDF</strong><span>Impresión directa solo después de superar la validación técnica del servidor.</span></p>
+            <p><strong>AI, PSD, SVG y CDR</strong><span>Revisión profesional obligatoria antes de aprobar producción.</span></p>
+            <small>La vista previa local es orientativa. Ningún archivo está aprobado todavía.</small>
+          </div>
         ) : null}
 
         <div className="artwork-upload-flow__grid">
@@ -298,9 +352,9 @@ export function ArtworkUploadFlow({
               ) : null}
             </article>
 
-            {summary ? <PrepressSummaryPanel summary={summary} /> : null}
+            {summary && !dtiPresentation ? <PrepressSummaryPanel summary={summary} /> : null}
 
-            {summary ? (
+            {summary && !dtiPresentation ? (
               <article className="content-card artwork-upload-flow__panel" data-cursor="interactive">
                 <p className="section-label">Requisitos detectados</p>
                 <div className="admin-list-card">
@@ -324,7 +378,7 @@ export function ArtworkUploadFlow({
           </div>
         </div>
 
-        {summary ? (
+        {summary && !dtiPresentation ? (
           <article className="content-card artwork-upload-flow__panel" data-cursor="interactive">
             <p className="section-label">Recomendaciones</p>
             <ul className="hint-list">
@@ -355,11 +409,13 @@ export function ArtworkUploadFlow({
             onReset={handleReset}
             productLabel={validationContext?.productName ?? rule.label}
             summaryItems={summaryItems}
+            dtiPresentation={dtiPresentation}
           />
         ) : null}
       </article>
 
       <ArtworkIssueModal
+        dtiPresentation={dtiPresentation}
         issues={acceptance?.issues ?? []}
         onClose={() => setIssueModalOpen(false)}
         onRequestDesignerHelp={handleDesignerHelp}

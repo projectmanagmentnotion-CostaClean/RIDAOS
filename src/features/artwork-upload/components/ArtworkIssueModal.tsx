@@ -7,6 +7,7 @@ type ArtworkIssueModalProps = {
   open: boolean
   onClose: () => void
   onRequestDesignerHelp: () => void
+  dtiPresentation?: boolean
 }
 
 export function ArtworkIssueModal({
@@ -14,6 +15,7 @@ export function ArtworkIssueModal({
   open,
   onClose,
   onRequestDesignerHelp,
+  dtiPresentation = false,
 }: ArtworkIssueModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
@@ -94,11 +96,12 @@ export function ArtworkIssueModal({
           ×
         </button>
         <div className="live-dialog__copy">
-          <p className="section-label">Revision del archivo</p>
-          <h2 id="artwork-issue-title">Tu archivo necesita un pequeno ajuste antes de seguir.</h2>
+          <p className="section-label">{dtiPresentation ? 'Pre-revisión local · orientativa' : 'Revision del archivo'}</p>
+          <h2 id="artwork-issue-title">{dtiPresentation ? 'La vista previa sugiere revisar algunos puntos.' : 'Tu archivo necesita un pequeno ajuste antes de seguir.'}</h2>
           <p id="artwork-issue-description">
-            Hemos detectado un punto importante para preparar bien la referencia de impresion. Aqui te explicamos que
-            revisar y como resolverlo sin perder la solicitud.
+            {dtiPresentation
+              ? 'Estas recomendaciones se generan en este dispositivo y no son validación técnica del servidor. El archivo aún no está aprobado; la revisión real se realizará durante el envío del pedido.'
+              : 'Hemos detectado un punto importante para preparar bien la referencia de impresion. Aqui te explicamos que revisar y como resolverlo sin perder la solicitud.'}
           </p>
           <div className="admin-list-card">
             {issues.map((issue) => (
@@ -112,7 +115,9 @@ export function ArtworkIssueModal({
                 <span
                   className={`status-badge status-${issue.severity === 'critical' ? 'danger' : issue.severity === 'warning' ? 'warning' : 'info'}`}
                 >
-                  {issue.severity === 'critical' ? 'Ajuste necesario' : issue.severity === 'warning' ? 'Conviene revisar' : 'Informacion'}
+                  {dtiPresentation
+                    ? issue.severity === 'critical' ? 'Comprobar' : issue.severity === 'warning' ? 'Conviene revisar' : 'Informacion'
+                    : issue.severity === 'critical' ? 'Ajuste necesario' : issue.severity === 'warning' ? 'Conviene revisar' : 'Informacion'}
                 </span>
               </article>
             ))}

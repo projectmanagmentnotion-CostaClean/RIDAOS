@@ -64,7 +64,7 @@ La administración se conserva: `src/admin/pages/ProductionPage.tsx`, `src/admin
 
 ## Intervención visual pendiente en Figma/Stitch
 
-Figma MCP está en límite de cuota confirmado; no se repetirán llamadas para comprobar o editar el archivo. El ZIP local y el proyecto Stitch no prueban que los cambios estén aplicados en Figma. Para desbloquear la aprobación visual:
+Figma MCP está en límite de cuota confirmado; no se repetirán llamadas para comprobar o editar el archivo. En esta revisión se comprobó el archivo existente por la interfaz de Figma: el marco `02 · Archivo y validación` contiene `Main` y `Container` con capas anidadas, y la capa seleccionada muestra controles de bloqueo; no se modificó el documento ni se intentó navegar más subcapas. El ZIP local y el proyecto Stitch no prueban que los cambios estén aplicados en Figma. **Riesgo visual pendiente, registrado una sola vez:** no se pudo editar ni verificar el copy de 02 de forma fiable; el PNG no se considera actualizado. Ninguna de las 13 pantallas queda aprobada visualmente en esta revisión: el canvas se observó al 6% y no permite validar la representación a tamaño legible.
 
 1. Desbloquear la capa/frame `02 · Archivo y validación` en el archivo Figma observado.
 2. Aplicar allí el copy propuesto arriba y revisar jerarquía/etiquetas de los dos grupos de formato sin modificar reglas de validación.
@@ -109,7 +109,7 @@ Recomposición sugerida: encabezado móvil de DTI Only, hero e ilustración conc
 
 GSAP/ScrollTrigger existentes están en `src/features/motion/scrollMotion.ts` y `src/features/motion/revealAnimations.ts`. `DTFPage.tsx` ya limita sus revelaciones a ≥921 px y `prefers-reduced-motion: no-preference`; conservar esa guarda y no añadir otro motor ni animación forzada a iPhone.
 
-**Aprobación antes de codificar:** revisar el mapeo anterior y resolver el sistema visual canónico (paleta, radios y fuentes). La mejor correspondencia de marca es usar los overrides actuales de Stitch/prosa (`#D2F835`, `#00E5FF`, `#1B1E26`, Space Grotesk/Inter/JetBrains Mono) y conservar `#0D0E11` como fondo de la landing según su frame; aun así, confirmar la estrategia de radios, porque hay varias definiciones incompatibles. La pantalla 02 vigente en Stitch mantiene para PNG/PDF los textos «Validación inicial completada» y «Pendiente de revisión técnica», contradictorios/ambiguos con la regla de impresión directa tras validación técnica. Su `screen.png` en el ZIP también está desactualizado. Aclarar copy y regenerar la captura antes de dar 02 por aprobada. Después de la aprobación, implementar el bloque 01 de forma aislada; seguir con 02/03/04 y finalmente checkout/estados, con las pruebas existentes y Safari/iPhone físico reservado para QA final.
+**Preparación de integración (sin cambios React):** el bloque 01 queda listo para implementarse de forma incremental con los límites y reutilización descritos arriba. No hay un impedimento técnico adicional para iniciar la capa visual de landing/configurador; sí falta aprobación visual para afirmar fidelidad al diseño canónico. Antes de cerrar aceptación visual, escoger tokens canónicos (paleta, radios y fuentes), corregir el copy 02 en el archivo original y generar una captura coincidente. Continuar luego con 02/03/04 y checkout/estados; reservar Safari/iPhone físico para QA final.
 
 ## Verificación de esta revisión
 
@@ -117,4 +117,4 @@ GSAP/ScrollTrigger existentes están en `src/features/motion/scrollMotion.ts` y 
 - SHA-256 del ZIP coincide con el paquete documentado; verificados 13 `code.html` y 13 `screen.png`.
 - Lectura estática local: `user-scalable=no` aparece en 13/13 HTML; no hay coincidencias para `fetch`, XHR, Stripe.js o REST de Supabase. Los archivos son prototipos, no lógica funcional.
 - Revisados los módulos React activos y endpoints citados en el mapeo. `git diff --check` limpio. No se ejecutaron pruebas porque no se modificó código: el diff es solo documental.
-- Figma permanece sin verificar/aprobar desde la última lectura permitida; no se repitieron llamadas a Figma MCP.
+- Cierre visual: la pantalla 02 no se editó; no se concede aprobación a ninguna pantalla con la evidencia disponible. Integración React no iniciada; el primer bloque 01 está preparado y no tiene bloqueo técnico adicional, aunque la fidelidad visual queda pendiente de resolver tokens y copy.

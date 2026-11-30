@@ -1,10 +1,10 @@
 # RIDAOS DTI — mapa Stitch → React iPhone First
 
-Fecha: 30 de noviembre de 2026  
-Rama inspeccionada: `feat/dti-performance-lab-v1-6`  
-HEAD base: `772b0a1`  
-Estado inicial del worktree: limpio  
-Paquete: `C:\Users\USUARIO\Downloads\ridaos_dti_stitch_iphone_first_copy_corregido.zip`  
+Fecha: 30 de noviembre de 2026
+Rama inspeccionada: `feat/dti-performance-lab-v1-6`
+HEAD base: `772b0a1`
+Estado inicial del worktree: limpio
+Paquete: `C:\Users\USUARIO\Downloads\ridaos_dti_stitch_iphone_first_copy_corregido.zip`
 SHA-256: `15C13BF9DF47D4132962B7C975B7EDFDF91C4592DCA1BEC32E5B0E7B1F2FCE62`
 
 El ZIP contiene `AUDITORIA_Y_MAPEO.md`, `obsidian_atelier/DESIGN.md` y 13 directorios con `code.html` y `screen.png`. Se extrajo sin sobrescribir a `C:\Users\USUARIO\AppData\Local\Temp\ridaos-dti-v16-review-772b0a1`. Los HTML se leyeron como archivos de referencia; no se ejecutaron. No se modificó código React, Stripe, Supabase, DNS, `main` o Production.

@@ -60,8 +60,32 @@ El código HTML declara `viewport-fit=cover` y safe areas en las pantallas inspe
 - En todos los tamaños, el CTA de la landing y los botones/enlaces visibles midieron al menos 44 px en su menor dimensión. Los inputs radio/checkbox nativos que se dibujan pequeños están representados por sus tarjetas/etiquetas amplias y táctiles; no se usan como targets aislados.
 - La landing refinada queda en 390 × 844, con scroll vertical y CTA de al menos 44 px. El canvas se restauró a 390 × 844 después de las pruebas de anchura. Se mantienen visibles las 13 pantallas curadas y el sistema visual; las variantes previas permanecen ocultas, no borradas.
 - Estas comprobaciones son medidas de DOM dentro de los iframes renderizados en el canvas de Stitch. No equivalen a una prueba en Safari iOS físico. La prueba física de iPhone/Safari queda aplazada al QA final, como pidió el usuario.
-- La revisión visual con Chrome se hizo sobre el canvas Stitch y las capturas de diseño, no sobre Safari iOS físico. La prueba física de iPhone/Safari queda aplazada al QA final, como pidió el usuario.
-- No se trasladó el diseño a Figma: el acceso MCP al archivo indicado había quedado limitado por la cuota Starter. La propuesta Stitch queda preparada para revisión y transferencia, no hay frames Figma modificados.
+- La revisión física de iPhone/Safari queda aplazada al QA final, como pidió el usuario.
+- El archivo Figma existente `RIDAOS DTI — Stitch to Figma · V3.4` (`eZcswUsaW19LnQQXKgtRBn`) está disponible para la cuenta editora. El usuario pegó las 13 pantallas en `Page 1`; Chrome muestra 13 capas de pantalla con nombres 00–11 y la 05a. La landing se inspeccionó en el árbol de capas: `Header compacto`, `Main - Contenido principal compacto` y `Footer - CTA inferior sticky`, con secciones anidadas y Auto Layout. Esto confirma una jerarquía editable de frames/grupos para esa vista, no valida todas las capas de texto/ilustración de las 13 pantallas.
+- La integración Figma MCP sigue bloqueada por el límite Starter: `get_metadata` y la lectura de Plugin API devolvieron `INVALID_ARGUMENT`; el propio editor mostró “You’ve reached your Starter plan limits”. Por tanto, no se pudo inspeccionar con API los nodos de las 13 pantallas ni certificar variables, estilos o componentes reutilizables. No se alteraron las capas pegadas por el usuario ni se añadieron capturas planas.
+- No se implementó React ni se ejecutaron pruebas de aplicación: el rediseño sigue pendiente de revisión Figma completa.
+
+## Mapeo propuesto Figma → React
+
+El mapeo se deriva del código actual y sirve para la siguiente revisión; no implica cambios React. Los componentes Figma propuestos deben ser locales y editables, y reutilizarse como instancias: `DTI / Button` (primario/secundario), `DTI / Step`, `DTI / Delivery option`, `DTI / Price row`, `DTI / Field`, `DTI / Status notice`, `DTI / Menu item` y `DTI / Artwork state`. Vincularlos a variables `DTI / Color`, `DTI / Surface`, `DTI / Radius`, `DTI / Spacing` y estilos tipográficos Space Grotesk / Inter / JetBrains Mono; comprobar si el archivo ya define equivalentes antes de crear duplicados.
+
+| Pantalla Stitch | Componentes React existentes para reutilizar | Estado de cobertura |
+|---|---|---|
+| 00 Menú DTI-only | `src/App.tsx`, `src/components/PageShell.tsx`, `src/config/publicationContext` | Enrutado/modo DTI existe; el menú de pantalla aún necesita un componente comercial reutilizable. |
+| 01 Landing + metros | `src/pages/DTFPage.tsx`, `src/config/pricing/dtiInnuroPricing.mjs`, `src/features/dtf/hooks/useDtfConfiguratorState.ts` | Producto, selector, precios, archivo y CTA existen; es el destino principal del rediseño. |
+| 02 Archivo y validación | `src/features/artwork-upload/components/ArtworkUploadFlow.tsx`, `ArtworkReferenceApprovalCard.tsx`, `ArtworkIssueModal.tsx` | Reutilizar la máquina de estados de subida/aceptación y sus variantes visuales. |
+| 03 Entrega y plazos | `src/pages/DTFPage.tsx`, `src/features/cart/utils/cartShipping.mjs`, `src/config/pricing/dtiInnuroPricing.mjs` | Opciones y lógica comercial existen; el diseño separa este paso como pantalla dedicada. |
+| 04 Carrito | `src/pages/Carrito.tsx`, `src/features/cart/components/CartLineItem.tsx`, `CartSummaryPanel.tsx`, `QuantityStepper.tsx` | Componentes reutilizables ya presentes. |
+| 05 Checkout Stripe TEST | `src/pages/Checkout.tsx`, `src/features/cart/components/CheckoutStepRail.tsx`, `src/features/dtf/DtiStripePayment.tsx` | Flujo real de prueba existente; mantener estados de pedido y confirmación webhook diferenciados. |
+| 05a Teclado iOS | Los mismos `Checkout.tsx` y campos de formulario; variante responsive/estado de foco | Es una especificación visual del teclado Safari, no un teclado propio que haya que implementar. |
+| 06 Pago pendiente | `src/features/dtf/DtiPaymentFeedback.mjs`, `dtiPaymentResult.mjs`, `src/pages/Checkout.tsx` | Estado pendiente del webhook existente. |
+| 07 Pago confirmado | `src/features/dtf/useDtiGuestOrder.ts`, `src/pages/MisPedidos.tsx`, `src/pages/DetallePedido.tsx` | Pago confirmado continúa separado de revisión técnica y autorización de producción. |
+| 08 Pago no confirmado | `DtiPaymentFeedback.mjs`, `dtiPaymentResult.mjs`, `DtiStripePayment.tsx` | Reutilizar feedback y reintento de Stripe TEST. |
+| 09 Seguimiento | `src/pages/MisPedidos.tsx`, `src/pages/DetallePedido.tsx`, `src/features/dtf/useDtiGuestOrder.ts` | Estados reales de invitado y etiquetas comerciales ya existen. |
+| 10 Solicitar adaptación | `src/pages/DTFPage.tsx`, `src/features/dtf/useDtiGuestOrder.ts`, función `dti-adaptation-quotes` | El servicio de presupuesto existe; revisar con producto si se mantiene la petición integrada al configurador o se extrae a vista. |
+| 11 Presupuesto | `src/pages/Checkout.tsx`, función `dti-adaptation-quotes` | Aprobación/rechazo se procesa en checkout; falta un componente visual dedicado que represente los estados editables de la propuesta. |
+
+Antes de aprobar el diseño, revisar en Figma estas invariantes de recorrido: menú limitado a DTI; cantidad mínima 1 m; 15 €/m e IVA incluido; envío 5 € o recogida gratuita con total actualizado; formatos diferenciados entre validación PNG/PDF y revisión AI/PSD/SVG/CDR; Stripe TEST; pago pendiente hasta webhook; pago sin aprobación técnica; presupuesto aprobado antes del pago; ausencia de datos operativos simulados. La matriz se comprobó contra Stitch y el código fuente, pero la revisión de los nodos Figma importados sigue pendiente por la cuota.
 - No se modificó React ni se ejecutaron pruebas de aplicación: el alcance activo es la propuesta visual y su revisión, previa a la implementación.
 
 ## Alcance de seguridad
@@ -70,6 +94,6 @@ El proyecto Stitch permanece privado. El canvas deja visibles las 13 pantallas c
 
 ## Siguientes pasos
 
-1. Trasladar/revisar las 13 vistas en Figma cuando haya acceso disponible al MCP de Figma o mediante transferencia manual autorizada.
-2. Aprobar visualmente la propuesta y solo después implementar React reutilizando los componentes DTI existentes.
+1. Restablecer la cuota de Figma MCP o habilitar un plan con llamadas suficientes; inspeccionar las 13 capas, corregir variables/componentes duplicados y verificar textos en el archivo existente.
+2. Aprobar visualmente Figma y completar el mapeo de instancias a React; solo después implementar el rediseño reutilizando la lógica existente.
 3. Mantener pruebas físicas de iPhone/Safari para el cierre final de QA.

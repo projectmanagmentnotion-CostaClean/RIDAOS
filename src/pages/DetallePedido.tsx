@@ -4,14 +4,24 @@ import { getMockLifecycleLabel } from '../features/orders/utils/orderLifecycle'
 import { publicRoutes } from '../lib/navigation'
 import { getOrderItemSummary } from '../lib/products'
 import { useOrderStore } from '../store/useOrderStore'
-import { dtiCustomerStatusLabels, useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
+import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { usePublicationPolicy } from '../config/publicationContext'
+import { getDtiAdaptationQuoteStatusLabel, getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiConfirmedMilestones, getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
+import './DtiOrders.css'
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat('es-ES', {
     style: 'currency',
     currency: 'EUR',
   }).format(value)
+
+const formatOrderDate = (value: string | null) => value
+  ? new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'Europe/Madrid' }).format(new Date(value))
+  : 'Sin fecha confirmada'
+
+const formatFileSize = (value: number) => value > 0
+  ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(value / 1024) + ' KB'
+  : 'Tamaño no disponible'
 
 function DetallePedido() {
   const publicationPolicy = usePublicationPolicy()
@@ -35,26 +45,68 @@ function DetallePedido() {
 
   if (dti.access) {
     const remoteOrder = dti.order?.order
-    return <section className="page account-page">
-      <div className="page-hero account-hero"><p className="eyebrow">Seguimiento DTI</p><h1>Estado del pedido y del archivo.</h1>
-        <p>Consulta la información actual del pedido guardada en este dispositivo.</p></div>
-      <article className="content-card" aria-live="polite">
-        <p className="section-label">Pedido {remoteOrder?.id ?? dti.access.orderId}</p>
-        {dti.loading && !remoteOrder ? <p>Consultando estado…</p> : null}
-        {dti.error ? <p className="field-error" role="alert">{dti.error}</p> : null}
-        {remoteOrder ? <div className="summary-list">
-          <div className="summary-row"><span>Producto</span><strong>DTI Innuro · {remoteOrder.meters} m · {remoteOrder.usefulWidthMm / 10} cm</strong></div>
-          <div className="summary-row"><span>Estado</span><strong>{dtiCustomerStatusLabels[remoteOrder.status] ?? remoteOrder.status}</strong></div>
-          <div className="summary-row"><span>Pago</span><strong>{remoteOrder.paymentStatus === 'paid' ? 'Confirmado por Stripe' : 'Pendiente de confirmación'}</strong></div>
-          <div className="summary-row"><span>Total</span><strong>{formatCurrency(remoteOrder.totalCents / 100)}</strong></div>
-          <div className="summary-row"><span>Entrega</span><strong>{remoteOrder.shippingMethod === 'pickup' ? 'Recogida en Barcelona' : 'Envío peninsular'}</strong></div>
-          {remoteOrder.trackingReference ? <div className="summary-row"><span>Referencia de transporte</span><strong>{remoteOrder.trackingReference}</strong></div> : null}
-          {remoteOrder.estimatedDispatchDate ? <div className="summary-row"><span>Despacho estimado</span><strong>{remoteOrder.estimatedDispatchDate}</strong></div> : null}
-          {dti.order?.latestArtwork ? <div className="summary-row"><span>Archivo</span><strong>{dti.order.latestArtwork.fileName} · {dti.order.latestArtwork.validation}</strong></div> : null}
-        </div> : null}
-        <div className="form-actions"><button className="action-button action-button-muted" disabled={dti.loading} onClick={() => void dti.refresh()} type="button">{dti.loading ? 'Actualizando…' : 'Actualizar estado'}</button></div>
-      </article>
-      <p className="inline-notice" role="note">El seguimiento es real para este pedido DTI. El acceso de invitado está guardado solo en esta sesión del navegador.</p>
+    const artwork = dti.order?.latestArtwork
+    const validationNotes = artwork ? getDtiArtworkValidationNotes(artwork.validationSummary) : []
+    return <section className="page account-page dti-order-detail-page">
+      <div className="page-hero account-hero"><p className="eyebrow">Seguimiento DTI</p><h1>Tu pedido, paso a paso.</h1>
+        <p>Consulta el estado que Ridaos ha registrado para este pedido.</p></div>
+      {dti.loading && !remoteOrder ? <article className="dti-detail-panel" role="status"><p className="dti-orders-kicker">Seguimiento seguro</p><h2>Consultando pedido…</h2><div className="dti-order-skeleton"><span /><span /><span /></div></article> : null}
+      {dti.error ? <div className="dti-order-error" role="alert"><p>No se pudo consultar este pedido.</p><span>{dti.error}</span><button className="action-button action-button-muted" disabled={dti.loading} onClick={() => void dti.refresh()} type="button">{dti.loading ? 'Consultando…' : 'Reintentar'}</button></div> : null}
+      {remoteOrder ? <>
+        <article className="dti-detail-panel dti-detail-summary" aria-live="polite">
+          <div className="dti-order-card__header"><div><p className="dti-orders-kicker">Pedido DTI Innuro</p><h2>{remoteOrder.id}</h2><p className="dti-order-date">Registrado {formatOrderDate(remoteOrder.createdAt)}</p></div><span className={`dti-order-status${remoteOrder.paymentStatus === 'paid' ? ' is-paid' : ''}`}>{getDtiStatusLabel(remoteOrder.status)}</span></div>
+          <div className="dti-detail-product"><span className="dti-detail-product__mark" aria-hidden="true">DTI</span><div><strong>Innuro por metros</strong><span>{remoteOrder.meters} m · ancho útil {remoteOrder.usefulWidthMm / 10} cm</span></div></div>
+          <dl className="dti-order-facts dti-order-facts--detail">
+            <div><dt>Producto · IVA incluido</dt><dd>{formatCurrency(remoteOrder.productTotalCents / 100)}</dd></div>
+            <div><dt>IVA producto</dt><dd>{formatCurrency(remoteOrder.productVatCents / 100)}</dd></div>
+            <div><dt>Entrega · IVA incluido</dt><dd>{formatCurrency(remoteOrder.shippingTotalCents / 100)}</dd></div>
+            <div><dt>IVA entrega</dt><dd>{formatCurrency(remoteOrder.shippingVatCents / 100)}</dd></div>
+            {dti.order?.adaptationQuote?.status === 'approved' ? <div><dt>Adaptación · IVA incluido</dt><dd>{formatCurrency(dti.order.adaptationQuote.total_cents / 100)}</dd></div> : null}
+            <div className="dti-order-facts__total"><dt>Total del pedido</dt><dd>{formatCurrency(remoteOrder.totalCents / 100)}</dd></div>
+            <div><dt>Pago</dt><dd>{remoteOrder.paymentStatus === 'paid' ? 'Confirmado' : 'Pendiente de confirmación'}</dd></div>
+          </dl>
+          {remoteOrder.paymentStatus === 'paid' ? <p className="dti-status-note">El pago confirmado no sustituye la revisión técnica ni autoriza producción por sí solo.</p> : null}
+        </article>
+
+        <div className="dti-detail-grid">
+          <article className="dti-detail-panel">
+            <p className="dti-orders-kicker">Archivo y validación</p>
+            {artwork ? <>
+              <h2 className="dti-file-name">{artwork.fileName}</h2>
+              <dl className="dti-order-facts dti-order-facts--compact">
+                <div><dt>Formato</dt><dd>{artwork.format}</dd></div>
+                <div><dt>Tamaño</dt><dd>{formatFileSize(artwork.sizeBytes)}</dd></div>
+                <div><dt>Versión</dt><dd>{artwork.version}</dd></div>
+                <div><dt>Validación técnica</dt><dd>{getDtiArtworkValidationLabel(artwork.validation)}</dd></div>
+                <div><dt>Referencia aceptada</dt><dd>{artwork.clientAcceptedAt ? 'Sí' : 'Pendiente'}</dd></div>
+              </dl>
+              {validationNotes.length ? <ul className="dti-validation-list">{validationNotes.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+              <p className="dti-private-file-note">El archivo permanece privado. Esta vista muestra sus metadatos y no publica enlaces de descarga.</p>
+            </> : <p className="dti-muted-copy">Aún no hay metadatos de archivo disponibles para este pedido.</p>}
+          </article>
+          <article className="dti-detail-panel">
+            <p className="dti-orders-kicker">Entrega y seguimiento</p>
+            <h2>{remoteOrder.shippingMethod === 'pickup' ? 'Recogida en Barcelona' : 'Envío peninsular'}</h2>
+            {remoteOrder.shippingMethod === 'pickup' ? <p className="dti-muted-copy">Ridaos Print BCN · Carrer d’Aragó 423, Barcelona</p> : null}
+            {remoteOrder.shippingMethod === 'pickup' && remoteOrder.pickedUpAt ? <p className="dti-order-tracking">Recogido: <strong>{formatOrderDate(remoteOrder.pickedUpAt)}</strong></p> : null}
+            {remoteOrder.shippingMethod !== 'pickup' && remoteOrder.dispatchedAt ? <p className="dti-order-tracking">Despachado: <strong>{formatOrderDate(remoteOrder.dispatchedAt)}</strong></p> : null}
+            {remoteOrder.shippingMethod !== 'pickup' && remoteOrder.dispatchReadyAt && !remoteOrder.dispatchedAt ? <p className="dti-order-tracking">Preparado para despacho: <strong>{formatOrderDate(remoteOrder.dispatchReadyAt)}</strong></p> : null}
+            {remoteOrder.estimatedDispatchDate ? <p className="dti-order-tracking">Despacho estimado: <strong>{formatOrderDate(remoteOrder.estimatedDispatchDate)}</strong></p> : null}
+            {remoteOrder.confirmedLeadTime ? <p className="dti-order-tracking">Plazo confirmado: <strong>{remoteOrder.confirmedLeadTime}</strong></p> : null}
+            {remoteOrder.trackingReference ? <p className="dti-order-tracking">Referencia de transporte: <strong>{remoteOrder.trackingReference}</strong></p> : null}
+            {remoteOrder.shippingMethod !== 'pickup' && !remoteOrder.trackingReference && !remoteOrder.estimatedDispatchDate && !remoteOrder.dispatchReadyAt && !remoteOrder.dispatchedAt ? <p className="dti-muted-copy">Todavía no hay información de transporte registrada.</p> : null}
+          </article>
+        </div>
+
+        {dti.order?.adaptationQuote ? <article className="dti-detail-panel"><p className="dti-orders-kicker">Adaptación profesional</p><h2>Presupuesto · {formatCurrency(dti.order.adaptationQuote.total_cents / 100)}</h2><p className="dti-muted-copy">{dti.order.adaptationQuote.hours} h · {getDtiAdaptationQuoteStatusLabel(dti.order.adaptationQuote.status)}</p><dl className="dti-order-facts dti-order-facts--compact"><div><dt>Base imponible</dt><dd>{formatCurrency(dti.order.adaptationQuote.net_cents / 100)}</dd></div><div><dt>IVA</dt><dd>{formatCurrency(dti.order.adaptationQuote.vat_cents / 100)}</dd></div><div><dt>Tarifa por hora</dt><dd>{formatCurrency(dti.order.adaptationQuote.hourly_rate_cents / 100)} + IVA</dd></div></dl><p className="dti-private-file-note">Cuando la adaptación es necesaria, el presupuesto debe aprobarse antes del pago.</p></article> : null}
+
+        <article className="dti-detail-panel dti-timeline-panel"><div className="dti-order-card__header"><div><p className="dti-orders-kicker">Actividad registrada</p><h2>Estado del pedido</h2></div><button className="action-button action-button-muted" disabled={dti.loading} onClick={() => void dti.refresh()} type="button">{dti.loading ? 'Actualizando…' : 'Actualizar'}</button></div>
+          <ol className="dti-confirmed-timeline">{getDtiConfirmedMilestones(remoteOrder).map((milestone) => <li className={milestone.current ? 'is-current' : ''} key={milestone.id}><span className="dti-confirmed-timeline__dot" aria-hidden="true" /><div><strong>{milestone.label}</strong>{milestone.date ? <time dateTime={milestone.date}>{formatOrderDate(milestone.date)}</time> : null}</div>{milestone.current ? <span className="dti-current-label">Actual</span> : null}</li>)}</ol>
+          <p className="dti-private-file-note">Solo se muestran el estado actual y las fechas confirmadas que están disponibles. Los pasos futuros no se dan por iniciados.</p>
+        </article>
+      </> : null}
+      <a className="action-button action-link-button dti-back-link" href={publicRoutes.misPedidos}>Volver a Mis pedidos</a>
+      <p className="dti-session-note" role="note">El pedido se consulta al servidor. El acceso de invitado se conserva solo en esta sesión del navegador.</p>
     </section>
   }
 

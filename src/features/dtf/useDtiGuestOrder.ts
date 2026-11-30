@@ -10,14 +10,26 @@ export type DtiGuestOrder = {
     currency: string
     status: string
     paymentStatus: string
+    productTotalCents: number
+    productVatCents: number
     shippingMethod: string
+    shippingTotalCents: number
+    shippingVatCents: number
+    adaptationRequested: boolean
     estimatedDispatchDate: string | null
+    preparationWorkingDays: number | null
     confirmedLeadTime: string | null
+    leadTimeConfirmedAt: string | null
+    productionStartedAt: string | null
+    qualityControlCompletedAt: string | null
+    dispatchReadyAt: string | null
+    dispatchedAt: string | null
+    pickedUpAt: string | null
     trackingReference: string | null
     createdAt: string
   }
-  latestArtwork: null | { fileName: string; format: string; validation: string; validationSummary: string[]; clientAcceptedAt: string | null }
-  adaptationQuote: null | { total_cents: number; status: string; hours: number }
+  latestArtwork: null | { versionId: string; version: number; fileName: string; format: string; sizeBytes: number; validation: string; validationSummary: { reason?: unknown; dimensions?: unknown; reviewRequired?: unknown }; clientAcceptedAt: string | null }
+  adaptationQuote: null | { id: string; quote_version: number; total_cents: number; net_cents: number; vat_cents: number; status: string; hours: number; hourly_rate_cents: number; created_at: string }
 }
 
 type StoredAccess = { orderId: string; token: string; itemId: string }

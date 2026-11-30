@@ -185,7 +185,7 @@ function DTFPage() {
             <p className="dti-eyebrow"><span /> DTI INNURO</p>
             <span className="dti-search-term">Búsqueda: DTF por metro</span>
           </div>
-          <h1>DTI Innuro <span>por metro.</span></h1>
+          <h1 className="dti-brand-title" aria-label="RIDAOS PRINT"><span aria-hidden="true">RIDAOS</span><span aria-hidden="true">PRINT</span></h1>
           <p className="dti-hero__intro">DTI Innuro: transfer textil a 15 €/m IVA incluido.</p>
           <div className="dti-hero__price"><strong>15 €</strong><span>/ metro<br />IVA incluido</span></div>
           <div className="dti-hero__actions">

@@ -1,3 +1,13 @@
+@font-face {
+  font-family: "Ridaos Anybody";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  src: url("/assets/fonts/Anybody-Italic-Latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .dti-innuro-page {
   --dti-canvas: #0d0e11;
   --dti-surface: #121316;
@@ -14,6 +24,7 @@
   --dti-radius-panel: 12px;
   --dti-radius-pill: 9999px;
   --dti-font-display: "Space Grotesk", "Arial Narrow", sans-serif;
+  --dti-font-brand: "Ridaos Anybody", Impact, sans-serif;
   --dti-font-body: Inter, system-ui, sans-serif;
   --dti-font-mono: "JetBrains Mono", Consolas, monospace;
   --dti-glass: linear-gradient(145deg, rgba(41,42,45,.74), rgba(18,19,22,.76) 48%, rgba(27,27,31,.84));
@@ -64,21 +75,28 @@
 .dti-hero h1 {
   display: flex;
   flex-direction: column;
-  max-width: 780px;
+  max-width: 100%;
   margin: 0;
   color: #f4f4f1;
-  font-size: clamp(3.8rem, 8.5vw, 8.4rem);
-  font-weight: 700;
-  letter-spacing: -.085em;
-  line-height: .82;
+  font-family: var(--dti-font-brand);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 150%;
+  font-variation-settings: "wdth" 150, "wght" 900;
+  letter-spacing: -.06em;
+  line-height: .88;
 }
 
-.dti-hero h1 span {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(244,244,241,.65);
-  font-size: .77em;
-  letter-spacing: -.075em;
-  line-height: 1.12;
+.dti-hero h1.dti-brand-title span {
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
 }
 
 .dti-hero__intro {
@@ -251,8 +269,7 @@
   .dti-hero__eyebrow-row { grid-row: 1; min-height: 20px; }
   .dti-hero__eyebrow-row .dti-eyebrow { margin: 0; color: var(--dti-cyan); font: 600 .68rem var(--dti-font-mono); letter-spacing: .08em; }
   .dti-search-term { font-size: .62rem; }
-  .dti-hero h1 { grid-row: 2; display: block; max-width: none; margin: 0; color: #fff; font: 700 1.38rem/1.2 var(--dti-font-display); letter-spacing: -.04em; }
-  .dti-hero h1 span { display: inline; color: inherit; font: inherit; letter-spacing: inherit; -webkit-text-stroke: 0; }
+  .dti-hero h1.dti-brand-title { grid-row: 2; display: flex; width: 100%; max-width: 100%; margin: 0; color: #fff; font-family: var(--dti-font-brand); font-size: clamp(3rem, 14.7vw, 4.05rem); font-style: italic; font-weight: 900; font-stretch: 150%; font-variation-settings: "wdth" 150, "wght" 900; letter-spacing: -.06em; line-height: .88; }
   .dti-hero__intro { grid-row: 3; max-width: 38ch; margin: 0 0 2px; color: var(--dti-muted); font-size: .79rem; line-height: 1.45; }
   .dti-hero__price, .dti-hero__actions, .dti-hero__meta { display: none; }
   .dti-hero__visual { grid-row: 4; display: flex; min-height: 112px; flex-direction: column; justify-content: center; gap: 4px; padding: 5px 12px 7px; border-color: rgba(69,73,52,.42); border-radius: var(--dti-radius-panel); background: var(--dti-surface-low); box-shadow: none; }

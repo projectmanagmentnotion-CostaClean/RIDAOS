@@ -20,6 +20,7 @@ import type { CartItem, CustomerData, SimulatedOrder } from '../types/ecommerce'
 import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripeTestConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { DtiStripePayment } from '../features/dtf/DtiStripePayment'
 import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
+import { getDtiAdaptationQuoteStatusLabel, getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { isPublicationRouteAllowed } from '../config/publicationPolicy.mjs'
 import { getDtiArtworkAcceptanceError, isValidDtiDeliveryAddress, validateCheckoutContact } from '../features/cart/utils/checkoutValidation.mjs'
@@ -135,6 +136,8 @@ function Checkout() {
     } catch { return null }
   })
   const [dtiRemoteOrder, setDtiRemoteOrder] = useState<{ order?: Record<string, unknown>; latestArtwork?: Record<string, unknown> | null; adaptationQuote?: Record<string, unknown> | null } | null>(null)
+  const [dtiQuoteDecisionPending, setDtiQuoteDecisionPending] = useState(false)
+  const dtiQuoteDecisionBusy = useRef(false)
 
   const canAdvance = useMemo(() => cartItems.length > 0 && unpublishedCartItems.length === 0, [cartItems.length, unpublishedCartItems.length])
 
@@ -482,15 +485,22 @@ function Checkout() {
                     {typeof dtiRemoteOrder.order.pickedUpAt === 'string' ? <p>Recogido el {new Date(dtiRemoteOrder.order.pickedUpAt).toLocaleDateString('es-ES')}</p> : null}
                   </div> : null}
                   {dtiRemoteOrder?.adaptationQuote ? <>
-                    <p>Presupuesto de adaptación: {Number(dtiRemoteOrder.adaptationQuote.hours)} h · {formatCurrency(Number(dtiRemoteOrder.adaptationQuote.total_cents) / 100)} IVA incluido · estado: {String(dtiRemoteOrder.adaptationQuote.status)}</p>
+                    <p>Presupuesto de adaptación: {Number(dtiRemoteOrder.adaptationQuote.hours)} h · {formatCurrency(Number(dtiRemoteOrder.adaptationQuote.total_cents) / 100)} IVA incluido · estado: {getDtiAdaptationQuoteStatusLabel(String(dtiRemoteOrder.adaptationQuote.status))}</p>
                     {dtiRemoteOrder.adaptationQuote.status === 'awaiting_customer_approval' ? <div className="form-actions">
-                      {(['approved', 'rejected'] as const).map((decision) => <button key={decision} className="action-button" type="button" onClick={async () => {
+                      {(['approved', 'rejected'] as const).map((decision) => <button key={decision} className="action-button" disabled={dtiQuoteDecisionPending} type="button" onClick={async () => {
+                        if (dtiQuoteDecisionBusy.current) return
+                        dtiQuoteDecisionBusy.current = true
+                        setDtiQuoteDecisionPending(true)
                         try {
                           await callDtiFunction('dti-adaptation-quotes', { action: 'decide', quoteId: dtiRemoteOrder.adaptationQuote!.id, decision }, { orderToken: dtiOrderAccess.token })
                           setDtiRemoteOrder(await callDtiFunction('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
                           setDtiStatus(decision === 'approved' ? 'Presupuesto aprobado antes del pago. La aprobación técnica para producción sigue pendiente.' : 'Presupuesto rechazado; no se realizará ningún cobro.')
                         } catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo guardar la decisión del presupuesto.') }
-                      }}>{decision === 'approved' ? 'Aprobar presupuesto' : 'Rechazar presupuesto'}</button>)}
+                        finally {
+                          dtiQuoteDecisionBusy.current = false
+                          setDtiQuoteDecisionPending(false)
+                        }
+                      }}>{dtiQuoteDecisionPending ? 'Guardando decisión…' : decision === 'approved' ? 'Aprobar presupuesto' : 'Rechazar presupuesto'}</button>)}
                     </div> : null}
                   </> : null}
                   {dtiRemoteOrder?.latestArtwork?.versionId && ['passed', 'manual_review'].includes(String(dtiRemoteOrder.latestArtwork.validation)) && !dtiRemoteOrder.latestArtwork.clientAcceptedAt ? <button className="action-button action-button-muted" type="button" onClick={async () => {
@@ -612,7 +622,12 @@ function Checkout() {
               </> : null}
               <div className="summary-row summary-row-total">
                 <span>Total estimado</span>
-                <strong>{formatCurrency(typeof dtiRemoteOrder?.order?.totalCents === 'number' ? dtiRemoteOrder.order.totalCents / 100 : activeSummary.total)}</strong>
+                <strong>{dtiRemoteOrder?.adaptationQuote?.status === 'approved' && typeof dtiRemoteOrder.order?.totalCents === 'number'
+                  && getDtiCheckoutTotalCents(dtiRemoteOrder.order.totalCents, dtiRemoteOrder.adaptationQuote) === null
+                  ? '—'
+                  : formatCurrency((typeof dtiRemoteOrder?.order?.totalCents === 'number'
+                    ? getDtiCheckoutTotalCents(dtiRemoteOrder.order.totalCents, dtiRemoteOrder.adaptationQuote) ?? dtiRemoteOrder.order.totalCents
+                    : activeSummary.total * 100) / 100)}</strong>
               </div>
             </div>}
             {cartItems.length > 0 ? <ul className="hint-list">

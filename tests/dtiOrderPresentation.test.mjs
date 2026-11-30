@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { getDtiAdaptationQuoteStatusLabel, getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiConfirmedMilestones, getDtiStatusLabel } from '../src/features/dtf/dtiOrderPresentation.mjs'
+import { getDtiAdaptationQuoteStatusLabel, getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiCheckoutTotalCents, getDtiConfirmedMilestones, getDtiStatusLabel } from '../src/features/dtf/dtiOrderPresentation.mjs'
 
 const fixture = (overrides = {}) => ({
   id: '00000000-0000-4000-8000-000000000001',
@@ -95,4 +95,12 @@ test('maps artwork validation to customer language and reads only known safe met
 test('maps adaptation quote states without treating a pending quote as approved', () => {
   assert.equal(getDtiAdaptationQuoteStatusLabel('awaiting_customer_approval'), 'Pendiente de aprobación del cliente')
   assert.equal(getDtiAdaptationQuoteStatusLabel('approved'), 'Aprobado')
+})
+
+test('adds an approved adaptation quote to the visible order total only after approval', () => {
+  assert.equal(getDtiCheckoutTotalCents(2000, { status: 'awaiting_customer_approval', total_cents: 4200 }), 2000)
+  assert.equal(getDtiCheckoutTotalCents(2000, { status: 'approved', total_cents: 4200 }), 6200)
+  assert.equal(getDtiCheckoutTotalCents(2000, null), 2000)
+  assert.equal(getDtiCheckoutTotalCents(Number.NaN, { status: 'approved', total_cents: 4200 }), null)
+  assert.equal(getDtiCheckoutTotalCents(Number.MAX_SAFE_INTEGER, { status: 'approved', total_cents: 1 }), null)
 })

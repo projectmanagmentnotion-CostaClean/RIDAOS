@@ -9,6 +9,10 @@ SHA-256: `15C13BF9DF47D4132962B7C975B7EDFDF91C4592DCA1BEC32E5B0E7B1F2FCE62`
 
 El ZIP contiene `AUDITORIA_Y_MAPEO.md`, `obsidian_atelier/DESIGN.md` y 13 directorios con `code.html` y `screen.png`. Se extrajo sin sobrescribir a `C:\Users\USUARIO\AppData\Local\Temp\ridaos-dti-v16-review-772b0a1`. Los HTML se leyeron como archivos de referencia; no se ejecutaron. No se modificó código React, Stripe, Supabase, DNS, `main` o Production.
 
+### Contraste con el Figma abierto
+
+Se localizó el archivo `RIDAOS DTI — Stitch to Figma · V3.4` y se inspeccionó el canvas en modo solo lectura. La página muestra las 13 pantallas enumeradas en este mapa y dos conceptos base anteriores. La capa `01 · Landing + metros · 390×844` confirma el viewport móvil previsto; su frame usa un relleno `#0D0E11`. La capa `02 · Archivo y validación` aparece bloqueada, coherente con que esa pantalla debe revisarse aparte. La API MCP de Figma denegó lecturas adicionales por el límite del plan Starter, así que no se pudo auditar el inventario completo de variables del archivo. Este contraste confirma presencia/estructura y el fondo del frame de landing, pero no basta para declarar canónicos los tokens globales.
+
 ## Mapeo exacto por pantalla
 
 | Stitch `code.html` | React existente | Reutilización / trabajo visual |

@@ -14,6 +14,10 @@ const workerMigration = await readFile(
   new URL('../supabase/migrations/20261127092808_dti_notification_worker_rpc.sql', import.meta.url),
   'utf8',
 )
+const uncertaintyMigration = await readFile(
+  new URL('../supabase/migrations/20261201090000_dti_notification_uncertain_delivery.sql', import.meta.url),
+  'utf8',
+)
 
 test('outbox schema is additive, private, and deduplicates source events', () => {
   assert.match(originalMigration, /create table public\.dti_notification_outbox/i)
@@ -43,4 +47,18 @@ test('worker REST RPC wrappers remain invoker functions restricted to service_ro
   assert.equal((workerMigration.match(/grant execute on function public\.dti_[\s\S]*?to service_role/gi) ?? []).length, 3)
   assert.doesNotMatch(workerMigration, /\b(drop table|truncate|delete from|alter table)\b/i)
   assert.doesNotMatch(workerMigration, /grant execute[\s\S]*?to (?:public|anon|authenticated)/i)
+})
+
+test('uncertain or expired worker claims never return to automatic send eligibility', () => {
+  const claim = uncertaintyMigration.match(/create or replace function dti_private\.claim_dti_customer_notifications\([\s\S]*?\n\$\$;/i)?.[0]
+  assert.ok(claim, 'uncertainty migration must replace the claim function')
+  assert.match(claim, /delivery_status = 'uncertain'[\s\S]*?worker_lease_expired/i)
+  assert.match(claim, /for update skip locked/i)
+  assert.match(claim, /where outbox\.delivery_status in \('pending', 'retry'\)/i)
+  assert.doesNotMatch(claim, /delivery_status in \([^)]*uncertain/i)
+  assert.match(uncertaintyMigration, /where delivery_status <> 'sent'/i)
+  assert.match(uncertaintyMigration, /public\.dti_notification_attention_queue/)
+  assert.match(uncertaintyMigration, /revoke all on public\.dti_notification_attention_queue from public, anon, authenticated/i)
+  assert.match(uncertaintyMigration, /grant select on public\.dti_notification_attention_queue to service_role/i)
+  assert.match(uncertaintyMigration, /grant execute on function public\.dti_mark_customer_notification_uncertain\(uuid, text\)\s+to service_role/i)
 })

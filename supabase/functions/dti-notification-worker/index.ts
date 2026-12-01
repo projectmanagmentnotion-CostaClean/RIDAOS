@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import {
   authorizeDtiWorker,
-  createResendDtiProvider,
+  createDtiEmailProvider,
   processDtiNotificationBatch,
 } from '../_shared/dtiNotificationWorker.mjs'
 
@@ -18,9 +18,14 @@ Deno.serve(async (request: Request) => {
 
   const url = Deno.env.get('SUPABASE_URL')
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
-  const providerKey = Deno.env.get('RESEND_API_KEY')
+  const providerName = Deno.env.get('DTI_EMAIL_PROVIDER')
+  const providerKey = providerName === 'brevo'
+    ? Deno.env.get('BREVO_API_KEY')
+    : providerName === 'resend'
+      ? Deno.env.get('RESEND_API_KEY')
+      : undefined
   const from = Deno.env.get('DTI_EMAIL_FROM')
-  if (!url || !serviceKey || !providerKey || !from) {
+  if (!url || !serviceKey || !providerKey || !from || !providerName) {
     return Response.json({ error: 'worker_configuration_missing' }, { status: 503, headers: { 'cache-control': 'no-store' } })
   }
 
@@ -28,7 +33,7 @@ Deno.serve(async (request: Request) => {
     const body = await request.json().catch(() => ({}))
     const batchSize = Number.isInteger(body?.batchSize) ? Math.max(1, Math.min(body.batchSize, 25)) : 10
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
-    const provider = createResendDtiProvider({ apiKey: providerKey, from })
+    const provider = createDtiEmailProvider({ provider: providerName, apiKey: providerKey, from })
     const summary = await processDtiNotificationBatch({
       admin,
       provider,

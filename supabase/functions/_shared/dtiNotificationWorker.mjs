@@ -7,6 +7,7 @@ import {
 const SAFE_ERROR = Object.freeze({
   permanent: 'provider_rejected',
   transient: 'provider_unavailable',
+  uncertain: 'provider_result_unknown',
   missingOrder: 'order_unavailable',
 })
 
@@ -15,13 +16,15 @@ export async function processDtiNotificationBatch({ admin, provider, batchSize =
   const { data: claimed, error: claimError } = await admin.rpc('dti_claim_customer_notifications', { p_batch_size: batchSize })
   if (claimError) {
     logger({ event: 'dti_notification_claim_failed', code: 'database_unavailable' })
-    return { claimed: 0, sent: 0, retried: 0, failed: 0, error: 'database_unavailable' }
+    return { claimed: 0, sent: 0, retried: 0, failed: 0, uncertain: 0, error: 'database_unavailable' }
   }
 
-  const summary = { claimed: claimed?.length ?? 0, sent: 0, retried: 0, failed: 0 }
+  const summary = { claimed: claimed?.length ?? 0, sent: 0, retried: 0, failed: 0, uncertain: 0 }
   for (const notification of claimed ?? []) {
     let errorCode = SAFE_ERROR.transient
     let isPermanent = false
+    let sendStarted = false
+    let sendOutcomeKnown = false
     try {
       if (!Object.hasOwn(DTI_NOTIFICATION_TEMPLATES, notification.notification_key)) {
         errorCode = 'template_unsupported'
@@ -45,11 +48,26 @@ export async function processDtiNotificationBatch({ admin, provider, batchSize =
         fulfilment: order.shipping_method === 'pickup' ? 'pickup' : 'shipping',
         trackingReference: order.tracking_reference,
       })
-      const result = await provider.send({
-        to: order.customer_email,
-        ...email,
-        idempotencyKey: dtiNotificationIdempotencyKey(notification.source_event_id, notification.notification_key),
-      })
+      sendStarted = true
+      let result
+      try {
+        result = await provider.send({
+          to: order.customer_email,
+          ...email,
+          idempotencyKey: dtiNotificationIdempotencyKey(notification.source_event_id, notification.notification_key),
+        })
+      } catch {
+        result = { ok: false, uncertain: true }
+      }
+      if (result?.uncertain === true) {
+        await markNotificationUncertain(admin, notification, result?.reconciliationKey, logger, summary)
+        continue
+      }
+      sendOutcomeKnown = result?.ok === true || result?.permanent === true || result?.retryable === true
+      if (!sendOutcomeKnown) {
+        await markNotificationUncertain(admin, notification, result?.reconciliationKey, logger, summary)
+        continue
+      }
       if (!result?.ok) {
         isPermanent = result?.permanent === true
         errorCode = isPermanent ? SAFE_ERROR.permanent : SAFE_ERROR.transient
@@ -59,10 +77,17 @@ export async function processDtiNotificationBatch({ admin, provider, batchSize =
       const { data: completed, error: completeError } = await admin.rpc('dti_complete_customer_notification', {
         p_outbox_id: notification.id,
       })
-      if (completeError || completed !== true) throw new Error('notification_completion_failed')
+      if (completeError || completed !== true) {
+        await markNotificationUncertain(admin, notification, undefined, logger, summary)
+        continue
+      }
       summary.sent += 1
       logger({ event: 'dti_notification_sent', notificationId: notification.id, notificationKey: notification.notification_key, attempt: notification.attempt_count })
     } catch {
+      if (sendStarted && !sendOutcomeKnown) {
+        await markNotificationUncertain(admin, notification, undefined, logger, summary)
+        continue
+      }
       const { data: failed, error: failError } = await admin.rpc('dti_fail_customer_notification', {
         p_outbox_id: notification.id,
         p_safe_error_code: errorCode,
@@ -78,6 +103,29 @@ export async function processDtiNotificationBatch({ admin, provider, batchSize =
     }
   }
   return summary
+}
+
+async function markNotificationUncertain(admin, notification, reconciliationKey, logger, summary) {
+  let marked = null
+  let error = true
+  try {
+    const result = await admin.rpc('dti_mark_customer_notification_uncertain', {
+      p_outbox_id: notification.id,
+      p_safe_error_code: SAFE_ERROR.uncertain,
+    })
+    marked = result?.data
+    error = result?.error
+  } catch {
+    error = true
+  }
+  summary.uncertain += 1
+  logger({
+    event: marked === true && !error ? 'dti_notification_delivery_uncertain' : 'dti_notification_reconciliation_required',
+    code: SAFE_ERROR.uncertain,
+    notificationId: notification.id,
+    notificationKey: notification.notification_key,
+    ...(reconciliationKey ? { reconciliationKey } : {}),
+  })
 }
 
 /** Resend adapter. Retries use the same key and exact payload for 24 hours. */
@@ -97,12 +145,73 @@ export function createResendDtiProvider({ apiKey, from, fetchImpl = fetch }) {
           signal: AbortSignal.timeout(8_000),
         })
         if (response.ok) return { ok: true }
-        return { ok: false, permanent: response.status >= 400 && response.status < 500 && response.status !== 409 && response.status !== 429 }
+        if (response.status === 429) return { ok: false, retryable: true }
+        if (response.status >= 500 || response.status === 409) return { ok: false, uncertain: true }
+        return { ok: false, permanent: response.status >= 400 }
       } catch {
-        return { ok: false, permanent: false }
+        return { ok: false, uncertain: true }
       }
     },
   }
+}
+
+/** Brevo adapter for the same provider-neutral worker contract. */
+export function createBrevoDtiProvider({ apiKey, from, fetchImpl = fetch }) {
+  if (!apiKey || !from) throw new TypeError('Email provider configuration is incomplete')
+  return {
+    async send({ to, subject, html, text, idempotencyKey }) {
+      let providerKey
+      try {
+        providerKey = await brevoIdempotencyUuid(idempotencyKey)
+        const response = await fetchImpl('https://api.brevo.com/v3/smtp/email', {
+          method: 'POST',
+          headers: {
+            'api-key': apiKey,
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify({
+            sender: { email: from },
+            to: [{ email: to }],
+            subject,
+            htmlContent: html,
+            textContent: text,
+            tags: [providerKey],
+            headers: { idempotencyKey: providerKey },
+          }),
+          signal: AbortSignal.timeout(8_000),
+        })
+        if (response.ok) return { ok: true }
+        if (response.status === 400) {
+          const body = await response.json().catch(() => null)
+          if (body?.code === 'duplicate_parameter') {
+            return { ok: false, uncertain: true, reconciliationKey: providerKey }
+          }
+        }
+        if (response.status === 429) return { ok: false, retryable: true }
+        if (response.status >= 500 || response.status === 409) return { ok: false, uncertain: true, reconciliationKey: providerKey }
+        return { ok: false, permanent: response.status >= 400 }
+      } catch {
+        return { ok: false, uncertain: true, ...(providerKey ? { reconciliationKey: providerKey } : {}) }
+      }
+    },
+  }
+}
+
+/** Deterministic UUID required by Brevo; derived only from the non-PII outbox key. */
+async function brevoIdempotencyUuid(idempotencyKey) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(idempotencyKey))))
+  const bytes = digest.slice(0, 16)
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
+/** Selects a transport adapter without exposing provider details to business events. */
+export function createDtiEmailProvider({ provider, apiKey, from, fetchImpl = fetch }) {
+  if (provider === 'resend') return createResendDtiProvider({ apiKey, from, fetchImpl })
+  if (provider === 'brevo') return createBrevoDtiProvider({ apiKey, from, fetchImpl })
+  throw new TypeError('Unsupported DTI email provider')
 }
 
 export function authorizeDtiWorker(request, expectedToken) {

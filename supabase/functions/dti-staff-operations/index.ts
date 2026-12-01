@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { dtiCorsHeaders, dtiCorsOriginsForProject } from '../_shared/dtiCommerce.mjs'
+import { DTI_QA_CLEANUP_PROJECT_REF, validateDtiQaArtworkCleanup } from '../_shared/dtiQaCleanup.mjs'
 
 const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? ''), 'authorization, apikey, content-type, idempotency-key', 'POST, OPTIONS')
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -16,6 +17,13 @@ Deno.serve(async (request) => {
     const { data: { user }, error: authError } = await userClient.auth.getUser()
     if (authError || !user) return reply(request, { error: 'invalid_authentication' }, 401)
     const body = await request.json()
+    if (body.action === 'cleanup_qa_synthetic_artwork') {
+      let projectHost = ''
+      try { projectHost = new URL(url).hostname } catch { return reply(request, { error: 'cleanup_unavailable' }, 503) }
+      if (projectHost !== `${DTI_QA_CLEANUP_PROJECT_REF}.supabase.co`) return reply(request, { error: 'unknown_action' }, 404)
+      const cleanupIdempotencyKey = request.headers.get('idempotency-key')
+      if (!cleanupIdempotencyKey || !/^[A-Za-z0-9_-]{16,100}$/.test(cleanupIdempotencyKey)) return reply(request, { error: 'idempotency_key_required' }, 400)
+    }
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
     const { data: permissionRows, error: permissionError } = await admin.from('dti_staff_permissions')
       .select('permission').eq('user_id', user.id)
@@ -79,6 +87,57 @@ Deno.serve(async (request) => {
     }
     const idempotencyKey = request.headers.get('idempotency-key')
     if (!idempotencyKey || !/^[A-Za-z0-9_-]{16,100}$/.test(idempotencyKey)) return reply(request, { error: 'idempotency_key_required' }, 400)
+
+    if (body.action === 'cleanup_qa_synthetic_artwork') {
+      if (!permissions.includes('manage_quotes')) return reply(request, { error: 'insufficient_staff_permission' }, 403)
+      const orderId = body.orderId
+      if (typeof orderId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)) {
+        return reply(request, { error: 'invalid_cleanup_request' }, 400)
+      }
+
+      const { data: order, error: orderError } = await admin.from('dti_orders')
+        .select('id,idempotency_key,customer_email,owner_id,adaptation_requested,status,payment_status')
+        .eq('id', orderId).maybeSingle()
+      if (orderError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      if (!order) return reply(request, { error: 'cleanup_order_not_found' }, 404)
+      if (!order.owner_id) return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
+
+      const { data: ownerData, error: ownerError } = await admin.auth.admin.getUserById(order.owner_id)
+      if (ownerError || !ownerData.user) return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
+      const { data: attempts, error: attemptsError } = await admin.from('dti_payment_attempts')
+        .select('id').eq('order_id', orderId).limit(1)
+      if (attemptsError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const { data: bucketData, error: bucketError } = await admin.storage.getBucket('dti-artwork')
+      if (bucketError || !bucketData) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const { data: artworkFiles, error: filesError } = await admin.from('dti_artwork_files')
+        .select('id,order_id').eq('order_id', orderId)
+      if (filesError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const fileIds = (artworkFiles ?? []).map((file) => file.id)
+      const { data: artworkVersions, error: versionsError } = fileIds.length
+        ? await admin.from('dti_artwork_versions').select('artwork_file_id,bucket_id,storage_path').in('artwork_file_id', fileIds)
+        : { data: [], error: null }
+      if (versionsError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+
+      const validated = validateDtiQaArtworkCleanup({
+        projectUrl: url,
+        orderId,
+        confirmation: body.confirmation,
+        order,
+        owner: ownerData.user,
+        paymentAttempts: attempts ?? [],
+        bucket: bucketData,
+        artworkFiles: artworkFiles ?? [],
+        artworkVersions: artworkVersions ?? [],
+      })
+      if (!validated.ok) return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
+      if (validated.paths.length === 0) return reply(request, { orderId, objectsRemoved: 0 })
+      const { data: removed, error: removeError } = await admin.storage.from('dti-artwork').remove(validated.paths)
+      if (removeError) {
+        console.error('dti-qa-artwork-cleanup failed')
+        return reply(request, { error: 'cleanup_failed' }, 502)
+      }
+      return reply(request, { orderId, objectsRemoved: Array.isArray(removed) ? removed.length : 0 })
+    }
 
     if (body.action === 'review_artwork') {
       if (typeof body.versionId !== 'string' || !['approved', 'rejected', 'revision_requested'].includes(body.decision) || typeof body.summary !== 'string' || body.summary.trim().length < 3 || body.summary.length > 2000 || !Array.isArray(body.checklist) || body.checklist.length > 100) return reply(request, { error: 'invalid_review_request' }, 400)

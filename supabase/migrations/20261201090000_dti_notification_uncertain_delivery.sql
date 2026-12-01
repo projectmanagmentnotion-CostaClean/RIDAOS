@@ -126,7 +126,8 @@ grant execute on function public.dti_mark_customer_notification_uncertain(uuid, 
 
 -- Service-role-only attention queue. Every non-sent row stays visible,
 -- including pending work and expired processing leases before a worker claims.
-create or replace view public.dti_notification_attention_queue as
+create or replace view public.dti_notification_attention_queue
+with (security_invoker = true) as
 select id, order_id, source_event_id, notification_key, delivery_status,
   attempt_count, created_at, claimed_at, uncertain_at, last_error_code
 from public.dti_notification_outbox

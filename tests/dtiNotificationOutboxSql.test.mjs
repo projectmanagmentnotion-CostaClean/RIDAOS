@@ -57,7 +57,7 @@ test('uncertain or expired worker claims never return to automatic send eligibil
   assert.match(claim, /where outbox\.delivery_status in \('pending', 'retry'\)/i)
   assert.doesNotMatch(claim, /delivery_status in \([^)]*uncertain/i)
   assert.match(uncertaintyMigration, /where delivery_status <> 'sent'/i)
-  assert.match(uncertaintyMigration, /public\.dti_notification_attention_queue/)
+  assert.match(uncertaintyMigration, /create or replace view public\.dti_notification_attention_queue\s+with \(security_invoker = true\)/i)
   assert.match(uncertaintyMigration, /revoke all on public\.dti_notification_attention_queue from public, anon, authenticated/i)
   assert.match(uncertaintyMigration, /grant select on public\.dti_notification_attention_queue to service_role/i)
   assert.match(uncertaintyMigration, /grant execute on function public\.dti_mark_customer_notification_uncertain\(uuid, text\)\s+to service_role/i)

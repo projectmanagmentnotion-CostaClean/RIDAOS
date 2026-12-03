@@ -30,13 +30,24 @@ Configuración y contrato se revisan en Brevo antes de activar:
 - [Idempotencia documentada para batch](https://developers.brevo.com/docs/heterogenous-versions-batch-emails)
 - [Historial Brevo: idempotencia del endpoint individual](https://developers.brevo.com/changelog/2021/11/10)
 
-## Conciliación implementada localmente
+## Migración de conciliación preparada (sin aplicar)
 
 El permiso propuesto `manage_notifications` no se asigna a ninguna cuenta en este cambio. La lista muestra solo incidencias `uncertain` y `failed`, error seguro, fechas, intentos y el tag determinista que se consulta en los logs de Brevo. La referencia de evidencia se transforma en el navegador a SHA-256; solo se transmite/almacena la huella, fuente, actor, decisión, estado anterior/nuevo y hora. La resolución SQL usa `FOR UPDATE`, estado esperado e idempotency key para impedir decisiones simultáneas incompatibles.
 
-Las decisiones son: confirmar envío (`sent`), evidencia de no aceptación y autorización manual de un reintento (`retry`, solo antes del límite de seis intentos), o cerrar sin reenvío (`failed`). `pending` no se muestra ni se toca. No se llama al worker desde el panel. El SQL está en `supabase/proposals/`, no en `supabase/migrations/`, porque todavía no existe aprobación de cambio de esquema remoto y la CLI Supabase no está instalada en este entorno. Generar después la migración mediante CLI y revisarla antes de cualquier aplicación aprobada.
+Las decisiones son: confirmar envío (`sent`), evidencia de no aceptación y autorización manual de un reintento (`retry`, solo antes del límite de seis intentos), o cerrar sin reenvío (`failed`). `pending` no se muestra ni se toca. No se llama al worker desde el panel.
 
-Validación local del 3 de diciembre de 2026: PostgreSQL 17.10 single-user aplicó el SQL sobre un esquema mínimo efímero y pasó transiciones `failed → sent`, `failed → failed`, replay idempotente, rechazo del reintento tras seis intentos, rechazo de un estado esperado obsoleto, denegación para un actor sin permiso, ACL sin ejecución para `anon`/`authenticated`, huella y actor correctos en la auditoría y conflicto al reutilizar una clave idempotente con otra evidencia. Después se ejecutó el runner de dos sesiones PostgreSQL fuera del sandbox restringido: la primera resolvió `uncertain → sent` dentro de una transacción abierta, la segunda esperó el bloqueo y fue rechazada como estado obsoleto (`notification_state_conflict`); la auditoría terminó con exactamente una fila y el actor/evidencia esperados. Resultado de concurrencia: PASS. Ambos clústeres temporales se eliminaron.
+El SQL revisado está en `supabase/migrations/<timestamp>_dti_notification_reconciliation.sql`. Depende de `20261203090410_dti_notification_uncertain_delivery`, que aparece aplicada en la historia de solo lectura de Ridaos DTI QA (`uzldkpnenmfjfwqfkhre`, PostgreSQL 17). Una consulta de solo lectura del 3 de diciembre de 2026 encontró exactamente siete filas QA con estado `pending`. La migración solo crea/ajusta esquema y funciones: no ejecuta el RPC, worker, envío ni DML sobre el outbox. El runner local aplica este archivo a un clúster aislado, compara siete filas `pending` sintéticas antes y después y exige que sigan idénticas y sin auditorías.
+
+### Aplicación futura individual por Supabase MCP (requiere aprobación posterior)
+
+1. Verificar que el destino sea únicamente `uzldkpnenmfjfwqfkhre` y que la versión base `20261203090410` siga en `list_migrations`.
+2. Leer el contenido íntegro de la única migración versionada y usar una sola llamada `supabase_apply_migration` con `project_id: uzldkpnenmfjfwqfkhre`, `name: dti_notification_reconciliation` y ese contenido como `query`. No usar `execute_sql`, `db push` ni el worker.
+3. El servidor MCP asigna su propio timestamp/version al registrar la migración. Tras éxito, consultar `list_migrations`, guardar la versión devuelta y renombrar el archivo local a `<version_devuelta>_dti_notification_reconciliation.sql` si difiere del timestamp local; luego actualizar el commit de rama para mantener sincronizada la historia.
+4. Verificar que la nueva versión aparezca una sola vez y que el nombre y la migración base permanezcan presentes. La migración no procesa `pending`; el runner local ya cubre explícitamente las siete filas de prueba.
+
+Este procedimiento está preparado, pero **la migración no se ha aplicado a QA**. No usar `db push`: podría aplicar otras migraciones locales pendientes.
+
+Validación local del 3 de diciembre de 2026: PostgreSQL 17 single-user aplicó el SQL sobre un esquema mínimo efímero y pasó transiciones `failed → sent`, `failed → failed`, replay idempotente, rechazo del reintento tras seis intentos, rechazo de un estado esperado obsoleto, denegación para un actor sin permiso, ACL sin ejecución para `anon`/`authenticated`, huella y actor correctos en la auditoría y conflicto al reutilizar una clave idempotente con otra evidencia. El runner de dos sesiones PostgreSQL confirmó la carrera: la primera resolvió `uncertain → sent`, la segunda esperó el bloqueo y recibió `notification_state_conflict`; la auditoría terminó con exactamente una fila válida. Resultado de concurrencia: PASS. El runner también verifica que las siete filas `pending` de fixture permanezcan idénticas tras aplicar la migración. Los clústeres temporales se eliminan al terminar.
 
 ## Prueba futura de un solo correo (no ejecutada)
 

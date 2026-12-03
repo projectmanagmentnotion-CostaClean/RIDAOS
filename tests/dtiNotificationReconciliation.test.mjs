@@ -1,10 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { resolutionStatus, validateDtiNotificationResolution } from '../supabase/functions/_shared/dtiNotificationReconciliation.mjs'
 import { hashDtiNotificationEvidence } from '../src/admin/services/dtiNotificationEvidence.mjs'
 
-const proposal = await readFile(new URL('../supabase/proposals/dti_notification_reconciliation.sql', import.meta.url), 'utf8')
+const migrationDir = new URL('../supabase/migrations/', import.meta.url)
+const migrationName = (await readdir(migrationDir)).find((name) => /^\d{14}_dti_notification_reconciliation\.sql$/.test(name))
+assert.ok(migrationName, 'versioned DTI notification reconciliation migration exists')
+const migration = await readFile(new URL(`../supabase/migrations/${migrationName}`, import.meta.url), 'utf8')
+const migrationDdl = migration.split(/create or replace function/i, 1)[0]
 const operations = await readFile(new URL('../supabase/functions/dti-staff-operations/index.ts', import.meta.url), 'utf8')
 const evidenceDigest = 'a'.repeat(64)
 const valid = { decision: 'confirmed_not_sent_retry', evidenceSource: 'brevo_log', evidenceDigest, idempotencyKey: 'operation_1234567890' }
@@ -42,14 +46,25 @@ test('raw provider identifiers become a fixed SHA-256 fingerprint before transpo
 })
 
 test('SQL resolution serializes concurrent decisions and records the outcome atomically', () => {
-  assert.match(proposal, /select \* into v_outbox[\s\S]*?for update/i)
-  assert.match(proposal, /delivery_status <> p_expected_status/i)
-  assert.match(proposal, /operation_key text not null unique/i)
-  assert.match(proposal, /update public\.dti_notification_outbox[\s\S]*?insert into public\.dti_notification_reconciliations/i)
-  assert.match(proposal, /attempt_count >= 6/i)
-  assert.match(proposal, /evidence_digest text check/i)
-  assert.match(proposal, /revoke all on function public\.dti_resolve_customer_notification[\s\S]*?from public, anon, authenticated/i)
-  assert.doesNotMatch(proposal, /grant execute[\s\S]*?to (?:public|anon|authenticated)/i)
+  assert.match(migration, /select \* into v_outbox[\s\S]*?for update/i)
+  assert.match(migration, /delivery_status <> p_expected_status/i)
+  assert.match(migration, /operation_key text not null unique/i)
+  assert.match(migration, /update public\.dti_notification_outbox[\s\S]*?insert into public\.dti_notification_reconciliations/i)
+  assert.match(migration, /attempt_count >= 6/i)
+  assert.match(migration, /evidence_digest text check/i)
+  assert.match(migration, /alter table public\.dti_notification_reconciliations enable row level security/i)
+  assert.match(migration, /revoke all on public\.dti_notification_reconciliations from public, anon, authenticated, service_role/i)
+  assert.match(migration, /grant select on public\.dti_notification_reconciliations to service_role/i)
+  assert.match(migration, /with \(security_invoker = true\)/i)
+  assert.match(migration, /revoke all on function public\.dti_resolve_customer_notification[\s\S]*?from public, anon, authenticated/i)
+  assert.doesNotMatch(migration, /grant execute[\s\S]*?to (?:public|anon|authenticated)/i)
+  assert.match(migration, /depends on 20261203090410_dti_notification_uncertain_delivery/i)
+})
+
+test('migration application itself contains no outbox DML or worker invocation', () => {
+  assert.match(migration, /Applying this migration is DDL-only/i)
+  assert.doesNotMatch(migrationDdl, /^\s*(?:update|insert|delete|call)\s+(?:public\.)?dti_notification_outbox\b/im)
+  assert.doesNotMatch(migrationDdl, /claim_dti_customer_notifications\s*\(/i)
 })
 
 test('staff endpoint enforces manage_notifications and hashes only supplied evidence digests', () => {

@@ -1,6 +1,7 @@
--- Proposal only: this is intentionally outside supabase/migrations and has not
--- been applied to any Supabase project. Review and generate a proper migration
--- with the Supabase CLI before any separately approved QA schema change.
+-- DTI notification reconciliation.
+-- Depends on 20261203090410_dti_notification_uncertain_delivery.
+-- Applying this migration is DDL-only: it does not update, claim, or send any
+-- outbox rows. The RPC only acts on a single explicitly selected row.
 
 alter table public.dti_staff_permissions
   drop constraint if exists dti_staff_permissions_permission_check;
@@ -28,8 +29,8 @@ create table public.dti_notification_reconciliations (
 );
 
 alter table public.dti_notification_reconciliations enable row level security;
-revoke all on public.dti_notification_reconciliations from public, anon, authenticated;
-grant select, insert on public.dti_notification_reconciliations to service_role;
+revoke all on public.dti_notification_reconciliations from public, anon, authenticated, service_role;
+grant select on public.dti_notification_reconciliations to service_role;
 
 create or replace function dti_private.resolve_dti_customer_notification(
   p_outbox_id uuid,
@@ -149,7 +150,9 @@ create or replace view public.dti_notification_reconciliation_audit
 with (security_invoker = true) as
 select id, outbox_id, actor_user_id, previous_status, decision, resulting_status,
   evidence_source, evidence_digest, attempt_count_before, resolved_at
-from public.dti_notification_reconciliations
-order by resolved_at desc;
+from public.dti_notification_reconciliations;
 revoke all on public.dti_notification_reconciliation_audit from public, anon, authenticated;
 grant select on public.dti_notification_reconciliation_audit to service_role;
+
+comment on table public.dti_notification_reconciliations is
+  'Append-only reconciliation audit. Staff decisions are recorded by the restricted RPC; service_role may read but cannot directly modify or delete audit rows.';

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 
 const originalMigration = await readFile(
   new URL('../supabase/migrations/20261126150000_dti_transactional_notification_outbox.sql', import.meta.url),
@@ -14,8 +14,11 @@ const workerMigration = await readFile(
   new URL('../supabase/migrations/20261127092808_dti_notification_worker_rpc.sql', import.meta.url),
   'utf8',
 )
+const uncertaintyMigrationFiles = (await readdir(new URL('../supabase/migrations/', import.meta.url)))
+  .filter((name) => /^\d{14}_dti_notification_uncertain_delivery\.sql$/.test(name))
+assert.equal(uncertaintyMigrationFiles.length, 1, 'uncertainty migration must exist exactly once')
 const uncertaintyMigration = await readFile(
-  new URL('../supabase/migrations/20261201090000_dti_notification_uncertain_delivery.sql', import.meta.url),
+  new URL(`../supabase/migrations/${uncertaintyMigrationFiles[0]}`, import.meta.url),
   'utf8',
 )
 

@@ -30,22 +30,29 @@ Configuración y contrato se revisan en Brevo antes de activar:
 - [Idempotencia documentada para batch](https://developers.brevo.com/docs/heterogenous-versions-batch-emails)
 - [Historial Brevo: idempotencia del endpoint individual](https://developers.brevo.com/changelog/2021/11/10)
 
-## Migración de conciliación preparada (sin aplicar)
+## Migración de conciliación aplicada en QA
 
 El permiso propuesto `manage_notifications` no se asigna a ninguna cuenta en este cambio. La lista muestra solo incidencias `uncertain` y `failed`, error seguro, fechas, intentos y el tag determinista que se consulta en los logs de Brevo. La referencia de evidencia se transforma en el navegador a SHA-256; solo se transmite/almacena la huella, fuente, actor, decisión, estado anterior/nuevo y hora. La resolución SQL usa `FOR UPDATE`, estado esperado e idempotency key para impedir decisiones simultáneas incompatibles.
 
 Las decisiones son: confirmar envío (`sent`), evidencia de no aceptación y autorización manual de un reintento (`retry`, solo antes del límite de seis intentos), o cerrar sin reenvío (`failed`). `pending` no se muestra ni se toca. No se llama al worker desde el panel.
 
-El SQL revisado está en `supabase/migrations/<timestamp>_dti_notification_reconciliation.sql`. Depende de `20261203090410_dti_notification_uncertain_delivery`, que aparece aplicada en la historia de solo lectura de Ridaos DTI QA (`uzldkpnenmfjfwqfkhre`, PostgreSQL 17). Una consulta de solo lectura del 3 de diciembre de 2026 encontró exactamente siete filas QA con estado `pending`. La migración solo crea/ajusta esquema y funciones: no ejecuta el RPC, worker, envío ni DML sobre el outbox. El runner local aplica este archivo a un clúster aislado, compara siete filas `pending` sintéticas antes y después y exige que sigan idénticas y sin auditorías.
+El archivo local es `supabase/migrations/20261203111810_dti_notification_reconciliation.sql`; su nombre se alineó al timestamp asignado por Supabase MCP. La versión remota es `20261203111810_dti_notification_reconciliation`. Depende de `20261203090410_dti_notification_uncertain_delivery`. Proyecto destino: Ridaos DTI QA (`uzldkpnenmfjfwqfkhre`, PostgreSQL 17).
 
-### Aplicación futura individual por Supabase MCP (requiere aprobación posterior)
+### Controles y aplicación
 
-1. Verificar que el destino sea únicamente `uzldkpnenmfjfwqfkhre` y que la versión base `20261203090410` siga en `list_migrations`.
-2. Leer el contenido íntegro de la única migración versionada y usar una sola llamada `supabase_apply_migration` con `project_id: uzldkpnenmfjfwqfkhre`, `name: dti_notification_reconciliation` y ese contenido como `query`. No usar `execute_sql`, `db push` ni el worker.
-3. El servidor MCP asigna su propio timestamp/version al registrar la migración. Tras éxito, consultar `list_migrations`, guardar la versión devuelta y renombrar el archivo local a `<version_devuelta>_dti_notification_reconciliation.sql` si difiere del timestamp local; luego actualizar el commit de rama para mantener sincronizada la historia.
-4. Verificar que la nueva versión aparezca una sola vez y que el nombre y la migración base permanezcan presentes. La migración no procesa `pending`; el runner local ya cubre explícitamente las siete filas de prueba.
+- Antes de aplicar, se verificaron el proyecto, la migración base, la ausencia de esta migración, el SHA-256 esperado, `DTI_EMAIL_TRANSPORT_ENABLED=false` (validado por digest sin leer ni divulgar el valor) y siete filas `pending`.
+- Se usó una sola llamada `supabase_apply_migration` para el proyecto QA con nombre `dti_notification_reconciliation` y el SQL íntegro del archivo. Supabase asignó la versión `20261203111810`.
+- No se usaron `execute_sql` para DDL ni `db push`; no se invocaron workers, no se desplegaron funciones y no se enviaron correos.
 
-Este procedimiento está preparado, pero **la migración no se ha aplicado a QA**. No usar `db push`: podría aplicar otras migraciones locales pendientes.
+### Verificación posterior
+
+- La migración base sigue en el historial y la versión `20261203111810` aparece una sola vez.
+- La tabla de auditoría existe, tiene RLS habilitado y continúa vacía. `service_role` solo puede leerla; `anon` y `authenticated` no pueden leerla.
+- La vista de auditoría tiene `security_invoker=true` y solo `service_role` puede leerla.
+- El wrapper RPC es `SECURITY INVOKER`; la función privada es `SECURITY DEFINER`. Solo `service_role` puede ejecutar el wrapper. No se asignó `manage_notifications` a ninguna cuenta.
+- El outbox continúa con siete filas `pending`, cero filas de auditoría asociadas y siete filas totales. No se procesó ninguna notificación.
+
+Para futuras migraciones, no usar `db push` si se pretende aplicar una sola versión: puede incluir otros archivos pendientes. Con MCP, aplicar una migración individual, guardar el timestamp que devuelve el servidor y alinear el nombre local a esa versión.
 
 Validación local del 3 de diciembre de 2026: PostgreSQL 17 single-user aplicó el SQL sobre un esquema mínimo efímero y pasó transiciones `failed → sent`, `failed → failed`, replay idempotente, rechazo del reintento tras seis intentos, rechazo de un estado esperado obsoleto, denegación para un actor sin permiso, ACL sin ejecución para `anon`/`authenticated`, huella y actor correctos en la auditoría y conflicto al reutilizar una clave idempotente con otra evidencia. El runner de dos sesiones PostgreSQL confirmó la carrera: la primera resolvió `uncertain → sent`, la segunda esperó el bloqueo y recibió `notification_state_conflict`; la auditoría terminó con exactamente una fila válida. Resultado de concurrencia: PASS. El runner también verifica que las siete filas `pending` de fixture permanezcan idénticas tras aplicar la migración. Los clústeres temporales se eliminan al terminar.
 

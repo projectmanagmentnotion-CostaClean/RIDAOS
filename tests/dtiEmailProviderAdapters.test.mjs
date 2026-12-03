@@ -19,14 +19,29 @@ test('Brevo adapter implements the neutral send contract and stable provider UUI
   assert.deepEqual(await provider.send(message), { ok: true })
   assert.equal(request.url, 'https://api.brevo.com/v3/smtp/email')
   assert.equal(request.options.headers['api-key'], 'test-key')
+  assert.equal(request.options.headers['idempotency-key'], undefined)
   const body = JSON.parse(request.options.body)
   assert.deepEqual(body.to, [{ email: message.to }])
   assert.deepEqual(body.sender, { email: 'qa@ridaosprint.com' })
   assert.equal(body.textContent, message.text)
+  assert.equal(body.headers.idempotencyKey !== undefined, true)
   assert.deepEqual(body.tags, [body.headers.idempotencyKey])
   assert.match(body.headers.idempotencyKey, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
   assert.equal(body.headers.idempotencyKey, (await provider.send(message), JSON.parse(request.options.body).headers.idempotencyKey))
   assert.doesNotMatch(request.options.body, /private-file|token|artworkUrl/i)
+})
+
+test('Brevo sender identity supports a display name and reply-to through documented body fields', async () => {
+  let request
+  const provider = createDtiEmailProvider({
+    provider: 'brevo', apiKey: 'test-key', from: 'pedidos@ridaosprint.com',
+    senderName: 'RIDAOS PRINT', replyTo: 'pedidos@ridaosprint.com',
+    fetchImpl: async (url, options) => { request = { url, options }; return new Response(null, { status: 201 }) },
+  })
+  await provider.send({ to: 'recipient@example.invalid', subject: 'Test', text: 'Test', html: '<p>Test</p>', idempotencyKey })
+  const body = JSON.parse(request.options.body)
+  assert.deepEqual(body.sender, { email: 'pedidos@ridaosprint.com', name: 'RIDAOS PRINT' })
+  assert.deepEqual(body.replyTo, { email: 'pedidos@ridaosprint.com' })
 })
 
 test('Brevo adapter classifies permanent and retryable responses without exposing provider text', async () => {

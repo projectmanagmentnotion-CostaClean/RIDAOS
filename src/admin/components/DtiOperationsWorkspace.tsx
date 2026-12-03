@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import AdminSection from './AdminSection'
+import { hashDtiNotificationEvidence } from '../services/dtiNotificationEvidence.mjs'
 import {
   callDtiStaff,
   clearDtiStaffSession,
@@ -15,6 +16,34 @@ import {
 } from '../services/dtiOperationsApi'
 
 type DtiStaffResponse = { permissions: string[]; orders: DtiStaffOrder[] }
+type DtiNotification = {
+  id: string
+  order_id: string
+  source_event_id: string
+  notification_key: string
+  delivery_status: 'uncertain' | 'failed'
+  attempt_count: number
+  created_at: string
+  uncertain_at: string | null
+  last_error_code: string | null
+  providerCorrelationTag: string
+}
+type DtiNotificationAudit = {
+  id: string
+  outbox_id: string
+  actor_user_id: string
+  previous_status: string
+  decision: string
+  resulting_status: string
+  evidence_source: string
+  evidence_digest: string | null
+  attempt_count_before: number
+  resolved_at: string
+}
+type DtiStaffResponseWithNotifications = DtiStaffResponse & {
+  notifications?: DtiNotification[]
+  notificationAudit?: DtiNotificationAudit[]
+}
 
 const statusLabels: Record<string, string> = {
   awaiting_artwork: 'Esperando archivo',
@@ -49,6 +78,10 @@ const dateTime = (value: string) => new Intl.DateTimeFormat('es-ES', { dateStyle
 function DtiOperationsWorkspace() {
   const [session, setSession] = useState<DtiStaffSession | null>(() => getDtiStaffSession())
   const [orders, setOrders] = useState<DtiStaffOrder[]>([])
+  const [notifications, setNotifications] = useState<DtiNotification[]>([])
+  const [notificationAudit, setNotificationAudit] = useState<DtiNotificationAudit[]>([])
+  const [evidenceByNotification, setEvidenceByNotification] = useState<Record<string, string>>({})
+  const [evidenceSourceByNotification, setEvidenceSourceByNotification] = useState<Record<string, string>>({})
   const [permissions, setPermissions] = useState<string[]>([])
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -68,14 +101,18 @@ function DtiOperationsWorkspace() {
     setError('')
     setAccessDenied(false)
     try {
-      const result = await callDtiStaff<DtiStaffResponse>(activeSession, { action: 'list_orders' })
+      const result = await callDtiStaff<DtiStaffResponseWithNotifications>(activeSession, { action: 'list_orders' })
       setOrders(result.orders)
       setPermissions(result.permissions)
+      setNotifications(result.notifications ?? [])
+      setNotificationAudit(result.notificationAudit ?? [])
     } catch (cause) {
       const reason = cause instanceof Error ? cause.message : 'No se pudo cargar la cola DTI.'
       if (reason === 'insufficient_staff_permission') {
         setAccessDenied(true)
         setOrders([])
+        setNotifications([])
+        setNotificationAudit([])
         setPermissions([])
       } else {
         if (reason === 'dti_session_expired') {
@@ -95,12 +132,14 @@ function DtiOperationsWorkspace() {
     void ensureDtiStaffSession(session)
       .then((nextSession) => {
         if (active) setSession(nextSession)
-        return callDtiStaff<DtiStaffResponse>(nextSession, { action: 'list_orders' })
+        return callDtiStaff<DtiStaffResponseWithNotifications>(nextSession, { action: 'list_orders' })
       })
       .then((result) => {
         if (!active) return
         setOrders(result.orders)
         setPermissions(result.permissions)
+        setNotifications(result.notifications ?? [])
+        setNotificationAudit(result.notificationAudit ?? [])
         setAccessDenied(false)
         setError('')
       })
@@ -114,6 +153,8 @@ function DtiOperationsWorkspace() {
         } else if (reason === 'insufficient_staff_permission') {
           setAccessDenied(true)
           setOrders([])
+          setNotifications([])
+          setNotificationAudit([])
           setPermissions([])
         } else {
           setError(reason)
@@ -141,6 +182,9 @@ function DtiOperationsWorkspace() {
     void signOutDtiStaff()
     setSession(null)
     setOrders([])
+    setNotifications([])
+    setNotificationAudit([])
+    setEvidenceByNotification({})
     setPermissions([])
     setAccessDenied(false)
     setNotice('Sesión cerrada en este dispositivo.')
@@ -172,6 +216,34 @@ function DtiOperationsWorkspace() {
       await refresh(session)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : `No se pudo actualizar el pedido ${order.id}.`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const reconcileNotification = async (notification: DtiNotification, decision: string) => {
+    if (!session) return
+    setLoading(true)
+    setError('')
+    setNotice('')
+    try {
+      const evidence = evidenceByNotification[notification.id]?.trim() ?? ''
+      const evidenceSource = decision === 'closed_no_resend' ? 'none' : evidenceSourceByNotification[notification.id] ?? 'brevo_log'
+      const evidenceDigest = evidence ? await hashDtiNotificationEvidence(evidence) : ''
+      setEvidenceByNotification((current) => ({ ...current, [notification.id]: '' }))
+      await callDtiStaff(session, {
+        action: 'reconcile_notification',
+        outboxId: notification.id,
+        expectedStatus: notification.delivery_status,
+        attemptCount: notification.attempt_count,
+        decision,
+        evidenceSource,
+        evidenceDigest,
+      }, newDtiOperationKey())
+      setNotice('Conciliación registrada. La acción y su evidencia quedan auditadas.')
+      await refresh(session)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'No se pudo conciliar la notificación.')
     } finally {
       setLoading(false)
     }
@@ -224,6 +296,26 @@ function DtiOperationsWorkspace() {
             <button className="action-button action-button-muted" disabled={loading} onClick={() => void refresh(session)} type="button">Actualizar cola</button>
           </div>
           {accessDenied ? <div className="inline-notice" role="status">La sesión es válida, pero esta cuenta no tiene permisos operativos DTI asignados. Solicita al responsable autorizado que verifique identidad y rol antes de conceder acceso.</div> : null}
+          {permissions.includes('manage_notifications') ? (
+            <section className="dti-notification-reconciliation" aria-labelledby="dti-notification-reconciliation-title">
+              <header><span className="section-label">Correo transaccional · sin envío automático</span><h2 id="dti-notification-reconciliation-title">Conciliar incidencias</h2><p>Comprueba el tag en los logs de Brevo. Este panel nunca reenvía estados inciertos por sí solo.</p></header>
+              {notifications.length === 0 ? <p>No hay notificaciones uncertain o failed para revisar.</p> : notifications.map((notification) => (
+                <article className="dti-notification-reconciliation__item" key={notification.id}>
+                  <div><strong>{notification.notification_key}</strong><span>Estado {notification.delivery_status} · intento {notification.attempt_count} · creada {dateTime(notification.created_at)}</span><span>Error seguro: {notification.last_error_code ?? 'sin código'}</span><code>Tag Brevo: {notification.providerCorrelationTag}</code></div>
+                  <label>Referencia de evidencia revisada (ID de mensaje, evento o ticket; se guarda solo su huella SHA-256)
+                    <input autoComplete="off" maxLength={300} onChange={(event) => setEvidenceByNotification((current) => ({ ...current, [notification.id]: event.target.value }))} value={evidenceByNotification[notification.id] ?? ''} />
+                  </label>
+                  <label>Tipo de evidencia<select onChange={(event) => setEvidenceSourceByNotification((current) => ({ ...current, [notification.id]: event.target.value }))} value={evidenceSourceByNotification[notification.id] ?? 'brevo_log'}><option value="brevo_log">Log transaccional Brevo</option><option value="brevo_event">Evento Brevo</option><option value="support_case">Caso de soporte</option></select></label>
+                  <div className="dti-staff-actions">
+                    <button className="action-button action-button-primary" disabled={loading || !evidenceByNotification[notification.id]?.trim()} onClick={() => void reconcileNotification(notification, 'confirmed_sent')} type="button">Confirmado enviado</button>
+                    <button className="action-button action-button-muted" disabled={loading || !evidenceByNotification[notification.id]?.trim() || notification.attempt_count >= 6} onClick={() => void reconcileNotification(notification, 'confirmed_not_sent_retry')} type="button">No enviado · autorizar reintento</button>
+                    <button className="action-button action-button-muted" disabled={loading} onClick={() => void reconcileNotification(notification, 'closed_no_resend')} type="button">Cerrar sin reenvío</button>
+                  </div>
+                </article>
+              ))}
+              {notificationAudit.length ? <details><summary>Historial de conciliaciones ({notificationAudit.length})</summary><ol>{notificationAudit.map((entry) => <li key={entry.id}><strong>{entry.decision}</strong><span>{entry.previous_status} → {entry.resulting_status} · {dateTime(entry.resolved_at)} · actor {entry.actor_user_id} · intentos previos {entry.attempt_count_before}</span><small>{entry.evidence_source}{entry.evidence_digest ? ` · huella ${entry.evidence_digest.slice(0, 16)}…` : ''}</small></li>)}</ol></details> : null}
+            </section>
+          ) : null}
           {orders.length === 0 && !accessDenied && !loading ? <div className="empty-admin-state"><h3>Sin pedidos DTI visibles</h3><p>La cola está vacía o esta cuenta no tiene permisos para revisar pedidos.</p></div> : null}
           <div className="dti-staff-orders">
             {orders.map((order) => {

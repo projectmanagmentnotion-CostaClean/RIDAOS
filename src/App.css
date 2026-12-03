@@ -8329,6 +8329,76 @@ body.lenis {
   background: linear-gradient(145deg, rgba(26, 217, 226, 0.055), rgba(255, 255, 255, 0.018));
 }
 
+.dti-notification-reconciliation {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid rgba(246, 0, 194, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(246, 0, 194, 0.045), rgba(0, 229, 255, 0.035));
+}
+
+.dti-notification-reconciliation h2 {
+  margin: 4px 0;
+}
+
+.dti-notification-reconciliation__item {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.dti-notification-reconciliation__item > div:first-child {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.dti-notification-reconciliation__item > label {
+  display: grid;
+  gap: 6px;
+  color: rgba(245, 241, 235, 0.82);
+  font-size: 0.9rem;
+}
+
+.dti-notification-reconciliation__item input,
+.dti-notification-reconciliation__item select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  color: #f5f1eb;
+  background: #141617;
+  font: inherit;
+}
+
+.dti-notification-reconciliation code {
+  overflow-wrap: anywhere;
+  color: #73f5f5;
+}
+
+.dti-notification-reconciliation details ol,
+.dti-notification-reconciliation details li {
+  display: grid;
+  gap: 5px;
+}
+
+.dti-notification-reconciliation details ol {
+  padding-left: 20px;
+}
+
+.dti-notification-reconciliation details li span,
+.dti-notification-reconciliation details li small {
+  color: rgba(245, 241, 235, 0.66);
+  overflow-wrap: anywhere;
+}
+
 .dti-staff-order__head h3 {
   margin: 4px 0 0;
   overflow-wrap: anywhere;

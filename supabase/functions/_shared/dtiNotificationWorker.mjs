@@ -156,7 +156,7 @@ export function createResendDtiProvider({ apiKey, from, fetchImpl = fetch }) {
 }
 
 /** Brevo adapter for the same provider-neutral worker contract. */
-export function createBrevoDtiProvider({ apiKey, from, fetchImpl = fetch }) {
+export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, fetchImpl = fetch }) {
   if (!apiKey || !from) throw new TypeError('Email provider configuration is incomplete')
   return {
     async send({ to, subject, html, text, idempotencyKey }) {
@@ -170,8 +170,9 @@ export function createBrevoDtiProvider({ apiKey, from, fetchImpl = fetch }) {
             'content-type': 'application/json',
           },
           body: JSON.stringify({
-            sender: { email: from },
+            sender: { email: from, ...(senderName ? { name: senderName } : {}) },
             to: [{ email: to }],
+            ...(replyTo ? { replyTo: { email: replyTo } } : {}),
             subject,
             htmlContent: html,
             textContent: text,
@@ -198,7 +199,7 @@ export function createBrevoDtiProvider({ apiKey, from, fetchImpl = fetch }) {
 }
 
 /** Deterministic UUID required by Brevo; derived only from the non-PII outbox key. */
-async function brevoIdempotencyUuid(idempotencyKey) {
+export async function brevoIdempotencyUuid(idempotencyKey) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(idempotencyKey))))
   const bytes = digest.slice(0, 16)
   bytes[6] = (bytes[6] & 0x0f) | 0x40
@@ -208,9 +209,9 @@ async function brevoIdempotencyUuid(idempotencyKey) {
 }
 
 /** Selects a transport adapter without exposing provider details to business events. */
-export function createDtiEmailProvider({ provider, apiKey, from, fetchImpl = fetch }) {
+export function createDtiEmailProvider({ provider, apiKey, from, senderName, replyTo, fetchImpl = fetch }) {
   if (provider === 'resend') return createResendDtiProvider({ apiKey, from, fetchImpl })
-  if (provider === 'brevo') return createBrevoDtiProvider({ apiKey, from, fetchImpl })
+  if (provider === 'brevo') return createBrevoDtiProvider({ apiKey, from, senderName, replyTo, fetchImpl })
   throw new TypeError('Unsupported DTI email provider')
 }
 

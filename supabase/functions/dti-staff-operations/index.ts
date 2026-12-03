@@ -1,6 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { dtiCorsHeaders, dtiCorsOriginsForProject } from '../_shared/dtiCommerce.mjs'
 import { DTI_QA_CLEANUP_PROJECT_REF, validateDtiQaArtworkCleanup } from '../_shared/dtiQaCleanup.mjs'
+import { dtiNotificationIdempotencyKey } from '../_shared/dtiNotifications.mjs'
+import { brevoIdempotencyUuid } from '../_shared/dtiNotificationWorker.mjs'
+import { validateDtiNotificationResolution } from '../_shared/dtiNotificationReconciliation.mjs'
 
 const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? ''), 'authorization, apikey, content-type, idempotency-key', 'POST, OPTIONS')
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -30,13 +33,38 @@ Deno.serve(async (request) => {
     if (permissionError) throw permissionError
     const permissions = (permissionRows ?? []).map((row) => row.permission)
     if (body.action === 'list_orders') {
-      if (!permissions.some((permission) => ['review_artwork', 'manage_quotes', 'manage_production', 'manage_payments'].includes(permission))) {
+      const canViewOrders = permissions.some((permission) => ['review_artwork', 'manage_quotes', 'manage_production', 'manage_payments'].includes(permission))
+      const canViewNotifications = permissions.includes('manage_notifications')
+      if (!canViewOrders && !canViewNotifications) {
         return reply(request, { error: 'insufficient_staff_permission' }, 403)
       }
-      const { data: orders, error: ordersError } = await admin.from('dti_orders')
-        .select('id,customer_name,meters,useful_width_mm,shipping_method,shipping_total_cents,total_cents,currency_code,status,payment_status,adaptation_requested,preparation_working_days,estimated_dispatch_date,confirmed_lead_time,lead_time_confirmed_at,production_started_at,quality_control_completed_at,dispatch_ready_at,dispatched_at,picked_up_at,tracking_reference,created_at')
-        .order('created_at', { ascending: false }).limit(100)
-      if (ordersError) throw ordersError
+      let orders: Record<string, unknown>[] = []
+      if (canViewOrders) {
+        const { data, error: ordersError } = await admin.from('dti_orders')
+          .select('id,customer_name,meters,useful_width_mm,shipping_method,shipping_total_cents,total_cents,currency_code,status,payment_status,adaptation_requested,preparation_working_days,estimated_dispatch_date,confirmed_lead_time,lead_time_confirmed_at,production_started_at,quality_control_completed_at,dispatch_ready_at,dispatched_at,picked_up_at,tracking_reference,created_at')
+          .order('created_at', { ascending: false }).limit(100)
+        if (ordersError) throw ordersError
+        orders = (data ?? []) as Record<string, unknown>[]
+      }
+      let notifications: Record<string, unknown>[] = []
+      let notificationAudit: Record<string, unknown>[] = []
+      if (canViewNotifications) {
+        const [{ data: attention, error: attentionError }, { data: audit, error: auditError }] = await Promise.all([
+          admin.from('dti_notification_attention_queue')
+            .select('id,order_id,source_event_id,notification_key,delivery_status,attempt_count,created_at,uncertain_at,last_error_code')
+            .in('delivery_status', ['uncertain', 'failed']).order('created_at', { ascending: false }).limit(100),
+          admin.from('dti_notification_reconciliation_audit')
+            .select('id,outbox_id,actor_user_id,previous_status,decision,resulting_status,evidence_source,evidence_digest,attempt_count_before,resolved_at')
+            .order('resolved_at', { ascending: false }).limit(100),
+        ])
+        if (attentionError || auditError) return reply(request, { error: 'notification_reconciliation_unavailable' }, 503)
+        notifications = await Promise.all((attention ?? []).map(async (item) => ({
+          ...item,
+          providerCorrelationTag: await brevoIdempotencyUuid(dtiNotificationIdempotencyKey(item.source_event_id, item.notification_key)),
+        })))
+        notificationAudit = audit ?? []
+      }
+      if (!canViewOrders) return reply(request, { permissions, orders, notifications, notificationAudit })
       const orderIds = (orders ?? []).map((order) => order.id)
       const { data: artworkFiles, error: artworkError } = orderIds.length
         ? await admin.from('dti_artwork_files').select('id,order_id').in('order_id', orderIds)
@@ -63,6 +91,8 @@ Deno.serve(async (request) => {
       for (const review of reviews ?? []) if (!latestReviewByVersion.has(review.artwork_version_id)) latestReviewByVersion.set(review.artwork_version_id, review)
       return reply(request, {
         permissions,
+        notifications,
+        notificationAudit,
         orders: (orders ?? []).map((order) => {
           const version = latestVersionByFile.get(fileByOrder.get(order.id) ?? '')
           return {
@@ -72,6 +102,39 @@ Deno.serve(async (request) => {
           }
         }),
       })
+    }
+    if (body.action === 'reconcile_notification') {
+      if (!permissions.includes('manage_notifications')) return reply(request, { error: 'insufficient_staff_permission' }, 403)
+      const outboxId = typeof body.outboxId === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.outboxId)
+        ? body.outboxId : null
+      const expectedStatus = body.expectedStatus
+      const decision = body.decision
+      const evidenceSource = body.evidenceSource
+      const evidenceDigest = body.evidenceDigest
+      const operationKey = request.headers.get('idempotency-key')
+      if (!outboxId || !operationKey) return reply(request, { error: 'invalid_resolution' }, 400)
+      const candidate = { decision, evidenceSource, evidenceDigest, idempotencyKey: operationKey }
+      const validation = validateDtiNotificationResolution(candidate, {
+        hasPermission: true,
+        currentStatus: expectedStatus,
+        attemptCount: Number(body.attemptCount),
+      })
+      if (!validation.ok) return reply(request, { error: validation.code }, 400)
+      const { data, error: resolutionError } = await admin.rpc('dti_resolve_customer_notification', {
+        p_outbox_id: outboxId,
+        p_actor_user_id: user.id,
+        p_expected_status: expectedStatus,
+        p_decision: decision,
+        p_evidence_source: evidenceSource,
+        p_evidence_digest: evidenceDigest || null,
+        p_operation_key: operationKey,
+      })
+      if (resolutionError) {
+        const code = String(resolutionError.message ?? '').split(/\s/)[0]
+        const allowed = new Set(['insufficient_staff_permission', 'notification_not_found', 'notification_state_conflict', 'invalid_resolution', 'invalid_evidence', 'evidence_required', 'retry_limit_reached', 'idempotency_key_conflict'])
+        return reply(request, { error: allowed.has(code) ? code : 'notification_reconciliation_unavailable' }, code === 'notification_not_found' ? 404 : 409)
+      }
+      return reply(request, { resolution: data })
     }
     if (body.action === 'artwork_download') {
       if (!permissions.includes('review_artwork') || typeof body.versionId !== 'string' || !/^[0-9a-f-]{36}$/i.test(body.versionId)) {

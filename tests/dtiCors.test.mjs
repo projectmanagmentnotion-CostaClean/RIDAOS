@@ -30,8 +30,14 @@ test('DTI CORS omits origin for absent or malformed configured values', () => {
 test('QA order and artwork functions add only the exact protected preview origin', () => {
   const configured = 'http://localhost:5173'
   const qaOrigins = dtiCorsOriginsForProject(configured, 'https://uzldkpnenmfjfwqfkhre.supabase.co')
-  const qaAllowed = dtiCorsHeaders(new Request('https://qa.supabase.co/functions/v1/dti-orders', { headers: { origin: 'https://ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app' } }), qaOrigins, 'content-type', 'POST, OPTIONS')
-  assert.equal(qaAllowed.get('access-control-allow-origin'), 'https://ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app')
+  const previewOrigins = [
+    'https://ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',
+    'https://ridaos-r4tbexqbc-projectmanagmentnotion-costacleans-projects.vercel.app',
+  ]
+  for (const origin of previewOrigins) {
+    const qaAllowed = dtiCorsHeaders(new Request('https://qa.supabase.co/functions/v1/dti-orders', { headers: { origin } }), qaOrigins, 'content-type', 'POST, OPTIONS')
+    assert.equal(qaAllowed.get('access-control-allow-origin'), origin)
+  }
   assert.equal(qaOrigins.includes('*.vercel.app'), false)
 
   const productionOrigins = dtiCorsOriginsForProject(configured, 'https://production-ref.supabase.co')
@@ -41,7 +47,10 @@ test('QA order and artwork functions add only the exact protected preview origin
 })
 
 test('all six browser DTI functions apply the exact QA preview origin without changing other projects', () => {
-  const origin = 'https://ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app'
+  const origins = [
+    'https://ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',
+    'https://ridaos-r4tbexqbc-projectmanagmentnotion-costacleans-projects.vercel.app',
+  ]
   const configured = 'http://localhost:5173'
   const functions = [
     ['dti-orders', 'idempotency-key, x-dti-order-token'],
@@ -54,13 +63,17 @@ test('all six browser DTI functions apply the exact QA preview origin without ch
 
   for (const [name, extraHeaders] of functions) {
     const qaOrigins = dtiCorsOriginsForProject(configured, 'https://uzldkpnenmfjfwqfkhre.supabase.co')
-    const allowed = dtiCorsHeaders(new Request(`https://qa.supabase.co/functions/v1/${name}`, { headers: { origin } }), qaOrigins, `authorization, apikey, content-type, ${extraHeaders}`, 'POST, OPTIONS')
     const rejected = dtiCorsHeaders(new Request(`https://qa.supabase.co/functions/v1/${name}`, { headers: { origin: 'https://example.invalid' } }), qaOrigins, `authorization, apikey, content-type, ${extraHeaders}`, 'POST, OPTIONS')
-    assert.equal(allowed.get('access-control-allow-origin'), origin, `${name} allows the exact QA Preview`)
+    for (const origin of origins) {
+      const allowed = dtiCorsHeaders(new Request(`https://qa.supabase.co/functions/v1/${name}`, { headers: { origin } }), qaOrigins, `authorization, apikey, content-type, ${extraHeaders}`, 'POST, OPTIONS')
+      assert.equal(allowed.get('access-control-allow-origin'), origin, `${name} allows the exact QA Preview`)
+    }
     assert.equal(rejected.has('access-control-allow-origin'), false, `${name} rejects unrelated origins`)
 
     const productionOrigins = dtiCorsOriginsForProject(configured, 'https://production-ref.supabase.co')
-    const production = dtiCorsHeaders(new Request(`https://production.supabase.co/functions/v1/${name}`, { headers: { origin } }), productionOrigins, `authorization, apikey, content-type, ${extraHeaders}`, 'POST, OPTIONS')
-    assert.equal(production.has('access-control-allow-origin'), false, `${name} does not allow the QA Preview in another project`)
+    for (const origin of origins) {
+      const production = dtiCorsHeaders(new Request(`https://production.supabase.co/functions/v1/${name}`, { headers: { origin } }), productionOrigins, `authorization, apikey, content-type, ${extraHeaders}`, 'POST, OPTIONS')
+      assert.equal(production.has('access-control-allow-origin'), false, `${name} does not allow the QA Preview in another project`)
+    }
   }
 })

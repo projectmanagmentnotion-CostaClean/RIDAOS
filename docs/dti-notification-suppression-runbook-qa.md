@@ -21,13 +21,14 @@ Cada ID siguiente es el identificador real de una fila de `public.dti_notificati
 | `aa4332fb-7476-4356-bae6-bf763b433354` | `917f2234-05ec-41cf-b633-1d227cba5766` | `order_received` | `pending` |
 | `81f9c3b1-44bc-4675-97a1-887ed06b2d0b` | `917f2234-05ec-41cf-b633-1d227cba5766` | `payment_confirmed` | `pending` |
 
-Los dos pedidos son fixtures sintéticos. Uno tiene un pago Stripe TEST fallido; el otro un pago Stripe TEST exitoso. No modificar ni borrar pedidos, PaymentIntents/eventos Stripe, eventos de pedido ni arte.
+La documentación E2E previa clasifica los pedidos/archivos como pruebas QA; sin embargo, los registros no pasan los marcadores actuales de synthetic (`dti-qa-e2e-` y `@example.invalid`). Por tanto no se ha probado que sus destinatarios sean ficticios. Uno tiene un pago Stripe TEST fallido y el otro un pago Stripe TEST exitoso. No modificar ni borrar pedidos, PaymentIntents/eventos Stripe, eventos de pedido ni arte.
 
 ## Procedimiento cuando se autorice la aplicación
 
 1. Verificar de nuevo que el destino es QA `uzldkpnenmfjfwqfkhre`, el worker está detenido y el transporte continúa en `false`. Revisar el estado de cada outbox ID, que siga `pending`/sin `sent_at`, y que la cuenta operadora conserve `manage_notifications`.
-2. Revisar el plan de migración y aplicar `20261204154708_dti_notification_suppression.sql` únicamente en QA. No contiene IDs de estos fixtures y no aplica datos de supresión.
-3. En una transacción SQL ejecutada por una persona autorizada, invocar `dti_private.suppress_dti_customer_notification` una vez por cada ID. El actor se registra en `actor_user_id`; usar la cuenta autorizada vigente y no una identidad de sistema genérica. Usar `reason_code='qa_synthetic_historical_fixture'`, `evidence_reference='dti-qa-fixtures-2026-12-04'` y una clave de operación única por ID:
+2. Aplicar una sola vez, mediante `supabase_apply_migration`, con `project_id='uzldkpnenmfjfwqfkhre'`, `name='dti_notification_suppression'` y el contenido íntegro de `20261204154708_dti_notification_suppression.sql`. No contiene IDs de estos pedidos y no inserta supresiones.
+3. Consultar `supabase_list_migrations` y registrar la versión remota que generó Supabase. El MCP actual no acepta una versión: su llamada solo recibe `project_id`, `name` y `query`. Renombrar el archivo local a `<VERSION_DEVUELTA>_dti_notification_suppression.sql`, comprobar que el SHA-256 del contenido sigue siendo el mismo y crear un commit/push fast-forward de ese ajuste solo en la rama feature. No volver a llamar `apply_migration` para corregir el nombre ni editar manualmente el historial remoto.
+4. Solo cuando se haya confirmado que los destinatarios son datos sintéticos, la seguridad de transporte esté verificada y el estado de las cuatro filas se mantenga, en una transacción SQL ejecutada por una persona autorizada, invocar `dti_private.suppress_dti_customer_notification` una vez por ID. El actor se registra en `actor_user_id`; usar la cuenta autorizada vigente y no una identidad de sistema genérica. Usar `reason_code='qa_synthetic_historical_fixture'`, `evidence_reference='dti-qa-fixtures-2026-12-04'` y una clave de operación única por ID:
 
 ```sql
 begin;
@@ -87,3 +88,7 @@ If any ID is missing, has a different order, is no longer pending, already has `
 - Confirm all four remain `delivery_status='pending'`, `sent_at IS NULL`, `attempt_count=0`; only `send_suppressed_at` is set.
 - Keep the worker stopped and transport disabled. If checking the claim RPC in QA, do it only in a transaction on a verified QA database connection: inspect returned IDs and immediately `ROLLBACK`; never commit claimed rows. Do not invoke `dti-notification-worker`. This prevents unrelated eligible rows from remaining in `processing` after the check.
 - Only after this gate passes may a separate activation plan be considered. This migration alone does not turn on email transport, configure Brevo, or schedule a worker.
+
+## Nota de versionado MCP
+
+La herramienta `apply_migration` no expone un argumento `version`; Supabase asigna el timestamp al ejecutar. La interfaz actual (`project_id`, `name`, `query`) aparece en el [código del MCP de Supabase](https://github.com/supabase/mcp/blob/main/packages/mcp-server-supabase/src/tools/database-operation-tools.ts); el [issue #241](https://github.com/supabase/mcp/issues/241) documenta que la versión remota puede no coincidir con el prefijo del archivo local y requiere reconciliar ese nombre.

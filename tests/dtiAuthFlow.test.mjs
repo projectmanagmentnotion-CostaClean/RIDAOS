@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   buildDtiAuthCallbackUrl,
   getSafeCallbackError,
+  getSafeRecoveryRequestError,
   parseDtiAuthCallback,
 } from '../src/admin/services/dtiAuthFlow.mjs'
 
@@ -29,4 +30,12 @@ test('parses invitation and recovery callback data without accepting partial tok
 test('maps callback errors to safe messages without echoing provider details', () => {
   assert.match(getSafeCallbackError('otp_expired'), /caducado/)
   assert.match(getSafeCallbackError('unknown-provider-detail'), /nuevo/)
+})
+
+test('maps recovery API failures to safe actionable messages', () => {
+  assert.match(getSafeRecoveryRequestError(429, 'over_email_send_rate_limit'), /límite horario/)
+  assert.match(getSafeRecoveryRequestError(429), /limitando temporalmente/)
+  assert.match(getSafeRecoveryRequestError(400, 'redirect_to_not_allowed'), /URL de retorno/)
+  assert.match(getSafeRecoveryRequestError(503), /servicio de correo/)
+  assert.doesNotMatch(getSafeRecoveryRequestError(400, 'secret-provider-detail'), /secret-provider-detail/)
 })

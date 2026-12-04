@@ -1,4 +1,4 @@
-import { buildDtiAuthCallbackUrl } from './dtiAuthFlow.mjs'
+import { buildDtiAuthCallbackUrl, getSafeRecoveryRequestError } from './dtiAuthFlow.mjs'
 
 export type DtiStaffSession = {
   accessToken: string
@@ -156,12 +156,28 @@ export async function requestDtiPasswordRecovery(email: string) {
   const config = getConfig()
   if (!config.url || !config.anonKey) throw new Error('El backend DTI de QA no está configurado en este entorno.')
   const callbackUrl = buildDtiAuthCallbackUrl(window.location.origin)
-  const response = await fetch(`${config.url}/auth/v1/recover?redirect_to=${encodeURIComponent(callbackUrl)}`, {
-    method: 'POST',
-    headers: { apikey: config.anonKey, 'content-type': 'application/json' },
-    body: JSON.stringify({ email: email.trim().toLowerCase() }),
-  })
-  if (!response.ok) throw new Error('No se pudo solicitar el enlace. Inténtalo más tarde.')
+  let response: Response
+  try {
+    response = await fetch(`${config.url}/auth/v1/recover?redirect_to=${encodeURIComponent(callbackUrl)}`, {
+      method: 'POST',
+      headers: { apikey: config.anonKey, 'content-type': 'application/json' },
+      body: JSON.stringify({ email: email.trim().toLowerCase() }),
+    })
+  } catch {
+    throw new Error('No se pudo conectar con Supabase Auth QA. Comprueba la red y vuelve a intentarlo más tarde.')
+  }
+  if (!response.ok) {
+    let errorCode = ''
+    try {
+      const payload = await response.json() as { code?: unknown; error_code?: unknown }
+      errorCode = typeof payload.error_code === 'string'
+        ? payload.error_code
+        : typeof payload.code === 'string' ? payload.code : ''
+    } catch {
+      // Some proxies return a non-JSON error body; map by HTTP status only.
+    }
+    throw new Error(getSafeRecoveryRequestError(response.status, errorCode))
+  }
 }
 
 export async function updateDtiStaffPassword(session: DtiStaffSession, password: string) {

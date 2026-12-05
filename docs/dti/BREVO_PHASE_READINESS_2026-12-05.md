@@ -21,13 +21,17 @@ Se añadió `scripts/dti-brevo-sandbox-probe.mjs` y el módulo independiente `su
 
 La guía oficial de Brevo dice que `X-Sib-Sandbox: drop` valida el formato sin entregar correos ni crear logs de email; una respuesta 201 solo valida la solicitud, no la entrega real. La prueba local usa `fetch` simulado y no hizo llamadas a la red.
 
+El módulo sandbox usa ahora el remitente y Reply-To documentados arriba. La prueba automatizada valida esos campos y conserva el encabezado fijo de no entrega y el destinatario `.invalid`; no se ejecutó la sonda remota.
+
 Para ejecutarlo en el futuro, configurar `BREVO_API_KEY` solo en el proceso local de forma segura y establecer `DTI_BREVO_SANDBOX_ACK=I_UNDERSTAND_NO_EMAIL`. El destinatario seguirá fijo en `.invalid`; no usar credenciales en argumentos de línea de comandos, historial o logs. Antes, confirmar en la cuenta de Brevo que el remitente está permitido/autenticado. La prueba no cambia el outbox ni el estado de ninguna notificación.
 
 ## Verificación del remitente — pendiente
 
-Remitente propuesto: `pedidos@ridaosprint.com`, nombre `RIDAOS PRINT`, reply-to `pedidos@ridaosprint.com`.
+Configuración confirmada por el propietario para documentar, aún no guardada en Brevo: nombre `RIDAOS PRINT`, From `pedidos@tx.ridaosprint.com`, Reply-To `tiendaridaosprint@gmail.com`, dominio transaccional `tx.ridaosprint.com`. La dirección Reply-To es el Gmail habitual; no hay un buzón empresarial confirmado.
 
-En Brevo, revisar `Settings > Senders, Domains, IPs > Domains`, registrar/autenticar el dominio `ridaosprint.com` y comprobar que el remitente está habilitado. La documentación indica que los registros son generados por cuenta y pueden incluir código de dominio TXT, DKIM TXT o CNAME y DMARC TXT. El flujo automático puede proponer reemplazar el DMARC ya existente. Se debe elegir el flujo manual y revisar los registros exactos contra la zona actual antes de cualquier cambio; esta fase no modifica DNS. Luego, validar el estado autenticado que muestra Brevo y confirmar que el buzón recibe respuestas.
+La comprobación de solo lectura posterior en Brevo muestra `tx.ridaosprint.com` sin autenticar y siete registros preparados (código TXT, dos CNAME DKIM, TXT DMARC y tres CNAME de marca/seguimiento); Brevo indica que no coinciden todavía. No se han publicado en Vercel DNS ni se ha guardado el remitente. Mantener intactos MX, SPF y DMARC del dominio raíz. La aprobación del DPA y del envío de informes agregados DMARC a `rua@dmarc.brevo.com` permanece pendiente; no publicar el registro DMARC del subdominio que incluye esa dirección hasta aprobarlo.
+
+La observación de acceso a Brevo descrita más abajo corresponde al estado de la sesión durante la revisión inicial del 5 de diciembre. La vista posterior de solo lectura sí mostró el dominio y sus registros, sin autenticarlos ni modificarlos.
 
 Consulta pública de solo lectura el 5 de diciembre de 2026 mediante el resolvedor 8.8.8.8: el apex ya publica un SPF (`v=spf1 +a +mx +ip4:35.214.193.169 include:ridaosprint.com.spf.auto.dnssmarthost.net ~all`), DMARC existe en `_dmarc.ridaosprint.com` con `p=none; aspf=r; adkim=r`, y hay tres MX del proveedor actual `mailspamprotection.com`. No publicar un segundo SPF ni reemplazar el DMARC. Todavía no se conocen los selectores DKIM que Brevo generaría; revisar cada nombre/valor exacto que muestre la cuenta contra la zona actual y el sistema de correo antes de proponer cualquier registro.
 

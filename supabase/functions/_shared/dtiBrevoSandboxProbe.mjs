@@ -2,7 +2,8 @@ const BREVO_SEND_EMAIL_URL = 'https://api.brevo.com/v3/smtp/email'
 const SANDBOX_HEADER = 'X-Sib-Sandbox'
 const SANDBOX_VALUE = 'drop'
 const QA_RECIPIENT = 'dti-sandbox@example.invalid'
-const SENDER = { email: 'pedidos@ridaosprint.com', name: 'RIDAOS PRINT' }
+const SENDER = { email: 'pedidos@tx.ridaosprint.com', name: 'RIDAOS PRINT' }
+const REPLY_TO = 'tiendaridaosprint@gmail.com'
 
 /**
  * Sends a format-only request to Brevo sandbox. This module has no Supabase,
@@ -23,6 +24,7 @@ export async function probeBrevoSandbox({ apiKey, fetchImpl = fetch }) {
     },
     body: JSON.stringify({
       sender: SENDER,
+      replyTo: { email: REPLY_TO },
       to: [{ email: QA_RECIPIENT }],
       subject: 'Ridaos DTI QA sandbox probe',
       textContent: 'Sandbox format validation only. No email delivery is requested.',

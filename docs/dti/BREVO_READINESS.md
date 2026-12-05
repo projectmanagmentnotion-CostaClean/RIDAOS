@@ -1,19 +1,24 @@
 # Ridaos DTI — preparación Brevo (propuesta, no aplicada)
 
-## Remitente propuesto
+## Remitente propuesto (pendiente de guardar en Brevo)
 
-- Dirección: `pedidos@ridaosprint.com`
+- Dominio transaccional: `tx.ridaosprint.com`
+- Dirección From: `pedidos@tx.ridaosprint.com`
 - Nombre visible: `RIDAOS PRINT`
-- Reply-to: `pedidos@ridaosprint.com`
+- Reply-To: `tiendaridaosprint@gmail.com` (Gmail habitual confirmado por el propietario)
 - Retención de logs transaccionales: 3 meses
 - Previews: no guardar
 - Seguimiento de aperturas y clics: desactivado inicialmente
+
+La configuración anterior es una propuesta documentada, todavía no guardada como remitente en Brevo. El transporte de correo permanece desactivado.
 
 La API transaccional admite `sender.name` y `replyTo.email` en `POST /v3/smtp/email`; el adaptador local puede incluir ambos opcionalmente. La retención, previews y seguimiento son ajustes de cuenta/proveedor: este cambio de código no los aplica. La API de evento e individual y la de batches comparten endpoint, pero la guía vigente sobre idempotencia está titulada y delimitada a batch. El changelog de Brevo documenta 15 minutos para el endpoint individual; se conserva ese modelo de test, no se eleva a 30 minutos por extrapolación. En todos los casos, una entrega incierta requiere conciliación humana y nunca reenvío automático.
 
 ## Configuración de dominio pendiente
 
-Registrar `ridaosprint.com` y el remitente en Brevo; obtener los registros exactos que genere la cuenta para verificación, DKIM y DMARC. Antes de pedir cambios DNS, comprobar SPF y DMARC existentes y evitar duplicar o reemplazar registros sin revisión. No se ha modificado DNS. Confirmar que el remitente puede recibir respuestas y quién monitoriza esa bandeja.
+Brevo tiene preparado `tx.ridaosprint.com`; su panel muestra el dominio sin autenticar y siete registros pendientes (código TXT, dos CNAME DKIM, TXT DMARC y tres CNAME de marca/seguimiento). No se han publicado en Vercel DNS ni se ha guardado un remitente. El Reply-To confirmado es el Gmail indicado arriba; no existe un buzón empresarial confirmado.
+
+Los MX, SPF y DMARC del dominio raíz deben permanecer intactos. La aprobación para enviar informes agregados DMARC a `rua@dmarc.brevo.com` sigue pendiente, igual que la aprobación del DPA vigente de Brevo. No publicar el registro DMARC del subdominio con `rua` hasta aprobar expresamente ese envío de informes. El transporte permanece desactivado y no se han enviado correos.
 
 ## Privacidad y contrato: aprobación humana
 

@@ -34,14 +34,13 @@ test('Brevo adapter implements the neutral send contract and stable provider UUI
 test('Brevo sender identity supports a display name and reply-to through documented body fields', async () => {
   let request
   const provider = createDtiEmailProvider({
-    provider: 'brevo', apiKey: 'test-key', from: 'pedidos@ridaosprint.com',
-    senderName: 'RIDAOS PRINT', replyTo: 'pedidos@ridaosprint.com',
+    provider: 'brevo', apiKey: 'test-key',
     fetchImpl: async (url, options) => { request = { url, options }; return new Response(null, { status: 201 }) },
   })
   await provider.send({ to: 'recipient@example.invalid', subject: 'Test', text: 'Test', html: '<p>Test</p>', idempotencyKey })
   const body = JSON.parse(request.options.body)
-  assert.deepEqual(body.sender, { email: 'pedidos@ridaosprint.com', name: 'RIDAOS PRINT' })
-  assert.deepEqual(body.replyTo, { email: 'pedidos@ridaosprint.com' })
+  assert.deepEqual(body.sender, { email: 'pedidos@tx.ridaosprint.com', name: 'RIDAOS PRINT' })
+  assert.deepEqual(body.replyTo, { email: 'tiendaridaosprint@gmail.com', name: 'RIDAOS PRINT' })
 })
 
 test('Brevo adapter classifies permanent and retryable responses without exposing provider text', async () => {

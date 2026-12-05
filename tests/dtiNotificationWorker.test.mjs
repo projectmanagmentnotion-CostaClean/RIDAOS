@@ -222,6 +222,7 @@ test('Edge Function cannot claim queue items until transport is explicitly enabl
   assert.ok(source.indexOf("DTI_EMAIL_TRANSPORT_ENABLED') !== 'true'") < source.indexOf('createClient(url, serviceKey'))
   assert.match(source, /SUPABASE_SERVICE_ROLE_KEY/)
   assert.match(source, /Deno\.env\.get\('DTI_EMAIL_PROVIDER'\)/)
+  assert.match(source, /providerName === 'brevo' \? undefined : Deno\.env\.get\('DTI_EMAIL_FROM'\)/)
   assert.doesNotMatch(source, /DTI_EMAIL_PROVIDER'\) \?\? 'resend'/)
   assert.doesNotMatch(source, /VITE_.*(?:SERVICE_ROLE|RESEND)/)
 })

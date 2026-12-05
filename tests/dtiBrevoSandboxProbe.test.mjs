@@ -21,7 +21,7 @@ test('sandbox probe is hardwired to Brevo drop mode and a non-deliverable recipi
   assert.deepEqual(body.to, [{ email: 'dti-sandbox@example.invalid' }])
   assert.equal(BREVO_SANDBOX_PROBE_RECIPIENT.endsWith('.invalid'), true)
   assert.deepEqual(body.sender, { email: 'pedidos@tx.ridaosprint.com', name: 'RIDAOS PRINT' })
-  assert.deepEqual(body.replyTo, { email: 'tiendaridaosprint@gmail.com' })
+  assert.deepEqual(body.replyTo, { email: 'tiendaridaosprint@gmail.com', name: 'RIDAOS PRINT' })
   assert.equal('tags' in body, false)
   assert.doesNotMatch(request.options.body, /order|customer|artwork|token/i)
   assert.doesNotMatch(JSON.stringify(result), /messageId/)

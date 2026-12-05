@@ -24,8 +24,8 @@ Deno.serve(async (request: Request) => {
     : providerName === 'resend'
       ? Deno.env.get('RESEND_API_KEY')
       : undefined
-  const from = Deno.env.get('DTI_EMAIL_FROM')
-  if (!url || !serviceKey || !providerKey || !from || !providerName) {
+  const from = providerName === 'brevo' ? undefined : Deno.env.get('DTI_EMAIL_FROM')
+  if (!url || !serviceKey || !providerKey || !providerName || (providerName !== 'brevo' && !from)) {
     return Response.json({ error: 'worker_configuration_missing' }, { status: 503, headers: { 'cache-control': 'no-store' } })
   }
 

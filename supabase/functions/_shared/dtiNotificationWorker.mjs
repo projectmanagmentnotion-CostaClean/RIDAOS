@@ -3,6 +3,7 @@ import {
   dtiNotificationIdempotencyKey,
   renderDtiCustomerEmail,
 } from './dtiNotifications.mjs'
+import { DTI_BREVO_REPLY_TO, DTI_BREVO_SENDER } from './dtiBrevoIdentity.mjs'
 
 const SAFE_ERROR = Object.freeze({
   permanent: 'provider_rejected',
@@ -156,7 +157,7 @@ export function createResendDtiProvider({ apiKey, from, fetchImpl = fetch }) {
 }
 
 /** Brevo adapter for the same provider-neutral worker contract. */
-export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, fetchImpl = fetch }) {
+export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, replyToName, fetchImpl = fetch }) {
   if (!apiKey || !from) throw new TypeError('Email provider configuration is incomplete')
   return {
     async send({ to, subject, html, text, idempotencyKey }) {
@@ -172,7 +173,7 @@ export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, fetc
           body: JSON.stringify({
             sender: { email: from, ...(senderName ? { name: senderName } : {}) },
             to: [{ email: to }],
-            ...(replyTo ? { replyTo: { email: replyTo } } : {}),
+            ...(replyTo ? { replyTo: { email: replyTo, ...(replyToName ? { name: replyToName } : {}) } } : {}),
             subject,
             htmlContent: html,
             textContent: text,
@@ -209,9 +210,19 @@ export async function brevoIdempotencyUuid(idempotencyKey) {
 }
 
 /** Selects a transport adapter without exposing provider details to business events. */
-export function createDtiEmailProvider({ provider, apiKey, from, senderName, replyTo, fetchImpl = fetch }) {
+export function createDtiEmailProvider({ provider, apiKey, from, senderName, replyTo, replyToName, fetchImpl = fetch }) {
   if (provider === 'resend') return createResendDtiProvider({ apiKey, from, fetchImpl })
-  if (provider === 'brevo') return createBrevoDtiProvider({ apiKey, from, senderName, replyTo, fetchImpl })
+  if (provider === 'brevo') {
+    const useDtiIdentityDefaults = from == null
+    return createBrevoDtiProvider({
+      apiKey,
+      from: useDtiIdentityDefaults ? DTI_BREVO_SENDER.email : from,
+      senderName: senderName ?? (useDtiIdentityDefaults ? DTI_BREVO_SENDER.name : undefined),
+      replyTo: replyTo ?? (useDtiIdentityDefaults ? DTI_BREVO_REPLY_TO.email : undefined),
+      replyToName: replyToName ?? (useDtiIdentityDefaults ? DTI_BREVO_REPLY_TO.name : undefined),
+      fetchImpl,
+    })
+  }
   throw new TypeError('Unsupported DTI email provider')
 }
 

@@ -43,7 +43,7 @@ insert into auth.users(id) values
 insert into public.dti_staff_permissions(user_id, permission)
 values ('30000000-0000-4000-8000-000000000001', 'manage_notifications');
 
-\ir ../../supabase/migrations/20261204154708_dti_notification_suppression.sql
+\ir ../../supabase/migrations/20261205103804_dti_notification_suppression.sql
 
 create function public.dti_claim_customer_notifications(p_batch_size integer default 10)
 returns table (id uuid, order_id uuid, source_event_id uuid, notification_key text, attempt_count integer)

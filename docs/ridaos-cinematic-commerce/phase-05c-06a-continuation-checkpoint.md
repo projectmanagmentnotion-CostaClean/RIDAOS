@@ -17,6 +17,15 @@ Continue the user's brief `RIDAOS CINEMATIC COMMERCE — FASE 05C + 06A` from th
 - Figma master tab `133739866` remains open. Rendered comparison remains `NOT VERIFIED`; screenshot-call quota was previously exhausted. Do not spend or bypass it.
 - Digital Development Framework remains pinned at 1.1.0; local retrospective required after this development; no sync to the master repository.
 
+## Latest continuation pass — 2026-12-06
+
+- Reconnected to the existing Chrome local-app tab **133739887**. The app opened in the browser and the Vite command session **91205** was confirmed live; the shell's loopback request was denied by sandbox permissions, so the browser tab remains the runtime evidence. Keep the existing server running.
+- The vehicle matrix was exercised live for all 16 size/coverage pairs. Selection, matching quote URL, quote details prefill and XL/Integral browser-back restoration were confirmed. The mobile menu was opened from keyboard, traversed once, closed with Escape, and returned focus to its trigger.
+- Local quote empty validation showed the required-details error. No customer data/file was entered and no external submission occurred.
+- The quote conversion registry now selects proposal-led copy for quote-only entries; the vehicle page now labels price as “Propuesta guiada” instead of “Rango orientativo” and no longer describes visible ex-VAT prices. No catalog amount, purchase gate, DTI-only rule or DTI price/rules were changed.
+- Final verification after this source change: 128/128 tests, lint, and TypeScript+Vite build passed. One intermediate build caught a call-site type mismatch, which was corrected and the build rerun successfully.
+- The local app tab was left on DTI Innuro. The viewport/zoom could not be authoritatively restored/verified through the available browser bridge; 200% zoom remains open. Browser screenshots were inspected live but not saved.
+
 ## Work now present
 
 - 22 page-family route sweep in a local browser at 1440 px and 320 px: each route rendered a nonempty H1; every route used the existing local Open Graph mark; `documentElement.scrollWidth`/`body.scrollWidth` stayed within the viewport and the H1 boundary stayed inside at 320 px. Utility/account routes initially had generic titles; specific noindex titles have since been added and need a short recheck.
@@ -30,21 +39,22 @@ Continue the user's brief `RIDAOS CINEMATIC COMMERCE — FASE 05C + 06A` from th
 
 ## Verification state
 
-- Final run for the code changes in this pass: `npm test -- --test-reporter=dot` passed **128/128**, `npm run lint` passed, `npm run build -- --logLevel error` (runs `tsc -b`) passed, and `git diff --check` passed. Git displayed expected working-copy CRLF conversion warnings on already-dirty files; no diff-check errors occurred.
+- After the quote-copy change, `npm test -- --test-reporter=dot` passed **128/128**, `npm run lint` passed, and `npm run build -- --logLevel error` (runs `tsc -b`) passed. One intermediate build error was corrected and the build rerun. `git diff --check` remains to be run after documentation edits.
 - The tests include publication-policy, DTI pricing/checkout/file/order/privacy/edge protections and van selection/hash logic. No live QA integration was invoked from browser.
 - No separately managed E2E, Axe, or Lighthouse dependency exists. Do not install tools. Keyboard checks exist for the mobile menu from the preceding pass; complete keyboard, focus, 200% zoom, contrast, reduced-motion and route/state accessibility review remains open.
 - Browser passed only local visual observations for representative pages and the fresh 22-route render/responsive structure. CUA screenshots were inspected live but were not saved as local files in this bridge.
-- Final browser pass confirms utility titles/noindex, field-linked required-detail error, a local draft without PII and the map absent by default. It leaves Home open at 1440 px. Two buffered console errors at 12:36Z were not reproduced by ~12:44Z; keep them as a low-confidence follow-up if they recur.
+- The prior browser pass confirmed utility titles/noindex, linked required-detail errors and a local draft without PII. The continuation pass verified mobile-menu focus/escape/return, the 16 vehicle selections, quote prefill and Back restoration. Chrome remains on DTI Innuro. The viewport and 200% zoom are not authoritatively verified. Two older buffered console errors were not reproduced by the later route/form pass; keep them as a low-confidence follow-up if they recur.
 - Final copy check confirmed no unsupported Barcelona/Blanes/Girona/Costa Brava claims in the catalog or van product surface; DTI retains its confirmed pickup address only.
 - No route-level repeatable Lighthouse/LCP/CLS lab run or field Core Web Vitals data exists. One unthrottled CDP document-load sample reported DCL 137 ms and FMP 275 ms, not route-specific and not comparable as a stable baseline to an earlier DCL 147 ms / FMP 527 ms run; this is not Core Web Vitals.
 - Do not claim a full cinematic motion implementation: vehicle selector remains a CSS/SVG concept, and specified PPF zones, wrapping/storefront transitions, textile lookbook and neon day/night are unverified or unimplemented.
 
 ## Required next actions
 
-1. Rerun `npm test -- --test-reporter=dot`, `npm run lint`, `npm run build -- --logLevel error`; diagnose issues and review final diff/status.
-2. Recheck quote `aria-invalid`/error association after the shared field renderer change; repeat invalid and local-valid form checks without PII/files.
-3. If continuing browser work, keep map external embed unloaded; restore 1440 px and leave Home/DTI visible; inspect current console logs. Check reduced-motion and route focus behavior. Capture local screenshots only if an approved export path is available.
-4. If a browser performance API is available, capture repeatable unthrottled local navigation/paint/CLS diagnostic metrics and label them as lab data; never infer INP or field Core Web Vitals from them.
-5. Finish owner questions listed once at the end of the user-facing delivery. They cover official contact/submission channel, pickup and map, actual service/territory/installation scope, assets/rights and 16 van templates, non-DTI terms, review source, and €35/hour adaptation applicability.
-6. Preserve the active goal. This is not a Release Candidate until gates in the QA report are satisfied.
+1. Review the final source and documentation diff, run `git diff --check`, and make a scoped local commit while preserving the existing untracked user files.
+2. Verify true 200% browser zoom, current viewport, reduced-motion and route focus behavior; inspect current console logs. Keep the external Google iframe unloaded. Save desktop/mobile screenshots only if an approved export path is available.
+3. If a browser performance API is available, capture repeatable unthrottled local navigation/paint/CLS diagnostic metrics and label them as lab data; never infer INP or field Core Web Vitals from them.
+4. Continue remaining page-level visual, accessibility and motion review. The vehicle quote path received a strong interaction check, but the other 21 route families did not receive equivalent interaction acceptance in this pass.
+5. The quote field's `aria-invalid` and `aria-describedby` association was verified in the prior 05C browser pass; this pass rechecked only the required-details message. Repeat the linked-attribute check if the field renderer changes again.
+6. Finish owner questions listed once at the end of the user-facing delivery. They cover official contact/submission channel, pickup and map, actual service/territory/installation scope, assets/rights and 16 van templates, non-DTI terms, review source, and €35/hour adaptation applicability.
+7. Preserve the active goal. This is not a Release Candidate until gates in the QA report are satisfied.
 

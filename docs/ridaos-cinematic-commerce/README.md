@@ -4,7 +4,7 @@ Governance, UX architecture, creative direction, and editable Figma handoff for 
 
 ## Current checkpoint
 
-- **Implementation checkpoint (2026-12-06):** Phases 05B/05C added the local storefront routes, editorial services, van quote selector and truthful local quote/contact states. DTI-only remains the public gate. All 22 families were structurally swept at 320 px and 1440 px; prior 05B notes record the 7-width 154-check sweep. This is not a Release Candidate: owner channel/scope, authorized assets, full accessibility, E2E, performance and motion acceptance are open. See [Phase 05C + 06A QA report](phase-05c-06a-visual-qa-report.md), [asset inventory](phase-05c-06a-asset-inventory.md) and [continuation checkpoint](phase-05c-06a-continuation-checkpoint.md).
+- **Implementation checkpoint (2026-12-06):** Phases 05B/05C added the local storefront routes, editorial services, van quote selector and truthful local quote/contact states. A continued browser pass exercised all 16 van options through quote prefill and browser-back restoration, checked mobile-menu keyboard focus/escape, and changed quote-only trust copy to avoid implying a visible price range or unverified client work. DTI-only remains the public gate. All 22 families were structurally swept at 320 px and 1440 px; prior 05B notes record the 7-width 154-check sweep. This is not a Release Candidate: owner channel/scope, authorized assets, full accessibility, E2E, performance and motion acceptance are open. See [Phase 05C + 06A QA report](phase-05c-06a-visual-qa-report.md), [asset inventory](phase-05c-06a-asset-inventory.md) and [continuation checkpoint](phase-05c-06a-continuation-checkpoint.md).
 
 - **Base:** feat/dti-performance-lab-v1-6 at 4abac2b (Prepare isolated Brevo sandbox probe), the current remote-tracking head with the latest DTI Performance Lab work.
 - **Design branch:** feat/ridaos-cinematic-commerce-phase-01, created from that checkpoint. The current checkout contains pre-existing untracked QA files; these were preserved. The branch is separate, though this session did not create a second worktree.
@@ -24,9 +24,9 @@ Governance, UX architecture, creative direction, and editable Figma handoff for 
 | --- | --- | --- |
 | A. Stitch | Design Director; UX Specialist | Completed; Industrial Cinema approved, and 22 existing screen families used as concept input |
 | B. Figma | Design Director; UX Specialist | Master, foundations, components, and 44 frames assembled; full screenshot acceptance remains pending |
-| C. Motion | Design Director; Motion Design Specialist | Sixteen page/service storyboards, tokens, reduced-motion and fallback rules; no motion implementation or browser acceptance |
-| D. Phase 05 implementation | Frontend Architect; Design Director | Route/component mapping, implementation slices, and performance plan prepared; not started pending visual and owner-input gates |
-| E. QA | Visual QA Engineer; UX Specialist | 44-frame structural audit and scoped solid-fill contrast screen; rendered pass remains NOT VERIFIED; browser/accessibility/performance checks pending |
+| C. Motion | Design Director; Motion Design Specialist | Sixteen page/service storyboards, tokens, reduced-motion and fallback rules prepared; implementation and full browser acceptance remain partial/pending |
+| D. Phase 05 implementation | Frontend Architect; Design Director | Local storefront routes, editorial quote-first services, local quote/contact drafts, vehicle selector, SEO/sitemap corrections and regression coverage implemented in part; owner facts, authorized assets and full commercial connection remain open |
+| E. QA | Visual QA Engineer; UX Specialist | 44-frame Figma structural audit and scoped contrast screen; 22 app routes structurally swept, with a follow-up live check of vehicle combinations and mobile-menu keyboard interaction. Rendered Figma review, E2E, full accessibility and performance acceptance remain pending |
 
 No phase is assumed approved by the existence of a brief or generated artifact. Changes to live service, production, payments, remote data, or publication remain separately gated.
 

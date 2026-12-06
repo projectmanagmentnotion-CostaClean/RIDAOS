@@ -5,6 +5,13 @@ type ProductSpecsSectionProps = {
 }
 
 export function ProductSpecsSection({ entry }: ProductSpecsSectionProps) {
+  const priceModeLabel =
+    entry.purchaseMode === 'quote' || entry.pricingMode === 'quote'
+      ? 'Propuesta guiada'
+      : entry.pricingMode === 'range'
+        ? 'Rango orientativo'
+        : 'Calculado en vivo'
+
   return (
     <section className="product-experience-specs" data-product-reveal>
       <div className="product-spec-card content-card hover-lift">
@@ -14,7 +21,7 @@ export function ProductSpecsSection({ entry }: ProductSpecsSectionProps) {
       </div>
       <div className="product-spec-card content-card hover-lift">
         <p className="section-label">Precio</p>
-        <h3>{entry.pricingMode === 'range' ? 'Rango orientativo' : entry.pricingMode === 'quote' ? 'Propuesta guiada' : 'Calculado en vivo'}</h3>
+        <h3>{priceModeLabel}</h3>
         <p>{entry.productionTime ?? 'El plazo final se confirma tras la comprobacion tecnica.'}</p>
       </div>
       <div className="product-spec-card content-card hover-lift">

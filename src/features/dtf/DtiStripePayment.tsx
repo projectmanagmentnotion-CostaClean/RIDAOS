@@ -56,6 +56,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
   const elementsRef = useRef<StripeElements | null>(null)
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [confirmationPending, setConfirmationPending] = useState(false)
   const [message, setMessage] = useState('')
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
     void (async () => {
       try {
         const response = await callDtiFunction<{ clientSecret?: string; paymentConfirmationPending?: boolean }>('dti-payment-intent', { orderId }, { orderToken })
-        if (response.paymentConfirmationPending) { setMessage('El pago está pendiente de confirmación del webhook de Stripe.'); return }
+        if (response.paymentConfirmationPending) { setConfirmationPending(true); setMessage('El pago está pendiente de confirmación del webhook de Stripe.'); return }
         if (!response.clientSecret) throw new Error('Stripe no devolvió una sesión de pago de prueba.')
         const stripe = await getStripe()
         if (disposed || !mountRef.current) return
@@ -91,11 +92,12 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
       const result = await stripe.confirmPayment({ elements, confirmParams: { return_url: window.location.href }, redirect: 'if_required' })
       const confirmation = getDtiPaymentResultMessage(result)
       if (confirmation.kind === 'error') throw new Error(confirmation.message)
+      setConfirmationPending(confirmation.kind === 'succeeded' || confirmation.kind === 'processing')
       setMessage(confirmation.message)
     } catch (cause) { setMessage(cause instanceof Error ? cause.message : 'No se pudo completar el intento de prueba.') }
     finally { setBusy(false) }
   }
 
   if (!dtiStripeTestConfigured()) return <p className="inline-notice">Pago test no configurado. Añade una clave pública `pk_test_` junto con los secretos test del backend para habilitar el Payment Element.</p>
-  return <div className="dti-stripe-payment"><div ref={mountRef} /><DtiPaymentFeedback message={message} /><button className="action-button" disabled={!ready || busy} onClick={pay} type="button">{busy ? 'Procesando…' : 'Pagar en entorno de prueba'}</button></div>
+  return <div className="dti-stripe-payment"><div ref={mountRef} /><DtiPaymentFeedback message={message} /><button className="action-button" disabled={!ready || busy || confirmationPending} onClick={pay} type="button">{busy ? 'Procesando…' : confirmationPending ? 'Esperando confirmación…' : 'Pagar en entorno de prueba'}</button></div>
 }

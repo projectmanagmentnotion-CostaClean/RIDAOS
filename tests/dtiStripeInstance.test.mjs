@@ -23,6 +23,8 @@ test('Stripe client cache shares one instance for Payment Element creation and c
   assert.match(componentSource, /const getOrCreateStripeClient = createStripeClientCache<StripeClient>\(\)/)
   assert.match(componentSource, /stripeRef\.current = stripe/)
   assert.match(componentSource, /stripe\.confirmPayment\(\{ elements,/)
+  assert.match(componentSource, /setConfirmationPending\(confirmation\.kind === 'succeeded' \|\| confirmation\.kind === 'processing'\)/)
+  assert.match(componentSource, /disabled=\{!ready \|\| busy \|\| confirmationPending\}/)
   assert.doesNotMatch(componentSource, /const stripe = await getStripe\(\)\s*\n\s*const result = await stripe\.confirmPayment/)
 })
 
@@ -54,4 +56,6 @@ test('Stripe client cache separates keys and retries a rejected load', async () 
 
 test('Payment Element remounts when checkout switches to a different DTI order', () => {
   assert.match(checkoutSource, /<DtiStripePayment key=\{dtiOrderAccess\.orderId\}/)
+  assert.match(checkoutSource, /dtiRemoteOrder\.order\.paymentStatus === 'paid'\s*\?/)
+  assert.match(checkoutSource, /Pago de prueba confirmado en Stripe TEST; no se ha realizado ningún cobro real/)
 })

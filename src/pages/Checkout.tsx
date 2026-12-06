@@ -485,7 +485,11 @@ function Checkout() {
                     </button>
                   </> : <p className="inline-notice">La referencia de archivo ya está vinculada a un intento de pago; no se puede sustituir mientras el pedido esté en esta fase.</p>}
                   <button className="action-button action-button-muted" type="button" onClick={async () => {
-                    try { setDtiRemoteOrder(await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token })) }
+                    try {
+                      const order = await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token })
+                      setDtiRemoteOrder(order)
+                      if (order.order.paymentStatus === 'paid') setDtiStatus('Pago de prueba confirmado en Stripe TEST; no se ha realizado ningún cobro real. La revisión técnica del archivo sigue pendiente.')
+                    }
                     catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo actualizar el pedido.') }
                   }}>Consultar estado y presupuesto</button>
                   {typeof dtiRemoteOrder?.order?.status === 'string' ? <div className="inline-notice" role="status">
@@ -516,7 +520,7 @@ function Checkout() {
                     } catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo aceptar la versión.') }
                   }}>Aceptar esta versión de archivo</button> : null}
                   {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && dtiStripeTestConfigured()
-                    ? <DtiStripePayment key={dtiOrderAccess.orderId} orderId={dtiOrderAccess.orderId} orderToken={dtiOrderAccess.token} />
+                    ? dtiRemoteOrder.order.paymentStatus === 'paid' ? <p className="inline-notice" role="status">Pago de prueba confirmado en Stripe TEST; no se ha realizado ningún cobro real. La revisión técnica del archivo sigue pendiente.</p> : <DtiStripePayment key={dtiOrderAccess.orderId} orderId={dtiOrderAccess.orderId} orderToken={dtiOrderAccess.token} />
                     : null}
                   {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && !dtiStripeTestConfigured()
                     ? <p className="inline-notice">Archivo validado y aceptado. El pago test está desactivado porque falta configurar la clave pública `pk_test_`.</p>

@@ -1,0 +1,74 @@
+# RIDAOS Cinematic Commerce — Phases 01–06
+
+Governance, UX architecture, creative direction, and editable Figma handoff for evolving the existing Ridaos Print storefront. Phase 03 produced native design artifacts; application implementation remains separate.
+
+## Current checkpoint
+
+- **Implementation checkpoint (2026-12-06):** Phases 05B/05C added the local storefront routes, editorial services, van quote selector and truthful local quote/contact states. DTI-only remains the public gate. All 22 families were structurally swept at 320 px and 1440 px; prior 05B notes record the 7-width 154-check sweep. This is not a Release Candidate: owner channel/scope, authorized assets, full accessibility, E2E, performance and motion acceptance are open. See [Phase 05C + 06A QA report](phase-05c-06a-visual-qa-report.md), [asset inventory](phase-05c-06a-asset-inventory.md) and [continuation checkpoint](phase-05c-06a-continuation-checkpoint.md).
+
+- **Base:** feat/dti-performance-lab-v1-6 at 4abac2b (Prepare isolated Brevo sandbox probe), the current remote-tracking head with the latest DTI Performance Lab work.
+- **Design branch:** feat/ridaos-cinematic-commerce-phase-01, created from that checkpoint. The current checkout contains pre-existing untracked QA files; these were preserved. The branch is separate, though this session did not create a second worktree.
+- **Architecture:** Vite 8, React 19, TypeScript 6; hash routes in src/lib/navigation.ts, dispatch in src/App.tsx, navigation in src/features/navigation/navigationData.ts.
+- **Motion:** GSAP and Lenis are dependencies. Lazy page loading and reduced-motion handling exist. Motion is distributed across shared styles and page-specific systems.
+- **Commerce:** DTI configuration, file validation, cart, checkout and orders exist. Publication policy explicitly supports DTI-only and fail-closed behavior. Runtime payments default disabled; DTI Stripe UI checks a test publishable key. Supabase client/repositories include placeholders and unimplemented operations.
+- **Brand:** existing Ridaos logos, dark charcoal base, neon green/pink/cyan accents, and an Anybody variable font asset are present. Styling and tokens are split across src/App.css, src/index.css, src/features/brand/brandTokens.ts, and page styles.
+- **Design connections:** the private Stitch concept project remains separate from the DTI Performance Lab. The editable Figma master is available in the [Phase 03 handoff](phase-03-figma-handoff.md). No Stitch screens were edited during Phase 03.
+- **Agent mechanism:** no native persistent repo-agent profile mechanism was found. Three versioned repo skills under .agents/skills/ and the role briefs in this folder are the portable operating fallback. Temporary collaboration agents performed independent, read-only audits for this checkpoint.
+- **Checks:** Figma structural audit verified 44 frames, 22 desktop/mobile pairs, 17 component sets with 124 variants, and 18 embedded service modules. Recursive geometry checks found no text or descendants outside screen bounds and no intersections between top-level sections; representative screenshots were visually inspected. The complete screenshot pass is still pending because Figma Starter reached its screenshot-call quota. No application tests were run because source code was unchanged.
+- **Phase 04:** Motion System and Handoff & QA now carry 16 service/page storyboards. The van selector has no preselected option and an editable 4×4 pending-asset matrix was added to Figma. A solid-background contrast screen measured 1,368 text nodes with none under its threshold; 36 nodes remain unmeasurable by this method.
+- **Visual QA:** the 44-frame structural pass is complete, but all 44 rendered reviews remain `NOT VERIFIED`. Figma Starter screenshot calls are exhausted; a permitted export returned a temporary asset URL that the available browser blocked. See the [Phase 04 report](phase-04-visual-qa-report.md).
+
+## Phase gates and ownership
+
+| Phase | Accountable role | Current state and exit evidence |
+| --- | --- | --- |
+| A. Stitch | Design Director; UX Specialist | Completed; Industrial Cinema approved, and 22 existing screen families used as concept input |
+| B. Figma | Design Director; UX Specialist | Master, foundations, components, and 44 frames assembled; full screenshot acceptance remains pending |
+| C. Motion | Design Director; Motion Design Specialist | Sixteen page/service storyboards, tokens, reduced-motion and fallback rules; no motion implementation or browser acceptance |
+| D. Phase 05 implementation | Frontend Architect; Design Director | Route/component mapping, implementation slices, and performance plan prepared; not started pending visual and owner-input gates |
+| E. QA | Visual QA Engineer; UX Specialist | 44-frame structural audit and scoped solid-fill contrast screen; rendered pass remains NOT VERIFIED; browser/accessibility/performance checks pending |
+
+No phase is assumed approved by the existence of a brief or generated artifact. Changes to live service, production, payments, remote data, or publication remain separately gated.
+
+## Document index
+
+- [Role briefs](agents/)
+- [Creative direction](creative-direction.md)
+- [Design system governance](design-system-governance.md)
+- [Sitemap](sitemap.md)
+- [Customer journeys](customer-journeys.md)
+- [Motion design matrix](motion-design-matrix.md)
+- [Asset requirements](asset-requirements.md)
+- [Google Stitch prompt pack](google-stitch-prompt-pack.md)
+- [Figma blueprint](figma-blueprint.md)
+- [Visual QA checklist](visual-qa-checklist.md)
+- [Performance budget](performance-budget.md)
+- [Master roadmap](roadmap.md)
+- [Decision and open-question log](decision-log.md)
+- [Phase 03 Figma handoff](phase-03-figma-handoff.md)
+- [Phase 04 visual QA report](phase-04-visual-qa-report.md)
+- [Motion Design System](motion-design-system.md)
+- [Page motion specifications](page-motion-specifications.md)
+- [Cinematic vehicle experience](cinematic-vehicle-experience.md)
+- [Motion asset production list](motion-asset-production-list.md)
+- [Design-to-code mapping](design-to-code-mapping.md)
+- [Implementation roadmap for Phase 05](implementation-roadmap.md)
+- [Performance validation plan](performance-validation-plan.md)
+- [Phase 04 continuation checkpoint](phase-04-continuation-checkpoint.md)
+- [Phase 05C + 06A QA report](phase-05c-06a-visual-qa-report.md)
+- [Phase 05C + 06A asset inventory](phase-05c-06a-asset-inventory.md)
+- [Phase 05C + 06A continuation checkpoint](phase-05c-06a-continuation-checkpoint.md)
+
+## Next action
+
+Continue from the [Phase 05C + 06A checkpoint](phase-05c-06a-continuation-checkpoint.md): rerun the final local checks, finish keyboard/zoom/motion/performance QA, and resolve the owner questions in the QA report. Keep all external publication/payment/data changes gated.
+
+## Phase 02B checkpoint
+
+- Owner-selected art direction: Concept A — Industrial Cinema.
+- The private Stitch canvas contains 22 page families at desktop 1440 px and mobile 390 px (44 screens). See [Phase 02B Stitch handoff](phase-02b-stitch-handoff.md) for screen, capture and HTML resource IDs, reviews, corrections, assets, motion preparation and blockers.
+- The branch remains `feat/ridaos-cinematic-commerce-phase-01`; no frontend implementation was performed.
+- The Figma master now contains the owner-provided SVG logo variants and native responsive frames. Full visual screenshot acceptance remains pending; static designs do not prove browser behavior, accessibility, or performance.
+- A local retrospective was recorded in [Phase 02B retrospective](../lessons/2026-12-05-phase-02b-retrospective.md).
+- Phase 03 delivery and current limitations are recorded in the [Figma handoff](phase-03-figma-handoff.md) and [Phase 03 retrospective](../lessons/2026-12-05-phase-03-retrospective.md).
+- Phase 04 motion, architecture and performance preparation is documented in the deliverables above; visual acceptance remains explicitly pending.

@@ -1,28 +1,29 @@
 import { rotulacionEntries } from '../../services/rotulacion'
 import { localSeoContent } from '../../../content/localSeoContent'
+import { getPublicHref } from '../../../lib/navigation'
 import type { CatalogSeoContent } from '../types'
 
 function createRotulacionContent(entry: (typeof rotulacionEntries)[number]): CatalogSeoContent {
   return {
     entryId: entry.id,
     slug: entry.slug,
-    seoTitle: 'Rotulacion de vehiculos y furgonetas en Barcelona, Blanes y Girona | RidaosPrint',
+    seoTitle: 'Rotulación de vehículos y furgonetas | RidaosPrint',
     metaDescription:
-      'Rotulacion premium para furgonetas, flotas comerciales, escaparates y vehiculos de empresa en Barcelona, Blanes, Girona y Costa Brava.',
-    ogImage: '/assets/seo/og-rotulacion-furgonetas-barcelona.jpg',
+      'Rotulación de vehículos y furgonetas. La zona de trabajo, materiales, cobertura e instalación se confirman según cada proyecto.',
+    ogImage: '/assets/brand/ridaos-mark-square-512.png',
     h1: 'Rotulacion premium para vehiculos y negocios.',
     eyebrow: 'Rotulacion comercial / vehiculos / flotas',
     intro:
-      'Convierte cada trayecto en publicidad con rotulacion para furgonetas, vehiculos de empresa, escaparates y proyectos personalizados con cobertura local.',
+      'Describe el vehículo y la cobertura que te interesa. La disponibilidad, la zona de trabajo y las condiciones se confirman antes de una propuesta.',
     benefits: [
       'Rotulacion de furgonetas, vehiculos comerciales y particulares con lectura clara del alcance.',
-      'Cobertura lista para media rotulacion, integral, escaparates, señaletica y flotas.',
+      'Opciones para describir la cobertura que necesitas en el borrador local.',
       'Proceso pensado para negocios que necesitan visibilidad en calle sin depender de explicaciones largas.',
     ],
     useCases: [
-      'Rotulacion de furgonetas en Barcelona para instaladores, retail, reparto y servicios.',
-      'Vehiculos de empresa, flotas comerciales y proyectos con imagen corporativa repetible.',
-      'Escaparates, vinilos comerciales y señaletica para negocios en Blanes, Girona y Costa Brava.',
+      'Vehículos comerciales y particulares, según disponibilidad por confirmar.',
+      'Cobertura parcial o integral, sujeta a revisión del vehículo.',
+      'Proyectos relacionados con imagen comercial y vinilo, previa confirmación de alcance.',
     ],
     uploadGuidance: [
       'El archivo final ayuda, pero puedes pedir propuesta aunque todavia no tengas el diseño cerrado.',
@@ -33,7 +34,7 @@ function createRotulacionContent(entry: (typeof rotulacionEntries)[number]): Cat
     objectionHandlers: [
       {
         title: 'No quiero pedir presupuesto sin saber si encaja en mi presupuesto',
-        response: 'La pagina deja una referencia orientativa y despues ajustamos el proyecto segun cobertura, vehiculo y montaje real.',
+        response: 'El borrador recoge las opciones elegidas. El precio y el alcance solo se determinan tras confirmar disponibilidad y revisar el vehículo.',
       },
       {
         title: 'Todavia no tengo el arte final',
@@ -45,10 +46,10 @@ function createRotulacionContent(entry: (typeof rotulacionEntries)[number]): Cat
       href: '#/presupuesto?service=rotulacion',
     },
     secondaryCta: {
-      label: 'Ver proyectos',
-      href: '#/portafolio',
+      label: 'Explorar diseño gráfico',
+      href: getPublicHref('disenoGrafico'),
     },
-    localCoverage: [...localSeoContent.rotulacion.localCoverage],
+    localCoverage: [],
   }
 }
 

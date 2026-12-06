@@ -26,6 +26,7 @@ type JsonLdRecord = Record<string, unknown>
 const routePathMap = new Map<string, string>(
   Object.values(publicRoutes).map((route) => [route, route === '#/' ? '/' : route.replace(/^#/, '')]),
 )
+const brandOgImage = '/assets/brand/ridaos-mark-square-512.png'
 
 for (const entry of catalogEntries) {
   routePathMap.set(entry.route.split('?')[0], entry.route.split('?')[0].replace(/^#/, ''))
@@ -37,7 +38,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     description:
       'DTI por metro, rotulacion de vehiculos, vinilos, escaparates e impresion personalizada con enfoque comercial y cobertura local.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-home.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [{ name: 'Home', path: '/' }],
   },
@@ -46,7 +47,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     description:
       'Catalogo modular con DTI, rotulacion, materiales, textil, papeleria y servicios preparados para compra o propuesta personalizada.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-home.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -57,7 +58,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Categoria DTI por metro | RidaosPrint',
     description: 'Categoria DTI con beneficios, usos y acceso directo al configurador de DTI por metro.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-dti.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -68,9 +69,9 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
   '#/catalogo/rotulacion': {
     title: 'Rotulacion de furgonetas y vehiculos | RidaosPrint',
     description:
-      'Rotulacion comercial para furgonetas, flotas y vehiculos de empresa en Barcelona, Blanes, Girona y Costa Brava.',
+      'Rotulación para vehículos y furgonetas. Zona, disponibilidad y condiciones sujetas a confirmación por proyecto.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-rotulacion-furgonetas-barcelona.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -82,7 +83,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Textil personalizado | RidaosPrint',
     description: 'Categoria textil para camisetas, sudaderas, uniformes y prendas de marca.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-dti.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -94,7 +95,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Pegatinas personalizadas | RidaosPrint',
     description: 'Categoria de pegatinas personalizadas para branding, packaging y exterior.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-pegatinas.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -106,7 +107,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Tarjetas de visita premium | RidaosPrint',
     description: 'Categoria de tarjetas de visita con papel, gramaje y acabados premium.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-tarjetas.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -118,7 +119,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Flyers personalizados | RidaosPrint',
     description: 'Categoria de flyers y folletos con formatos y papeles listos para configurar.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-flyers.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -130,7 +131,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Vinilo impreso | RidaosPrint',
     description: 'Categoria de vinilo impreso para retail, escaparate, pared y branding fisico.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-home.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -142,30 +143,41 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Guia de archivos | RidaosPrint',
     description: 'Formatos, comprobaciones y checklist practico para preparar archivos antes de fabricar.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-dti.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Guia de archivos', path: '/guia' },
     ],
   },
-  '#/portafolio': {
-    title: 'Proyectos y portafolio | RidaosPrint',
-    description: 'Casos de DTF, rotulacion, vinilo, stickers y gran formato con lectura clara de servicio y resultado.',
+  '#/servicios/diseno-grafico': {
+    title: 'Diseño gráfico para producción | RidaosPrint',
+    description: 'Diseño gráfico y preparación de artes para impresión, rotulación y materiales de marca. Define el objetivo, los materiales y dónde se aplicarán para preparar una propuesta.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-home.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
-      { name: 'Portafolio', path: '/portafolio' },
+      { name: 'Diseño gráfico', path: '/servicios/diseno-grafico' },
+    ],
+  },
+  '#/portafolio': {
+    title: 'Diseño gráfico para producción | RidaosPrint',
+    description: 'Diseño gráfico y preparación de artes para impresión, rotulación y materiales de marca. Define el objetivo, los materiales y dónde se aplicarán para preparar una propuesta.',
+    ogType: 'website',
+    ogImage: brandOgImage,
+    allowIndex: false,
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Diseño gráfico', path: '/servicios/diseno-grafico' },
     ],
   },
   '#/contacto': {
     title: 'Contacto | RidaosPrint',
     description:
-      'Contacto directo para DTI, rotulacion de furgonetas, vinilos comerciales, impresion personalizada y proyectos a medida.',
+      'Consulta la dirección confirmada de recogida y las opciones disponibles. Los canales de contacto y envío de formularios están pendientes de validación.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-home.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -176,7 +188,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Legal y condiciones comerciales | RidaosPrint',
     description: 'Condiciones comerciales, comprobacion tecnica y base legal visible para compra o propuesta.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-home.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -184,11 +196,11 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     ],
   },
   '#/servicios/rotulacion': {
-    title: 'Rotulacion de vehiculos y furgonetas | Barcelona, Blanes, Girona | RidaosPrint',
+    title: 'Rotulación de vehículos y furgonetas | RidaosPrint',
     description:
-      'Rotulacion premium para furgonetas, vehiculos de empresa, flotas comerciales, escaparates y señaletica en Barcelona, Blanes, Girona y Costa Brava.',
+      'Rotulación de vehículos con zona de trabajo, disponibilidad y condiciones sujetas a confirmación.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-rotulacion-furgonetas-barcelona.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [...localSeoContent.rotulacion.breadcrumbs],
   },
@@ -196,25 +208,39 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
     title: 'Subida y guia de archivos | RidaosPrint',
     description: 'Prepara el archivo, revisa formatos aceptados y sube el arte con una guia clara antes de fabricar.',
     ogType: 'website',
-    ogImage: '/assets/seo/og-dti.jpg',
+    ogImage: brandOgImage,
     allowIndex: true,
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Subida de archivos', path: '/upload' },
     ],
   },
+  '#/servicios/wrapping': { title: 'Wrapping de vehículos | RidaosPrint', description: 'Explora opciones de wrapping para vehículos y prepara una solicitud de presupuesto con el alcance del proyecto.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/servicios/ppf': { title: 'Protección PPF para vehículos | RidaosPrint', description: 'Conoce la protección PPF y define las zonas del vehículo para solicitar una propuesta.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/servicios/rotulacion-comercial': { title: 'Rotulación comercial | RidaosPrint', description: 'Rotulación para negocios y espacios comerciales. Describe tu superficie y objetivo para preparar una propuesta.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/servicios/neones': { title: 'Rótulos luminosos | RidaosPrint', description: 'Explora soluciones de rótulos luminosos y comparte los requisitos de tu espacio para una propuesta.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/servicios/lonas-carteleria': { title: 'Lonas y cartelería | RidaosPrint', description: 'Opciones de lonas y cartelería para comunicación visual. Solicita una propuesta según formato y uso.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/servicios/escaparates': { title: 'Vinilos para escaparates | RidaosPrint', description: 'Prepara una propuesta para vinilos y comunicación gráfica en escaparates.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/ayuda': { title: 'Ayuda y preguntas frecuentes | RidaosPrint', description: 'Respuestas sobre pedidos, archivos, recogida y servicios disponibles en RidaosPrint.', ogType: 'website', ogImage: brandOgImage, allowIndex: true },
+  '#/presupuesto': { title: 'Borrador de presupuesto | RidaosPrint', description: 'Prepara y revisa localmente un borrador de solicitud de presupuesto.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
+  '#/carrito': { title: 'Carrito | RidaosPrint', description: 'Revisa los productos incluidos antes de continuar.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
+  '#/checkout': { title: 'Checkout | RidaosPrint', description: 'Revisa los datos y condiciones del pedido.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
+  '#/mi-cuenta': { title: 'Mi cuenta | RidaosPrint', description: 'Área privada de cliente.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
+  '#/mi-cuenta/pedidos': { title: 'Mis pedidos | RidaosPrint', description: 'Pedidos asociados a la cuenta.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
+  '#/mi-cuenta/pedidos/demo': { title: 'Estado del pedido | RidaosPrint', description: 'Estado actual de un pedido.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
+  '#/mi-cuenta/archivos': { title: 'Archivos de pedidos | RidaosPrint', description: 'Archivos asociados a pedidos de la cuenta.', ogType: 'website', ogImage: brandOgImage, allowIndex: false },
 }
 
 const defaultSEO: StaticSeoEntry = {
   title: 'RidaosPrint',
   description: 'Impresion profesional con catalogo modular, configuracion y flujos preparados para crecer.',
   ogType: 'website',
-  ogImage: '/assets/seo/og-home.jpg',
+  ogImage: brandOgImage,
   allowIndex: true,
   breadcrumb: [{ name: 'Home', path: '/' }],
 }
 
-const noIndexPrefixes = ['#/admin', '#/mi-cuenta', '#/checkout', '#/carrito', '#/cursor-test', '#/motion-test']
+const noIndexPrefixes = ['#/admin', '#/mi-cuenta', '#/checkout', '#/carrito', '#/presupuesto', '#/cursor-test', '#/motion-test']
 
 function ensureElement<T extends HTMLElement>(selector: string, createTag: () => T) {
   const existing = document.head.querySelector<T>(selector)
@@ -278,7 +304,7 @@ export function buildOpenGraphData(data: {
     description: buildMetaDescription(data.description),
     type: 'website',
     url: data.url,
-    image: `${getCurrentSiteOrigin()}${data.image ?? '/assets/seo/og-home.jpg'}`,
+    image: `${getCurrentSiteOrigin()}${data.image ?? brandOgImage}`,
   }
 }
 
@@ -292,27 +318,6 @@ function buildOrganizationSchema(): JsonLdRecord {
     logo: `${getCurrentSiteOrigin()}/assets/brand/ridaos-mark-square-512.png`,
     image: `${getCurrentSiteOrigin()}/assets/brand/ridaos-mark-square-512.png`,
     description: localSeoContent.organization.description,
-    email: localSeoContent.organization.email,
-    telephone: localSeoContent.organization.telephone,
-    areaServed: localSeoContent.organization.areaServed,
-  }
-}
-
-function buildLocalBusinessSchema(): JsonLdRecord {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: localSeoContent.localBusiness.name,
-    url: getCurrentSiteOrigin(),
-    logo: `${getCurrentSiteOrigin()}/assets/brand/ridaos-mark-square-512.png`,
-    image: `${getCurrentSiteOrigin()}/assets/brand/ridaos-mark-square-512.png`,
-    description: localSeoContent.localBusiness.description,
-    priceRange: localSeoContent.localBusiness.priceRange,
-    address: {
-      '@type': 'PostalAddress',
-      ...localSeoContent.localBusiness.address,
-    },
-    areaServed: localSeoContent.organization.areaServed,
   }
 }
 
@@ -367,22 +372,19 @@ export function buildJsonLdProductStub(entryId: string): JsonLdRecord | null {
     sku: entry.id,
     url: buildAbsoluteUrl(entry.route),
     image: content?.ogImage ? `${getCurrentSiteOrigin()}${content.ogImage}` : undefined,
-    offers: {
+    offers: entry.id === 'dtf-metro' ? {
       '@type': 'Offer',
       priceCurrency: 'EUR',
       price: entry.basePrice ?? undefined,
-      priceSpecification: entry.id === 'dtf-metro'
-        ? {
-            '@type': 'UnitPriceSpecification',
-            priceCurrency: 'EUR',
-            price: entry.basePrice ?? undefined,
-            unitText: entry.unitLabel ?? 'metro',
-            valueAddedTaxIncluded: true,
-          }
-        : undefined,
-      availability: 'https://schema.org/InStock',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        priceCurrency: 'EUR',
+        price: entry.basePrice ?? undefined,
+        unitText: entry.unitLabel ?? 'metro',
+        valueAddedTaxIncluded: true,
+      },
       url: buildAbsoluteUrl(entry.route),
-    },
+    } : undefined,
   }
 }
 
@@ -400,21 +402,12 @@ export function buildJsonLdServiceStub(entryId: string): JsonLdRecord | null {
     name: entry.name,
     description: content?.metaDescription ?? entry.description,
     serviceType: entry.category,
-    areaServed:
-      entry.category === 'rotulacion'
-        ? localSeoContent.organization.areaServed
-        : ['Espana'],
     url: buildAbsoluteUrl(entry.route),
     image: content?.ogImage ? `${getCurrentSiteOrigin()}${content.ogImage}` : undefined,
     offers: {
       '@type': 'Offer',
       priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
       url: buildAbsoluteUrl(entry.route),
-      description:
-        entry.range
-          ? `Servicio con rango orientativo desde ${entry.range.min} EUR hasta ${entry.range.max} EUR.`
-          : 'Servicio sujeto a propuesta personalizada.',
     },
   }
 }
@@ -529,10 +522,7 @@ export function applySEO(routeHash: string) {
   canonical.setAttribute('href', canonicalUrl)
 
   const routeEntry = catalogEntries.find((entry) => entry.route === normalizedHash || entry.route.split('?')[0] === pathOnly)
-  const schemas: JsonLdRecord[] = [
-    buildOrganizationSchema(),
-    buildLocalBusinessSchema(),
-  ]
+  const schemas: JsonLdRecord[] = [buildOrganizationSchema()]
 
   if (staticSeo.breadcrumb?.length) {
     schemas.push(buildBreadcrumbSchema(staticSeo.breadcrumb))

@@ -9,19 +9,19 @@
 }
 
 .dti-innuro-page {
-  --dti-canvas: #0d0e11;
-  --dti-surface: #121316;
-  --dti-surface-low: #1b1b1f;
-  --dti-surface-high: #292a2d;
-  --dti-text: #e3e2e6;
-  --dti-muted: #c5c9ae;
-  --dti-accent: #d2f835;
-  --dti-cyan: #00daf3;
+  --dti-canvas: var(--cinema-canvas, #0d0e11);
+  --dti-surface: var(--cinema-surface, #121316);
+  --dti-surface-low: var(--cinema-surface-raised, #1b1b1f);
+  --dti-surface-high: #252b2a;
+  --dti-text: var(--cinema-text, #e3e2e6);
+  --dti-muted: #a4aaa5;
+  --dti-accent: var(--cinema-accent, #d2f835);
+  --dti-cyan: var(--cinema-teal, #00aeb8);
   --dti-outline: #454934;
   --dti-line: rgba(69, 73, 52, 0.48);
-  --dti-radius-control: 4px;
-  --dti-radius-card: 8px;
-  --dti-radius-panel: 12px;
+  --dti-radius-control: 12px;
+  --dti-radius-card: 14px;
+  --dti-radius-panel: 20px;
   --dti-radius-pill: 9999px;
   --dti-font-display: "Space Grotesk", "Arial Narrow", sans-serif;
   --dti-font-brand: "Ridaos Anybody", Impact, sans-serif;

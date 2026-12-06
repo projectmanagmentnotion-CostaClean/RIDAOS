@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import './App.css'
+import './features/brand/cinematicCommerce.css'
 import NotFoundPage from './components/NotFoundPage'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
 import { LiveToastProvider } from './features/live-feedback'
@@ -63,6 +64,12 @@ type RouteKey =
   | 'accesorios'
   | 'rotulacion'
   | 'neones'
+  | 'serviceWrapping'
+  | 'servicePpf'
+  | 'serviceCommercial'
+  | 'serviceStorefronts'
+  | 'serviceLargeFormat'
+  | 'serviceGraphic'
 
 const routes: Record<string, RouteKey> = {
   [getPublicHref('home')]: 'home',
@@ -119,6 +126,12 @@ const routes: Record<string, RouteKey> = {
   '#/solicitar-presupuesto': 'presupuesto',
   '#/motion-test': 'motionTest',
   '#/cursor-test': 'cursorTest',
+  '#/servicios/wrapping': 'serviceWrapping',
+  '#/servicios/ppf': 'servicePpf',
+  '#/servicios/rotulacion-comercial': 'serviceCommercial',
+  '#/servicios/escaparates': 'serviceStorefronts',
+  '#/servicios/lonas-carteleria': 'serviceLargeFormat',
+  '#/servicios/diseno-grafico': 'serviceGraphic',
 }
 
 /**
@@ -160,6 +173,12 @@ const HistorialArchivos = lazy(() => import('./pages/HistorialArchivos'))
 const SolicitarPresupuesto = lazy(() => import('./pages/SolicitarPresupuesto'))
 const MotionTest = lazy(() => import('./pages/MotionTest'))
 const CursorTestPage = lazy(() => import('./pages/CursorTestPage'))
+const ServiceWrappingPage = lazy(() => import('./pages/services/ServicioWrapping'))
+const ServicePpfPage = lazy(() => import('./pages/services/ServicioPpf'))
+const ServiceCommercialPage = lazy(() => import('./pages/services/RotulacionComercial'))
+const ServiceStorefrontsPage = lazy(() => import('./pages/services/Escaparates'))
+const ServiceLargeFormatPage = lazy(() => import('./pages/services/LonasCarteleria'))
+const ServiceGraphicPage = lazy(() => import('./pages/services/DisenoGrafico'))
 const DashboardPage = lazy(() => import('./admin/pages/DashboardPage'))
 const ContentStudioPage = lazy(() => import('./admin/pages/ContentStudioPage'))
 const ClientServicePage = lazy(() => import('./admin/pages/ClientServicePage'))
@@ -212,6 +231,12 @@ const pageComponents: Record<RouteKey, ComponentType> = {
   accesorios: AccesoriosPage,
   rotulacion: RotulacionPage,
   neones: NeonesPage,
+  serviceWrapping: ServiceWrappingPage,
+  servicePpf: ServicePpfPage,
+  serviceCommercial: ServiceCommercialPage,
+  serviceStorefronts: ServiceStorefrontsPage,
+  serviceLargeFormat: ServiceLargeFormatPage,
+  serviceGraphic: ServiceGraphicPage,
   productTextil: ProductoTextilPage,
   productPegatinas: ProductoPegatinasPage,
   productTarjetas: ProductoTarjetasPage,

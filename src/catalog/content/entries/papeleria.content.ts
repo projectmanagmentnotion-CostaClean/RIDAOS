@@ -15,8 +15,8 @@ function createPapeleriaContent(entry: (typeof papeleriaEntries)[number]): Catal
         : 'Flyers y folletos personalizados con formato, papel y doble cara claros antes de pedir.',
     ogImage:
       entry.id === 'tarjetas-estandar'
-        ? '/assets/seo/og-tarjetas.jpg'
-        : '/assets/seo/og-flyers.jpg',
+        ? '/assets/brand/ridaos-mark-square-512.png'
+        : '/assets/brand/ridaos-mark-square-512.png',
     h1: entry.name,
     eyebrow: entry.id === 'tarjetas-estandar' ? 'Tarjetas premium' : 'Flyers y folletos',
     intro:

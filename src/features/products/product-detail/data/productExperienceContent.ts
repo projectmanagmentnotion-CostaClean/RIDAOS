@@ -455,7 +455,7 @@ export const productExperienceContent: Record<string, ProductExperienceConfig> =
     fallbackEyebrow: 'Rotulacion / vehiculos / flotas',
     fallbackTitle: 'Convierte cada trayecto en publicidad.',
     fallbackDescription:
-      'Rotulacion premium para furgonetas, vehiculos de empresa, escaparates y proyectos personalizados en Barcelona, Blanes, Girona y Costa Brava.',
+      'Rotulación de vehículos y furgonetas con alcance, zona de trabajo y condiciones pendientes de confirmar en una propuesta.',
     heroStickerWords: ['wrap', 'fleet'],
     supportSections: [
       {
@@ -464,16 +464,16 @@ export const productExperienceContent: Record<string, ProductExperienceConfig> =
         items: [
           'La referencia visible sirve para situar el proyecto sin empezar la conversacion desde cero.',
           'Puedes avanzar aunque todavia no tengas el arte final cerrado si ya sabes el tipo de cobertura.',
-          'La propuesta final confirma materiales, instalacion, calendario y zona de trabajo real.',
+          'La propuesta deberá confirmar materiales, disponibilidad, calendario y zona de trabajo.',
         ],
       },
       {
         label: 'Siguiente paso',
         title: 'Propuesta adaptada al vehiculo y a la marca.',
         items: [
-          'La rotulacion no pasa a compra directa porque depende de cobertura, montaje y condicion real del soporte.',
+          'La rotulación sigue un recorrido de presupuesto porque el alcance depende del vehículo y la cobertura.',
           'El siguiente paso recoge medidas, referencias, ciudad y tipo de negocio para cerrar mejor la propuesta.',
-          'La comprobacion tecnica se hace antes de fabricar e instalar para evitar errores de produccion.',
+          'La revisión técnica confirma las condiciones antes de cualquier producción.',
         ],
       },
     ],
@@ -486,7 +486,7 @@ export const productExperienceContent: Record<string, ProductExperienceConfig> =
           'La experiencia separa visual, configuracion y propuesta para que la lectura siga siendo clara incluso en proyectos de cobertura amplia.',
         bullets: [
           'Valida para furgonetas, vehiculos de empresa, escaparates y flotas comerciales.',
-          'Pensada para mostrar proyectos reales y una lectura visual mas editorial.',
+          'Los recursos conceptuales están pendientes de sustituir por referencias autorizadas.',
           'Mantiene clara la diferencia entre rango orientativo, revision tecnica y propuesta final.',
         ],
       },
@@ -496,27 +496,27 @@ export const productExperienceContent: Record<string, ProductExperienceConfig> =
         id: 'wrap-gallery-1',
         label: 'Visual editorial',
         title: 'Vehiculo hero',
-        description: 'Vista principal para furgoneta o vehiculo de empresa con cobertura de marca visible.',
+      description: 'Referencia conceptual; la imagen de un vehículo y una cobertura autorizados están pendientes.',
       },
       {
         id: 'wrap-gallery-2',
         label: 'Detalle',
         title: 'Cobertura y remates',
-        description: 'Espacio reservado para remates, union de piezas, textura vinilo y lectura de marca.',
+      description: 'Espacio pendiente de fotografía autorizada de remates, uniones y textura de vinilo.',
       },
     ],
     processSteps: [
       { id: 'coverage', title: 'Cobertura', description: 'Se define si el proyecto es comercial, parcial, integral o para flota.' },
       { id: 'vehicle', title: 'Vehiculo', description: 'Se ordenan medidas, tipo de soporte, ciudad y referencias visuales.' },
-      { id: 'proposal', title: 'Propuesta', description: 'La revision tecnica aterriza materiales, montaje, calendario y presupuesto.' },
+      { id: 'proposal', title: 'Propuesta', description: 'La revisión técnica confirma materiales, disponibilidad, calendario y presupuesto.' },
     ],
     finalCta: {
       label: 'Cierre del producto',
       title: 'Tu vehiculo puede trabajar incluso cuando esta aparcado.',
       description:
-        'Rotulacion premium para negocios y marcas que quieren destacar con una propuesta clara antes de fabricar e instalar.',
-      primaryLabel: 'Ver proyectos',
-      primaryHref: publicRoutes.portafolio,
+        'La propuesta confirma disponibilidad, alcance y condiciones antes de producir el trabajo.',
+      primaryLabel: 'Explorar diseño gráfico',
+      primaryHref: publicRoutes.disenoGrafico,
       secondaryLabel: 'Solicitar presupuesto',
       secondaryHref: getQuoteHref('rotulacion'),
     },

@@ -19,12 +19,19 @@ function ConfiguratorFieldRenderer({
   const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     onChange(field.key, event.target.value)
   }
+  const errorId = `config-field-${field.key}-error`
+  const errorProps = {
+    'aria-invalid': Boolean(error),
+    'aria-describedby': error ? errorId : undefined,
+    'aria-required': Boolean(field.required),
+  }
 
   return (
     <label className="field-group" htmlFor={`config-field-${field.key}`}>
       <span className="field-label">{field.label}</span>
       {field.type === 'select' || field.type === 'variant' || field.type === 'size' ? (
         <select
+          {...errorProps}
           className="form-input"
           id={`config-field-${field.key}`}
           onChange={handleInputChange}
@@ -40,6 +47,7 @@ function ConfiguratorFieldRenderer({
 
       {field.type === 'quantity' || field.type === 'meters' || field.type === 'area' ? (
         <input
+          {...errorProps}
           className="form-input"
           id={`config-field-${field.key}`}
           max={field.max}
@@ -53,6 +61,7 @@ function ConfiguratorFieldRenderer({
 
       {field.type === 'text' ? (
         <input
+          {...errorProps}
           className="form-input"
           id={`config-field-${field.key}`}
           onChange={handleInputChange}
@@ -63,6 +72,7 @@ function ConfiguratorFieldRenderer({
 
       {field.type === 'textarea' ? (
         <textarea
+          {...errorProps}
           className="form-input form-textarea"
           id={`config-field-${field.key}`}
           onChange={handleInputChange}
@@ -74,6 +84,7 @@ function ConfiguratorFieldRenderer({
       {field.type === 'file' ? (
         <>
           <input
+            {...errorProps}
             accept={field.accept}
             className="form-input form-input-file"
             id={`config-field-${field.key}`}
@@ -86,7 +97,7 @@ function ConfiguratorFieldRenderer({
 
       {field.hint ? <span className="file-meta">{field.hint}</span> : null}
       {field.helpText ? <span className="file-meta">{field.helpText}</span> : null}
-      {error ? <span className="field-error">{error}</span> : null}
+      {error ? <span className="field-error" id={errorId} role="alert">{error}</span> : null}
     </label>
   )
 }

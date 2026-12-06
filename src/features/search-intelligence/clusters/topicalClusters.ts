@@ -8,7 +8,7 @@ export const topicalClusters: SearchTopicCluster[] = [
     hub: publicRoutes.rotulacion,
     entity: 'rotulacion',
     intentMix: ['commercial', 'local', 'comparative'],
-    supportingPages: [publicRoutes.carteleria, publicRoutes.contacto, publicRoutes.portafolio, publicRoutes.catalogo],
+    supportingPages: [publicRoutes.carteleria, publicRoutes.contacto, publicRoutes.disenoGrafico, publicRoutes.catalogo],
     internalLinks: ['Escaparates', 'Senaletica', 'Vinilo comercial', 'Flotas comerciales'],
     questionIds: ['rotulacion-price-barcelona', 'rotulacion-turnaround', 'rotulacion-blanes-costa-brava'],
     keywordGroupIds: ['rotulacion-commercial-core', 'rotulacion-local-longtail', 'vinyl-commercial-core'],

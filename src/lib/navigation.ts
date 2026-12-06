@@ -11,6 +11,12 @@ export const publicRoutes = {
   accesorios: '#/catalogo/pegatinas',
   rotulacion: '#/catalogo/rotulacion',
   neones: '#/servicios/neones',
+  wrapping: '#/servicios/wrapping',
+  ppf: '#/servicios/ppf',
+  rotulacionComercial: '#/servicios/rotulacion-comercial',
+  lonasCarteleria: '#/servicios/lonas-carteleria',
+  escaparates: '#/servicios/escaparates',
+  disenoGrafico: '#/servicios/diseno-grafico',
   catalogoDti: '#/catalogo/dti',
   catalogoPegatinas: '#/catalogo/pegatinas',
   catalogoTarjetas: '#/catalogo/tarjetas',
@@ -142,6 +148,10 @@ export type QuoteServiceKey =
   | 'neones'
   | 'carteleria'
   | 'diseno-grafico'
+  | 'wrapping'
+  | 'ppf'
+  | 'rotulacion-comercial'
+  | 'escaparates'
   | 'otro'
 
 export function getQuoteHref(service?: QuoteServiceKey | string) {

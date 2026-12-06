@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import CommercialNotice from '../components/CommercialNotice'
 import ConfiguratorFieldRenderer from '../components/ConfiguratorFieldRenderer'
 import CtaPanel from '../components/CtaPanel'
 import PageShell from '../components/PageShell'
@@ -14,9 +13,6 @@ type QuoteForm = {
   width: string
   height: string
   fileName: string
-  nombre: string
-  email: string
-  telefono: string
 }
 
 const quoteFields: ConfiguratorField[] = [
@@ -72,6 +68,33 @@ function getServiceFromLocationHash(serviceOptions: ReturnType<typeof getQuoteSe
   return normalizeServiceKey(params.get('service'), serviceOptions)
 }
 
+function getVehicleDetailsFromLocationHash() {
+  const hash = window.location.hash
+  const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : ''
+  const params = new URLSearchParams(query)
+  const size = params.get('vehicleSize')
+  const coverage = params.get('coverage')
+  const validSizes = new Set(['S', 'M', 'L', 'XL'])
+  const coverageLabels: Record<string, string> = {
+    basica: 'Básica',
+    parcial: 'Parcial',
+    'semi-integral': 'Semi-integral',
+    integral: 'Integral',
+  }
+
+  if (!size || !validSizes.has(size) || !coverage || !coverageLabels[coverage]) return ''
+
+  return `Rotulación de furgoneta · tamaño ${size} · cobertura ${coverageLabels[coverage]}. Confirmar modelo del vehículo, medidas y alcance con el equipo.`
+}
+
+function getProjectDetailsFromLocationHash() {
+  const hash = window.location.hash
+  const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : ''
+  const brief = new URLSearchParams(query).get('brief')
+  if (brief) return `Preferencia indicada: ${brief}. Confirmar el alcance y la viabilidad en la propuesta.`
+  return getVehicleDetailsFromLocationHash()
+}
+
 function SolicitarPresupuesto() {
   const serviceOptions = useMemo(() => getQuoteServices(), [])
   const [form, setForm] = useState<QuoteForm>({
@@ -80,9 +103,6 @@ function SolicitarPresupuesto() {
     width: '',
     height: '',
     fileName: '',
-    nombre: '',
-    email: '',
-    telefono: '',
   })
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteForm, string>>>({})
   const [submitted, setSubmitted] = useState(false)
@@ -92,6 +112,7 @@ function SolicitarPresupuesto() {
       setForm((current) => ({
         ...current,
         service: getServiceFromLocationHash(serviceOptions),
+        details: current.details || getProjectDetailsFromLocationHash(),
       }))
     }
 
@@ -111,6 +132,7 @@ function SolicitarPresupuesto() {
   const setField = (field: keyof QuoteForm, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
+    setSubmitted(false)
   }
 
   const handleSubmit = () => {
@@ -118,18 +140,6 @@ function SolicitarPresupuesto() {
 
     if (!form.details.trim()) {
       nextErrors.details = 'Describe el proyecto para que podamos preparar la propuesta.'
-    }
-
-    if (!form.nombre.trim()) {
-      nextErrors.nombre = 'Introduce un nombre de contacto.'
-    }
-
-    if (!form.email.trim()) {
-      nextErrors.email = 'Introduce un email de contacto.'
-    }
-
-    if (!form.telefono.trim()) {
-      nextErrors.telefono = 'Introduce un telefono de contacto.'
     }
 
     setErrors(nextErrors)
@@ -146,15 +156,16 @@ function SolicitarPresupuesto() {
     <PageShell className="quote-page premium-page">
       <SectionHeader
         className="premium-hero quote-hero"
-        description="Solicita una propuesta para servicios, materiales y proyectos a medida desde un formulario unico, claro y orientado a cierre comercial."
+        description="Prepara y revisa un borrador local con los datos del proyecto. El formulario no recopila datos de contacto ni transmite la solicitud en esta versión."
         eyebrow="Solicitud de presupuesto"
         hero
-        title="Proyectos personalizados con lectura comercial directa."
+        title="Prepara un borrador de proyecto."
       />
 
       <div className="split-grid quote-layout" data-animate="reveal" data-scroll-section>
         <article className="content-card quote-form-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
-          <SectionHeader eyebrow="Servicio" title="Define el alcance del proyecto." />
+          <SectionHeader eyebrow="Borrador local" title="Define el alcance del proyecto." />
+          <p className="inline-notice" role="note">Simulación local: este formulario todavía no envía ni guarda solicitudes. No introduzcas datos personales ni adjuntes archivos reales durante esta fase.</p>
 
           <div className="service-selector-grid">
             {serviceOptions.map((service) => (
@@ -182,55 +193,22 @@ function SolicitarPresupuesto() {
               />
             ))}
 
-            <label className="field-group" htmlFor="quote-name">
-              <span className="field-label">Nombre</span>
-              <input
-                className="form-input"
-                id="quote-name"
-                onChange={(event) => setField('nombre', event.target.value)}
-                type="text"
-                value={form.nombre}
-              />
-              {errors.nombre ? <span className="field-error">{errors.nombre}</span> : null}
-            </label>
-
-            <label className="field-group" htmlFor="quote-email">
-              <span className="field-label">Email</span>
-              <input
-                className="form-input"
-                id="quote-email"
-                onChange={(event) => setField('email', event.target.value)}
-                type="email"
-                value={form.email}
-              />
-              {errors.email ? <span className="field-error">{errors.email}</span> : null}
-            </label>
-
-            <label className="field-group" htmlFor="quote-phone">
-              <span className="field-label">Telefono</span>
-              <input
-                className="form-input"
-                id="quote-phone"
-                onChange={(event) => setField('telefono', event.target.value)}
-                type="tel"
-                value={form.telefono}
-              />
-              {errors.telefono ? <span className="field-error">{errors.telefono}</span> : null}
-            </label>
-
             <div className="form-actions">
               <button className="action-button" data-cursor="sales" onClick={handleSubmit} type="button">
-                Enviar solicitud
+                Validar borrador local
               </button>
             </div>
           </div>
         </article>
 
         <div className="summary-stack">
-          <CommercialNotice items={selectedService?.legalNotes ?? []} />
+          <article className="content-card quote-terms-note" role="note">
+            <h2>Condiciones por confirmar</h2>
+            <p>Precio, disponibilidad, condiciones de pago y plazo se confirmarán después de revisar el proyecto. Este borrador no inicia una solicitud.</p>
+          </article>
 
           <article className="content-card quote-summary-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
-            <SectionHeader eyebrow="Resumen comercial" title="Lo que recibira el equipo." />
+            <SectionHeader eyebrow="Resumen local" title="Contenido de este borrador." />
             <div className="summary-list">
               <div className="summary-row">
                 <span>Servicio</span>
@@ -248,11 +226,11 @@ function SolicitarPresupuesto() {
               </div>
               <div className="summary-row">
                 <span>Contacto</span>
-                <strong>{form.nombre || 'Por definir'}</strong>
+                <strong>No recopilado en esta versión</strong>
               </div>
               <div className="summary-row summary-row-total">
                 <span>Estado</span>
-                <strong>Solicitud lista para enviar</strong>
+                <strong>{submitted ? 'Borrador validado · no enviado' : 'Simulación local · no enviado'}</strong>
               </div>
             </div>
           </article>
@@ -265,19 +243,19 @@ function SolicitarPresupuesto() {
                   <a className="card-link" href={publicRoutes.catalogo}>Ver catalogo</a>
                 </>
               }
-              className="success-card quote-success-panel"
-              description="Revisaremos tu proyecto y te responderemos con una propuesta personalizada."
-              label="Solicitud recibida"
-              title="Tu proyecto ya esta listo para recibir una propuesta."
+              className="content-card quote-success-panel"
+              description="La validación solo se ha realizado en esta página. No se ha enviado ni guardado la información; el canal comercial está pendiente de conexión."
+              label="Simulación local"
+              title="Borrador revisado en este navegador."
             />
           ) : (
             <article className="content-card hover-lift" data-animate="panel" data-cursor="interactive" tabIndex={0}>
-              <SectionHeader eyebrow="Siguiente paso" title="Solicitud clara para recibir propuesta." />
+              <SectionHeader eyebrow="Siguiente paso" title="Qué falta para recibir una propuesta." />
               <ul className="hint-list">
                 <li>Selecciona el servicio que mejor encaje con tu proyecto.</li>
-                <li>Resume medidas, soporte y necesidades especiales en un solo envio.</li>
+                <li>Resume medidas, soporte y necesidades especiales en un borrador local.</li>
                 <li>Adjuntar una referencia visual acelera la lectura del proyecto.</li>
-                <li>El equipo comercial te respondera con una propuesta adaptada.</li>
+                <li>El envío comercial requiere confirmar un canal oficial.</li>
               </ul>
             </article>
           )}

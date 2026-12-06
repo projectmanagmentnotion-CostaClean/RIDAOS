@@ -4,11 +4,11 @@ import type { CatalogSeoContent } from '../types'
 export const dtfSeoContent: CatalogSeoContent = {
   entryId: dtfEntry.id,
   slug: dtfEntry.slug,
-  seoTitle: 'DTI Innuro por metro | DTF textil Barcelona | RidaosPrint',
-  metaDescription: 'DTI Innuro por metro a 15 €/m IVA incluido y 55 cm de ancho útil. DTF por metro en Barcelona con revisión del archivo y envío peninsular.',
-  ogImage: '/assets/seo/og-dti.jpg',
+  seoTitle: 'DTI Innuro por metro | DTF textil | RidaosPrint',
+  metaDescription: 'DTI Innuro por metro a 15 €/m IVA incluido y 55 cm de ancho útil. Revisión del archivo, preparación y envío peninsular según las condiciones publicadas.',
+  ogImage: '/assets/brand/ridaos-mark-square-512.png',
   h1: 'DTI Innuro por metro.',
-  eyebrow: 'DTI Innuro para transfer textil · Barcelona',
+  eyebrow: 'DTI Innuro para transfer textil',
   intro:
     'Configura el metraje, carga el archivo y revisa el precio antes de añadirlo al carrito. DTI Innuro es el producto real; DTF es el término de búsqueda habitual.',
   benefits: [

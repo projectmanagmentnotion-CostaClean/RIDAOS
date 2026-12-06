@@ -1,11 +1,13 @@
 import type { RefObject } from 'react'
 import { NavigationIcon } from './NavigationIcons'
+import { BrandLogo } from '../brand/BrandLogo'
 import {
   getNavigationItemKey,
   isNavigationItemActive,
   mobileProductLinks,
   mobilePrimaryCards,
   mobileResourceLinks,
+  mobileServiceLinks,
   navigationMeta,
   type NavigationLinkItem,
 } from './navigationData'
@@ -70,6 +72,7 @@ export function MobileCommandDrawer({
   const publicationPolicy = usePublicationPolicy()
   const visiblePrimaryCards = mobilePrimaryCards.filter((item) => isPublicationNavigationItemAllowed(item, publicationPolicy))
   const visibleProducts = mobileProductLinks.filter((item) => isPublicationNavigationItemAllowed(item, publicationPolicy))
+  const visibleServices = mobileServiceLinks.filter((item) => isPublicationNavigationItemAllowed(item, publicationPolicy))
   const visibleResources = mobileResourceLinks.filter((item) => isPublicationNavigationItemAllowed(item, publicationPolicy))
   return (
     <>
@@ -100,14 +103,8 @@ export function MobileCommandDrawer({
                 onClick={onNavigate}
                 tabIndex={open ? 0 : -1}
               >
-                <img
-                  alt={brandLabel}
-                  className="brand__logo"
-                  height={317}
-                  loading="eager"
-                  src="/assets/brand/ridaos-logo-main-optimized.png"
-                  width={684}
-                />
+                <BrandLogo alt="" className="brand__logo" priority />
+                <span className="sr-only">{brandLabel}</span>
               </a>
               <h2 id="ridaos-mobile-nav-title">{navigationMeta.mobileTitle}</h2>
               <p>{publicationPolicy.dtiOnlyMode ? 'DTI Innuro, pedidos y soporte.' : 'Acceso rapido a catalogo, rotulacion y DTI.'}</p>
@@ -172,6 +169,21 @@ export function MobileCommandDrawer({
               ))}
             </div>
           </section> : null}
+
+          {visibleServices.length > 0 ? <details className="ridaos-nav__drawer-section ridaos-nav__drawer-services">
+            <summary>Servicios a medida <span aria-hidden="true">＋</span></summary>
+            <div className="ridaos-nav__mobile-links">
+              {visibleServices.map((item) => (
+                <MobileLink
+                  currentHashRoute={currentHashRoute}
+                  item={item}
+                  key={getNavigationItemKey(item)}
+                  onNavigate={onNavigate}
+                  open={open}
+                />
+              ))}
+            </div>
+          </details> : null}
 
           <section className="ridaos-nav__drawer-section">
             <header>

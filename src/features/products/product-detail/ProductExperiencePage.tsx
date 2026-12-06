@@ -22,12 +22,12 @@ import { formatArtworkAcceptanceStatus } from '../../artwork-upload/utils/format
 import {
   FrequentlyCombinedSection,
   InternalLinkGrid,
-  PopularLocalServicesSection,
   RelatedGuidesSection,
   RelatedProductsSection,
   RelatedServicesSection,
   useDiscoverability,
 } from '../../discoverability'
+import { VehicleConfigurator } from '../../vehicle-configurator/VehicleConfigurator'
 
 type ProductExperiencePageProps = {
   category: CatalogCategoryKey
@@ -103,6 +103,7 @@ export function ProductExperiencePage({
   useProductExperienceMotion(pageRef)
 
   const primaryHref = useMemo(() => getQuoteHref(category === 'accesorios' ? 'otro' : category), [category])
+  const isVehicleQuoteFlow = category === 'rotulacion'
   const enabled = new Set(pageConfig.sections)
   const discoverability = useDiscoverability({ category, entry: displayEntry ?? selectedProduct })
   const summaryItems = useMemo(() => {
@@ -153,7 +154,7 @@ export function ProductExperiencePage({
     : pageConfig.galleryFrames
   const secondaryHeroHref =
     category === 'rotulacion'
-      ? publicRoutes.portafolio
+      ? publicRoutes.disenoGrafico
       : optionDefinition?.templateRuleKey
         ? publicRoutes.guia
         : publicRoutes.upload
@@ -180,7 +181,7 @@ export function ProductExperiencePage({
     <ProductExperienceLayout
       className={pageConfig.className}
       configurator={
-        enabled.has('configurator') ? (
+        enabled.has('configurator') && !isVehicleQuoteFlow ? (
           <ProductConfiguratorSection
             artworkRuleKey={artworkRuleKey}
             config={config}
@@ -199,14 +200,21 @@ export function ProductExperiencePage({
       }
       faq={enabled.has('faq') ? <ProductFaqSection entryId={selectedProduct.id} faqTitle={pageConfig.faqTitle} /> : null}
       finalCta={enabled.has('final-cta') ? <ProductFinalCtaSection content={pageConfig.finalCta} /> : null}
-      gallery={enabled.has('gallery') ? <ProductGallerySection frames={galleryFrames} /> : null}
+      gallery={
+        enabled.has('gallery') ? (
+          <>
+            {category === 'rotulacion' ? <VehicleConfigurator /> : null}
+            <ProductGallerySection frames={galleryFrames} />
+          </>
+        ) : category === 'rotulacion' ? <VehicleConfigurator /> : null
+      }
       hero={
         enabled.has('hero') ? (
           <ProductHeroSection
             description={contentDescription}
             eyebrow={contentEyebrow}
             heroVisual={optionDefinition?.hero ?? pageConfig.heroVisual ?? null}
-            primaryHref="#product-configurator"
+            primaryHref={isVehicleQuoteFlow ? '#vehicle-configurator-title' : '#product-configurator'}
             secondaryHref={secondaryHeroHref}
             stickerWords={pageConfig.heroStickerWords}
             title={contentTitle}
@@ -226,14 +234,13 @@ export function ProductExperiencePage({
           <RelatedProductsSection items={discoverability.hub.relatedProducts} />
           <FrequentlyCombinedSection bundles={discoverability.frequentlyCombined} />
           <RelatedGuidesSection items={discoverability.hub.relatedGuides} />
-          <PopularLocalServicesSection hubs={discoverability.local} />
           <InternalLinkGrid items={discoverability.internalLinks} title="Siguiente lectura por intencion" />
         </>
       }
       optionAssets={optionDefinition ? <ProductOptionAssetPanel definition={optionDefinition} /> : null}
       specs={enabled.has('specs') ? <ProductSpecsSection entry={displayEntry} /> : null}
       stickySummary={
-        enabled.has('sticky-summary') ? (
+        enabled.has('sticky-summary') && !isVehicleQuoteFlow ? (
           <ProductStickySummarySection
             entry={displayEntry}
             estimate={estimate}

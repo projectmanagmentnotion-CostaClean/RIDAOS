@@ -1,60 +1,30 @@
-import SectionHeader from '../../components/SectionHeader'
-import HomeVehicleScrollSequence from '../../components/home/HomeVehicleScrollSequence'
-import { homeHeroContent } from '../../content/homeContent'
-import { useCmsPreviewDocument } from '../../features/cms-preview'
 import { getPublicCtaHref } from '../../lib/navigation'
-import type { HomeContent } from './homeData'
+import './homeEditorialHero.css'
 
-type HeroSectionProps = {
-  content: HomeContent
-}
-
-/**
- * Editable Zone: HOME_HERO
- * Content: src/content/homeContent.ts
- * Visual component: src/sections/home/HeroSection.tsx
- */
-function HeroSection({ content }: HeroSectionProps) {
-  const previewHeroContent = useCmsPreviewDocument(
-    'src/content/homeContent.ts',
-    homeHeroContent,
-    (document: { homeHeroContent?: typeof homeHeroContent }) => document.homeHeroContent,
-  )
-
+/** Static editorial still keeps the message and both conversion paths visible at first paint. */
+function HeroSection() {
   return (
-    <section className="home-sequence-scroll" data-scene="HERO_CINEMATIC" data-zone="HOME_HERO">
-      <div className="home-sequence-sticky">
-        <HomeVehicleScrollSequence />
-        <div className="home-hero-stage" data-animate="hero">
-          <SectionHeader
-            className="premium-hero home-hero-copy type-split"
-            description={previewHeroContent.fallbackDescription}
-            eyebrow={previewHeroContent.fallbackEyebrow}
-            hero
-            stickerWords={['DTF', 'pedido']}
-            title={content?.h1 ? `RidaosPrint ${content.h1}` : 'RidaosPrint DTI Innuro por metro.'}
-            titleLines={['RIDAOSPRINT', 'DTI INNURO', 'POR METRO']}
-          />
-          <div className="home-hero-direct-flow cursor-interest" data-cursor-zone="conversion">
-            <div className="hero-orbit-stack">
-              {previewHeroContent.orbitLines.map((line) => (
-                <div className="hero-orbit-line" key={line}>
-                  <span className="orbit-dot" />
-                  <span>{line}</span>
-                </div>
-              ))}
-            </div>
-            <div className="catalog-cta-row home-hero-actions">
-              <a className="action-button action-link-button" data-cursor="interest" href={getPublicCtaHref('dtf')}>
-                {previewHeroContent.primaryCtaLabel}
-              </a>
-              <a className="action-button action-button-muted action-link-button" data-cursor="interest" href={getPublicCtaHref('catalogo')}>
-                {previewHeroContent.secondaryCtaLabel}
-              </a>
-            </div>
-          </div>
+    <section aria-labelledby="home-hero-title" className="home-editorial-hero" data-zone="HOME_HERO">
+      <img
+        alt=""
+        className="home-editorial-hero__image"
+        fetchPriority="high"
+        height={1080}
+        src="/frames/ezgif-frame-001.jpg"
+        width={1920}
+      />
+      <div aria-hidden="true" className="home-editorial-hero__shade" />
+      <div className="home-editorial-hero__content">
+        <p className="home-editorial-hero__eyebrow">Impresión · rotulación · diseño</p>
+        <h1 id="home-hero-title">Ideas que toman forma.<br /><span>Marcas que se hacen ver.</span></h1>
+        <p className="home-editorial-hero__intro">DTI por metro, productos gráficos y proyectos de rotulación. Elige una compra directa o cuéntanos qué necesitas.</p>
+        <div className="home-editorial-hero__actions">
+          <a className="cinema-button cinema-button--primary" href={getPublicCtaHref('catalogo')}>Ver catálogo <span aria-hidden="true">↗</span></a>
+          <a className="cinema-button cinema-button--quiet" href={getPublicCtaHref('presupuesto')}>Solicitar presupuesto</a>
         </div>
+        <span className="home-editorial-hero__caption">Visual conceptual · imagen de recurso, no trabajo realizado por Ridaos</span>
       </div>
+      <a className="home-editorial-hero__scroll" href="#home-services-title" aria-label="Explorar los servicios">Explorar servicios <span aria-hidden="true">↓</span></a>
     </section>
   )
 }

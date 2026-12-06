@@ -144,11 +144,53 @@ export const serviceLinks: NavigationLinkItem[] = [
   },
   {
     label: 'Rotulacion comercial',
-    href: getPublicHref('rotulacion'),
-    description: 'Fachadas, flotas y cobertura visual.',
+    href: publicRoutes.rotulacionComercial,
+    description: 'Rotulación para espacios de negocio.',
     accent: 'pink',
     priority: 'high',
     matchHrefs: [publicRoutes.rotulacion],
+  },
+  {
+    label: 'Wrapping de vehículos particulares',
+    href: publicRoutes.wrapping,
+    description: 'Consulta un cambio de acabado para tu vehículo.',
+    accent: 'cyan',
+    priority: 'medium',
+  },
+  {
+    label: 'Protección PPF',
+    href: publicRoutes.ppf,
+    description: 'Revisa zonas y alcance con el equipo instalador.',
+    accent: 'green',
+    priority: 'medium',
+  },
+  {
+    label: 'Rótulos luminosos',
+    href: getPublicHref('neones'),
+    description: 'Piezas luminosas con alcance a valorar.',
+    accent: 'pink',
+    priority: 'medium',
+  },
+  {
+    label: 'Lonas y cartelería',
+    href: publicRoutes.lonasCarteleria,
+    description: 'Propuesta de gran formato según medidas y uso.',
+    accent: 'cyan',
+    priority: 'medium',
+  },
+  {
+    label: 'Escaparates',
+    href: publicRoutes.escaparates,
+    description: 'Comunicación visual para superficies de cristal.',
+    accent: 'pink',
+    priority: 'medium',
+  },
+  {
+    label: 'Diseño gráfico',
+    href: publicRoutes.disenoGrafico,
+    description: 'Brief creativo para una propuesta de diseño.',
+    accent: 'neutral',
+    priority: 'medium',
   },
   {
     label: 'Vinilo impreso',
@@ -286,6 +328,7 @@ export const mobilePrimaryCards = [
 ]
 
 export const mobileProductLinks = productLinks.filter((item) => item.label !== 'DTI por metro')
+export const mobileServiceLinks = serviceLinks
 
 export const mobileResourceLinks = [
   {

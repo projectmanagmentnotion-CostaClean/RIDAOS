@@ -13,10 +13,8 @@ import { useCmsPreviewDocument } from '../features/cms-preview'
 import {
   ExploreMoreSection,
   InternalLinkGrid,
-  PopularLocalServicesSection,
   RelatedGuidesSection,
   discoverabilityHubs,
-  localServiceHubs,
   relatedGuides,
 } from '../features/discoverability'
 import { brandTokens } from '../features/brand/brandTokens'
@@ -329,8 +327,6 @@ function Catalogo() {
       <ExploreMoreSection
         hubs={discoverabilityHubs.filter((hub) => ['rotulacion', 'dti', 'pegatinas', 'empresas'].includes(hub.id))}
       />
-
-      <PopularLocalServicesSection hubs={localServiceHubs} />
 
       <RelatedGuidesSection
         items={relatedGuides.filter((guide) =>

@@ -32,6 +32,11 @@ export const PUBLICATION_PRODUCT_BY_ROUTE = Object.freeze({
   '#/servicios/rotulacion': 'rotulacion',
   '#/servicios/carteleria': 'carteleria',
   '#/servicios/neones': 'neones',
+  '#/servicios/wrapping': 'rotulacion',
+  '#/servicios/ppf': 'rotulacion',
+  '#/servicios/rotulacion-comercial': 'rotulacion',
+  '#/servicios/escaparates': 'rotulacion',
+  '#/servicios/lonas-carteleria': 'carteleria',
 })
 
 export const PUBLICATION_ROUTE_BY_KEY = Object.freeze({
@@ -55,6 +60,13 @@ export const PUBLICATION_ROUTE_BY_KEY = Object.freeze({
   accesorios: '#/catalogo/pegatinas',
   rotulacion: '#/catalogo/rotulacion',
   neones: '#/servicios/neones',
+  serviceWrapping: '#/servicios/wrapping',
+  servicePpf: '#/servicios/ppf',
+  serviceCommercial: '#/servicios/rotulacion-comercial',
+  serviceStorefronts: '#/servicios/escaparates',
+  serviceLargeFormat: '#/servicios/lonas-carteleria',
+  serviceGraphic: '#/servicios/diseno-grafico',
+  portafolio: '#/portafolio',
   carrito: '#/carrito',
   checkout: '#/checkout',
   upload: '#/upload',
@@ -94,6 +106,7 @@ const fullCatalogOnlyRoutes = new Set([
   '#/presupuesto',
   '#/mi-cuenta/archivos',
   '#/product-configurator',
+  '#/servicios/diseno-grafico',
 ])
 
 const privatePolicy = Object.freeze({

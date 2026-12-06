@@ -332,7 +332,7 @@ function DTFPage() {
       <section className="dti-final-note" data-animate="reveal">
         <p className="dti-eyebrow"><span /> CLARIDAD EN CADA PASO</p>
         <h2>DTF por metro.<br /><em>DTI para producir.</em></h2>
-        <p>Si buscas DTF por metro, has llegado al producto correcto: DTI Innuro de Ridaos Print, preparado en Barcelona.</p>
+        <p>Si buscas DTF por metro, has llegado al producto correcto: DTI Innuro de Ridaos Print. La recogida disponible figura en las condiciones del pedido.</p>
         <a className="dti-text-link" href="#dti-configurator" onClick={(event) => { event.preventDefault(); scrollToSection('dti-configurator') }}>Volver al configurador ↑</a>
       </section>
 

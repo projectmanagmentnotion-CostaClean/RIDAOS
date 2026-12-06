@@ -4,6 +4,7 @@ import { NavigationIcon } from './NavigationIcons'
 import { isNavigationItemActive, navigationMeta, primaryLinks } from './navigationData'
 import { useNavigationMotion } from './useNavigationMotion'
 import { getPublicHref } from '../../lib/navigation'
+import { BrandLogo } from '../brand/BrandLogo'
 import { usePublicationPolicy } from '../../config/publicationContext'
 import { isPublicationNavigationItemAllowed } from '../../config/publicationPolicy.mjs'
 
@@ -40,14 +41,7 @@ export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarPro
           data-cursor="interactive"
           href={getPublicHref('home')}
         >
-          <img
-            alt={brandLabel}
-            className="brand__logo"
-            height={317}
-            loading="eager"
-            src="/assets/brand/ridaos-logo-main-optimized.png"
-            width={684}
-          />
+          <BrandLogo className="brand__logo" priority />
           <span className="sr-only">{brandLabel}</span>
         </a>
 

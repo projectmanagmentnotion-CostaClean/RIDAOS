@@ -620,8 +620,8 @@ export const productOptionDefinitions: ProductOptionDefinition[] = [
       heroAsset('dti-transfer-texture', 'Textura transfer', 'dti-transfer-texture.webp', '/assets/previews/dti/dti-transfer-texture-v1.webp', 'webp', 'Textura editorial.', 'pending'),
     ],
     recommendedTemplateLabel: 'Plantilla de rollo DTI con ancho util',
-    seoTitle: 'DTI Innuro por metro | DTF textil Barcelona | RidaosPrint',
-    seoDescription: 'DTI Innuro por metro a 15 €/m IVA incluido, 55 cm útiles y revisión de archivo. Encuentra DTF por metro en Ridaos Print Barcelona.',
+    seoTitle: 'DTI Innuro por metro | DTF textil | RidaosPrint',
+    seoDescription: 'DTI Innuro por metro a 15 €/m IVA incluido, 55 cm útiles y revisión de archivo, con envío peninsular según las condiciones publicadas.',
   },
   {
     entryId: 'rotulacion-basica',
@@ -630,11 +630,11 @@ export const productOptionDefinitions: ProductOptionDefinition[] = [
     hero: {
       eyebrow: 'Rotulacion de furgonetas',
       title: 'Convierte cada trayecto en presencia de marca.',
-      claim: 'Cobertura, vehiculo y montaje resueltos con lectura comercial clara.',
-      description: 'Rotulacion de furgonetas, vehiculos de empresa y proyectos de calle con foco local en Barcelona, Blanes, Girona y Costa Brava.',
+      claim: 'Vehículo y cobertura sujetos a confirmación antes de la propuesta.',
+      description: 'Rotulación de furgonetas y vehículos de empresa con zona de trabajo, disponibilidad y condiciones por confirmar.',
       primaryCtaLabel: 'Configurar cobertura',
-      secondaryCtaLabel: 'Ver proyectos',
-      benefitChips: ['Barcelona', 'Blanes', 'Girona', 'Instalacion'],
+      secondaryCtaLabel: 'Explorar diseño gráfico',
+      benefitChips: ['Vehículo', 'Cobertura', 'Revisión', 'Propuesta'],
       accent: 'rgba(217, 255, 0, 0.16)',
       asset: heroAsset(
         'wrap-van-side-transparent',
@@ -728,8 +728,8 @@ export const productOptionDefinitions: ProductOptionDefinition[] = [
       heroAsset('vinyl-installation-detail', 'Detalle instalacion', 'vinyl-installation-detail.webp', '/assets/previews/vehicles/vinyl-installation-detail-v1.webp', 'webp', 'Macro instalacion.', 'pending'),
     ],
     recommendedTemplateLabel: 'Plantilla lateral de vehiculo y zonas seguras',
-    seoTitle: 'Rotulacion de furgonetas y vehiculos | Barcelona, Blanes, Girona | RidaosPrint',
-    seoDescription: 'Rotulacion de furgonetas, vehiculos de empresa y flotas con orientacion comercial clara y cobertura local.',
+    seoTitle: 'Rotulación de furgonetas y vehículos | RidaosPrint',
+    seoDescription: 'Rotulación de furgonetas y vehículos de empresa. Zona, disponibilidad y condiciones sujetas a confirmación.',
   },
   {
     entryId: 'rotulacion-parcial',
@@ -895,7 +895,7 @@ export const productOptionDefinitions: ProductOptionDefinition[] = [
       claim: 'Cuando el vehiculo no acompana a la marca: la marca se adueña del vehiculo.',
       description: 'Pensado para integrales, flotas y proyectos donde una referencia rapida no sustituye a una propuesta seria.',
       primaryCtaLabel: 'Solicitar propuesta integral',
-      secondaryCtaLabel: 'Ver proyectos',
+      secondaryCtaLabel: 'Explorar diseño gráfico',
       benefitChips: ['Integral', 'Flotas', 'Premium', 'Instalacion'],
       accent: 'rgba(217, 255, 0, 0.18)',
       asset: heroAsset(

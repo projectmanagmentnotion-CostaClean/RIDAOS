@@ -79,6 +79,33 @@ test('DTI-only publication preserves cart and support routes while hiding genera
   }
 })
 
+test('new service routes remain gated by the existing product publication flags', () => {
+  const dtiOnly = resolvePublicationPolicy(publicHost, { dti_only_mode: true, published_product_codes: allProducts })
+  const rotulacionOnly = resolvePublicationPolicy(publicHost, { dti_only_mode: false, published_product_codes: ['rotulacion'] })
+  const full = resolvePublicationPolicy(publicHost, { dti_only_mode: false, published_product_codes: allProducts })
+
+  const rotulacionRoutes = [
+    '#/servicios/wrapping',
+    '#/servicios/ppf',
+    '#/servicios/rotulacion-comercial',
+    '#/servicios/escaparates',
+  ]
+  const allNewRoutes = [...rotulacionRoutes, '#/servicios/lonas-carteleria', '#/servicios/diseno-grafico']
+
+  for (const route of allNewRoutes) {
+    assert.equal(isPublicationRouteAllowed(route, dtiOnly), false, `DTI-only must hide ${route}`)
+    assert.equal(isPublicationRouteAllowed(route, full), true, `full publication must allow ${route}`)
+  }
+  for (const route of rotulacionRoutes) {
+    assert.equal(isPublicationRouteAllowed(route, rotulacionOnly), true, `rotulacion flag must gate ${route}`)
+  }
+  assert.equal(isPublicationRouteAllowed('#/servicios/lonas-carteleria', rotulacionOnly), false)
+  assert.equal(isPublicationRouteAllowed('#/servicios/diseno-grafico', rotulacionOnly), false)
+  assert.equal(resolvePublicationRoute('servicePpf', dtiOnly), 'dtf')
+  assert.equal(resolvePublicationRoute('servicePpf', rotulacionOnly), 'servicePpf')
+  assert.equal(resolvePublicationRoute('serviceGraphic', rotulacionOnly), 'dtf')
+})
+
 test('partial rollout always keeps DTI as landing and enables only explicitly published products', () => {
   const policy = resolvePublicationPolicy(publicHost, { dti_only_mode: false, published_product_codes: ['textil', 'invalid'] })
 

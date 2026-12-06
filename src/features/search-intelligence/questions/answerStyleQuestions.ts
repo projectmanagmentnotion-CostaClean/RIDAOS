@@ -15,14 +15,13 @@ export const answerStyleQuestions: AnswerStyleQuestion[] = [
   },
   {
     id: 'rotulacion-price-barcelona',
-    question: '¿Cuanto cuesta rotular una furgoneta en Barcelona?',
+    question: '¿Cuanto cuesta rotular una furgoneta?',
     answer:
-      'Depende de la cobertura, el tamano del vehiculo, el material y si se trata de media rotulacion o integral. La mejor forma de afinarlo es partir de cobertura, ciudad y referencias visuales.',
+      'Depende de la cobertura, el tamano del vehiculo, el material y si se trata de media rotulacion o integral. El precio y el alcance solo se determinan tras confirmar disponibilidad y revisar el vehículo.',
     frame: 'que',
     entity: 'rotulacion',
     intents: ['commercial', 'local'],
     priority: 'high',
-    locality: 'barcelona',
     relatedServices: ['Rotulacion comercial de furgonetas', 'Rotulacion integral de vehiculo'],
     relatedProducts: ['Vinilo comercial'],
   },
@@ -76,14 +75,13 @@ export const answerStyleQuestions: AnswerStyleQuestion[] = [
   },
   {
     id: 'rotulacion-blanes-costa-brava',
-    question: '¿Trabajais rotulacion en Blanes y Costa Brava?',
+    question: '¿En qué zona trabajáis con rotulación?',
     answer:
-      'Si. La cobertura incluye Blanes, Girona, Costa Brava y otras zonas cercanas para proyectos de vehiculos de empresa, escaparates y vinilo comercial.',
+      'La zona de trabajo y la disponibilidad deben confirmarse para el vehículo y el alcance solicitados.',
     frame: 'donde',
     entity: 'rotulacion',
     intents: ['local', 'commercial'],
     priority: 'high',
-    locality: 'blanes',
     relatedServices: ['Rotulacion comercial', 'Escaparates', 'Senaletica'],
     relatedProducts: ['Vinilo comercial'],
   },

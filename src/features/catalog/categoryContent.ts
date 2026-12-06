@@ -60,7 +60,7 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     benefits: [
       'Cobertura parcial, media o integral segun el vehiculo.',
       'Diseno, material e instalacion dentro del mismo flujo comercial.',
-      'Enfoque local para Barcelona, Blanes, Girona y Costa Brava.',
+      'Zona de trabajo y disponibilidad sujetas a confirmación por proyecto.',
     ],
     useCases: [
       'Furgonetas de reparto y servicios tecnicos.',

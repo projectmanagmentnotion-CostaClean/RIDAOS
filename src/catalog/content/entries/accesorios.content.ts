@@ -13,7 +13,7 @@ function createAccesorioContent(entry: (typeof accesoriosEntries)[number]): Cata
       entry.id.startsWith('pegatina')
         ? 'Pegatinas personalizadas con material, troquel y acabado claros para marca, packaging y exterior.'
         : `${entry.name} con tirada definida, lectura practica de precio y soporte para archivo cuando aplique.`,
-    ogImage: entry.id.startsWith('pegatina') ? '/assets/seo/og-pegatinas.jpg' : undefined,
+    ogImage: entry.id.startsWith('pegatina') ? '/assets/brand/ridaos-mark-square-512.png' : undefined,
     h1: entry.name,
     eyebrow: entry.id.startsWith('pegatina') ? 'Pegatinas personalizadas' : 'Accesorios y pegatinas',
     intro:

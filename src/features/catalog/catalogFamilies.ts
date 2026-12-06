@@ -45,7 +45,7 @@ export const catalogFamilies: CatalogFamily[] = [
     accent: brandTokens.neonGreen,
     featured: true,
     productsCount: 'Vehiculos y flotas',
-    tags: ['Furgonetas', 'Flotas', 'Barcelona'],
+    tags: ['Furgonetas', 'Flotas', 'Presupuesto'],
     primaryProductHref: getProductPageHref('productoRotulacion'),
   },
   {

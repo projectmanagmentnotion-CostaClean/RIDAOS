@@ -4,7 +4,7 @@ import type { DiscoverabilityLink } from '../types/discoverability'
 export const internalLinkGraph: Record<string, DiscoverabilityLink[]> = {
   rotulacion: [
     { id: 'il-rot-contact', title: 'Solicitar propuesta de rotulacion', description: 'Entrada comercial directa para proyectos con medicion o instalacion.', href: '#/contacto' },
-    { id: 'il-rot-portfolio', title: 'Ver proyectos de rotulacion', description: 'Lectura visual de casos y acabados.', href: '#/portafolio' },
+    { id: 'il-rot-design', title: 'Explorar diseño gráfico', description: 'Prepara identidad, materiales y artes para producir.', href: getPublicHref('disenoGrafico') },
     { id: 'il-rot-carteleria', title: 'Explorar carteleria y escaparates', description: 'Conecta vehiculo y punto de venta.', href: getPublicHref('carteleria') },
     { id: 'il-rot-materials', title: 'Ver materiales y soportes', description: 'Puente a vinilo, laminado y acabados.', href: getCanonicalProductHref('vinilo') },
   ],

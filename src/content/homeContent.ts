@@ -1,14 +1,14 @@
 export const homeHeroContent = {
-  fallbackEyebrow: 'DTI por metro para pedidos agiles',
+  fallbackEyebrow: 'Impresión, rotulación y diseño para negocios',
   fallbackDescription:
-    'Compra DTI por metro lineal con una experiencia directa, profesional y pensada para marcas, talleres y producciones agiles.',
+    'Desde impresión textil por metro hasta rotulación y diseño gráfico, encuentra el servicio adecuado para llevar tu idea a producción.',
   orbitLines: [
-    'Configuracion por metro lineal',
-    'Archivo y precio visibles antes de avanzar',
-    'Comprobacion tecnica antes de fabricar',
+    'DTI Innuro y productos impresos',
+    'Rotulación de vehículos y espacios',
+    'Diseño gráfico para empresas',
   ],
-  primaryCtaLabel: 'Configurar DTI',
-  secondaryCtaLabel: 'Ver catalogo',
+  primaryCtaLabel: 'Explorar servicios',
+  secondaryCtaLabel: 'Solicitar presupuesto',
 }
 
 export const homeMetricsContent = [

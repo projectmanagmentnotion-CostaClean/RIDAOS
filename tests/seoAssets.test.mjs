@@ -15,14 +15,17 @@ test('DTI hosts receive a DTI-only sitemap and DTI canonical sitemap reference',
   }
 })
 
-test('all other hosts preserve the full existing ecommerce sitemap', () => {
+test('all other hosts receive the current public, indexable commerce sitemap', () => {
   for (const host of ['localhost', 'ridaos.vercel.app', 'feature-branch.vercel.app', '']) {
     assert.equal(isDtiSeoHost(host), false)
     const robots = getRobotsTxtForHost(host)
     assert.match(robots, /Sitemap: https:\/\/ridaos\.vercel\.app\/sitemap\.xml/)
     const sitemap = getSitemapXmlForHost(host)
     assert.match(sitemap, /https:\/\/ridaos\.vercel\.app\/catalogo/)
-    assert.match(sitemap, /https:\/\/ridaos\.vercel\.app\/producto\/papeleria/)
-    assert.match(sitemap, /https:\/\/ridaos\.vercel\.app\/servicios\/rotulacion/)
+    assert.match(sitemap, /https:\/\/ridaos\.vercel\.app\/producto\/dti-por-metro/)
+    assert.match(sitemap, /https:\/\/ridaos\.vercel\.app\/servicios\/wrapping/)
+    assert.match(sitemap, /https:\/\/ridaos\.vercel\.app\/ayuda/)
+    assert.doesNotMatch(sitemap, /\/presupuesto|\/checkout|\/carrito|\/mi-cuenta|\/portafolio|\/producto\/dtf/)
+    assert.match(robots, /Disallow: \/presupuesto/)
   }
 })

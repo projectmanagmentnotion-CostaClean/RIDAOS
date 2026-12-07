@@ -121,3 +121,11 @@ La lista única de acciones externas restantes es: (1) facilitar los documentos 
 - Se actualizaron el log de decisiones y checkpoint, además de los requisitos de recursos y recorridos comerciales, para quitar preguntas antiguas sobre canales, ubicación/visitas y precio público de servicios quote-only. Estas decisiones quedan como resueltas; la lista única de intervención externa aparece arriba.
 - La verificación de contraste previamente terminada está en `ceef48f`; tests 145/145, lint y build pasaron tras ese cambio. Esta continuación solo modifica documentación. `git diff --check` volvió a pasar; no se repitió la suite sin cambio de código.
 - No se modificaron Production, QA remoto, DNS ni pagos. No hubo push, merge ni despliegue. Release Candidate continúa NOT_READY por gates externos documentados.
+
+## Corrección de navegación por teclado — 2026-12-07
+
+- Base: `5fc28ef2d91e95fe9d7fab1918b3e9460307babc`. Chrome reveló que el enlace de salto (`href="#main-content"`) se interpretaba como una ruta desconocida en el hash router.
+- El manejador compartido ahora previene la navegación hash y desplaza/enfoca el `main-content` existente. La prueba real sobre `#/contacto` confirmó que Tab deja visible y enfoca el enlace; Enter mantiene la URL de Contacto, enfoca el contenido principal y no muestra NotFound.
+- Se añadieron dos pruebas unitarias para el helper de foco/scroll y el caso de destino ausente. Suite: **147/147**; `npm run lint`, `npm run build` (TypeScript + Vite) y `git diff --check`: PASS. La Preview del build actualizado quedó abierta en la pestaña Contacto.
+- No se añadió Playwright, Axe ni Lighthouse porque no están disponibles en las dependencias/CLI locales y el sandbox bloquea sockets directos. Esto no sustituye la auditoría pendiente de Axe, zoom real por ruta ni tecnología asistiva.
+- Esta corrección no altera el estado de producción, QA remoto, pagos, DNS o publicación. RC sigue NOT_READY.

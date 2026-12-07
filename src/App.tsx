@@ -8,6 +8,7 @@ import { applySEO } from './lib/seo'
 import { initSmoothScroll } from './lib/smoothScroll'
 import { getCatalogFamilyHref, getProductPageHref, getPublicCtaHref, getPublicHref, legacyRouteRedirects } from './lib/navigation'
 import { getCurrentHashRoute, navigateToHashRoute, normalizeHashRoute } from './lib/hashRouting'
+import { focusMainContent } from './lib/skipNavigation.mjs'
 import { footerContent, navigationContent } from './content'
 import { BusinessContactLinks } from './components/BusinessContactLinks'
 import { useCmsPreviewDocument } from './features/cms-preview'
@@ -442,7 +443,13 @@ function App() {
       ) : null}
       <LiveToastProvider>
         <div className="app-shell">
-          <a className="skip-link" href="#main-content">
+          <a
+            className="skip-link"
+            href="#main-content"
+            onClick={(event) => {
+              focusMainContent(event, document.getElementById('main-content'))
+            }}
+          >
             Saltar al contenido
           </a>
           <div className="app-grid" aria-hidden="true" />

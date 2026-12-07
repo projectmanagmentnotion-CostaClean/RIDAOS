@@ -24,6 +24,7 @@ export const publicRoutes = {
   productoTextil: '#/producto/textil-personalizado',
   carrito: '#/carrito',
   checkout: '#/checkout',
+  marketingUnsubscribe: '#/marketing/baja',
   upload: '#/upload',
   guia: '#/guia',
   ayuda: '#/ayuda',

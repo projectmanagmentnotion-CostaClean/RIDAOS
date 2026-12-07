@@ -22,6 +22,7 @@ type RouteKey =
   | 'dtf'
   | 'carrito'
   | 'checkout'
+  | 'marketingUnsubscribe'
   | 'upload'
   | 'guia'
   | 'ayuda'
@@ -93,6 +94,7 @@ const routes: Record<string, RouteKey> = {
   '#/product-configurator': 'legacyConfigurator',
   [getPublicCtaHref('carrito')]: 'carrito',
   '#/checkout': 'checkout',
+  [getPublicHref('marketingUnsubscribe')]: 'marketingUnsubscribe',
   [getPublicCtaHref('upload')]: 'upload',
   [getPublicCtaHref('guia')]: 'guia',
   '#/guia-archivos': 'guia',
@@ -148,6 +150,7 @@ const ProductoAccesoriosPage = lazy(() => import('./pages/ProductoAccesoriosPage
 const LegacyProductConfiguratorPage = lazy(() => import('./pages/LegacyProductConfiguratorPage'))
 const Carrito = lazy(() => import('./pages/Carrito'))
 const Checkout = lazy(() => import('./pages/Checkout'))
+const DtiMarketingUnsubscribe = lazy(() => import('./pages/DtiMarketingUnsubscribe'))
 const GuiaArchivos = lazy(() => import('./pages/GuiaArchivos'))
 const AyudaDTI = lazy(() => import('./pages/AyudaDTI'))
 const Portafolio = lazy(() => import('./pages/Portafolio'))
@@ -222,6 +225,7 @@ const pageComponents: Record<RouteKey, ComponentType> = {
   legacyConfigurator: LegacyProductConfiguratorPage,
   carrito: Carrito,
   checkout: Checkout,
+  marketingUnsubscribe: DtiMarketingUnsubscribe,
   upload: GuiaArchivos,
   guia: GuiaArchivos,
   ayuda: AyudaDTI,

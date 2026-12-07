@@ -28,6 +28,7 @@ import { usePublicationPolicy } from '../config/publicationContext'
 import { isPublicationRouteAllowed } from '../config/publicationPolicy.mjs'
 import { getDtiArtworkAcceptanceError, isValidDtiDeliveryAddress, validateCheckoutContact } from '../features/cart/utils/checkoutValidation.mjs'
 import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
+import { DTI_MARKETING_NOTICE_TEXT, isDtiMarketingConsentCaptureEnabled } from '../features/dtf/dtiMarketingConsent.mjs'
 import './DtiCartCheckout.css'
 
 type CheckoutStep = (typeof checkoutSteps)[number]['id']
@@ -122,6 +123,7 @@ function Checkout() {
   const [dtiAddress, setDtiAddress] = useState<DtiAddress>({ line1: '', city: '', province: '', postalCode: '' })
   const [dtiStatus, setDtiStatus] = useState('')
   const [dtiClientAccepted, setDtiClientAccepted] = useState(false)
+  const [dtiMarketingConsent, setDtiMarketingConsent] = useState(false)
   const [dtiOrderAccess, setDtiOrderAccess] = useState<DtiOrderAccess | null>(() =>
     restoreDtiGuestOrderAccess(sessionStorage.getItem('dti-current-order'), cartItems[0]?.id),
   )
@@ -222,15 +224,26 @@ function Checkout() {
         const access = { orderId: order.orderId, token, itemId: item.id }
         sessionStorage.setItem('dti-current-order', JSON.stringify(access))
         setDtiOrderAccess(access)
+        let marketingStatus = ''
+        if (dtiMarketingConsent && isDtiMarketingConsentCaptureEnabled()) {
+          try {
+            await callDtiFunction('dti-marketing', { action: 'subscribe', orderId: order.orderId, consent: true }, { orderToken: token })
+            marketingStatus = ' Preferencia comercial guardada; no se enviará ningún correo comercial en esta fase.'
+            setDtiStatus('Tu preferencia comercial se ha guardado; no se enviará ningún correo comercial en esta fase.')
+          } catch {
+            marketingStatus = ' No se pudo guardar la preferencia comercial; el pedido continúa y no se ha enviado ninguna comunicación comercial.'
+            setDtiStatus(marketingStatus.trim())
+          }
+        }
         const upload = await callDtiFunction<{ versionId: string; validation: string; reviewRequired: boolean }>('dti-artwork', {}, { file, orderId: order.orderId, orderToken: token, idempotencyKey: dtiIdempotencyKey(order.orderId) })
         if (dtiClientAccepted && ['passed', 'manual_review'].includes(upload.validation)) {
           await callDtiFunction('dti-accept-artwork', { orderId: order.orderId, versionId: upload.versionId }, { orderToken: token })
         }
         forgetDtiArtwork(item.id)
         finishDtiOrderAttempt()
-        setDtiStatus(upload.reviewRequired || upload.validation === 'manual_review'
+        setDtiStatus((upload.reviewRequired || upload.validation === 'manual_review'
           ? `Pedido ${order.orderId} recibido. El archivo requiere revisión profesional. La aceptación del cliente queda registrada por separado y no equivale a aprobación técnica.`
-          : `Pedido ${order.orderId} y archivo recibidos. ${dtiClientAccepted ? 'Aceptación del cliente registrada por separado. ' : 'Aún falta la aceptación del cliente. '}${item.configuration.adaptationRequested || item.pricing.quoteRequired ? 'El pago espera un presupuesto profesional y su aprobación.' : 'No se ha realizado ningún cobro.'}`)
+          : `Pedido ${order.orderId} y archivo recibidos. ${dtiClientAccepted ? 'Aceptación del cliente registrada por separado. ' : 'Aún falta la aceptación del cliente. '}${item.configuration.adaptationRequested || item.pricing.quoteRequired ? 'El pago espera un presupuesto profesional y su aprobación.' : 'No se ha realizado ningún cobro.'}`) + marketingStatus)
         const remote = await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: order.orderId }, { method: 'GET', orderToken: token })
         setDtiRemoteOrder(remote)
         setErrors({})
@@ -556,6 +569,7 @@ function Checkout() {
                 setDtiClientAccepted(event.target.checked)
                 if (event.target.checked) setErrors((current) => ({ ...current, artwork: undefined }))
               }} /> Confirmo que el archivo corresponde a mi diseño y acepto esta versión como referencia del pedido.</span><small>Esta aceptación del cliente no equivale a aprobación técnica ni autoriza producción.</small></label> : null}
+              {dtiOnly && isDtiMarketingConsentCaptureEnabled() ? <label className="field-group" htmlFor="dti-marketing-consent"><span><input id="dti-marketing-consent" type="checkbox" checked={dtiMarketingConsent} onChange={(event) => setDtiMarketingConsent(event.target.checked)} /> {DTI_MARKETING_NOTICE_TEXT}</span><small>Consentimiento comercial opcional, separado de los avisos transaccionales. Puedes retirarlo desde el enlace de baja de cada comunicación.</small></label> : dtiOnly ? <p className="inline-notice">Las preferencias comerciales están desactivadas en esta versión. Los mensajes sobre el pedido, si fueran necesarios, seguirán siendo transaccionales.</p> : null}
               {dtiOnly && errors.artwork ? <p className="field-error" id="dti-acceptance-error" role="alert">{errors.artwork}</p> : null}
               <div className="form-actions">
                 <button className="action-button action-button-muted" onClick={() => setStep('shipping')} type="button">

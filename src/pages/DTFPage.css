@@ -380,3 +380,147 @@
 @media (prefers-reduced-motion: reduce) {
   .dti-button, .dti-artwork-picker { transition: none; }
 }
+
+/* RIDAOS DTI QA · Industrial Cinema visual direction */
+.dti-innuro-page {
+  --dti-glass: linear-gradient(145deg, rgba(33, 37, 35, .84), rgba(13, 15, 15, .9) 54%, rgba(19, 21, 20, .92));
+  background:
+    radial-gradient(ellipse at 86% 9%, rgba(211, 248, 53, .07), transparent 28rem),
+    radial-gradient(ellipse at 8% 30%, rgba(0, 218, 243, .045), transparent 32rem),
+    var(--dti-canvas);
+}
+
+.dti-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(760px, calc(100svh - 108px));
+  padding: clamp(24px, 4vw, 58px);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(180, 193, 159, .11), transparent 34%),
+    linear-gradient(115deg, rgba(8, 10, 10, .97) 0%, rgba(15, 17, 16, .86) 51%, rgba(11, 12, 12, .94) 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .07), 0 36px 100px rgba(0, 0, 0, .35);
+}
+
+.dti-hero::before,
+.dti-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+}
+
+.dti-hero::before {
+  inset: 0;
+  opacity: .48;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(100deg, transparent, #000 48%, #000);
+}
+
+.dti-hero::after {
+  top: 14%;
+  right: 2%;
+  width: min(46vw, 600px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(210, 248, 53, .11), rgba(0, 218, 243, .035) 35%, transparent 70%);
+  filter: blur(18px);
+}
+
+.dti-hero__copy,
+.dti-hero__visual { position: relative; z-index: 1; }
+.dti-hero__eyebrow-row { justify-content: flex-start; flex-wrap: wrap; gap: 12px 18px; }
+.dti-search-term { padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; background: rgba(255, 255, 255, .035); color: rgba(230, 233, 223, .72); }
+.dti-hero h1.dti-brand-title {
+  max-width: 8ch;
+  margin-block: 16px 21px;
+  font-family: var(--dti-font-display);
+  font-size: clamp(4.4rem, 8.5vw, 8.6rem);
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-variation-settings: normal;
+  letter-spacing: -.095em;
+  line-height: .78;
+  text-transform: uppercase;
+}
+.dti-hero h1.dti-brand-title span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 244, 241, .72);
+}
+.dti-hero__intro { max-width: 38ch; margin: 0 0 24px; color: rgba(230, 233, 223, .7); font-size: clamp(.94rem, 1.25vw, 1.08rem); line-height: 1.65; }
+.dti-hero__price { margin-bottom: 20px; }
+.dti-hero__price strong { color: #f4f4f1; font-size: clamp(2.5rem, 4.4vw, 3.8rem); }
+.dti-hero__actions { gap: 18px; }
+.dti-hero__meta { margin-top: clamp(34px, 5vw, 68px); }
+.dti-hero__visual {
+  min-height: 440px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, .08), transparent 42%),
+    linear-gradient(145deg, rgba(31, 34, 32, .78), rgba(9, 11, 11, .96));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .13), 0 34px 86px rgba(0, 0, 0, .38);
+}
+.dti-visual__caption { color: rgba(230, 233, 223, .6); }
+.dti-order-card { border-radius: 22px; background: linear-gradient(155deg, rgba(210, 248, 53, .08), transparent 34%), linear-gradient(180deg, rgba(24, 27, 25, .97), rgba(10, 12, 11, .98)); }
+.dti-glass-panel { border-color: rgba(255, 255, 255, .14); border-radius: 20px; }
+.dti-choice { border-radius: 15px; }
+.dti-step-panel :focus-visible,
+.dti-hero :focus-visible { outline: 2px solid var(--dti-cyan); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .dti-hero { padding: 28px; border-radius: 24px; }
+  .dti-hero__visual { min-height: 360px; }
+}
+
+@media (max-width: 680px) {
+  .dti-innuro-page {
+    background:
+      radial-gradient(ellipse at 92% 3%, rgba(210, 248, 53, .09), transparent 18rem),
+      var(--dti-canvas);
+  }
+  .dti-hero {
+    gap: 8px;
+    padding: 17px 14px 14px;
+    border-radius: 20px;
+    background:
+      radial-gradient(ellipse at 90% 42%, rgba(210, 248, 53, .075), transparent 15rem),
+      linear-gradient(145deg, rgba(25, 28, 26, .95), rgba(9, 11, 11, .98));
+  }
+  .dti-hero::before { background-size: 42px 42px; opacity: .28; }
+  .dti-hero__eyebrow-row .dti-eyebrow { font-size: .58rem; letter-spacing: .1em; }
+  .dti-search-term { padding: 5px 8px; font-size: .55rem; }
+  .dti-hero h1.dti-brand-title {
+    grid-row: 2;
+    max-width: 100%;
+    margin: 8px 0 5px;
+    font-size: clamp(3.35rem, 17vw, 5.2rem);
+    line-height: .82;
+  }
+  .dti-hero__intro { grid-row: 3; margin: 0 0 4px; font-size: .78rem; }
+  .dti-hero__price { grid-row: 5; display: flex; margin: 4px 0 5px; }
+  .dti-hero__price strong { font-size: 2.45rem; }
+  .dti-hero__price span { font-size: .67rem; }
+  .dti-hero__actions { grid-row: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dti-hero__actions .dti-button { min-height: 48px; justify-content: space-between; }
+  .dti-hero__actions .dti-text-link { min-height: 40px; justify-content: center; }
+  .dti-hero__meta { grid-row: 7; display: flex; max-width: none; margin-top: 6px; padding-top: 9px; font-size: .48rem; }
+  .dti-hero__visual {
+    grid-row: 4;
+    min-height: 154px;
+    padding: 8px 12px 9px;
+    border-radius: 16px;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, .07), transparent 44%),
+      linear-gradient(145deg, rgba(31, 34, 32, .82), rgba(10, 12, 11, .97));
+    box-shadow: inset 0 1px rgba(255, 255, 255, .1);
+  }
+  .dti-visual__caption { font-size: .51rem; }
+  .dti-spec-strip { margin-top: 14px; }
+}

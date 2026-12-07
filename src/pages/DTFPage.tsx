@@ -187,11 +187,11 @@ function DTFPage() {
       <section className="dti-hero" data-animate="hero">
         <div className="dti-hero__copy">
           <div className="dti-hero__eyebrow-row">
-            <p className="dti-eyebrow"><span /> DTI INNURO</p>
+            <p className="dti-eyebrow"><span /> PRODUCTO REAL · DTI INNURO</p>
             <span className="dti-search-term">Búsqueda: DTF por metro</span>
           </div>
-          <h1 className="dti-brand-title" aria-label="RIDAOS PRINT"><span aria-hidden="true">RIDAOS</span><span aria-hidden="true">PRINT</span></h1>
-          <p className="dti-hero__intro">DTI Innuro: transfer textil a 15 €/m IVA incluido.</p>
+          <h1 className="dti-brand-title">DTI <span>INNURO</span></h1>
+          <p className="dti-hero__intro">Transfer textil profesional por metros. 55 cm útiles para preparar tu próximo diseño.</p>
           <div className="dti-hero__price"><strong>15 €</strong><span>/ metro<br />IVA incluido</span></div>
           <div className="dti-hero__actions">
             <a className="dti-button dti-button--accent" href="#dti-configurator" onClick={(event) => { event.preventDefault(); scrollToSection('dti-configurator') }}>Configurar mi rollo <span aria-hidden="true">↘</span></a>
@@ -199,7 +199,7 @@ function DTFPage() {
           </div>
           <div className="dti-hero__meta"><span>01 / 04</span><span>IMPRESIÓN TRANSFER · BARCELONA</span></div>
         </div>
-        <div className="dti-hero__visual" aria-label="Representación ilustrativa del rollo DTI Innuro; no es una fotografía real del producto" role="img">
+        <div className="dti-hero__visual" aria-label="Esquema ilustrativo del rollo DTI Innuro; no es una fotografía del producto" role="img">
           <div className="dti-visual__glow" />
           <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>
           <svg className="dti-roll-diagram" aria-hidden="true" viewBox="0 0 320 120">
@@ -227,7 +227,7 @@ function DTFPage() {
           </svg>
           <div className="dti-film-roll"><div className="dti-film-roll__core" /><div className="dti-film-roll__edge" /></div>
           <div className="dti-visual__stamp"><span>DTI</span><small>MADE FOR<br />YOUR NEXT MOVE</small></div>
-          <div className="dti-visual__caption"><span>Representación ilustrativa · no fotografía real</span><strong>DTI INNURO</strong></div>
+          <div className="dti-visual__caption"><span>ESQUEMA ILUSTRATIVO · 55 CM ÚTILES</span><strong>DTI INNURO</strong></div>
         </div>
       </section>
 

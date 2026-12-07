@@ -214,7 +214,7 @@ const defaultSEO: StaticSeoEntry = {
   breadcrumb: [{ name: 'Home', path: '/' }],
 }
 
-const noIndexPrefixes = ['#/admin', '#/mi-cuenta', '#/checkout', '#/carrito', '#/cursor-test', '#/motion-test']
+const noIndexPrefixes = ['#/admin', '#/mi-cuenta', '#/checkout', '#/carrito', '#/marketing/', '#/cursor-test', '#/motion-test']
 
 function ensureElement<T extends HTMLElement>(selector: string, createTag: () => T) {
   const existing = document.head.querySelector<T>(selector)

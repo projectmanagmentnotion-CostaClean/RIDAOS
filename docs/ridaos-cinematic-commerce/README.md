@@ -2,13 +2,14 @@
 
 ## Active objective closeout — 06B + 07A (2026-12-07)
 
+- Latest continuation: [owner-confirmed commercial configuration and closeout checkpoint](phase-06b-07a-owner-decisions-continuation.md); source base reviewed: `b682c69`; commercial implementation: `96e1a48`. The checkpoint distinguishes the new 145-test regression result from the prior 154-capture/66-transition report and lists only unresolved legal, accessibility, DTI QA, asset/review, and full-catalog gates.
 - Continuation audited from local commit `2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af` on `feat/ridaos-cinematic-commerce-phase-01`; see the [06B + 07A technical closeout](phase-06b-07a-closeout.md) and [unified acceptance matrix](phase-06b-07a-acceptance-matrix.md).
 - QA and documentation checkpoint: `bfc3eb0` (local only).
 - Quote-truthfulness corrections: `ea64a4d`, `1bc074f`; current checkpoint: `1bc074f` (local only).
 - Current local `dist` preview is reachable at `http://127.0.0.1:5188/` in the owner's Chrome. The running preview session is intentionally left active.
 - Continuation: added a local-only, injectable quote submission adapter and owner-ready asset sheet, including exact production directions for all 16 van compositions. Existing CSS/GSAP motion was cross-checked against the motion handoff; transitions requiring authorized images remain pending.
 - Chromium/CDP generated 154 full-page screenshots across all 22 page families at 320, 375, 390, 768, 1024, 1440 and 1920 CSS px. The final JSON and image evidence are under `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/`. See the closeout for E2E, keyboard/reduced-motion and local laboratory performance results and limitations.
-- Automated local checks: 136/136 tests, ESLint, TypeScript/Vite production build and diff check passed. The owner’s Chrome tabs for Home, DTI, vans, PPF and neons remain open. Native Chrome zoom at 200% passed on Home; route-by-route zoom, complete contrast/assistive-technology acceptance and the DTI remote QA payment/upload/webhook replay remain open. This is not an RC.
+- Automated local checks for commercial continuation: 145/145 tests, ESLint, TypeScript/Vite production build and diff check passed. Earlier Phase 07A evidence remains 154 captures/66 transitions. The owner’s Chrome tabs for Home, DTI, vans, PPF and neons remain open. Native Chrome zoom at 200% passed on Home; route-by-route zoom, complete contrast/assistive-technology acceptance and the DTI remote QA payment/upload/webhook replay remain open. This is not an RC.
 - No push, merge, deployment, production mutation, or payment occurred.
 
 Governance, UX architecture, creative direction, and editable Figma handoff for evolving the existing Ridaos Print storefront. Phase 03 produced native design artifacts; application implementation remains separate.

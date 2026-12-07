@@ -72,6 +72,7 @@ function MisPedidos() {
         Los pedidos locales que aparecen a continuación son solo demostraciones; no representan operaciones reales.
       </p> : null}
 
+      {!dtiOnly && visibleOrders.length > 0 ? <h2 className="sr-only">Pedidos recientes</h2> : null}
       <div className="account-dashboard-grid order-grid">
         {visibleOrders.map((order) => (
           <article className="content-card order-card" key={order.id}>

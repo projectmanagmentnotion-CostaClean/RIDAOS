@@ -64,7 +64,8 @@ function GuiaArchivos() {
         title="Arte listo para fabricar sin friccion innecesaria."
       />
 
-      <div className="split-grid guide-layout">
+      <section aria-labelledby="guide-preparation-title" className="split-grid guide-layout">
+        <h2 className="sr-only" id="guide-preparation-title">Preparacion de archivos antes del envio</h2>
         <article className="content-card guide-lead-card" data-animate="panel">
           <p className="section-label">Formatos aceptados</p>
           <div className="format-chip-grid">
@@ -107,7 +108,7 @@ function GuiaArchivos() {
             Ir a DTI por metro
           </a>
         </article>
-      </div>
+      </section>
 
       <div className="guide-card-grid" data-animate="reveal">
         <article className="content-card guide-card" data-animate="panel">

@@ -9,6 +9,7 @@ function prefersReducedMotion() {
 export function useNavigationMotion(currentHashRoute: string) {
   const [desktopOpen, setDesktopOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion)
   const navRootRef = useRef<HTMLDivElement | null>(null)
   const desktopTriggerRef = useRef<HTMLButtonElement | null>(null)
   const mobileTriggerRef = useRef<HTMLButtonElement | null>(null)
@@ -28,6 +29,19 @@ export function useNavigationMotion(currentHashRoute: string) {
     right: '',
     width: '',
   })
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return
+    }
+
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const syncPreference = () => setReducedMotion(preference.matches)
+    syncPreference()
+    preference.addEventListener('change', syncPreference)
+
+    return () => preference.removeEventListener('change', syncPreference)
+  }, [])
 
   const closeDesktop = useCallback((restoreFocus = false) => {
     setDesktopOpen(false)
@@ -167,40 +181,54 @@ export function useNavigationMotion(currentHashRoute: string) {
     void import('gsap').then(({ default: gsap }) => {
       if (cancelled) return
 
-      const reducedMotion = prefersReducedMotion()
       const items = Array.from(panel.querySelectorAll<HTMLElement>('[data-nav-item]'))
       const accents = Array.from(panel.querySelectorAll<HTMLElement>('.ridaos-nav__accent-line'))
       const glow = panel.querySelector<HTMLElement>('.ridaos-nav__featured-glow')
 
       desktopTimelineRef.current?.kill()
 
+      if (reducedMotion) {
+        const visibility = desktopOpen ? 1 : 0
+        gsap.set([backdrop, panel], {
+          display: desktopOpen ? 'block' : 'none',
+          pointerEvents: desktopOpen ? 'auto' : 'none',
+          autoAlpha: visibility,
+          y: 0,
+          scale: 1,
+        })
+        gsap.set(items, { autoAlpha: visibility, y: 0 })
+        gsap.set(accents, { scaleX: visibility, transformOrigin: 'left center' })
+        if (glow) gsap.set(glow, { autoAlpha: visibility })
+        return
+      }
+
       if (desktopOpen) {
         gsap.set([backdrop, panel], { display: 'block', pointerEvents: 'auto' })
 
         const nextTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
         nextTimeline
-          .fromTo(backdrop, { autoAlpha: 0 }, { autoAlpha: 1, duration: reducedMotion ? 0.18 : 0.28 }, 0)
+          .fromTo(backdrop, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28 }, 0)
           .fromTo(
             panel,
-            { autoAlpha: 0, y: reducedMotion ? 0 : -16, scale: reducedMotion ? 1 : 0.985 },
-            { autoAlpha: 1, y: 0, scale: 1, duration: reducedMotion ? 0.24 : 0.42 },
+            { autoAlpha: 0, y: -16, scale: 0.985 },
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.42 },
             0,
           )
           .fromTo(
             items,
-            { autoAlpha: 0, y: reducedMotion ? 0 : 14 },
-            { autoAlpha: 1, y: 0, duration: reducedMotion ? 0.16 : 0.28, stagger: reducedMotion ? 0 : 0.04 },
+            { autoAlpha: 0, y: 14 },
+            { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.04 },
             0.06,
           )
           .fromTo(
             accents,
             { scaleX: 0, transformOrigin: 'left center' },
-            { scaleX: 1, duration: reducedMotion ? 0.16 : 0.24, stagger: reducedMotion ? 0 : 0.02 },
+            { scaleX: 1, duration: 0.24, stagger: 0.02 },
             0.08,
           )
 
         if (glow) {
-          nextTimeline.fromTo(glow, { autoAlpha: 0 }, { autoAlpha: 1, duration: reducedMotion ? 0.18 : 0.3 }, 0.1)
+          nextTimeline.fromTo(glow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.1)
         }
 
         timeline = nextTimeline
@@ -213,9 +241,9 @@ export function useNavigationMotion(currentHashRoute: string) {
         onComplete: () => gsap.set([backdrop, panel], { clearProps: 'all', display: 'none', pointerEvents: 'none' }),
       })
       nextTimeline
-        .to(items, { autoAlpha: 0, y: reducedMotion ? 0 : -6, duration: reducedMotion ? 0.1 : 0.14, stagger: 0.015 }, 0)
-        .to(panel, { autoAlpha: 0, y: reducedMotion ? 0 : -10, scale: reducedMotion ? 1 : 0.985, duration: reducedMotion ? 0.14 : 0.22 }, 0.02)
-        .to(backdrop, { autoAlpha: 0, duration: reducedMotion ? 0.12 : 0.2 }, 0.04)
+        .to(items, { autoAlpha: 0, y: -6, duration: 0.14, stagger: 0.015 }, 0)
+        .to(panel, { autoAlpha: 0, y: -10, scale: 0.985, duration: 0.22 }, 0.02)
+        .to(backdrop, { autoAlpha: 0, duration: 0.2 }, 0.04)
 
       timeline = nextTimeline
       desktopTimelineRef.current = nextTimeline
@@ -233,7 +261,7 @@ export function useNavigationMotion(currentHashRoute: string) {
       cancelled = true
       timeline?.kill()
     }
-  }, [desktopOpen])
+  }, [desktopOpen, reducedMotion])
 
   useEffect(() => {
     if (!mobileOpen) return

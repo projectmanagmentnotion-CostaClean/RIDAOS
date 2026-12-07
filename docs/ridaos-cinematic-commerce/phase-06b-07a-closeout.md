@@ -72,7 +72,7 @@ El adaptador del formulario está preparado, pero sigue `local-only`. Para conec
 
 ## Verificación y Release Candidate
 
-- La suite heredada de tests/local DTI y el nuevo test sin red del adaptador de presupuestos pasan en el cierre: **134/134**. ESLint, `tsc -b`/Vite build y `git diff --check`: PASS después de los cambios.
+- La suite heredada de tests/local DTI, el adaptador sin red de presupuestos y la regresión de precios de neones pasan en el cierre: **136/136**. ESLint, `tsc -b`/Vite build y `git diff --check`: PASS después de los cambios.
 - `RC_STATUS=NOT_READY`. Gates restantes: DTI QA E2E seguro sobre esta rama; revisión WCAG con contraste/tecnología asistiva y zoom 200 % por ruta; activos originales/derechos; decisiones comerciales y legales. No se requiere modificar producción para completar esos gates.
 - Digital Development Framework: se respetó la versión adoptada 1.1.0; se registra retrospectiva local. No se sincronizó el framework maestro.
 - Producción sin cambios: **YES**. No push, merge ni despliegue.
@@ -81,7 +81,7 @@ El adaptador del formulario está preparado, pero sigue `local-only`. Para conec
 
 - Base revisada: `2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af`; matriz, retrospectiva y prueba de navegación repetida se añadieron en la continuación local del 2026-12-07.
 - El recorrido repetido sobre `dist` comprobó 3 ciclos × 22 rutas = 66 transiciones con H1/hash coincidente, mismo `performance.timeOrigin` y cero errores observados. Informe: `qa-artifacts/phase-07a-2026-12-07T11-41-36-037Z/navigation-loop-report.json`.
-- Verificación final tras los cambios de esta continuación: suite 134/134, ESLint, TypeScript/Vite build, `node --check` del runner y `git diff --check`.
+- Verificación final tras los cambios de esta continuación: suite 136/136, ESLint, TypeScript/Vite build, `node --check` del runner y `git diff --check`.
 - La matriz por familia y la retrospectiva delimitan explícitamente la cobertura manual/heurística y los bloqueos del propietario. El último commit local queda registrado en el historial Git de esta rama.
 
 ## Corrección de divulgación comercial (continuación posterior)

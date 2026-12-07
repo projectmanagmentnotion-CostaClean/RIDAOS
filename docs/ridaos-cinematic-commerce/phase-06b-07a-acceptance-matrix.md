@@ -45,7 +45,7 @@ Esta matriz consolida evidencia de runtime, motion realmente implementado, lími
 
 El proyecto remoto verificado por nombre e ID es **Ridaos DTI QA**, saludable. Su fila de publicación devuelve dti_only_mode=true y published_product_codes=["dti-innuro"]; las funciones DTI relacionadas constan ACTIVE. La fuente remota leída exige clave sk_test_ para crear/revisar PaymentIntent, rechaza livemode=true y el webhook valida firma y rechaza eventos live. La función de artwork usa clave de idempotencia y hash para repetición de subida. No se leyeron filas de clientes ni se ejecutaron escrituras, pagos, uploads, webhooks ni invocaciones remotas. Sin una herramienta de invocación aislada ni verificación accesible del secreto Stripe TEST, el E2E real permanece bloqueado.
 
-El defecto React Maximum update depth exceeded se corrigió en d1ddddc; dos tests de regresión cubren callback y contexto de validación estables. El ciclo Chromium adicional valida que el error no regresa tras 66 navegaciones SPA sin recarga. Suite actual: 134/134 PASS.
+El defecto React Maximum update depth exceeded se corrigió en d1ddddc; dos tests de regresión cubren callback y contexto de validación estables. El ciclo Chromium adicional valida que el error no regresa tras 66 navegaciones SPA sin recarga. Suite actual tras añadir la regresión de divulgación de precio: 136/136 PASS.
 
 ## Gate de cierre
 

@@ -487,7 +487,7 @@ export const productExperienceContent: Record<string, ProductExperienceConfig> =
         bullets: [
           'Valida para furgonetas, vehiculos de empresa, escaparates y flotas comerciales.',
           'Los recursos conceptuales están pendientes de sustituir por referencias autorizadas.',
-          'Mantiene clara la diferencia entre rango orientativo, revision tecnica y propuesta final.',
+          'Mantiene clara la diferencia entre revision tecnica y propuesta final.',
         ],
       },
     ],
@@ -562,7 +562,7 @@ export const productExperienceContent: Record<string, ProductExperienceConfig> =
         label: 'Siguiente paso',
         title: 'Proyecto orientado a propuesta personalizada.',
         items: [
-          'Esta pagina sirve para situar el rango y preparar una solicitud clara.',
+          'Esta pagina ayuda a preparar una solicitud clara para recibir una propuesta personalizada.',
           'Los colores, anclajes y materiales se revisan antes de cerrar fabricacion.',
           'El equipo comercial responde con una propuesta ajustada al proyecto real.',
         ],

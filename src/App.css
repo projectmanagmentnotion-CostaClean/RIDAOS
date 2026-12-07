@@ -5977,7 +5977,8 @@ body.lenis {
 }
 
 .product-visual-hero__copy .section-title {
-  max-width: 11ch;
+  max-width: min(100%, 11ch);
+  min-width: 0;
 }
 
 .product-visual-hero__claim {
@@ -7060,6 +7061,12 @@ body.lenis {
     grid-template-columns: 1fr;
   }
 
+  .product-visual-hero__main,
+  .product-visual-hero__copy,
+  .product-visual-hero__visual {
+    min-width: 0;
+  }
+
   .commerce-recommendations__grid,
   .discoverability-bundle-grid,
   .discoverability-local-grid,
@@ -7114,6 +7121,16 @@ body.lenis {
 }
 
 @media (max-width: 760px) {
+  .product-visual-hero__copy .section-title {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .product-visual-hero__copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .product-visual-hero__visual {
     min-height: 240px;
   }

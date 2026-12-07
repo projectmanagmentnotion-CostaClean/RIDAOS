@@ -8,7 +8,7 @@ Base de continuación: `99a782c26b95a436092bc44de0e66e5c262a6c81`
 
 Preview del propietario: `http://127.0.0.1:5188/` (proceso Vite Preview existente; no cerrar)
 
-Evidencia Chromium: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json` y 154 JPEG de página completa en la misma carpeta.
+Evidencia Chromium: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json` y 154 JPEG de página completa en la misma carpeta. La [matriz única por familia](phase-06b-07a-acceptance-matrix.md) consolida funcionalidad, motion, QA, accesibilidad, rendimiento, SEO y bloqueos.
 
 ## Resultado
 
@@ -34,6 +34,11 @@ El informe final está marcado `QA_STATUS=COMPLETE`:
 - En presupuesto, el estado vacío presenta error vinculado y `aria-invalid`; texto sintético produce “Borrador validado · no enviado”. No se adjuntó archivo, no se persistió ni se transmitió información.
 
 La captura de página completa permitió revisar visualmente Home, DTI, vans, wrapping, PPF, neones y presupuesto en móvil; el conjunto completo de 154 capturas queda local para el propietario. Esto no sustituye la comparación de las 44 pantallas Figma ni una auditoría asistida con Axe/lector de pantalla.
+
+## Navegación SPA repetida
+
+- Se recorrieron las 22 rutas en tres ciclos mediante `location.hash`, sin recargar documento (mismo `performance.timeOrigin`): **66/66 transiciones** con hash y H1 esperados. Cero errores de consola, excepciones, solicitudes locales fallidas, HTTP erróneos o peticiones externas bloqueadas. Evidencia: `qa-artifacts/phase-07a-2026-12-07T11-41-36-037Z/navigation-loop-report.json`.
+- Esta prueba complementa los dos tests de regresión de estabilidad del callback/contexto de artwork y la prueba de recorrido de las 22 rutas.
 
 ## Accesibilidad y herramientas
 
@@ -69,3 +74,10 @@ El adaptador del formulario está preparado, pero sigue `local-only`. Para conec
 - `RC_STATUS=NOT_READY`. Gates restantes: DTI QA E2E seguro sobre esta rama; revisión WCAG con contraste/tecnología asistiva y zoom 200 % por ruta; activos originales/derechos; decisiones comerciales y legales. No se requiere modificar producción para completar esos gates.
 - Digital Development Framework: se respetó la versión adoptada 1.1.0; se registra retrospectiva local. No se sincronizó el framework maestro.
 - Producción sin cambios: **YES**. No push, merge ni despliegue.
+
+## Continuación de auditoría local
+
+- Base revisada: `2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af`; matriz, retrospectiva y prueba de navegación repetida se añadieron en la continuación local del 2026-12-07.
+- El recorrido repetido sobre `dist` comprobó 3 ciclos × 22 rutas = 66 transiciones con H1/hash coincidente, mismo `performance.timeOrigin` y cero errores observados. Informe: `qa-artifacts/phase-07a-2026-12-07T11-41-36-037Z/navigation-loop-report.json`.
+- Verificación final tras los cambios de esta continuación: suite 134/134, ESLint, TypeScript/Vite build, `node --check` del runner y `git diff --check`.
+- La matriz por familia y la retrospectiva delimitan explícitamente la cobertura manual/heurística y los bloqueos del propietario. El último commit local queda registrado en el historial Git de esta rama.

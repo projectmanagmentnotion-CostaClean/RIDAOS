@@ -1,0 +1,420 @@
+{
+  "generatedAt": "2026-12-07T11:41:36.037Z",
+  "branchCommitHint": null,
+  "base": "Compiled local dist served by a dependency-free loopback static SPA server.",
+  "chrome": {
+    "product": "Chrome/158.0.8127.38",
+    "protocolVersion": "1.3"
+  },
+  "reducedMotion": true,
+  "navigationLoop": {
+    "status": "PASS",
+    "method": "Same-document client-side navigation using location.hash, no page reload between route transitions.",
+    "cycles": 3,
+    "routeTransitions": 66,
+    "uniqueRouteFamilies": 22,
+    "transitions": [
+      {
+        "cycle": 1,
+        "route": "home",
+        "hash": "#/",
+        "heading": "Ideas que toman forma.\nMarcas que se hacen ver."
+      },
+      {
+        "cycle": 1,
+        "route": "catalog",
+        "hash": "#/catalogo",
+        "heading": "DTI\nPARAPRODUCIR\nROTULACION\nPARAHACERSEVER"
+      },
+      {
+        "cycle": 1,
+        "route": "dti",
+        "hash": "#/producto/dti-por-metro",
+        "heading": "RIDAOS\nPRINT"
+      },
+      {
+        "cycle": 1,
+        "route": "stickers",
+        "hash": "#/producto/pegatinas-personalizadas",
+        "heading": "PEGATINAS QUE PARECEN PARTE DE TU MARCA, NO UN ANADIDO."
+      },
+      {
+        "cycle": 1,
+        "route": "textile",
+        "hash": "#/producto/textil-personalizado",
+        "heading": "TEXTIL QUE ENTRA EN EL PEDIDO CON LA MISMA CLARIDAD CON LA QUE SALE A LA CALLE."
+      },
+      {
+        "cycle": 1,
+        "route": "vans",
+        "hash": "#/producto/rotulacion-furgonetas",
+        "heading": "CONVIERTE CADA TRAYECTO EN PRESENCIA DE MARCA."
+      },
+      {
+        "cycle": 1,
+        "route": "wrapping",
+        "hash": "#/servicios/wrapping",
+        "heading": "Un acabado nuevo para tu vehículo."
+      },
+      {
+        "cycle": 1,
+        "route": "ppf",
+        "hash": "#/servicios/ppf",
+        "heading": "Protección PPF, definida para tu proyecto."
+      },
+      {
+        "cycle": 1,
+        "route": "commercial-lettering",
+        "hash": "#/servicios/rotulacion-comercial",
+        "heading": "Tu espacio también habla de tu marca."
+      },
+      {
+        "cycle": 1,
+        "route": "neon",
+        "hash": "#/servicios/neones",
+        "heading": "CARTELDECORATIVONEON"
+      },
+      {
+        "cycle": 1,
+        "route": "banners",
+        "hash": "#/servicios/lonas-carteleria",
+        "heading": "Un mensaje claro, en el formato que necesita."
+      },
+      {
+        "cycle": 1,
+        "route": "storefronts",
+        "hash": "#/servicios/escaparates",
+        "heading": "Haz sitio a una nueva idea en tu escaparate."
+      },
+      {
+        "cycle": 1,
+        "route": "graphic-design",
+        "hash": "#/servicios/diseno-grafico",
+        "heading": "Demos forma a la idea antes de producirla."
+      },
+      {
+        "cycle": 1,
+        "route": "file-guide",
+        "hash": "#/guia",
+        "heading": "ARTELISTOPARAFABRICARSINFRICCIONINNECESARIA."
+      },
+      {
+        "cycle": 1,
+        "route": "quote",
+        "hash": "#/presupuesto",
+        "heading": "PREPARAUNBORRADORDEPROYECTO."
+      },
+      {
+        "cycle": 1,
+        "route": "cart",
+        "hash": "#/carrito",
+        "heading": "Carrito premium listo para confirmar."
+      },
+      {
+        "cycle": 1,
+        "route": "checkout",
+        "hash": "#/checkout",
+        "heading": "Revision final del pedido en un solo paso."
+      },
+      {
+        "cycle": 1,
+        "route": "order-demo",
+        "hash": "#/mi-cuenta/pedidos/demo",
+        "heading": "Vista completa del pedido y su estado actual."
+      },
+      {
+        "cycle": 1,
+        "route": "account",
+        "hash": "#/mi-cuenta",
+        "heading": "TUAREACLIENTEENUNSOLOLUGAR."
+      },
+      {
+        "cycle": 1,
+        "route": "orders",
+        "hash": "#/mi-cuenta/pedidos",
+        "heading": "Seguimiento del trabajo en curso y del historico reciente."
+      },
+      {
+        "cycle": 1,
+        "route": "contact",
+        "hash": "#/contacto",
+        "heading": "Información confirmada para continuar tu pedido."
+      },
+      {
+        "cycle": 1,
+        "route": "help",
+        "hash": "#/ayuda",
+        "heading": "Respuestas claras antes de preparar tu pedido."
+      },
+      {
+        "cycle": 2,
+        "route": "home",
+        "hash": "#/",
+        "heading": "Ideas que toman forma.\nMarcas que se hacen ver."
+      },
+      {
+        "cycle": 2,
+        "route": "catalog",
+        "hash": "#/catalogo",
+        "heading": "DTI\nPARAPRODUCIR\nROTULACION\nPARAHACERSEVER"
+      },
+      {
+        "cycle": 2,
+        "route": "dti",
+        "hash": "#/producto/dti-por-metro",
+        "heading": "RIDAOS\nPRINT"
+      },
+      {
+        "cycle": 2,
+        "route": "stickers",
+        "hash": "#/producto/pegatinas-personalizadas",
+        "heading": "PEGATINAS QUE PARECEN PARTE DE TU MARCA, NO UN ANADIDO."
+      },
+      {
+        "cycle": 2,
+        "route": "textile",
+        "hash": "#/producto/textil-personalizado",
+        "heading": "TEXTIL QUE ENTRA EN EL PEDIDO CON LA MISMA CLARIDAD CON LA QUE SALE A LA CALLE."
+      },
+      {
+        "cycle": 2,
+        "route": "vans",
+        "hash": "#/producto/rotulacion-furgonetas",
+        "heading": "CONVIERTE CADA TRAYECTO EN PRESENCIA DE MARCA."
+      },
+      {
+        "cycle": 2,
+        "route": "wrapping",
+        "hash": "#/servicios/wrapping",
+        "heading": "Un acabado nuevo para tu vehículo."
+      },
+      {
+        "cycle": 2,
+        "route": "ppf",
+        "hash": "#/servicios/ppf",
+        "heading": "Protección PPF, definida para tu proyecto."
+      },
+      {
+        "cycle": 2,
+        "route": "commercial-lettering",
+        "hash": "#/servicios/rotulacion-comercial",
+        "heading": "Tu espacio también habla de tu marca."
+      },
+      {
+        "cycle": 2,
+        "route": "neon",
+        "hash": "#/servicios/neones",
+        "heading": "CARTELDECORATIVONEON"
+      },
+      {
+        "cycle": 2,
+        "route": "banners",
+        "hash": "#/servicios/lonas-carteleria",
+        "heading": "Un mensaje claro, en el formato que necesita."
+      },
+      {
+        "cycle": 2,
+        "route": "storefronts",
+        "hash": "#/servicios/escaparates",
+        "heading": "Haz sitio a una nueva idea en tu escaparate."
+      },
+      {
+        "cycle": 2,
+        "route": "graphic-design",
+        "hash": "#/servicios/diseno-grafico",
+        "heading": "Demos forma a la idea antes de producirla."
+      },
+      {
+        "cycle": 2,
+        "route": "file-guide",
+        "hash": "#/guia",
+        "heading": "ARTELISTOPARAFABRICARSINFRICCIONINNECESARIA."
+      },
+      {
+        "cycle": 2,
+        "route": "quote",
+        "hash": "#/presupuesto",
+        "heading": "PREPARAUNBORRADORDEPROYECTO."
+      },
+      {
+        "cycle": 2,
+        "route": "cart",
+        "hash": "#/carrito",
+        "heading": "Carrito premium listo para confirmar."
+      },
+      {
+        "cycle": 2,
+        "route": "checkout",
+        "hash": "#/checkout",
+        "heading": "Revision final del pedido en un solo paso."
+      },
+      {
+        "cycle": 2,
+        "route": "order-demo",
+        "hash": "#/mi-cuenta/pedidos/demo",
+        "heading": "Vista completa del pedido y su estado actual."
+      },
+      {
+        "cycle": 2,
+        "route": "account",
+        "hash": "#/mi-cuenta",
+        "heading": "TUAREACLIENTEENUNSOLOLUGAR."
+      },
+      {
+        "cycle": 2,
+        "route": "orders",
+        "hash": "#/mi-cuenta/pedidos",
+        "heading": "Seguimiento del trabajo en curso y del historico reciente."
+      },
+      {
+        "cycle": 2,
+        "route": "contact",
+        "hash": "#/contacto",
+        "heading": "Información confirmada para continuar tu pedido."
+      },
+      {
+        "cycle": 2,
+        "route": "help",
+        "hash": "#/ayuda",
+        "heading": "Respuestas claras antes de preparar tu pedido."
+      },
+      {
+        "cycle": 3,
+        "route": "home",
+        "hash": "#/",
+        "heading": "Ideas que toman forma.\nMarcas que se hacen ver."
+      },
+      {
+        "cycle": 3,
+        "route": "catalog",
+        "hash": "#/catalogo",
+        "heading": "DTI\nPARAPRODUCIR\nROTULACION\nPARAHACERSEVER"
+      },
+      {
+        "cycle": 3,
+        "route": "dti",
+        "hash": "#/producto/dti-por-metro",
+        "heading": "RIDAOS\nPRINT"
+      },
+      {
+        "cycle": 3,
+        "route": "stickers",
+        "hash": "#/producto/pegatinas-personalizadas",
+        "heading": "PEGATINAS QUE PARECEN PARTE DE TU MARCA, NO UN ANADIDO."
+      },
+      {
+        "cycle": 3,
+        "route": "textile",
+        "hash": "#/producto/textil-personalizado",
+        "heading": "TEXTIL QUE ENTRA EN EL PEDIDO CON LA MISMA CLARIDAD CON LA QUE SALE A LA CALLE."
+      },
+      {
+        "cycle": 3,
+        "route": "vans",
+        "hash": "#/producto/rotulacion-furgonetas",
+        "heading": "CONVIERTE CADA TRAYECTO EN PRESENCIA DE MARCA."
+      },
+      {
+        "cycle": 3,
+        "route": "wrapping",
+        "hash": "#/servicios/wrapping",
+        "heading": "Un acabado nuevo para tu vehículo."
+      },
+      {
+        "cycle": 3,
+        "route": "ppf",
+        "hash": "#/servicios/ppf",
+        "heading": "Protección PPF, definida para tu proyecto."
+      },
+      {
+        "cycle": 3,
+        "route": "commercial-lettering",
+        "hash": "#/servicios/rotulacion-comercial",
+        "heading": "Tu espacio también habla de tu marca."
+      },
+      {
+        "cycle": 3,
+        "route": "neon",
+        "hash": "#/servicios/neones",
+        "heading": "CARTELDECORATIVONEON"
+      },
+      {
+        "cycle": 3,
+        "route": "banners",
+        "hash": "#/servicios/lonas-carteleria",
+        "heading": "Un mensaje claro, en el formato que necesita."
+      },
+      {
+        "cycle": 3,
+        "route": "storefronts",
+        "hash": "#/servicios/escaparates",
+        "heading": "Haz sitio a una nueva idea en tu escaparate."
+      },
+      {
+        "cycle": 3,
+        "route": "graphic-design",
+        "hash": "#/servicios/diseno-grafico",
+        "heading": "Demos forma a la idea antes de producirla."
+      },
+      {
+        "cycle": 3,
+        "route": "file-guide",
+        "hash": "#/guia",
+        "heading": "ARTELISTOPARAFABRICARSINFRICCIONINNECESARIA."
+      },
+      {
+        "cycle": 3,
+        "route": "quote",
+        "hash": "#/presupuesto",
+        "heading": "PREPARAUNBORRADORDEPROYECTO."
+      },
+      {
+        "cycle": 3,
+        "route": "cart",
+        "hash": "#/carrito",
+        "heading": "Carrito premium listo para confirmar."
+      },
+      {
+        "cycle": 3,
+        "route": "checkout",
+        "hash": "#/checkout",
+        "heading": "Revision final del pedido en un solo paso."
+      },
+      {
+        "cycle": 3,
+        "route": "order-demo",
+        "hash": "#/mi-cuenta/pedidos/demo",
+        "heading": "Vista completa del pedido y su estado actual."
+      },
+      {
+        "cycle": 3,
+        "route": "account",
+        "hash": "#/mi-cuenta",
+        "heading": "TUAREACLIENTEENUNSOLOLUGAR."
+      },
+      {
+        "cycle": 3,
+        "route": "orders",
+        "hash": "#/mi-cuenta/pedidos",
+        "heading": "Seguimiento del trabajo en curso y del historico reciente."
+      },
+      {
+        "cycle": 3,
+        "route": "contact",
+        "hash": "#/contacto",
+        "heading": "Información confirmada para continuar tu pedido."
+      },
+      {
+        "cycle": 3,
+        "route": "help",
+        "hash": "#/ayuda",
+        "heading": "Respuestas claras antes de preparar tu pedido."
+      }
+    ],
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedLocalRequests": [],
+    "localHttpErrors": [],
+    "externalRequestsBlocked": 0
+  }
+}

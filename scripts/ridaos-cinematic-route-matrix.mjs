@@ -13,32 +13,33 @@ const chromePath = process.env.CHROME_PATH || String.raw`C:\Program Files\Google
 const widths = [320, 375, 390, 768, 1024, 1440, 1920]
 const height = 900
 const routes = [
-  { id: 'home', label: 'Home', hash: '#/' },
-  { id: 'catalog', label: 'Catalog', hash: '#/catalogo' },
-  { id: 'dti', label: 'DTI Innuro', hash: '#/producto/dti-por-metro' },
-  { id: 'stickers', label: 'Pegatinas', hash: '#/producto/pegatinas-personalizadas' },
-  { id: 'textile', label: 'Textil', hash: '#/producto/textil-personalizado' },
-  { id: 'vans', label: 'Rotulación de vehículos', hash: '#/producto/rotulacion-furgonetas' },
-  { id: 'wrapping', label: 'Wrapping', hash: '#/servicios/wrapping' },
-  { id: 'ppf', label: 'PPF', hash: '#/servicios/ppf' },
-  { id: 'commercial-lettering', label: 'Rotulación comercial', hash: '#/servicios/rotulacion-comercial' },
-  { id: 'neon', label: 'Rótulos luminosos', hash: '#/servicios/neones' },
-  { id: 'banners', label: 'Lonas y cartelería', hash: '#/servicios/lonas-carteleria' },
-  { id: 'storefronts', label: 'Escaparates', hash: '#/servicios/escaparates' },
-  { id: 'graphic-design', label: 'Diseño gráfico', hash: '#/servicios/diseno-grafico' },
-  { id: 'file-guide', label: 'Guía de archivos', hash: '#/guia' },
-  { id: 'quote', label: 'Solicitud de presupuesto', hash: '#/presupuesto' },
-  { id: 'cart', label: 'Carrito', hash: '#/carrito' },
-  { id: 'checkout', label: 'Checkout', hash: '#/checkout' },
-  { id: 'order-demo', label: 'Confirmación y seguimiento (demo)', hash: '#/mi-cuenta/pedidos/demo' },
-  { id: 'account', label: 'Mi cuenta (demo)', hash: '#/mi-cuenta' },
-  { id: 'orders', label: 'Pedidos y seguimiento (demo)', hash: '#/mi-cuenta/pedidos' },
-  { id: 'contact', label: 'Contacto y recogida', hash: '#/contacto' },
-  { id: 'help', label: 'Ayuda y FAQ', hash: '#/ayuda' },
+  { id: 'home', label: 'Home', hash: '#/', expectedHeading: 'Ideas que toman forma.\nMarcas que se hacen ver.' },
+  { id: 'catalog', label: 'Catalog', hash: '#/catalogo', expectedHeading: 'DTI\nPARAPRODUCIR\nROTULACION\nPARAHACERSEVER' },
+  { id: 'dti', label: 'DTI Innuro', hash: '#/producto/dti-por-metro', expectedHeading: 'RIDAOS\nPRINT' },
+  { id: 'stickers', label: 'Pegatinas', hash: '#/producto/pegatinas-personalizadas', expectedHeading: 'PEGATINAS QUE PARECEN PARTE DE TU MARCA, NO UN ANADIDO.' },
+  { id: 'textile', label: 'Textil', hash: '#/producto/textil-personalizado', expectedHeading: 'TEXTIL QUE ENTRA EN EL PEDIDO CON LA MISMA CLARIDAD CON LA QUE SALE A LA CALLE.' },
+  { id: 'vans', label: 'Rotulación de vehículos', hash: '#/producto/rotulacion-furgonetas', expectedHeading: 'CONVIERTE CADA TRAYECTO EN PRESENCIA DE MARCA.' },
+  { id: 'wrapping', label: 'Wrapping', hash: '#/servicios/wrapping', expectedHeading: 'Un acabado nuevo para tu vehículo.' },
+  { id: 'ppf', label: 'PPF', hash: '#/servicios/ppf', expectedHeading: 'Protección PPF, definida para tu proyecto.' },
+  { id: 'commercial-lettering', label: 'Rotulación comercial', hash: '#/servicios/rotulacion-comercial', expectedHeading: 'Tu espacio también habla de tu marca.' },
+  { id: 'neon', label: 'Rótulos luminosos', hash: '#/servicios/neones', expectedHeading: 'CARTELDECORATIVONEON' },
+  { id: 'banners', label: 'Lonas y cartelería', hash: '#/servicios/lonas-carteleria', expectedHeading: 'Un mensaje claro, en el formato que necesita.' },
+  { id: 'storefronts', label: 'Escaparates', hash: '#/servicios/escaparates', expectedHeading: 'Haz sitio a una nueva idea en tu escaparate.' },
+  { id: 'graphic-design', label: 'Diseño gráfico', hash: '#/servicios/diseno-grafico', expectedHeading: 'Demos forma a la idea antes de producirla.' },
+  { id: 'file-guide', label: 'Guía de archivos', hash: '#/guia', expectedHeading: 'ARTELISTOPARAFABRICARSINFRICCIONINNECESARIA.' },
+  { id: 'quote', label: 'Solicitud de presupuesto', hash: '#/presupuesto', expectedHeading: 'PREPARAUNBORRADORDEPROYECTO.' },
+  { id: 'cart', label: 'Carrito', hash: '#/carrito', expectedHeading: 'Carrito premium listo para confirmar.' },
+  { id: 'checkout', label: 'Checkout', hash: '#/checkout', expectedHeading: 'Revision final del pedido en un solo paso.' },
+  { id: 'order-demo', label: 'Confirmación y seguimiento (demo)', hash: '#/mi-cuenta/pedidos/demo', expectedHeading: 'Vista completa del pedido y su estado actual.' },
+  { id: 'account', label: 'Mi cuenta (demo)', hash: '#/mi-cuenta', expectedHeading: 'TUAREACLIENTEENUNSOLOLUGAR.' },
+  { id: 'orders', label: 'Pedidos y seguimiento (demo)', hash: '#/mi-cuenta/pedidos', expectedHeading: 'Seguimiento del trabajo en curso y del historico reciente.' },
+  { id: 'contact', label: 'Contacto y recogida', hash: '#/contacto', expectedHeading: 'Información confirmada para continuar tu pedido.' },
+  { id: 'help', label: 'Ayuda y FAQ', hash: '#/ayuda', expectedHeading: 'Respuestas claras antes de preparar tu pedido.' },
 ]
 
 const now = new Date()
 const timestamp = now.toISOString().replaceAll(':', '-').replaceAll('.', '-')
+const navigationLoopOnly = process.argv.includes('--navigation-loop-only')
 const artifactsRoot = path.join(root, 'qa-artifacts')
 const artifactDir = path.join(artifactsRoot, `phase-07a-${timestamp}`)
 const profileRoot = await mkdtemp(path.join(os.tmpdir(), 'ridaos-phase-07a-chrome-'))
@@ -516,6 +517,64 @@ async function exerciseLocalQuoteDraft() {
   }
 }
 
+async function exerciseRepeatedRouteNavigation() {
+  const cycles = 3
+  const finalRoute = routes.at(-1)
+  await navigate(finalRoute, 1440, `navigation-loop-start-${Date.now()}`)
+
+  const capture = ensureCapture()
+  const consoleErrorStart = capture.consoleErrors.length
+  const exceptionStart = capture.exceptions.length
+  const failedRequestStart = capture.failures.length
+  const httpErrorStart = capture.httpErrors.length
+  const blockedRequestStart = capture.externalBlockedCount
+  const transitions = []
+  const documentTimeOrigin = await evaluate('performance.timeOrigin')
+
+  for (let cycle = 1; cycle <= cycles; cycle += 1) {
+    for (const route of routes) {
+      await evaluate(`(() => { location.hash = ${JSON.stringify(route.hash)}; return location.hash; })()`)
+      const loaded = await waitForPageRoute(route, 12_000)
+      await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))', true)
+      const rendered = await evaluate(`(() => ({
+        hash: location.hash.split('?')[0],
+        heading: document.querySelector('main h1, #main-content h1, h1')?.innerText?.trim() ?? '',
+        title: document.title,
+        timeOrigin: performance.timeOrigin,
+      }))()`)
+      const normalize = value => String(value ?? '').replace(/\s+/g, ' ').trim()
+      assert.equal(rendered.hash, route.hash, `Ciclo ${cycle}: hash incorrecto al navegar a ${route.id}`)
+      assert.equal(normalize(rendered.heading), normalize(route.expectedHeading), `Ciclo ${cycle}: H1 incorrecto en ${route.id}`)
+      assert.equal(rendered.timeOrigin, documentTimeOrigin, `Ciclo ${cycle}: se recargó el documento al navegar a ${route.id}`)
+      transitions.push({ cycle, route: route.id, hash: rendered.hash, heading: loaded.text })
+    }
+  }
+
+  await waitForLocalNetworkQuiet(2500)
+  const result = {
+    status: 'PASS',
+    method: 'Same-document client-side navigation using location.hash, no page reload between route transitions.',
+    cycles,
+    routeTransitions: transitions.length,
+    uniqueRouteFamilies: new Set(transitions.map(item => item.route)).size,
+    transitions,
+    consoleErrors: capture.consoleErrors.slice(consoleErrorStart),
+    exceptions: capture.exceptions.slice(exceptionStart),
+    failedLocalRequests: capture.failures.slice(failedRequestStart),
+    localHttpErrors: capture.httpErrors.slice(httpErrorStart),
+    externalRequestsBlocked: capture.externalBlockedCount - blockedRequestStart,
+  }
+
+  assert.equal(result.routeTransitions, cycles * routes.length)
+  assert.equal(result.uniqueRouteFamilies, routes.length)
+  assert.equal(result.consoleErrors.length, 0, 'Se detectaron errores de consola durante la navegación repetida')
+  assert.equal(result.exceptions.length, 0, 'Se detectaron excepciones durante la navegación repetida')
+  assert.equal(result.failedLocalRequests.length, 0, 'Fallaron solicitudes locales durante la navegación repetida')
+  assert.equal(result.localHttpErrors.length, 0, 'Hubo respuestas HTTP erróneas durante la navegación repetida')
+  assert.equal(result.externalRequestsBlocked, 0, 'El recorrido intentó efectuar solicitudes externas')
+  return result
+}
+
 async function run() {
   const indexHtml = await readFile(path.join(distRoot, 'index.html'), 'utf8')
   assert.match(indexHtml, /<html/i, 'dist/index.html no parece un documento HTML')
@@ -578,6 +637,15 @@ async function run() {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await send('Page.addScriptToEvaluateOnNewDocument', { source: vitalsObserverSource })
   const browserVersion = await send('Browser.getVersion')
+
+  if (navigationLoopOnly) {
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+    const navigationLoop = await exerciseRepeatedRouteNavigation()
+    const reportPath = path.join(artifactDir, 'navigation-loop-report.json')
+    await writeFile(reportPath, `${JSON.stringify({ generatedAt: now.toISOString(), branchCommitHint: process.env.GIT_COMMIT ?? null, base: 'Compiled local dist served by a dependency-free loopback static SPA server.', chrome: { product: browserVersion.product, protocolVersion: browserVersion.protocolVersion }, reducedMotion: true, navigationLoop }, null, 2)}\n`, { flag: 'wx' })
+    process.stdout.write(`REPEATED_NAVIGATION_STATUS=PASS\nCYCLES=${navigationLoop.cycles}\nROUTE_TRANSITIONS=${navigationLoop.routeTransitions}\nROUTE_FAMILIES=${navigationLoop.uniqueRouteFamilies}\nCONSOLE_ERRORS=${navigationLoop.consoleErrors.length}\nEXCEPTIONS=${navigationLoop.exceptions.length}\nREPORT=${path.relative(root, reportPath).replaceAll(path.sep, '/') }\n`)
+    return navigationLoop
+  }
 
   const routeResults = []
   let navCounter = 0

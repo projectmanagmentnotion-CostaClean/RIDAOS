@@ -26,6 +26,8 @@ La evidencia anterior de accesibilidad y rendimiento no ha cambiado: 145/145 tes
 
 La revisión de tokens detectó que `--ridaos-error: #c95a68` daba solo 3,87:1 sobre `#202327` en el caso más desfavorable de los cinco fondos base oscuros y se usa en texto `.field-error`. Se actualizó al coral ya presente en el sistema cinematográfico (`#ff9a91`), que alcanza entre 7,73:1 y 9,98:1 frente a esos cinco fondos. Suite: 145/145; lint y build PASS; `git diff --check` PASS. Es una corrección/medición dirigida del token de error, no una auditoría de todos los pares renderizados ni una certificación WCAG. El resto de métricas, Preview y gates externos permanece según el estado anterior.
 
+La misma revisión elevó etiquetas secundarias (`.section-label`, `.meta-label`, `.product-status`, `.editorial-row-index`, `.file-meta`, `.metric-note`, `.status-muted`, `.premium-caption` y códigos de recursos) desde alfas bajas al token existente `--ridaos-muted`. El token alcanza 6,30:1 como mínimo entre los cinco fondos oscuros base y 5,07:1 sobre `#303337`. Se conserva el tratamiento de texto del overlay cinematográfico de Home porque está dentro de un contenedor decorativo `aria-hidden`. Suite: 145/145; lint, build y `git diff --check` PASS. La revisión sigue siendo de colores/tokens acotados; no reemplaza contraste calculado en todos los gradientes, imágenes y estados.
+
 Evidencia Chromium: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json` y 154 JPEG de página completa en la misma carpeta. La [matriz única por familia](phase-06b-07a-acceptance-matrix.md) consolida funcionalidad, motion, QA, accesibilidad, rendimiento, SEO y bloqueos.
 
 ## Resultado

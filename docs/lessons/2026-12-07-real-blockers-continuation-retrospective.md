@@ -14,6 +14,8 @@ Las búsquedas específicas de archivos locales y Drive no localizaron los docum
 
 La auditoría local de contraste encontró que el token global de error no llegaba a 4,5:1 sobre el panel oscuro más claro. Se reutilizó el coral de error ya definido por el sistema visual en lugar de introducir otro token. El nuevo valor supera 7,7:1 contra los cinco fondos base oscuros comprobados.
 
+Una búsqueda de declaraciones visibles con alfa baja encontró varias etiquetas secundarias en tarjetas y datos de archivo. Se migraron al token cálido existente, que supera 6,3:1 contra los cinco fondos base y 5,07:1 sobre el tono intermedio comprobado. El texto escénico de Home se dejó intacto al confirmarse que su contenedor completo está marcado como decorativo para tecnología asistiva. Esta verificación no cubre texto sobre todos los gradientes ni sobre imágenes.
+
 ## Evidencia
 
 - Supabase devolvió `Ridaos DTI QA`, `ACTIVE_HEALTHY`, región `eu-west-3`; el inventario mostró funciones DTI/webhook activas.
@@ -24,6 +26,7 @@ La auditoría local de contraste encontró que el token global de error no llega
 - Búsquedas documentales locales y en Google Drive no devolvieron documentos jurídicos identificables.
 - `git diff --check` pasó tras la actualización del checkpoint. No se repitieron las 145 pruebas, capturas ni transiciones, porque no hubo cambios de código.
 - Tras corregir el token de error, `npm test` pasó 145/145, `npm run lint`, `npm run build` y `git diff --check` pasaron. El cambio sí requirió esta regresión; la medición se limita al token `.field-error` y fondos base, no a todos los pares de texto/fondo.
+- Tras ajustar las etiquetas secundarias, la regresión volvió a pasar: `npm test` 145/145, lint, build y diff check PASS.
 - Producción, DNS, configuración de publicación y pagos permanecieron sin cambios.
 
 ## Aprendizaje transferible

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import PageShell from '../../components/PageShell'
+import { businessContact } from '../../config/businessContact.mjs'
 import { getQuoteHref } from '../../lib/navigation'
 import './serviceEditorial.css'
 
@@ -104,6 +105,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           <p className="service-editorial-hero__intro">{content.description}</p>
           <a className="cinema-button cinema-button--primary" href={quoteHref}>{content.cta} <span aria-hidden="true">↗</span></a>
           <p className="service-editorial-hero__note">Propuesta sujeta a revisión del proyecto. Sin precios ni disponibilidad estimados en esta página.</p>
+          <p className="service-editorial-hero__note">Diseño gráfico disponible para este y los demás servicios: {businessContact.graphicDesignRate}, previa aceptación.</p>
         </div>
 
         <figure

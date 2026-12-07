@@ -14,7 +14,8 @@ test('neon quote flow does not publish an unconfirmed numeric range or generic p
   assert.doesNotMatch(neonContent, /rango base|entra en rango|pieza decorativa simple/i)
   assert.doesNotMatch(productExperienceContent, /situar el rango|diferencia entre rango orientativo/i)
   assert.match(neonContent, /No hay una tarifa cerrada publicada/)
-  assert.match(neonContent, /canal de envío comercial sigue pendiente de confirmación/)
+  assert.match(neonContent, /continuar por correo o WhatsApp y confirmar el envío/)
+  assert.doesNotMatch(neonContent, /canal de envío comercial sigue pendiente de confirmación/)
 })
 
 test('quote-only result panel does not render a zero euro estimate', () => {

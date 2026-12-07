@@ -6,7 +6,7 @@ export const SHIPPING_METHODS = [
   {
     id: 'pickup',
     label: 'Recogida en taller',
-    description: "Sin coste. Recogida en Ridaos Print BCN, Carrer d'Aragó 423, Barcelona.",
+    description: "Sin coste. Recogida con cita previa en Ridaos Print BCN, Carrer d'Aragó 423, 08013 Barcelona.",
     price: 0,
     eta: 'Aviso al finalizar produccion',
     vatIncluded: true,

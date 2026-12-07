@@ -148,7 +148,7 @@ function DTFPage() {
           `Metraje: ${meters} m`,
           'Ancho útil: 55 cm',
           `Preparación: ${preparation.label}`,
-          isPickup ? "Recogida: Ridaos Print BCN, Carrer d'Aragó 423, Barcelona" : 'Envío peninsular: 5 € IVA incluido',
+          isPickup ? "Recogida con cita previa: Ridaos Print BCN, Carrer d'Aragó 423, 08013 Barcelona" : 'Envío peninsular: 5 € IVA incluido',
           ...(manualReview ? ['Archivo: requiere revisión manual antes de producción y pago'] : ['Archivo: comprobación inicial y referencia aceptada']),
           ...(adaptationRequested ? [adaptationLabel] : []),
         ],
@@ -274,7 +274,7 @@ function DTFPage() {
             <article className="dti-glass-panel dti-step-panel">
               <div className="dti-step-panel__title"><span>02</span><div><h3>¿Cómo recibes tu pedido?</h3><p>El transporte se suma al tiempo de preparación.</p></div></div>
               <div className="dti-choice-grid">
-                <button aria-pressed={isPickup} className={`dti-choice${isPickup ? ' is-active' : ''}`} onClick={() => setShippingMethod('pickup')} type="button"><span>RECOGIDA BCN</span><strong>Gratis</strong><small>Ridaos Print BCN<br />Carrer d'Aragó 423</small></button>
+                <button aria-pressed={isPickup} className={`dti-choice${isPickup ? ' is-active' : ''}`} onClick={() => setShippingMethod('pickup')} type="button"><span>RECOGIDA BCN</span><strong>Gratis</strong><small>Con cita previa<br />Ridaos Print BCN<br />Carrer d'Aragó 423, 08013 Barcelona</small></button>
                 <button aria-pressed={!isPickup} className={`dti-choice${!isPickup ? ' is-active' : ''}`} onClick={() => setShippingMethod('standard')} type="button"><span>ENVÍO PENINSULAR</span><strong>5 €</strong><small>IVA incluido<br />Plazo de transporte adicional</small></button>
               </div>
             </article>

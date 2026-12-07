@@ -175,7 +175,7 @@ const staticRouteSEO: Record<string, StaticSeoEntry> = {
   '#/contacto': {
     title: 'Contacto | RidaosPrint',
     description:
-      'Consulta la dirección confirmada de recogida y las opciones disponibles. Los canales de contacto y envío de formularios están pendientes de validación.',
+      'Atención y recogida con cita previa en Carrer d’Aragó 423, Barcelona. Horario 09:30–18:30. Contacta por teléfono, correo o WhatsApp.',
     ogType: 'website',
     ogImage: brandOgImage,
     allowIndex: true,

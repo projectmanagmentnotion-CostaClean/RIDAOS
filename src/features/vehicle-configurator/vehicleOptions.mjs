@@ -1,3 +1,5 @@
+import { getWhatsAppHref } from '../../config/businessContact.mjs'
+
 export const VEHICLE_SIZES = Object.freeze(['S', 'M', 'L', 'XL'])
 
 export const VEHICLE_COVERAGES = Object.freeze([
@@ -62,5 +64,5 @@ export function getVehicleWhatsAppHref(size, coverage) {
   if (!summary) return null
 
   const message = `Hola, quiero solicitar presupuesto para ${summary.toLowerCase()}. Me gustaría confirmar el modelo del vehículo y el alcance con Ridaos Print.`
-  return `https://wa.me/?text=${encodeURIComponent(message)}`
+  return getWhatsAppHref(message)
 }

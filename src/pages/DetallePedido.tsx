@@ -91,7 +91,7 @@ function DetallePedido() {
           <article className="dti-detail-panel">
             <p className="dti-orders-kicker">Entrega y seguimiento</p>
             <h2>{remoteOrder.shippingMethod === 'pickup' ? 'Recogida en Barcelona' : 'Envío peninsular'}</h2>
-            {remoteOrder.shippingMethod === 'pickup' ? <p className="dti-muted-copy">Ridaos Print BCN · Carrer d’Aragó 423, Barcelona</p> : null}
+            {remoteOrder.shippingMethod === 'pickup' ? <p className="dti-muted-copy">Recogida con cita previa · Ridaos Print BCN · Carrer d’Aragó 423, 08013 Barcelona</p> : null}
             {remoteOrder.shippingMethod === 'pickup' && remoteOrder.pickedUpAt ? <p className="dti-order-tracking">Recogido: <strong>{formatOrderDate(remoteOrder.pickedUpAt)}</strong></p> : null}
             {remoteOrder.shippingMethod !== 'pickup' && remoteOrder.dispatchedAt ? <p className="dti-order-tracking">Despachado: <strong>{formatOrderDate(remoteOrder.dispatchedAt)}</strong></p> : null}
             {remoteOrder.shippingMethod !== 'pickup' && remoteOrder.dispatchReadyAt && !remoteOrder.dispatchedAt ? <p className="dti-order-tracking">Preparado para despacho: <strong>{formatOrderDate(remoteOrder.dispatchReadyAt)}</strong></p> : null}

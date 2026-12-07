@@ -19,7 +19,7 @@ const questions = [
   },
   {
     question: '¿Cuánto cuesta la entrega?',
-    answer: 'El envío peninsular cuesta 5 € IVA incluido. También puedes recoger el pedido en Ridaos Print BCN, Carrer d’Aragó 423, Barcelona.',
+    answer: 'El envío peninsular cuesta 5 € IVA incluido. También puedes recoger el pedido con cita previa en Ridaos Print BCN, Carrer d’Aragó 423, 08013 Barcelona.',
   },
   {
     question: '¿Puedo pedir ayuda para adaptar el diseño?',

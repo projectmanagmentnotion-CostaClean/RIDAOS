@@ -28,7 +28,7 @@ export const papeleriaEntries: CatalogEntry[] = [
     manualReviewRequired: true,
     unitLabel: 'tirada',
     productionTime: '4-5 dias habiles.',
-    notes: ['Diseno de tarjetas: 35 EUR/hora.', 'Mismo precio para 1 cara o 2 caras.'],
+    notes: ['Diseño gráfico disponible para este producto: 35 €/h + IVA, con presupuesto y aceptación previa.', 'Mismo precio para 1 cara o 2 caras.'],
     tiers: [
       { min: 100, max: 100, totalPrice: 40 },
       { min: 250, max: 250, totalPrice: 50 },

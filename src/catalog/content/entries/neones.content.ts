@@ -42,7 +42,7 @@ function createNeonContent(entry: (typeof neonesEntries)[number]): CatalogSeoCon
       },
       {
         title: 'No sé qué información enviar',
-        response: 'El borrador local permite reunir medidas, forma y referencias. El canal de envío comercial sigue pendiente de confirmación.',
+        response: 'El borrador local permite reunir medidas, forma y referencias. Después puedes continuar por correo o WhatsApp y confirmar el envío desde la aplicación que elijas.',
       },
     ],
     primaryCta: {

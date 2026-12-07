@@ -48,9 +48,9 @@ test('vehicle selection survives returning from the quote route and ignores inva
   assert.deepEqual(getVehicleSelectionFromHash('#/producto/rotulacion-furgonetas?vehicleSize=XXL&coverage=unknown'), { size: null, coverage: null })
 })
 
-test('WhatsApp handoff opens a recipient chooser with the selected summary', () => {
+test('WhatsApp handoff targets the confirmed Ridaos number with the selected summary', () => {
   const href = getVehicleWhatsAppHref('M', 'parcial')
-  assert.ok(href?.startsWith('https://wa.me/?text='))
+  assert.ok(href?.startsWith('https://wa.me/34625660343?text='))
 
   const url = new URL(href)
   const message = url.searchParams.get('text')

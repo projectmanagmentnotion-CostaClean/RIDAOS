@@ -557,7 +557,7 @@ export const siteMap: EditableZone[] = [
   {
     id: 'VEHICLE_WRAP_OPTIONS',
     label: 'Opciones de rotulacion de vehiculos',
-    description: 'Tipos de vehiculo, cobertura, diseno, instalacion y pricing orientativo para rotulacion.',
+    description: 'Tipos de vehículo y coberturas para rotulación bajo presupuesto; instalación y desplazamiento según proyecto.',
     filePath: 'src/features/product-options/data/productOptionDefinitions.ts',
     editableContentPath: 'src/features/product-options/data/productOptionDefinitions.ts',
     type: 'commerce',

@@ -4224,6 +4224,26 @@ body[data-mobile-nav-open='true'] .live-toast-viewport {
   font-size: 0.95rem;
 }
 
+.site-footer .business-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.site-footer .business-contact-links a,
+.site-footer__terms {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__terms {
+  max-width: 24rem;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
 [data-scroll-section] {
   position: relative;
 }

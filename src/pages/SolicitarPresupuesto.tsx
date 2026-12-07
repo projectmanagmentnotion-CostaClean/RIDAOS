@@ -3,9 +3,9 @@ import ConfiguratorFieldRenderer from '../components/ConfiguratorFieldRenderer'
 import CtaPanel from '../components/CtaPanel'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
+import { businessContact, getQuoteMailtoHref, getQuoteWhatsAppHref } from '../config/businessContact.mjs'
 import { localQuoteSubmissionAdapter, type QuoteSubmissionAdapter } from '../features/quotes/quoteSubmissionAdapter.mjs'
 import { getQuoteServices } from '../lib/catalogSelectors'
-import { publicRoutes } from '../lib/navigation'
 import type { ConfiguratorField } from '../types/product'
 
 type QuoteForm = {
@@ -173,7 +173,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
       <div className="split-grid quote-layout" data-animate="reveal" data-scroll-section>
         <article className="content-card quote-form-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
           <SectionHeader eyebrow="Borrador local" title="Define el alcance del proyecto." />
-          <p className="inline-notice" role="note">Simulación local: este formulario todavía no envía ni guarda solicitudes. No introduzcas datos personales ni adjuntes archivos reales durante esta fase.</p>
+          <p className="inline-notice" role="note">El borrador se queda en este navegador. Al continuar por correo o WhatsApp se abrirá un mensaje preparado; tú confirmarás el envío. Los archivos no se transfieren: si hace falta, adjúntalos manualmente en la aplicación que elijas.</p>
 
           <div className="service-selector-grid">
             {serviceOptions.map((service) => (
@@ -211,8 +211,8 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
 
         <div className="summary-stack">
           <article className="content-card quote-terms-note" role="note">
-            <h2>Condiciones por confirmar</h2>
-            <p>Precio, disponibilidad, condiciones de pago y plazo se confirmarán después de revisar el proyecto. Este borrador no inicia una solicitud.</p>
+            <h2>Condiciones del servicio</h2>
+            <p>Rotulación, wrapping y PPF se presupuestan según proyecto. La instalación y el desplazamiento se valoran para cada caso. Diseño gráfico: {businessContact.graphicDesignRate}, con presupuesto y aceptación previa. Este borrador no inicia una solicitud.</p>
           </article>
 
           <article className="content-card quote-summary-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
@@ -247,14 +247,14 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
             <CtaPanel
               actions={
                 <>
-                  <a className="action-button action-link-button" href={publicRoutes.contacto}>Ir a contacto</a>
-                  <a className="card-link" href={publicRoutes.catalogo}>Ver catalogo</a>
+                  <a className="action-button action-link-button" href={getQuoteMailtoHref({ service: selectedService?.label, details: form.details.trim(), width: form.width.trim(), height: form.height.trim(), fileName: form.fileName })}>Continuar por correo</a>
+                  <a className="card-link" href={getQuoteWhatsAppHref({ service: selectedService?.label, details: form.details.trim(), width: form.width.trim(), height: form.height.trim(), fileName: form.fileName })} rel="noreferrer" target="_blank">Continuar por WhatsApp</a>
                 </>
               }
               className="content-card quote-success-panel"
-              description="La validación solo se ha realizado en esta página. No se ha enviado ni guardado la información; el canal comercial está pendiente de conexión."
-              label="Simulación local"
-              title="Borrador revisado en este navegador."
+              description="Se abrirá la aplicación que elijas con el resumen preparado. Revisa el contenido y confirma el envío allí; la web no envía ni guarda el presupuesto."
+              label="Borrador local"
+              title="Elige cómo quieres continuar."
             />
           ) : (
             <article className="content-card hover-lift" data-animate="panel" data-cursor="interactive" tabIndex={0}>
@@ -263,7 +263,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
                 <li>Selecciona el servicio que mejor encaje con tu proyecto.</li>
                 <li>Resume medidas, soporte y necesidades especiales en un borrador local.</li>
                 <li>Adjuntar una referencia visual acelera la lectura del proyecto.</li>
-                <li>El envío comercial requiere confirmar un canal oficial.</li>
+                <li>Continúa por correo o WhatsApp y confirma tú el envío en la aplicación elegida.</li>
               </ul>
             </article>
           )}

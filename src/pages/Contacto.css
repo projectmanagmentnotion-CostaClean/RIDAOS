@@ -5,6 +5,11 @@
 .contact-faq h2 { margin: 0; color: var(--cinema-text, #f3f4f0); font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.15; overflow-wrap: anywhere; }
 .contact-panel > p,
 .contact-faq details p { margin: 0; color: var(--cinema-muted, #b5bbb8); line-height: 1.6; }
+.contact-channel-list { display: grid; gap: .75rem; margin: 0; font-style: normal; }
+.contact-channel-list a { width: fit-content; color: var(--cinema-text, #f3f4f0); text-underline-offset: .2em; overflow-wrap: anywhere; }
+.contact-quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; }
+.business-contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.business-contact-links a { color: inherit; text-underline-offset: .2em; }
 .contact-map-consent { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .75rem; color: var(--cinema-text, #f3f4f0); font-size: .9rem; line-height: 1.5; }
 .contact-map-consent input { width: 1.25rem; height: 1.25rem; margin-top: .12rem; accent-color: var(--cinema-accent, #d9ff00); }
 .contact-map-frame { width: 100%; min-height: 18rem; border: 1px solid var(--cinema-line-strong, rgba(255,255,255,.2)); border-radius: var(--cinema-radius-panel, 1rem); }
@@ -16,6 +21,8 @@
 .contact-faq details p { padding-top: .75rem; }
 .contact-panel button:focus-visible,
 .contact-map-consent input:focus-visible,
-.contact-faq summary:focus-visible { outline: 2px solid var(--cinema-accent, #d9ff00); outline-offset: 3px; }
+.contact-faq summary:focus-visible,
+.contact-channel-list a:focus-visible,
+.contact-quote-actions a:focus-visible { outline: 2px solid var(--cinema-accent, #d9ff00); outline-offset: 3px; }
 @media (max-width: 760px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } .contact-map-frame { min-height: 15rem; } }
 @media (prefers-reduced-motion: reduce) { .contact-page * { scroll-behavior: auto; } }

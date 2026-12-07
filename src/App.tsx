@@ -9,6 +9,7 @@ import { initSmoothScroll } from './lib/smoothScroll'
 import { getCatalogFamilyHref, getProductPageHref, getPublicCtaHref, getPublicHref, legacyRouteRedirects } from './lib/navigation'
 import { getCurrentHashRoute, navigateToHashRoute, normalizeHashRoute } from './lib/hashRouting'
 import { footerContent, navigationContent } from './content'
+import { BusinessContactLinks } from './components/BusinessContactLinks'
 import { useCmsPreviewDocument } from './features/cms-preview'
 import { PremiumNavBar } from './features/navigation'
 import { PublicationContext } from './config/publicationContext'
@@ -474,6 +475,8 @@ function App() {
                 </a>
               ))}
             </div>
+            <BusinessContactLinks compact />
+            <p className="site-footer__terms">Diseño gráfico disponible para cualquier servicio: 35 €/h + IVA, con presupuesto y aceptación previa.</p>
           </footer>
         </div>
       </LiveToastProvider>

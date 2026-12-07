@@ -11,7 +11,7 @@ export const localSeoContent = {
     hero: {
       title: 'Convierte cada trayecto en publicidad.',
       description:
-        'Rotulación para furgonetas y vehículos de empresa con alcance, materiales y condiciones pendientes de confirmar en una propuesta.',
+        'Rotulación para furgonetas y vehículos de empresa exclusivamente bajo presupuesto; instalación y desplazamiento se valoran según el proyecto.',
       alternateTitle: 'Tu vehiculo puede trabajar incluso cuando esta aparcado.',
       alternateDescription:
         'Define el vehículo y la cobertura para revisar si el proyecto encaja antes de preparar una propuesta.',
@@ -31,12 +31,12 @@ export const localSeoContent = {
       {
         question: '¿En qué zona está disponible la rotulación?',
         answer:
-          'La cobertura geográfica y la disponibilidad de instalación deben confirmarse para el vehículo y el alcance solicitados.',
+          'La instalación y el desplazamiento se coordinan según el proyecto y se concretan en el presupuesto.',
       },
       {
         question: '¿La zona de trabajo está confirmada?',
         answer:
-          'La zona de trabajo debe confirmarse antes de preparar una propuesta; no hay cobertura publicable verificada en esta versión.',
+          'La atención y recogida se coordinan con cita previa en Carrer d’Aragó 423, 08013 Barcelona. El horario es 09:30–18:30; confirma la cita antes de desplazarte.',
       },
       {
         question: '¿Tambien hacéis rotulación de flotas comerciales?',
@@ -46,7 +46,7 @@ export const localSeoContent = {
       {
         question: '¿Puedo pedir rotulación comercial aunque no tenga el diseño final?',
         answer:
-          'Puedes preparar un borrador local con las opciones del vehículo. El canal de envío comercial sigue pendiente de confirmación.',
+          'Sí. Puedes preparar el alcance y contactar por correo o WhatsApp desde la web. El modelo, la cobertura y el precio se confirman en el presupuesto.',
       },
     ],
     breadcrumbs: [

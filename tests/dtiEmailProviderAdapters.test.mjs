@@ -44,6 +44,16 @@ test('Brevo sender identity supports a display name and reply-to through documen
   assert.deepEqual(body.replyTo, { email: 'pedidos@ridaosprint.com' })
 })
 
+test('Brevo sandbox mode is explicit and marks the request as no-delivery', async () => {
+  let request
+  const provider = createDtiEmailProvider({
+    provider: 'brevo', apiKey: 'test-key', from: 'qa@ridaosprint.com', sandbox: true,
+    fetchImpl: async (url, options) => { request = { url, options }; return new Response(null, { status: 201 }) },
+  })
+  assert.deepEqual(await provider.send({ to: 'qa@example.invalid', subject: 'Sandbox', text: 'Synthetic', idempotencyKey }), { ok: true })
+  assert.equal(JSON.parse(request.options.body).headers['X-Sib-Sandbox'], 'drop')
+})
+
 test('Brevo adapter classifies permanent and retryable responses without exposing provider text', async () => {
   const makeProvider = (status) => createDtiEmailProvider({
     provider: 'brevo', apiKey: 'test-key', from: 'qa@ridaosprint.com',

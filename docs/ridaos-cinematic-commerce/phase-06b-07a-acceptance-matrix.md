@@ -1,6 +1,6 @@
 # RIDAOS Phase 06B + 07A — matriz única de aceptación local
 
-Actualizada: 2026-12-07
+Actualizada: 2026-12-07 · Revalidación local sobre `4987320`: suite 136/136, lint y build PASS; sin cambios de código en esta pasada.
 Rama: feat/ridaos-cinematic-commerce-phase-01
 Base de la reanudación: 2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af
 

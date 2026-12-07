@@ -4,7 +4,7 @@ Actualizado: 2026-12-07
 
 Rama: `feat/ridaos-cinematic-commerce-phase-01`
 
-Checkpoint local con evidencia final verificada: `bfc3eb0` (commit local, sin push).
+Checkpoint local vigente: `4987320` (commit local, sin push). Revalidado en esta continuación: suite 136/136, lint, TypeScript/Vite build y `git diff --check` PASS.
 
 Base de continuación: `99a782c26b95a436092bc44de0e66e5c262a6c81`
 
@@ -90,4 +90,6 @@ El adaptador del formulario está preparado, pero sigue `local-only`. Para conec
 - Se corrigieron las frases residuales que aludían a un “rango base” y se añadió una regresión para impedir volver a publicar rango/condiciones genéricas en esta ruta.
 - El preview local confirmó “Precio: A consultar” y “Total: A consultar”, sin el rango ni los avisos genéricos. La pregunta para el propietario se consolidó como Q-08; no se modificó DTI ni su política.
 - Evidencia de código y verificación se registra en los commits locales posteriores a `3c513a9`.
-- Checkpoint vigente tras corregir frases residuales de presupuesto: `1bc074f` (local; sin push).
+- Checkpoint vigente tras corregir frases residuales de presupuesto y registrar el estado QA: `4987320` (local; sin push). La vista compilada se confirmó en Chrome en Home y en las pestañas principales DTI, furgonetas, PPF y neones; una lectura de DOM de Home encontró H1 y ancho de documento 509 px frente a viewport 524 px. Esta lectura no equivale a zoom real al 200 %.
+- Revalidación de la continuación: `npm test` 136/136 PASS; `npm run lint` PASS; `npm run build` (TypeScript + Vite) PASS; `node --check scripts/ridaos-cinematic-route-matrix.mjs` y `git diff --check` PASS. No hubo cambios de código en esta revalidación.
+- Límites abiertos sin nueva herramienta/autorización: el zoom nativo al 200 % está evidenciado solo en Home; Axe/Lighthouse no están instalados; la E2E transaccional DTI sigue requiriendo acceso aislado y verificación de Stripe TEST. No se hicieron llamadas remotas ni cambios en producción.

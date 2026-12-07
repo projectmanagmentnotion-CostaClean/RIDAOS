@@ -26,3 +26,7 @@ Un runner CDP ligero puede recorrer rutas SPA del build sin añadir dependencias
 ## Aplicabilidad, riesgos y propuesta
 
 Aplicable a QA local de aplicaciones pequeñas con rutas hash cuando no se autoriza instalar dependencias. Riesgo: una comprobación basada en hash/H1 podría pasar por alto una recarga de documento o cambios visuales sutiles; una futura iteración debe registrar `performance.timeOrigin`/navegaciones del frame y complementar con herramienta de accesibilidad y revisión visual. No se propone modificar el estándar del Digital Development Framework: no se identificó un cambio general validado más allá del procedimiento ya descrito. No hay sincronización con el repositorio maestro.
+
+## Revalidación posterior
+
+Sobre el checkpoint `4987320` se repitieron `npm test` (136/136), ESLint, TypeScript/Vite build, `node --check` del runner y `git diff --check`: todos pasaron. Chrome mostró el build local compilado en las rutas principales. La inspección adicional confirmó que el zoom real de Chrome solo está respaldado para Home; el intento con zoom por teclado desde la capa de automatización no modificó el factor de escala y se descartó como evidencia. No surgió un aprendizaje reusable adicional ni se sincronizaron cambios al framework maestro.

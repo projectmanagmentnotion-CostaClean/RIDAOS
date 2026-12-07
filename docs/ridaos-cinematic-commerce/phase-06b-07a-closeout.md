@@ -68,7 +68,7 @@ Medición repetible Chromium sobre `dist`, desktop 1440×900, 22 rutas, caché d
 
 ## Presupuestos y decisión comercial
 
-El adaptador del formulario está preparado, pero sigue `local-only`. Para conectarlo falta aprobar un destino/canal y aviso de privacidad. La lista única de acciones de propietario está en la sección “Owner actions still required” y en la hoja de producción: incluye canal/privacidad, visitas y horario/mapa del domicilio ya confirmado, alcance e instalaciones/zonas, permiso y assets, condiciones no DTI, fuente/permisos de reseñas y aplicabilidad fuera de DTI de la tarifa ya conocida. No se vuelve a pedir ni la dirección confirmada ni los 35 €/h + IVA de adaptación DTI.
+El adaptador del formulario está preparado, pero sigue `local-only`. Para conectarlo falta aprobar un destino/canal y aviso de privacidad. La lista única de acciones de propietario está en la sección “Owner actions still required” y en la hoja de producción: incluye canal/privacidad, visitas y horario/mapa del domicilio ya confirmado, alcance e instalaciones/zonas, permiso y assets, condiciones no DTI (incluido confirmar o descartar el rango previo de neones y revisar los avisos genéricos de pago/IVA), fuente/permisos de reseñas y aplicabilidad fuera de DTI de la tarifa ya conocida. No se vuelve a pedir ni la dirección confirmada ni los 35 €/h + IVA de adaptación DTI.
 
 ## Verificación y Release Candidate
 

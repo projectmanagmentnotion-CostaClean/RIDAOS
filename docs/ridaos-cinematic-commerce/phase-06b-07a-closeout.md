@@ -10,6 +10,18 @@ Base de continuación: `99a782c26b95a436092bc44de0e66e5c262a6c81`
 
 Preview del propietario: `http://127.0.0.1:5188/` (proceso Vite Preview existente; no cerrar)
 
+## Continuación de bloqueos reales — 2026-12-07
+
+Checkpoint local antes de esta actualización: `f5c733f` en la rama indicada. Los datos comerciales confirmados en el último checkpoint siguen vigentes y ya están implementados en el sitio: correo `tiendaridaosprint@gmail.com`, teléfono/WhatsApp `+34625660343`, punto de recogida en Carrer d’Aragó 423, 08013 Barcelona, cita previa, franja 09:30–18:30 sin días publicados, presupuestos por correo y WhatsApp, instalación/desplazamiento según proyecto, diseño gráfico a 35 €/h + IVA con aceptación previa y rotulación/wrapping/PPF solo bajo presupuesto. Se conserva DTI-only.
+
+Verificación adicional del gate QA: la integración Supabase identificó el proyecto `Ridaos DTI QA` (`uzldkpnenmfjfwqfkhre`) como `ACTIVE_HEALTHY`, región `eu-west-3`; el inventario devuelve funciones DTI y webhook activas. La herramienta conectada no ofrece invocación aislada de Edge Functions ni acceso Stripe TEST/PaymentIntent. No se consultaron filas, secretos ni configuraciones y no se ejecutó SQL ni se invocaron funciones. La certificación E2E DTI permanece pendiente hasta disponer de una vía autorizada para generar y limpiar un pedido sintético, subir un archivo de prueba y comprobar PaymentIntent TEST, webhook, idempotencia y reintentos.
+
+Se buscaron versiones aprobadas de documentos legales en los archivos del repositorio y mediante búsquedas específicas de Drive; no se encontró ningún documento identificable ni número de versión. La página `#/legal` aún contiene resúmenes informativos y los describe como bloques pendientes de completar; no se presenta como aviso de privacidad aprobado. Para publicar y enlazar la versión correcta hace falta la ubicación/archivo aprobado y su identificador de versión. No se inventó texto jurídico.
+
+No apareció ningún recurso original de imagen ni fuente/permisos verificables de reseñas en esas ubicaciones. Se conserva la [hoja de producción visual](phase-07a-owner-asset-sheet.md), incluidas las 16 combinaciones de furgonetas; siguen pendientes de entrega las fotografías autorizadas y la fuente/permisos de reseñas. La lista comercial/legal/de proveedor queda limitada a: (1) archivo o enlace + versión de documentos jurídicos aprobados; (2) autorización documental de proveedor de correo, DPA, remitente autenticado, credenciales seguras y limitador compartido aprobado; (3) acceso o ejecutor autorizado para Stripe TEST/Supabase QA y ciclo sintético aislado; (4) imágenes originales y permisos; (5) ficha de Google y permiso de publicación de reseñas; (6) herramienta o sesión manual fiable para ampliar al 200 % cada ruta y correr Axe/lector de pantalla; (7) condiciones finales de servicios no DTI aún no aprobadas.
+
+La evidencia anterior de accesibilidad y rendimiento no ha cambiado: 145/145 tests, 27 rutas revisadas mediante heurística y evidencia nativa de zoom al 200 % solo para Home; sin certificación Axe/WCAG. Las cifras Chromium de laboratorio del informe siguen describiendo el build con recursos provisionales y no constituyen datos de campo. La Release Candidate sigue `NOT_READY`. No se cambió código, configuración remota, producción, pagos, DNS o publicación en esta continuación.
+
 Evidencia Chromium: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json` y 154 JPEG de página completa en la misma carpeta. La [matriz única por familia](phase-06b-07a-acceptance-matrix.md) consolida funcionalidad, motion, QA, accesibilidad, rendimiento, SEO y bloqueos.
 
 ## Resultado

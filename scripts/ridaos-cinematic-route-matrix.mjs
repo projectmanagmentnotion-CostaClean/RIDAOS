@@ -41,6 +41,7 @@ const now = new Date()
 const timestamp = now.toISOString().replaceAll(':', '-').replaceAll('.', '-')
 const navigationLoopOnly = process.argv.includes('--navigation-loop-only')
 const skipLinkOnly = process.argv.includes('--skip-link-only')
+const narrowReflowOnly = process.argv.includes('--narrow-reflow-only')
 const artifactsRoot = path.join(root, 'qa-artifacts')
 const artifactDir = path.join(artifactsRoot, `phase-07a-${timestamp}`)
 const profileRoot = await mkdtemp(path.join(os.tmpdir(), 'ridaos-phase-07a-chrome-'))
@@ -383,6 +384,7 @@ async function inspectRenderedPage(viewportWidth) {
   return await evaluate(`(() => {
     const h1 = document.querySelector('main h1, #main-content h1, h1');
     const rect = h1?.getBoundingClientRect();
+    const h1Style = h1 ? getComputedStyle(h1) : null;
     const interactive = [...document.querySelectorAll('a,button,input,select,textarea,[role="button"],[tabindex]:not([tabindex="-1"])')];
     const accessibleName = el => (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.innerText || el.labels?.[0]?.innerText || el.value || el.getAttribute('title') || '').trim();
     const unnamedControls = interactive.filter(el => !accessibleName(el) && !el.closest('[aria-hidden="true"]')).slice(0, 30).map(el => ({ tag: el.tagName, type: el.getAttribute('type'), id: el.id || null }));
@@ -398,6 +400,9 @@ async function inspectRenderedPage(viewportWidth) {
       headingCount: document.querySelectorAll('h1').length,
       h1: h1?.innerText?.trim() ?? null,
       h1Box: rect ? { left: Math.round(rect.left), right: Math.round(rect.right), top: Math.round(rect.top), bottom: Math.round(rect.bottom), width: Math.round(rect.width), height: Math.round(rect.height) } : null,
+      h1FontSize: h1Style?.fontSize ?? null,
+      h1Transform: h1Style?.transform ?? null,
+      h1ParentWidth: h1?.parentElement ? Math.round(h1.parentElement.getBoundingClientRect().width) : null,
       h1OutsideViewport: !rect || rect.left < -1 || rect.right > ${viewportWidth} + 1,
       isLoadingPlaceholder: document.body?.innerText?.includes('CARGANDO SECCION') ?? false,
       reducedMotionMatches: matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -698,6 +703,39 @@ async function run() {
     await writeFile(reportPath, `${JSON.stringify({ generatedAt: now.toISOString(), branchCommitHint: process.env.GIT_COMMIT ?? null, base: 'Compiled local dist served by a dependency-free loopback static SPA server.', chrome: { product: browserVersion.product, protocolVersion: browserVersion.protocolVersion }, reducedMotion: true, skipLink }, null, 2)}\n`, { flag: 'wx' })
     process.stdout.write(`SKIP_LINK_REGRESSION_STATUS=PASS\nROUTE_FAMILIES=${skipLink.routeFamilies}\nVIEWPORTS=${skipLink.viewportWidths.join(',')}\nCASES=${skipLink.cases}\nFOCUS_FAILURES=0\nREPORT=${path.relative(root, reportPath).replaceAll(path.sep, '/') }\n`)
     return skipLink
+  }
+
+  if (narrowReflowOnly) {
+    const viewportWidth = 262
+    const results = []
+    for (const route of routes) {
+      const loaded = await navigate(route, viewportWidth, `narrow-reflow-${route.id}-${Date.now()}`)
+      const rendering = await inspectRenderedPage(viewportWidth)
+      results.push({ route: route.id, hash: route.hash, renderedHeading: loaded.text, rendering })
+      process.stdout.write(`[${route.id}] ${viewportWidth}px ${rendering.overflow ? 'OVERFLOW' : 'ok'} ${rendering.h1OutsideViewport ? 'H1_OUTSIDE' : 'H1_INSIDE'}\n`)
+    }
+    const report = {
+      generatedAt: now.toISOString(),
+      branchCommitHint: process.env.GIT_COMMIT ?? null,
+      base: 'Compiled local dist served by a dependency-free loopback static SPA server; non-local requests blocked.',
+      chrome: { product: browserVersion.product, protocolVersion: browserVersion.protocolVersion },
+      methodology: '262 CSS px reflow stress check approximates a 524 CSS px browser content area at 200% page zoom. This is a viewport proxy, not native Chrome zoom evidence.',
+      routeFamilies: routes.length,
+      viewportWidth,
+      results,
+      summary: {
+        overflowCases: results.filter(result => result.rendering.overflow).map(result => ({ route: result.route, documentWidth: result.rendering.documentWidth, bodyWidth: result.rendering.bodyWidth })),
+        h1BoundsFailures: results.filter(result => result.rendering.h1OutsideViewport).map(result => ({ route: result.route, h1: result.renderedHeading, h1Box: result.rendering.h1Box })),
+        consoleErrors: ensureCapture().consoleErrors,
+        exceptions: ensureCapture().exceptions,
+        failedLocalRequests: ensureCapture().failures,
+        localHttpErrors: ensureCapture().httpErrors,
+      },
+    }
+    const reportPath = path.join(artifactDir, 'narrow-reflow-report.json')
+    await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, { flag: 'wx' })
+    process.stdout.write(`NARROW_REFLOW_STATUS=${report.summary.overflowCases.length || report.summary.h1BoundsFailures.length ? 'FAIL' : 'PASS'}\nROUTE_FAMILIES=${routes.length}\nVIEWPORT=${viewportWidth}\nOVERFLOW_CASES=${report.summary.overflowCases.length}\nH1_BOUNDS_FAILURES=${report.summary.h1BoundsFailures.length}\nREPORT=${path.relative(root, reportPath).replaceAll(path.sep, '/') }\n`)
+    return report
   }
 
   const routeResults = []

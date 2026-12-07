@@ -4725,7 +4725,7 @@ body.lenis {
 
   .page-hero h1 {
     max-width: 100%;
-    font-size: clamp(2.6rem, 12vw, 4.3rem);
+    font-size: clamp(1.8rem, 12vw, 4.3rem);
   }
 
   .page-hero p {

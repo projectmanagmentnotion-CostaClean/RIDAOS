@@ -90,3 +90,4 @@ El adaptador del formulario está preparado, pero sigue `local-only`. Para conec
 - Se corrigieron las frases residuales que aludían a un “rango base” y se añadió una regresión para impedir volver a publicar rango/condiciones genéricas en esta ruta.
 - El preview local confirmó “Precio: A consultar” y “Total: A consultar”, sin el rango ni los avisos genéricos. La pregunta para el propietario se consolidó como Q-08; no se modificó DTI ni su política.
 - Evidencia de código y verificación se registra en los commits locales posteriores a `3c513a9`.
+- Checkpoint vigente tras corregir frases residuales de presupuesto: `1bc074f` (local; sin push).

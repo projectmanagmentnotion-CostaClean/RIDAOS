@@ -531,6 +531,10 @@ select {
   transform: translate3d(0, calc(-100% - 12px), 0);
 }
 
+.site-header--hidden:focus-within {
+  transform: translate3d(0, 0, 0);
+}
+
 .site-header--overlay .ridaos-nav__bar {
   background: linear-gradient(180deg, rgba(16, 17, 19, 0.46), rgba(9, 10, 11, 0.24));
   border-color: rgba(255, 255, 255, 0.1);

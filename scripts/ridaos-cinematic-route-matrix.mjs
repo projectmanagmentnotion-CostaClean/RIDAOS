@@ -40,6 +40,7 @@ const routes = [
 const now = new Date()
 const timestamp = now.toISOString().replaceAll(':', '-').replaceAll('.', '-')
 const navigationLoopOnly = process.argv.includes('--navigation-loop-only')
+const skipLinkOnly = process.argv.includes('--skip-link-only')
 const artifactsRoot = path.join(root, 'qa-artifacts')
 const artifactDir = path.join(artifactsRoot, `phase-07a-${timestamp}`)
 const profileRoot = await mkdtemp(path.join(os.tmpdir(), 'ridaos-phase-07a-chrome-'))
@@ -438,6 +439,50 @@ async function exerciseKeyboard() {
   return { route: route.hash, viewport: 390, skipLinkFocus: skipFocus, tabSequence: records, menu: menuState }
 }
 
+async function exerciseSkipLinkAcrossRoutes() {
+  const viewportWidths = [390, 1440]
+  const results = []
+
+  for (const width of viewportWidths) {
+    for (const route of routes) {
+      await navigate(route, width, `skip-link-${route.id}-${Date.now()}`)
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 })
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 })
+
+      const skipFocus = await evaluate(`(() => {
+        const el = document.activeElement;
+        const style = el ? getComputedStyle(el) : null;
+        return {
+          isSkipLink: el?.classList.contains('skip-link') ?? false,
+          focusVisible: el?.matches(':focus-visible') ?? false,
+          outlineStyle: style?.outlineStyle ?? 'none',
+          outlineWidth: style?.outlineWidth ?? '0px',
+        };
+      })()`)
+      assert.equal(skipFocus.isSkipLink, true, `${route.id} @ ${width}px: Tab no enfocó el enlace de salto`)
+      assert.equal(skipFocus.focusVisible, true, `${route.id} @ ${width}px: el enlace no expone :focus-visible`)
+      assert.notEqual(skipFocus.outlineStyle, 'none', `${route.id} @ ${width}px: el enlace no dibuja contorno visible`)
+      assert.ok(Number.parseFloat(skipFocus.outlineWidth) > 0, `${route.id} @ ${width}px: el contorno de foco no tiene grosor visible`)
+
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+      await waitForCondition('document.activeElement?.id === "main-content"', 2500)
+      const result = await evaluate(`(() => ({
+        hash: location.hash,
+        mainFocused: document.activeElement?.id === 'main-content',
+        notFound: document.body?.innerText?.includes('No hemos encontrado esta pagina') ?? false,
+      }))()`)
+
+      assert.equal(result.hash, route.hash, `${route.id} @ ${width}px: cambió la ruta al saltar al contenido`)
+      assert.equal(result.mainFocused, true, `${route.id} @ ${width}px: Enter no enfocó main-content`)
+      assert.equal(result.notFound, false, `${route.id} @ ${width}px: apareció NotFound`)
+      results.push({ route: route.id, hash: result.hash, viewportWidth: width, skipFocus, mainFocused: result.mainFocused, notFound: result.notFound })
+    }
+  }
+
+  return { routeFamilies: routes.length, viewportWidths, cases: results.length, results }
+}
+
 async function waitForCondition(expression, timeoutMs = 3000) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
@@ -645,6 +690,14 @@ async function run() {
     await writeFile(reportPath, `${JSON.stringify({ generatedAt: now.toISOString(), branchCommitHint: process.env.GIT_COMMIT ?? null, base: 'Compiled local dist served by a dependency-free loopback static SPA server.', chrome: { product: browserVersion.product, protocolVersion: browserVersion.protocolVersion }, reducedMotion: true, navigationLoop }, null, 2)}\n`, { flag: 'wx' })
     process.stdout.write(`REPEATED_NAVIGATION_STATUS=PASS\nCYCLES=${navigationLoop.cycles}\nROUTE_TRANSITIONS=${navigationLoop.routeTransitions}\nROUTE_FAMILIES=${navigationLoop.uniqueRouteFamilies}\nCONSOLE_ERRORS=${navigationLoop.consoleErrors.length}\nEXCEPTIONS=${navigationLoop.exceptions.length}\nREPORT=${path.relative(root, reportPath).replaceAll(path.sep, '/') }\n`)
     return navigationLoop
+  }
+
+  if (skipLinkOnly) {
+    const skipLink = await exerciseSkipLinkAcrossRoutes()
+    const reportPath = path.join(artifactDir, 'skip-link-regression-report.json')
+    await writeFile(reportPath, `${JSON.stringify({ generatedAt: now.toISOString(), branchCommitHint: process.env.GIT_COMMIT ?? null, base: 'Compiled local dist served by a dependency-free loopback static SPA server.', chrome: { product: browserVersion.product, protocolVersion: browserVersion.protocolVersion }, reducedMotion: true, skipLink }, null, 2)}\n`, { flag: 'wx' })
+    process.stdout.write(`SKIP_LINK_REGRESSION_STATUS=PASS\nROUTE_FAMILIES=${skipLink.routeFamilies}\nVIEWPORTS=${skipLink.viewportWidths.join(',')}\nCASES=${skipLink.cases}\nFOCUS_FAILURES=0\nREPORT=${path.relative(root, reportPath).replaceAll(path.sep, '/') }\n`)
+    return skipLink
   }
 
   const routeResults = []

@@ -1,0 +1,592 @@
+{
+  "generatedAt": "2026-12-07T17:01:07.153Z",
+  "branchCommitHint": "7aff5f633419d320a9cd64ba4d4b1a83c66b1117",
+  "base": "Compiled local dist served by a dependency-free loopback static SPA server.",
+  "chrome": {
+    "product": "Chrome/158.0.8127.38",
+    "protocolVersion": "1.3"
+  },
+  "reducedMotion": true,
+  "skipLink": {
+    "routeFamilies": 22,
+    "viewportWidths": [
+      390,
+      1440
+    ],
+    "cases": 44,
+    "results": [
+      {
+        "route": "home",
+        "hash": "#/",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "catalog",
+        "hash": "#/catalogo",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "dti",
+        "hash": "#/producto/dti-por-metro",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "stickers",
+        "hash": "#/producto/pegatinas-personalizadas",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "textile",
+        "hash": "#/producto/textil-personalizado",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "vans",
+        "hash": "#/producto/rotulacion-furgonetas",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "wrapping",
+        "hash": "#/servicios/wrapping",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "ppf",
+        "hash": "#/servicios/ppf",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "commercial-lettering",
+        "hash": "#/servicios/rotulacion-comercial",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "neon",
+        "hash": "#/servicios/neones",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "banners",
+        "hash": "#/servicios/lonas-carteleria",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "storefronts",
+        "hash": "#/servicios/escaparates",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "graphic-design",
+        "hash": "#/servicios/diseno-grafico",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "file-guide",
+        "hash": "#/guia",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "quote",
+        "hash": "#/presupuesto",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "cart",
+        "hash": "#/carrito",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "checkout",
+        "hash": "#/checkout",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "order-demo",
+        "hash": "#/mi-cuenta/pedidos/demo",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "account",
+        "hash": "#/mi-cuenta",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "orders",
+        "hash": "#/mi-cuenta/pedidos",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "contact",
+        "hash": "#/contacto",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "help",
+        "hash": "#/ayuda",
+        "viewportWidth": 390,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "home",
+        "hash": "#/",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "catalog",
+        "hash": "#/catalogo",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "dti",
+        "hash": "#/producto/dti-por-metro",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "stickers",
+        "hash": "#/producto/pegatinas-personalizadas",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "textile",
+        "hash": "#/producto/textil-personalizado",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "vans",
+        "hash": "#/producto/rotulacion-furgonetas",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "wrapping",
+        "hash": "#/servicios/wrapping",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "ppf",
+        "hash": "#/servicios/ppf",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "commercial-lettering",
+        "hash": "#/servicios/rotulacion-comercial",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "neon",
+        "hash": "#/servicios/neones",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "banners",
+        "hash": "#/servicios/lonas-carteleria",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "storefronts",
+        "hash": "#/servicios/escaparates",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "graphic-design",
+        "hash": "#/servicios/diseno-grafico",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "file-guide",
+        "hash": "#/guia",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "quote",
+        "hash": "#/presupuesto",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "cart",
+        "hash": "#/carrito",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "checkout",
+        "hash": "#/checkout",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "order-demo",
+        "hash": "#/mi-cuenta/pedidos/demo",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "account",
+        "hash": "#/mi-cuenta",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "orders",
+        "hash": "#/mi-cuenta/pedidos",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "contact",
+        "hash": "#/contacto",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      },
+      {
+        "route": "help",
+        "hash": "#/ayuda",
+        "viewportWidth": 1440,
+        "skipFocus": {
+          "isSkipLink": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "mainFocused": true,
+        "notFound": false
+      }
+    ]
+  }
+}

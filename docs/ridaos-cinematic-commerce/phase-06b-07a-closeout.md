@@ -127,5 +127,11 @@ La lista única de acciones externas restantes es: (1) facilitar los documentos 
 - Base: `5fc28ef2d91e95fe9d7fab1918b3e9460307babc`. Chrome reveló que el enlace de salto (`href="#main-content"`) se interpretaba como una ruta desconocida en el hash router.
 - El manejador compartido ahora previene la navegación hash y desplaza/enfoca el `main-content` existente. La prueba real sobre `#/contacto` confirmó que Tab deja visible y enfoca el enlace; Enter mantiene la URL de Contacto, enfoca el contenido principal y no muestra NotFound.
 - Se añadieron dos pruebas unitarias para el helper de foco/scroll y el caso de destino ausente. Suite: **147/147**; `npm run lint`, `npm run build` (TypeScript + Vite) y `git diff --check`: PASS. La Preview del build actualizado quedó abierta en la pestaña Contacto.
-- No se añadió Playwright, Axe ni Lighthouse porque no están disponibles en las dependencias/CLI locales y el sandbox bloquea sockets directos. Esto no sustituye la auditoría pendiente de Axe, zoom real por ruta ni tecnología asistiva.
+- Playwright, Axe y Lighthouse no están disponibles en las dependencias/CLI locales. El shell ordinario denegó sockets de loopback; se permitió ejecutar el runner CDP local acotado y con bloqueo de red externa. El informe dirigido cubre 22 rutas × 2 anchos, sin capturas. Esto no sustituye la auditoría pendiente de Axe, zoom real por ruta ni tecnología asistiva.
 - Esta corrección no altera el estado de producción, QA remoto, pagos, DNS o publicación. RC sigue NOT_READY.
+
+## Regresión del enlace de salto en el build — 2026-12-07
+
+- Se extendió `scripts/ridaos-cinematic-route-matrix.mjs` con `--skip-link-only`, que inicia Chrome headless sobre `dist` mediante servidor estático temporal de loopback, intercepta la red externa y no genera capturas.
+- `SKIP_LINK_REGRESSION_STATUS=PASS`: 22 familias, viewports 390/1440, 44/44 casos; cero fallos de foco, contorno sólido de 2 px, hash o ruta NotFound. Reporte: `qa-artifacts/phase-07a-2026-12-07T17-01-07-153Z/skip-link-regression-report.json` con `branchCommitHint=7aff5f6`.
+- `node --check scripts/ridaos-cinematic-route-matrix.mjs`, `npm run lint` y `git diff --check`: PASS. El cambio del harness y su reporte se guardan en un commit local trazable.

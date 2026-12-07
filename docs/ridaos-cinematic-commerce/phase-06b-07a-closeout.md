@@ -4,6 +4,8 @@ Actualizado: 2026-12-07
 
 Rama: `feat/ridaos-cinematic-commerce-phase-01`
 
+Checkpoint local con evidencia final verificada: `bfc3eb0` (commit local, sin push).
+
 Base de continuación: `99a782c26b95a436092bc44de0e66e5c262a6c81`
 
 Preview del propietario: `http://127.0.0.1:5188/` (proceso Vite Preview existente; no cerrar)

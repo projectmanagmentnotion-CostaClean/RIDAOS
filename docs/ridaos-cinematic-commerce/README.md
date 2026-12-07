@@ -3,6 +3,7 @@
 ## Active objective closeout — 06B + 07A (2026-12-07)
 
 - Continuation audited from local commit `2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af` on `feat/ridaos-cinematic-commerce-phase-01`; see the [06B + 07A technical closeout](phase-06b-07a-closeout.md) and [unified acceptance matrix](phase-06b-07a-acceptance-matrix.md).
+- QA and documentation checkpoint: `bfc3eb0` (local only).
 - Current local `dist` preview is reachable at `http://127.0.0.1:5188/` in the owner's Chrome. The running preview session is intentionally left active.
 - Continuation: added a local-only, injectable quote submission adapter and owner-ready asset sheet, including exact production directions for all 16 van compositions. Existing CSS/GSAP motion was cross-checked against the motion handoff; transitions requiring authorized images remain pending.
 - Chromium/CDP generated 154 full-page screenshots across all 22 page families at 320, 375, 390, 768, 1024, 1440 and 1920 CSS px. The final JSON and image evidence are under `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/`. See the closeout for E2E, keyboard/reduced-motion and local laboratory performance results and limitations.

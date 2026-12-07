@@ -23,8 +23,8 @@ Fixes de accesibilidad: `ca7a1c3` (cabecera visible cuando recibe foco), `853b66
 - `npm run build` (TypeScript + Vite): PASS.
 - `node --check` de la API y módulos nuevos: PASS.
 - `git diff --check`: PASS (avisos informativos de conversión LF/CRLF en varios archivos, sin errores de whitespace).
-- Tras los cambios de accesibilidad: `npm run lint`, `npm run build` y `git diff --check` PASS. No se repitió la suite de 145 tests; los cambios fueron de CSS/estructura semántica y se verificaron en navegador.
-- Chromium en Preview: 27 rutas enlazadas cargaron con `main`, idioma `es`, H1 presente, cero controles interactivos sin nombre y cero overflow horizontal a 509 px. Rutas Guía, Pedidos, Pegatinas y Neones sin saltos de nivel tras ignorar la galería decorativa `aria-hidden`.
+- Tras las correcciones de accesibilidad: `npm test` 145/145, `npm run lint`, `npm run build` y `git diff --check` PASS.
+- Chromium en Preview: escaneo estable de las 27 rutas enlazadas; todas cargaron con `main`, idioma `es`, exactamente un H1, cero controles interactivos sin nombre, cero overflow horizontal y cero saltos de encabezado cuando se excluyó el arte decorativo `aria-hidden` (viewport 509 px).
 - Emulación CDP de movimiento reducido: `prefers-reduced-motion` verdadero; transiciones de cabecera y navegación `0.01ms`, scroll `auto`. Preferencia restaurada a `no-preference` tras la comprobación.
 - En escritorio, se activó movimiento reducido mientras el menú GSAP estaba abierto: el panel quedó visible sin transform; al cerrarlo, panel y fondo pasaron inmediatamente a `display:none`, `aria-expanded=false`. Cambio de preferencia escuchado en runtime; emulación restaurada.
 - Chromium en Preview `127.0.0.1:5188/?build=96e1a48`: Presupuesto cargó el build recién compilado; AX confirmó condiciones, estado local y enlaces tel/email/WhatsApp. Contacto y DTI se habían verificado en la pasada anterior. Se confirmó en pantalla dirección/hora/cita, enlaces email/WhatsApp y recogida DTI con código postal y cita previa.

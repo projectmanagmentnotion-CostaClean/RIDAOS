@@ -3,6 +3,7 @@ import ConfiguratorFieldRenderer from '../components/ConfiguratorFieldRenderer'
 import CtaPanel from '../components/CtaPanel'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
+import { localQuoteSubmissionAdapter, type QuoteSubmissionAdapter } from '../features/quotes/quoteSubmissionAdapter.mjs'
 import { getQuoteServices } from '../lib/catalogSelectors'
 import { publicRoutes } from '../lib/navigation'
 import type { ConfiguratorField } from '../types/product'
@@ -95,7 +96,7 @@ function getProjectDetailsFromLocationHash() {
   return getVehicleDetailsFromLocationHash()
 }
 
-function SolicitarPresupuesto() {
+function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter }: { submissionAdapter?: QuoteSubmissionAdapter } = {}) {
   const serviceOptions = useMemo(() => getQuoteServices(), [])
   const [form, setForm] = useState<QuoteForm>({
     service: serviceOptions[0]?.key ?? '',
@@ -135,7 +136,7 @@ function SolicitarPresupuesto() {
     setSubmitted(false)
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const nextErrors: Partial<Record<keyof QuoteForm, string>> = {}
 
     if (!form.details.trim()) {
@@ -149,7 +150,14 @@ function SolicitarPresupuesto() {
       return
     }
 
-    setSubmitted(true)
+    const result = await submissionAdapter.submit({
+      service: form.service,
+      details: form.details.trim(),
+      width: form.width.trim(),
+      height: form.height.trim(),
+      fileName: form.fileName,
+    })
+    setSubmitted(result.status === 'local-only')
   }
 
   return (

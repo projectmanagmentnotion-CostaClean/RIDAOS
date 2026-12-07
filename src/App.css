@@ -57,6 +57,10 @@ body {
   letter-spacing: 0;
 }
 
+@media (max-width: 319px) {
+  body { min-width: 0; }
+}
+
 .mouse-motion-visual {
   --motion-x: 0;
   --motion-y: 0;

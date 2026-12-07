@@ -2,11 +2,13 @@
 
 ## Phase 06B + 07A continuation update — 2026-12-07
 
-- Starting commit remains `d1ddddc` on `feat/ridaos-cinematic-commerce-phase-01`. The continuation fixed a DTI hero overlap at 681–760 px, added CSS-only reduced-motion-aware neon day/night and a conceptual PPF selected-zone highlight, and brought shared GSAP reveals within 620 ms.
-- Current build is served to Chrome by local Vite Preview at `http://127.0.0.1:5188/`; Chrome verified Home, DTI, vans, PPF and neons. DTI remained unsubmitted and without a selected file. Leave the local preview process running.
-- Latest checks after source changes: 133/133 tests, lint and TypeScript/Vite build pass. See [Phase 06B + 07A closeout](phase-06b-07a-closeout.md).
-- First-viewport screenshots of all 22 named page families were reviewed from the current `dist` build at the available narrow browser width (~703 px), with content headings confirmed. **Not accepted:** full-page/multi-width visual review, actual 200% zoom, complete keyboard/contrast/reduced-motion audit, Axe/Lighthouse/Playwright, route-level performance lab, and current-branch synthetic DTI payment/upload/webhook replay. No production service or payment was modified.
-- The complete practical asset production instructions, including exact names for all 16 van combinations and portable generation prompts, remain in [the asset inventory](phase-05c-06a-asset-inventory.md).
+- Base commit: `99a782c26b95a436092bc44de0e66e5c262a6c81` on `feat/ridaos-cinematic-commerce-phase-01`. The DTI hero breakpoint fix, CSS PPF zone selection and conceptual neon day/night, plus GSAP reveal timing were completed in the preceding pass.
+- Current `dist` remains served by local Vite Preview at `http://127.0.0.1:5188/`; keep it running. Chrome keeps Home, DTI, vans, PPF and neon open. DTI remained unsubmitted and without a selected file.
+- This continuation adds a no-network local quote submission adapter and owner-ready asset production sheet. See [Phase 06B + 07A closeout](phase-06b-07a-closeout.md) and [the visual asset sheet](phase-07a-owner-asset-sheet.md).
+- Final Chromium/CDP run completed 154/154 full-page captures for 22 families × 7 widths. It found no overflow, missing H1, unnamed control by associated-label-aware heuristics, console exception, or failed local request. Keyboard skip/focus, Escape menu close, reduced-motion, local quote validation and 16 van selections/persistence passed. Report and screenshots: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/`.
+- Local checks: 134/134 tests; lint, TypeScript/Vite build and `git diff --check` pass. Local performance observations and limitations are in the closeout report. Playwright/Axe/Lighthouse are unavailable; real Chrome 200% zoom and complete contrast/assistive technology certification remain pending.
+- DTI QA environment was inspected read-only. This branch's external PaymentIntent + upload + signed webhook + idempotency/retry transaction remains unverified because no isolated invocation path and verified Stripe TEST access were available. Production was unchanged.
+- The complete practical asset directions for all 16 van combinations and other priority visuals are in [the asset sheet](phase-07a-owner-asset-sheet.md), based on the prior [asset inventory](phase-05c-06a-asset-inventory.md).
 - General quote remains a local-only draft. The quote destination/privacy notice, customer-visit permission/hours/map, confirmed service/installation territories, approved assets/rights, non-DTI terms, review authorization and whether the known DTI design rate applies beyond DTI remain owner questions. Do not re-ask the confirmed pickup address or DTI rate.
 - Release candidate gate remains open. Production unchanged; no push, merge or deployment.
 

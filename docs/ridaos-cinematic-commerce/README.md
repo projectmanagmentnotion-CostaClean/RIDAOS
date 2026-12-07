@@ -2,11 +2,12 @@
 
 ## Active objective closeout — 06B + 07A (2026-12-07)
 
-- Working from local commit `d1ddddc` on `feat/ridaos-cinematic-commerce-phase-01`; see [06B + 07A continuation report](phase-06b-07a-closeout.md).
+- Continuing from local commit `99a782c26b95a436092bc44de0e66e5c262a6c81` on `feat/ridaos-cinematic-commerce-phase-01`; see the [06B + 07A technical closeout](phase-06b-07a-closeout.md).
 - Current local `dist` preview is reachable at `http://127.0.0.1:5188/` in the owner's Chrome. The running preview session is intentionally left active.
-- Continuation edits: corrected the 681–760 px DTI hero stacking, added a conceptual PPF selected-zone highlight and a neon day/night ambience study, and brought shared GSAP reveal durations within the documented 620 ms maximum.
-- Latest source checks recorded in the closeout report: 133/133 unit tests, ESLint, TypeScript/Vite production build. Rendered Chrome inspection verifies Home, DTI at the corrected narrow viewport, vehicle configurator, PPF and neon. The broader 22-family full visual sweep and WCAG/lab certification remain open; do not call this an RC.
-- Current preview main routes are kept open in Chrome for owner review. No push, merge, deployment, production mutation or payment occurred.
+- Continuation: added a local-only, injectable quote submission adapter and owner-ready asset sheet, including exact production directions for all 16 van compositions. Existing CSS/GSAP motion was cross-checked against the motion handoff; transitions requiring authorized images remain pending.
+- Chromium/CDP generated 154 full-page screenshots across all 22 page families at 320, 375, 390, 768, 1024, 1440 and 1920 CSS px. The final JSON and image evidence are under `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/`. See the closeout for E2E, keyboard/reduced-motion and local laboratory performance results and limitations.
+- Automated local checks: 134/134 tests, ESLint, TypeScript/Vite production build and diff check passed. The owner’s Chrome tabs for Home, DTI, vans, PPF and neons remain open. Real 200% zoom, complete contrast/assistive-technology certification and the DTI remote QA payment/upload/webhook replay remain blocked; this is not an RC.
+- No push, merge, deployment, production mutation, or payment occurred.
 
 Governance, UX architecture, creative direction, and editable Figma handoff for evolving the existing Ridaos Print storefront. Phase 03 produced native design artifacts; application implementation remains separate.
 
@@ -66,6 +67,8 @@ No phase is assumed approved by the existence of a brief or generated artifact. 
 - [Phase 05C + 06A QA report](phase-05c-06a-visual-qa-report.md)
 - [Phase 05C + 06A asset inventory](phase-05c-06a-asset-inventory.md)
 - [Phase 05C + 06A continuation checkpoint](phase-05c-06a-continuation-checkpoint.md)
+- [Phase 06B + 07A technical closeout](phase-06b-07a-closeout.md)
+- [Phase 07A owner visual-asset production sheet](phase-07a-owner-asset-sheet.md)
 
 ## Next action
 

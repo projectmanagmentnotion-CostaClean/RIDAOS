@@ -1,54 +1,71 @@
-# RIDAOS — Phase 06B + 07A closeout evidence
+# RIDAOS — Cierre técnico local Phase 06B + 07A
 
-Updated: 2026-12-07
-Base: local `d1ddddc194e6e755c711c27dffbf2de5dedf1bc9`, branch `feat/ridaos-cinematic-commerce-phase-01`
-Preview: `http://127.0.0.1:5188/` (local Vite Preview serving the built `dist`)
+Actualizado: 2026-12-07
 
-## Result
+Rama: `feat/ridaos-cinematic-commerce-phase-01`
 
-This remains a **local review candidate, not an RC**. The build is reachable in Chrome and the work below is locally verified. A first-viewport render review now covers all 22 page families at the available narrow browser width (~703 px); full-page and multi-width visual acceptance, complete accessibility/performance certification, and the current-branch DTI payment replay are not established by this pass.
+Base de continuación: `99a782c26b95a436092bc44de0e66e5c262a6c81`
 
-## Changes and browser evidence
+Preview del propietario: `http://127.0.0.1:5188/` (proceso Vite Preview existente; no cerrar)
 
-- The DTI hero now stacks in the 681–760 px breakpoint. Chrome showed the complete hero copy and product illustration without the prior compressed side-by-side caption. The 200% zoom check could not be established through the available browser controls; this is not reported as passed.
-- The PPF page now highlights the selected conceptual front/side area and marks the active zone in the visual. Chrome rendered the PPF page; its text explicitly says that the map is a discussion reference, not a technical coverage specification.
-- The neon product page now includes an explicit day/night ambience study. Chrome showed both labeled states and the conceptual / non-installation disclaimer. The scene uses CSS transitions and disables them under `prefers-reduced-motion`.
-- Shared GSAP entrance reveal durations were reduced to remain within the motion system's 620 ms upper target. DTI retains its product facts, file gates, checkout rules and reduced-motion behavior. Vehicle-specific art remains one conceptual visual until the 16 authorized combinations are supplied.
-- Rendered Chrome inspection covered Home, DTI, vans, PPF and neons. DTI's configured controls remained gated with no uploaded file and no order submitted. No outbound action was made.
-- Rendered Chrome inspection expanded to the first viewport of all 22 named families: Home, Catalog, DTI, Stickers, Textile, vans, Wrapping, PPF, commercial lettering, neons, banners, storefronts, graphic design, file guide, quote draft, cart, checkout, demo order, account, orders, contact/pickup and help. Each route resolved to its content heading and its current-dist screenshot was visually inspected at the same narrow browser width. This is not a full-page or multi-width review. Earlier committed evidence remains valid for the 22-family × 7-viewport structural sweep (154 checks). Figma Starter screenshot quota remains exhausted.
+Evidencia Chromium: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json` y 154 JPEG de página completa en la misma carpeta.
 
-## Verification
+## Resultado
 
-- `npm test -- --test-reporter=dot`: **133/133 passed** after the source changes.
-- `npm run lint`: passed.
-- `npm run build -- --logLevel error`: passed (`tsc -b` + Vite build).
-- `git diff --check`: passed after final documentation edits.
-- Vite Preview returns the compiled application in Chrome at port 5188; homepage and four review pages are left open in Chrome. The preview process is intentionally still running.
-- Playwright, Axe and Lighthouse are not project dependencies and no approved browser automation integration is available in this task. They were not installed and their checks are not claimed. Console/network logs, full keyboard path, actual 200% zoom, complete contrast evaluation, all-route reduced-motion behavior, LCP/CLS/lab interactivity and resource transfer totals remain unverified in this closeout.
-- No field Core Web Vitals data exists. The older single unthrottled CDP timing in the previous report is not a route-level or repeatable result and is not used as a pass.
+El trabajo técnico local ejecutable de esta continuación queda cerrado. La Release Candidate sigue **NOT_READY** porque faltan la certificación de integración actual de DTI en Stripe TEST/Supabase QA y decisiones/recursos del propietario. No se realizó push, merge, despliegue, pago real ni cambio de producción.
+
+## Aplicación
+
+- La solicitud general de presupuesto ahora usa `localQuoteSubmissionAdapter`, una frontera inyectable para una futura integración autorizada. En esta versión el adaptador solo devuelve `local-only`: no persiste, sube ni transmite el borrador. El formulario envía únicamente servicio, detalles, medidas y nombre del archivo al adaptador; no recoge datos de contacto ni muestra un envío comercial como completado.
+- Se incorporó el runner local `scripts/ridaos-cinematic-route-matrix.mjs`, que sirve únicamente el `dist` compilado mediante HTTP estático de loopback y usa Chromium/CDP con perfil temporal. Las solicitudes ajenas al host local se bloquean; la ejecución no recibió solicitudes externas.
+- Se entregó [la hoja práctica de producción visual para el propietario](phase-07a-owner-asset-sheet.md), con nombres exactos, proporciones, píxeles, composición, luz, formato/peso y prompts. La tabla cubre las 16 combinaciones S/M/L/XL × básica/parcial/semi-integral/integral. Los conceptos están identificados como provisionales.
+- El movimiento implementable sin recursos originales queda en CSS/GSAP existente: reveals compartidos, selector y persistencia de vans, cambio local de zona PPF y escena día/noche conceptual para neones; todos conservan estado estático con movimiento reducido. Las composiciones que necesitan fotografías reales/aprobadas (van crossfades por combinación, wrapping antes/después, storefront y pares de señalética) siguen sujetas a recursos/derechos; no se simularon como trabajos de Ridaos.
+
+## Chromium E2E y QA visual
+
+El informe final está marcado `QA_STATUS=COMPLETE`:
+
+- 22 familias de página × 7 anchos CSS (320, 375, 390, 768, 1024, 1440, 1920): **154/154** renderizaciones/capturas JPEG de página completa.
+- 0 casos de overflow horizontal, H1 fuera de límites o H1 ausente; 0 controles sin nombre según una heurística que respeta `aria-*`, texto y etiquetas HTML asociadas; 0 imágenes sin atributo `alt`.
+- 0 excepciones JavaScript, 0 errores de consola capturados, 0 solicitudes locales fallidas/HTTP erróneas. El interceptor no observó solicitudes externas en esta matriz.
+- Tab real en Home enfoca “Saltar al contenido”; los siguientes pasos conservan `:focus-visible` y contorno visible. El menú móvil se abre, recibe foco en el cierre, se cierra con Escape y devuelve el foco al disparador.
+- `prefers-reduced-motion: reduce` coincide en las 154 vistas. Además, se verificó el zoom nativo de Chrome al 200 % en Home (`devicePixelRatio=2`, `innerWidth=317`, `documentWidth=309`, `bodyWidth=310`): no hubo desbordamiento horizontal tras corregir el `min-width` en anchos inferiores a 320 px. El zoom al 200 % por las demás rutas permanece pendiente; el viewport reducido del runner es solo un proxy.
+- Se recorrieron las **16/16** combinaciones de vans; las 16 actualizaron selección y prefijado de propuesta, y XL/integral persistió tras recargar.
+- En presupuesto, el estado vacío presenta error vinculado y `aria-invalid`; texto sintético produce “Borrador validado · no enviado”. No se adjuntó archivo, no se persistió ni se transmitió información.
+
+La captura de página completa permitió revisar visualmente Home, DTI, vans, wrapping, PPF, neones y presupuesto en móvil; el conjunto completo de 154 capturas queda local para el propietario. Esto no sustituye la comparación de las 44 pantallas Figma ni una auditoría asistida con Axe/lector de pantalla.
+
+## Accesibilidad y herramientas
+
+- Playwright/Axe/Lighthouse no están instalados como dependencias locales ni disponibles globalmente en este entorno. No se instalaron paquetes ni se descargó software.
+- La matriz comprueba geometría, nombres básicos, foco visible, teclado y movimiento reducido, pero **no certifica WCAG 2.2 AA**: falta contraste calculado/revisado en todos los fondos, tecnología asistiva y verificación del zoom real 200 % en cada ruta. Home pasó la comprobación manual nativa de Chrome.
+- Cero nombres ausentes es un control heurístico de DOM y no equivale a Axe. La vista de media anchura del runner tampoco equivale a ampliación del navegador; la evidencia de zoom nativo cubre Home únicamente.
+
+## Rendimiento local de laboratorio
+
+Medición repetible Chromium sobre `dist`, desktop 1440×900, 22 rutas, caché desactivada, sin throttling de red/CPU; las llamadas fuera de loopback están bloqueadas:
+
+- LCP del observer local: media **446 ms**, máximo **596 ms** en 22 navegaciones. CLS: media **0.000**, máximo **0.0125**.
+- Proxy TBT basado en Long Tasks: media/máximo **0 ms**. Es una suma diagnóstica del navegador; no es Lighthouse TBT ni INP.
+- Home inicial en este entorno: 27 solicitudes locales; documento 2,661 B, JavaScript 461,970 B, CSS 152,259 B e imágenes 65,948 B codificados en la pasada observada. Las fuentes locales servidas fueron 0 B en esa navegación (no se infiere que estén descargadas).
+- `dist` completo contiene aproximadamente 9.27 MB: JS 1.20 MB, CSS 221 KB, JPEG 7.36 MB, PNG 381 KB, SVG 41 KB y WOFF2 62 KB. Incluye previews/piezas que no se descargan todas en Home. No comprimir con métricas de campo inexistentes.
+- Estos números describen únicamente recursos conceptuales actuales. Las imágenes finales pueden cambiar LCP y bytes de manera sustancial; repítanse después de incorporarlas.
+- No se ejecutó Lighthouse; no hay Core Web Vitals de usuarios ni INP medido/estimado.
 
 ## DTI Performance Lab
 
-- The current source test suite passes DTI pricing, checkout, artwork, publication policy, Stripe state, webhook and idempotency tests as encoded in the unit/static suite.
-- Read-only QA snapshot recorded previously: QA Supabase is healthy, `dti_only_mode=true`, only `dti-innuro` published, required DTI edge functions active, and only aggregate counts were read. Historical test orders were left untouched.
-- A current-branch isolated synthetic checkout, duplicate PaymentIntent/webhook replay, real storage upload/confirmation round-trip, and direct current Stripe TEST dashboard verification were **not** performed. Existing retained fixtures were not reused; there is no Stripe connector or verified fresh synthetic-order harness in this run. No payment, QA data mutation, production call or upload occurred.
+- El análisis de solo lectura disponible identificó Supabase QA `Ridaos DTI QA`, saludable, con `dti_only_mode=true`, publicación solo `dti-innuro` y funciones DTI activas. No se leyeron filas de clientes ni se mutó configuración remota.
+- La fuente desplegada exige Stripe `sk_test_` y rechaza `livemode=true` en PaymentIntent; el webhook exige firma y rechaza eventos de producción. Las funciones DTI, idempotencia y protección se encuentran cubiertas por tests locales.
+- El flujo sintético de navegador y la suite no crean pagos/órdenes: bloquean peticiones Stripe/Supabase, y no hacen uploads.
+- No se pudo verificar el modo secreto remoto ni ejecutar una orden sintética nueva con subida, PaymentIntent, webhook, repetición idempotente y reintentos. Falta acceso autorizado a Stripe TEST junto con un mecanismo de invocación aislada y verificación de la clave de función QA. No usar credenciales opacas ni pedidos retenidos.
 
-## Quote flow and assets
+## Presupuestos y decisión comercial
 
-- General quote remains a validated, in-memory local draft with no contact fields, persistence, send action or invented destination. No confirmation or transmission is represented as completed.
-- The practical owner production sheet is [the asset inventory](phase-05c-06a-asset-inventory.md). It specifies exact filename, route/section, dimensions/crop, camera/light, format/weight and production prompt. It includes all **16 van assets**: `van-{s|m|l|xl}-{basica|parcial|semi-integral|integral}-3q-desktop-r01.webp`, with a same-family, same-angle three-quarter view and approved coverage mask. Every combination remains pending authorization/production.
-- Other P0s: `home-hero-industrial-cinema-r01.webp` (Home hero, 1920×1080 16:9 desktop and 1080×1350 4:5 mobile) and `dti-hero-transfer-material-r01.webp` (DTI detail, 1600×1200 4:3, with separate 1200×1200 macro). The inventory contains further sticker/textile, wrapping/PPF and signage assets and portable Midjourney/Nano Banana prompts. Do not present generated concepts as installed or completed customer work.
+El adaptador del formulario está preparado, pero sigue `local-only`. Para conectarlo falta aprobar un destino/canal y aviso de privacidad. La lista única de acciones de propietario está en la sección “Owner actions still required” y en la hoja de producción: incluye canal/privacidad, visitas y horario/mapa del domicilio ya confirmado, alcance e instalaciones/zonas, permiso y assets, condiciones no DTI, fuente/permisos de reseñas y aplicabilidad fuera de DTI de la tarifa ya conocida. No se vuelve a pedir ni la dirección confirmada ni los 35 €/h + IVA de adaptación DTI.
 
-## Owner actions still required
+## Verificación y Release Candidate
 
-1. Provide the authorized quote/contact destination, channel, and privacy notice before collecting contact information or sending a quote.
-2. Confirm whether customers may visit the already-confirmed pickup address; if yes, provide publishable hours/directions and approve any map listing. The address itself is not being re-asked.
-3. Confirm offered service scope, installation availability and service territories before publishing those claims.
-4. Supply or authorize rights for the 16 van compositions and real product/project photography (DTI, stickers, apparel, signage/design).
-5. Confirm non-DTI terms and release conditions; public publication remains DTI-only.
-6. Supply an authenticated review source and display permission, if reviews are wanted.
-7. Confirm whether the already-confirmed DTI adaptation rate of €35/hour + VAT applies to work outside DTI and which approval process should be described.
-
-## RC gate
-
-**RC_STATUS=NOT_READY.** Remaining execution/tool gaps: full-page and multi-width visual review, accessible 200% zoom/complete keyboard/focus/contrast/reduced-motion verification, console/network and resource audit, route-level lab performance (LCP/CLS/interaction), complete current-branch DTI isolated end-to-end verification, and owner-supplied/authorized assets and commercial facts. The production environment and production payments remain unchanged.
+- La suite heredada de tests/local DTI y el nuevo test sin red del adaptador de presupuestos pasan en el cierre: **134/134**. ESLint, `tsc -b`/Vite build y `git diff --check`: PASS después de los cambios.
+- `RC_STATUS=NOT_READY`. Gates restantes: DTI QA E2E seguro sobre esta rama; revisión WCAG con contraste/tecnología asistiva y zoom 200 % por ruta; activos originales/derechos; decisiones comerciales y legales. No se requiere modificar producción para completar esos gates.
+- Digital Development Framework: se respetó la versión adoptada 1.1.0; se registra retrospectiva local. No se sincronizó el framework maestro.
+- Producción sin cambios: **YES**. No push, merge ni despliegue.

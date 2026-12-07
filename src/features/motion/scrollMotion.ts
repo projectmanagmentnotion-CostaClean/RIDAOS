@@ -117,7 +117,7 @@ export function initScrollMotion(scope: HTMLElement, options: ScrollMotionOption
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.92,
+              duration: 0.58,
               ease: 'power3.out',
               stagger: 0.08,
               clearProps: 'opacity,transform',
@@ -152,7 +152,7 @@ export function initScrollMotion(scope: HTMLElement, options: ScrollMotionOption
                 {
                   autoAlpha: 1,
                   y: 0,
-                  duration: 0.88,
+                  duration: 0.52,
                   ease: 'power3.out',
                   stagger: options.revealStagger ?? 0.08,
                   clearProps: 'opacity,transform',
@@ -173,7 +173,7 @@ export function initScrollMotion(scope: HTMLElement, options: ScrollMotionOption
                       {
                         autoAlpha: 1,
                         y: 0,
-                        duration: 0.68,
+                        duration: 0.42,
                         ease: 'power3.out',
                         stagger: 0.06,
                         clearProps: 'opacity,transform',
@@ -204,7 +204,7 @@ export function initScrollMotion(scope: HTMLElement, options: ScrollMotionOption
                   autoAlpha: 1,
                   y: 0,
                   scale: 1,
-                  duration: 0.96,
+                  duration: 0.58,
                   ease: 'power3.out',
                   stagger: options.panelStagger ?? 0.1,
                   clearProps: 'opacity,transform',
@@ -227,7 +227,7 @@ export function initScrollMotion(scope: HTMLElement, options: ScrollMotionOption
               autoAlpha: 1,
               scale: 1,
               ease: 'power3.out',
-              duration: 1.05,
+              duration: 0.6,
               immediateRender: false,
               scrollTrigger: {
                 trigger: overlay.parentElement ?? overlay,

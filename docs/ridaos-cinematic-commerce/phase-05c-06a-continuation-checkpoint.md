@@ -1,5 +1,15 @@
 # Phase 05C + 06A — Continuation checkpoint
 
+## Phase 06B + 07A continuation update — 2026-12-07
+
+- Starting commit remains `d1ddddc` on `feat/ridaos-cinematic-commerce-phase-01`. The continuation fixed a DTI hero overlap at 681–760 px, added CSS-only reduced-motion-aware neon day/night and a conceptual PPF selected-zone highlight, and brought shared GSAP reveals within 620 ms.
+- Current build is served to Chrome by local Vite Preview at `http://127.0.0.1:5188/`; Chrome verified Home, DTI, vans, PPF and neons. DTI remained unsubmitted and without a selected file. Leave the local preview process running.
+- Latest checks after source changes: 133/133 tests, lint and TypeScript/Vite build pass. See [Phase 06B + 07A closeout](phase-06b-07a-closeout.md).
+- First-viewport screenshots of all 22 named page families were reviewed from the current `dist` build at the available narrow browser width (~703 px), with content headings confirmed. **Not accepted:** full-page/multi-width visual review, actual 200% zoom, complete keyboard/contrast/reduced-motion audit, Axe/Lighthouse/Playwright, route-level performance lab, and current-branch synthetic DTI payment/upload/webhook replay. No production service or payment was modified.
+- The complete practical asset production instructions, including exact names for all 16 van combinations and portable generation prompts, remain in [the asset inventory](phase-05c-06a-asset-inventory.md).
+- General quote remains a local-only draft. The quote destination/privacy notice, customer-visit permission/hours/map, confirmed service/installation territories, approved assets/rights, non-DTI terms, review authorization and whether the known DTI design rate applies beyond DTI remain owner questions. Do not re-ask the confirmed pickup address or DTI rate.
+- Release candidate gate remains open. Production unchanged; no push, merge or deployment.
+
 Updated: 2026-12-07
 
 ## Objective and safety boundaries

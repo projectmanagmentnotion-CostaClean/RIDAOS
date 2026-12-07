@@ -294,6 +294,12 @@
   .dti-order-card { padding: 18px; }
 }
 
+@media (min-width: 681px) and (max-width: 760px) {
+  .dti-hero { min-height: auto; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 8px 40px; }
+  .dti-hero__visual { min-height: clamp(320px, 56vw, 410px); }
+  .dti-visual__caption { align-items: flex-start; gap: 12px; font-size: .58rem; letter-spacing: .04em; }
+}
+
 @media (max-width: 680px) {
   .dti-innuro-page { display: flex; flex-direction: column; gap: 0; padding: 22px 16px calc(108px + env(safe-area-inset-bottom, 0px)); perspective: none; }
   .dti-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: auto; padding: 0 0 14px; }

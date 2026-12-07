@@ -106,10 +106,21 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           <p className="service-editorial-hero__note">Propuesta sujeta a revisión del proyecto. Sin precios ni disponibilidad estimados en esta página.</p>
         </div>
 
-        <figure className={`service-concept service-concept--${content.composition}`} data-view={conceptView}>
+        <figure
+          className={`service-concept service-concept--${content.composition}`}
+          data-view={conceptView}
+          data-zone={content.composition === 'precision' ? selected ?? 'none' : undefined}
+        >
           <div aria-hidden="true" className="service-concept__frame">
             <div className="service-concept__grid" />
-            <div className="service-concept__object"><span /><span /><span /></div>
+            <div className="service-concept__object">
+              {content.composition === 'precision' ? (
+                <>
+                  <span className="service-concept__zone service-concept__zone--front" />
+                  <span className="service-concept__zone service-concept__zone--lateral" />
+                </>
+              ) : <><span /><span /><span /></>}
+            </div>
             <span className="service-concept__measure service-concept__measure--top">R / {content.key.toUpperCase()}</span>
             <span className="service-concept__measure service-concept__measure--bottom">01 — 03</span>
           </div>

@@ -1,32 +1,24 @@
-# Retrospectiva — RIDAOS Phase 06B + 07A — 2026-12-07
+# Retrospectiva — RIDAOS Phase 06B + 07A continuation — 2026-12-07
 
 ## Contexto y resultado
 
-Se continuó la candidata local de comercio cinematográfico sobre la rama existente. Se corrigió un bucle de actualización reproducible en la ficha de pegatinas y se consolidó la evidencia de calidad y de QA DTI disponible. No se desplegó, no se cambió la publicación DTI-only y no se modificaron datos remotos.
+Se retomó la estabilización local de RIDAOS Cinematic Commerce desde el commit `d1ddddc`, en `feat/ridaos-cinematic-commerce-phase-01`. La meta era desbloquear la revisión visual del build, cerrar módulos de movimiento independientes de recursos originales y dejar evidencias honestas para la decisión de Release Candidate.
 
 ## Cambio y evidencia
 
-- `ProductConfiguratorSection` ahora estabiliza el contexto de validación y la devolución de estado de `ArtworkUploadFlow` con `useMemo` y `useCallback`. Se añadieron dos pruebas de regresión que protegen estas propiedades.
-- En navegador limpio, la ficha afectada permaneció estable; el barrido de 22 familias y el ciclo repetido de 16 rutas no generaron nuevos errores ni avisos de consola.
-- La lectura remota fue solo agregada y de QA: proyecto DTI activo, política DTI-only con Innuro, funciones DTI necesarias activas y registros sintéticos existentes. No se leyeron registros con datos personales ni se escribió en Supabase. El estado actual de objetos del panel Stripe TEST no se pudo comprobar con los conectores disponibles.
-- Verificación final: 130/130 tests, lint, build TypeScript/Vite y `git diff --check` pasaron.
-- El inventario define los assets prioritarios con formatos y pautas de producción, identificando explícitamente las imágenes conceptuales y los recursos con derechos aún pendientes.
+- Se detectó visualmente que el hero DTI seguía comprimido entre 681 y 760 px. El breakpoint nuevo apila texto y producto, verificado en Chrome contra la compilación local.
+- PPF ahora resalta la zona conceptual elegida, con el aviso de que la zona real depende del instalador. Neones ahora tiene alternancia de ambiente día/noche, identificada como simulación y con transiciones desactivadas bajo movimiento reducido.
+- Los reveals GSAP compartidos bajaron a un máximo de 0,6 s, dentro del límite de 0,62 s del handoff.
+- Chrome mostró la Home, DTI, rotulación de furgonetas, PPF y neones desde `dist` en `127.0.0.1:5188`. El estado DTI no contenía archivo ni envío de pedido.
+- `npm test -- --test-reporter=dot`: 133/133; `npm run lint`: pasa; `npm run build -- --logLevel error`: pasa. Las 22 familias se inspeccionaron en la primera vista a un ancho común estrecho (~703 px), pero la revisión de página completa y varios anchos, zoom 200 %, Axe/Lighthouse y la repetición DTI aislada siguen sin evidencia suficiente.
+- No se modificaron producción, pagos, Supabase remoto ni configuración de publicación; no hubo push, merge ni despliegue.
 
-## Problema, causa y solución
+## Causa, límites y aprendizaje
 
-El efecto de notificación del flujo de arte dependía de props recreadas en cada render. Al actualizar estado en el padre, se invalidaba la aceptación calculada y se volvía a disparar el efecto. La memoización estabiliza sus dependencias y corta la realimentación; la prueba de regresión protege ese contrato de render.
+El defectuoso encuadre estrecho no aparecía en el barrido estructural: no producía overflow, pero el texto y visual compartían espacio de forma visualmente inadecuada. Por eso una medida DOM de overflow no equivale a aceptación de composición. La evidencia es específica de esta ruta y breakpoint; no justifica aún una regla global para todos los heroes.
 
-## Aprendizaje transferible
+No se identifica una lección reusable con evidencia suficiente para proponer al framework maestro. La retrospectiva queda local conforme a `framework/FEEDBACK.md`; `scripts/lesson.py` no existe en el repositorio. No se sincronizaron cambios al framework maestro.
 
-No se identifica una lección nueva que proponer al framework maestro: el fallo depende del contrato concreto entre estos dos componentes Ridaos. Se conserva la práctica local de reproducir el síntoma antes de corregirlo y añadir una regresión. El framework local continúa en 1.1.0; no se sincronizó ni modificó el repositorio maestro.
+## Siguiente acción
 
-## Riesgos y pendientes
-
-- No se verificaron de nuevo los objetos del panel Stripe TEST ni un checkout sintético en la rama actual; no se reutilizaron los pedidos QA existentes.
-- La vista previa de producción y sus métricas de navegador siguen pendientes: Vite mostró URLs listas, pero TCP local no encontró listeners y Chrome devolvió timeout/rechazo, incluso tras omitir los bloqueos obsoletos.
-- Assets de marca/proyecto autorizados, interacciones cinematográficas completas, revisión visual persistida, zoom 200 %, accesibilidad integral y rendimiento repetible siguen abiertos. La candidata no es RC.
-- Las decisiones comerciales y de publicación enumeradas en el informe QA requieren datos confirmados por el propietario.
-
-## Próxima acción
-
-Conservar la candidata y esta evidencia; reanudar con conectividad de vista previa y la validación visual pendiente. El cambio actual se guardará en un commit local acotado.
+Conservar el preview local activo y las cinco páginas principales abiertas. Mantener el RC bloqueado hasta completar revisión renderizada de las 22 familias, accesibilidad y rendimiento, prueba DTI sintética aislada, recursos autorizados y hechos comerciales pendientes.

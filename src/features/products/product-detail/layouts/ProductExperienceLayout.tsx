@@ -6,6 +6,7 @@ type ProductExperienceLayoutProps = {
   className?: string
   hero: ReactNode
   gallery?: ReactNode
+  motionStudy?: ReactNode
   configurator: ReactNode
   stickySummary: ReactNode
   templateDownloads?: ReactNode
@@ -24,6 +25,7 @@ export function ProductExperienceLayout({
   className,
   hero,
   gallery,
+  motionStudy,
   configurator,
   stickySummary,
   templateDownloads,
@@ -40,6 +42,7 @@ export function ProductExperienceLayout({
     <PageShell className={`premium-page product-experience-page${className ? ` ${className}` : ''}`} ref={pageRef}>
       {hero}
       {gallery}
+      {motionStudy}
       <div className="split-grid immersive-grid product-layout product-experience-layout">
         {configurator}
         {stickySummary}

@@ -1,5 +1,13 @@
 # RIDAOS Cinematic Commerce — Phases 01–06
 
+## Active objective closeout — 06B + 07A (2026-12-07)
+
+- Working from local commit `d1ddddc` on `feat/ridaos-cinematic-commerce-phase-01`; see [06B + 07A continuation report](phase-06b-07a-closeout.md).
+- Current local `dist` preview is reachable at `http://127.0.0.1:5188/` in the owner's Chrome. The running preview session is intentionally left active.
+- Continuation edits: corrected the 681–760 px DTI hero stacking, added a conceptual PPF selected-zone highlight and a neon day/night ambience study, and brought shared GSAP reveal durations within the documented 620 ms maximum.
+- Latest source checks recorded in the closeout report: 133/133 unit tests, ESLint, TypeScript/Vite production build. Rendered Chrome inspection verifies Home, DTI at the corrected narrow viewport, vehicle configurator, PPF and neon. The broader 22-family full visual sweep and WCAG/lab certification remain open; do not call this an RC.
+- Current preview main routes are kept open in Chrome for owner review. No push, merge, deployment, production mutation or payment occurred.
+
 Governance, UX architecture, creative direction, and editable Figma handoff for evolving the existing Ridaos Print storefront. Phase 03 produced native design artifacts; application implementation remains separate.
 
 ## Current checkpoint

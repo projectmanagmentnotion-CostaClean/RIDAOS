@@ -22,6 +22,10 @@ No apareció ningún recurso original de imagen ni fuente/permisos verificables 
 
 La evidencia anterior de accesibilidad y rendimiento no ha cambiado: 145/145 tests, 27 rutas revisadas mediante heurística y evidencia nativa de zoom al 200 % solo para Home; sin certificación Axe/WCAG. Las cifras Chromium de laboratorio del informe siguen describiendo el build con recursos provisionales y no constituyen datos de campo. La Release Candidate sigue `NOT_READY`. No se cambió código, configuración remota, producción, pagos, DNS o publicación en esta continuación.
 
+## Corrección dirigida de contraste — 2026-12-07
+
+La revisión de tokens detectó que `--ridaos-error: #c95a68` daba solo 3,87:1 sobre `#202327` en el caso más desfavorable de los cinco fondos base oscuros y se usa en texto `.field-error`. Se actualizó al coral ya presente en el sistema cinematográfico (`#ff9a91`), que alcanza entre 7,73:1 y 9,98:1 frente a esos cinco fondos. Suite: 145/145; lint y build PASS; `git diff --check` PASS. Es una corrección/medición dirigida del token de error, no una auditoría de todos los pares renderizados ni una certificación WCAG. El resto de métricas, Preview y gates externos permanece según el estado anterior.
+
 Evidencia Chromium: `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json` y 154 JPEG de página completa en la misma carpeta. La [matriz única por familia](phase-06b-07a-acceptance-matrix.md) consolida funcionalidad, motion, QA, accesibilidad, rendimiento, SEO y bloqueos.
 
 ## Resultado

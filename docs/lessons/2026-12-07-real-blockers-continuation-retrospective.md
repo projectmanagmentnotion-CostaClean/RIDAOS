@@ -12,6 +12,8 @@ La revisión del panel autenticado confirmó Stripe en modo de prueba y abrió l
 
 Las búsquedas específicas de archivos locales y Drive no localizaron los documentos legales aprobados. La página Legal conserva resúmenes informativos y no se trató como aviso aprobado. No se inventó ni publicó contenido legal. También quedan pendientes originales visuales y prueba de origen/permisos de reseñas.
 
+La auditoría local de contraste encontró que el token global de error no llegaba a 4,5:1 sobre el panel oscuro más claro. Se reutilizó el coral de error ya definido por el sistema visual en lugar de introducir otro token. El nuevo valor supera 7,7:1 contra los cinco fondos base oscuros comprobados.
+
 ## Evidencia
 
 - Supabase devolvió `Ridaos DTI QA`, `ACTIVE_HEALTHY`, región `eu-west-3`; el inventario mostró funciones DTI/webhook activas.
@@ -21,6 +23,7 @@ Las búsquedas específicas de archivos locales y Drive no localizaron los docum
 - No se leyeron filas de clientes, secretos ni valores de configuración; no hubo SQL, invocaciones, pagos ni escrituras remotas.
 - Búsquedas documentales locales y en Google Drive no devolvieron documentos jurídicos identificables.
 - `git diff --check` pasó tras la actualización del checkpoint. No se repitieron las 145 pruebas, capturas ni transiciones, porque no hubo cambios de código.
+- Tras corregir el token de error, `npm test` pasó 145/145, `npm run lint`, `npm run build` y `git diff --check` pasaron. El cambio sí requirió esta regresión; la medición se limita al token `.field-error` y fondos base, no a todos los pares de texto/fondo.
 - Producción, DNS, configuración de publicación y pagos permanecieron sin cambios.
 
 ## Aprendizaje transferible

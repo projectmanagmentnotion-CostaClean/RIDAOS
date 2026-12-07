@@ -1,6 +1,6 @@
 # RIDAOS Phase 06B + 07A — matriz única de aceptación local
 
-Actualizada: 2026-12-07 · Suite tras la continuación comercial: 145/145, lint y build PASS. QA visual transversal previa: 154 capturas; esta pasada validó de forma dirigida Contacto, Presupuesto y DTI sobre el Preview actual.
+Actualizada: 2026-12-07 · Suite tras la continuación comercial: 145/145, lint y build PASS. QA visual transversal previa: 154 capturas; esta pasada validó de forma dirigida Contacto, Presupuesto, DTI y la visibilidad de la cabecera ante foco de teclado en Preview.
 Rama: feat/ridaos-cinematic-commerce-phase-01
 Base de la reanudación: 2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af
 

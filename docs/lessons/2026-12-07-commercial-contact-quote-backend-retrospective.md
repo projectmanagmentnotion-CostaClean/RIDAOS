@@ -2,7 +2,7 @@
 
 ## Contexto
 
-Continuación del cierre RIDAOS 06B + 07A sobre `feat/ridaos-cinematic-commerce-phase-01`, desde `b682c697642564bb9e19153d860a2c05b87d57c5`; implementación guardada en `96e1a48cc518c1b63143362ae4d2debdfab6141b`. El propietario confirmó canales, horario, dirección, cita previa, tarifa general de diseño y modalidad quote-only de rotulación, wrapping y PPF.
+Continuación del cierre RIDAOS 06B + 07A sobre `feat/ridaos-cinematic-commerce-phase-01`, desde `b682c697642564bb9e19153d860a2c05b87d57c5`; implementación guardada en `96e1a48cc518c1b63143362ae4d2debdfab6141b`, plus accessibility fix `ca7a1c3`. El propietario confirmó canales, horario, dirección, cita previa, tarifa general de diseño y modalidad quote-only de rotulación, wrapping y PPF.
 
 ## Problema y solución
 
@@ -12,7 +12,7 @@ La revisión del modelo serverless identificó que un contador en memoria no ofr
 
 ## Evidencia
 
-- `npm test`: 145/145; `npm run lint`: PASS; `npm run build`: PASS; verificaciones de sintaxis y `git diff --check`: PASS.
+- `npm test`: 145/145; `npm run lint`: PASS; `npm run build`: PASS; verificaciones de sintaxis y `git diff --check`: PASS. A follow-up keyboard regression found the fixed header could stay translated offscreen while keyboard focus entered it after deep scrolling; CSS `:focus-within` now reveals it. `npm run build` passed and Chrome verified a focused logo at scrollY=1803 with the header transform reset.
 - Chrome Preview actual renderizó Contacto, presupuesto y DTI con los cambios confirmados; la URL con parámetro `preview=4987320` seguía enlazada a una instantánea anterior, se validó la ruta sin ese parámetro.
 - El backend fue probado mediante provider y rate store sintéticos; se confirmó respuesta sandbox `sandbox_no_delivery`. No hubo entrega real de correo ni recepción conectada al formulario.
 - No hubo cambios en producción, pagos o Supabase remoto; no se transfirieron secretos.

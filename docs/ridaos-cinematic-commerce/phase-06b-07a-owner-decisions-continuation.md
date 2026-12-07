@@ -2,8 +2,9 @@
 
 Actualizado: 2026-12-07
 Rama: `feat/ridaos-cinematic-commerce-phase-01`
-Base revisada: `b682c697642564bb9e19153d860a2c05b87d57c5`  
+Base revisada: `b682c697642564bb9e19153d860a2c05b87d57c5`
 Commit local de implementación: `96e1a48cc518c1b63143362ae4d2debdfab6141b`
+Fix de accesibilidad por teclado: `ca7a1c3` (cabecera visible cuando recibe foco).
 
 ## Cambios locales
 
@@ -31,7 +32,7 @@ Commit local de implementación: `96e1a48cc518c1b63143362ae4d2debdfab6141b`
 - **Documentos legales:** las búsquedas específicas de archivos locales y metadatos de Drive para privacidad/aviso legal no hallaron las versiones aprobadas que el propietario dijo que existen. Se necesita el archivo/enlace exacto y su versión para verificar la correspondencia; no se redactó ni activó un sustituto.
 - **Presupuestos por servidor:** falta elegir/aprobar proveedor y DPA, remitente autenticado, poner configuración/credenciales en un almacén seguro y proporcionar el rate limiter compartido. Debe mantenerse deshabilitada la recepción general mientras DTI-only esté activo. El correo y WhatsApp manuales abren borradores para que la persona confirme el envío; ningún mensaje se envía desde la web.
 - **DTI QA:** el proyecto Supabase `Ridaos DTI QA` fue confirmado previamente como saludable, con DTI-only y sus ocho funciones activas; no se consultaron datos personales ni hubo escrituras. No hay herramienta disponible para invocar Edge Functions ni credenciales de Stripe TEST verificadas para ejecutar de extremo a extremo PaymentIntent, subida, webhook y reintentos. Consolas Stripe TEST, Brevo y Supabase QA quedaron abiertas en Chrome; no se introdujeron secretos.
-- **Accesibilidad:** continúan los límites del informe matriz: sin Axe, contraste completo, lector de pantalla ni zoom nativo al 200 % ruta por ruta. Los controles heurísticos previos no equivalen a certificación WCAG 2.2 AA.
+- **Accesibilidad:** se corrigió y comprobó que la cabecera oculta reaparece al recibir foco de teclado; Chrome confirmó enlace de salto → logo visible dentro del viewport a 1803 px de scroll. Continúan los límites del informe matriz: sin Axe, contraste completo, lector de pantalla ni zoom nativo al 200 % ruta por ruta. Los controles heurísticos previos no equivalen a certificación WCAG 2.2 AA.
 - **Activos y reseñas:** faltan los archivos originales/derechos; la hoja `phase-07a-owner-asset-sheet.md` lista las prioridades e incluye 16 vans S/M/L/XL × básica/parcial/semi-integral/integral. Faltan la URL/fuente verificable de Google y el permiso explícito de publicación de reseñas auténticas.
 - **Términos no DTI:** falta definir tarifa/precio de neones y revisar los textos legales/comerciales aplicables antes de liberar el catálogo general. No se repite la pregunta de canales, dirección, horario, cita previa ni tarifa de diseño gráfico.
 

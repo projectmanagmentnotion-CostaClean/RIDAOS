@@ -7,6 +7,7 @@ type CatalogResultPanelProps = {
 }
 
 function CatalogResultPanel({ result, title = 'Resultado comercial', className = '' }: CatalogResultPanelProps) {
+  const hasKnownPrice = result.total > 0 || Boolean(result.rangeLabel)
   const nextStepCopy = result.quoteRequired
     ? 'Completa la solicitud para recibir una propuesta cerrada.'
     : result.canAddToCart
@@ -19,12 +20,12 @@ function CatalogResultPanel({ result, title = 'Resultado comercial', className =
       <h3>{title}</h3>
       <div className="summary-list">
         <div className="summary-row">
-          <span>Base orientativa</span>
-          <strong>{result.currency} {result.subtotal.toFixed(2)}</strong>
+          <span>{hasKnownPrice ? 'Base orientativa' : 'Precio'}</span>
+          <strong>{hasKnownPrice ? `${result.currency} ${result.subtotal.toFixed(2)}` : 'A consultar'}</strong>
         </div>
         <div className="summary-row summary-row-total">
-          <span>Total estimado</span>
-          <strong>{result.pricingLabel}</strong>
+          <span>{hasKnownPrice ? 'Total estimado' : 'Total'}</span>
+          <strong>{hasKnownPrice ? result.pricingLabel : 'A consultar'}</strong>
         </div>
         <div className="summary-row">
           <span>Siguiente paso</span>
@@ -39,7 +40,7 @@ function CatalogResultPanel({ result, title = 'Resultado comercial', className =
         </p>
       ) : (
         <p className="catalog-result-caption">
-          Esta referencia sirve para situar el proyecto antes de preparar una propuesta cerrada.
+          {hasKnownPrice ? 'Esta referencia sirve para situar el proyecto antes de preparar una propuesta cerrada.' : 'El precio y el alcance se confirmarán al preparar la propuesta.'}
         </p>
       )}
       {result.breakdown.length > 0 ? (

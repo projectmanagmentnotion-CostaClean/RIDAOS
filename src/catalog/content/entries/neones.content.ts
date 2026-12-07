@@ -27,12 +27,12 @@ function createNeonContent(entry: (typeof neonesEntries)[number]): CatalogSeoCon
     ],
     faq: [
       {
-        question: 'El precio es cerrado',
-        answer: 'Solo cuando el proyecto encaja en una pieza decorativa simple; el resto va a propuesta.',
+        question: '¿El precio es cerrado?',
+        answer: 'No hay una tarifa cerrada publicada. El precio y el alcance se concretan en una propuesta tras revisar medidas, forma y materiales.',
       },
       {
-        question: 'Incluye instalacion',
-        answer: 'La instalacion se confirma segun el proyecto y no debe asumirse en el rango base.',
+        question: '¿Incluye instalación?',
+        answer: 'La instalación y su coste quedan por confirmar para cada proyecto.',
       },
     ],
     objectionHandlers: [
@@ -41,8 +41,8 @@ function createNeonContent(entry: (typeof neonesEntries)[number]): CatalogSeoCon
         response: 'La pagina esta preparada para recoger una referencia y convertirla en propuesta comercial.',
       },
       {
-        title: 'No se si mi pieza entra en rango o en consulta',
-        response: 'La vista actual sirve para orientar y dejar claro cuando la complejidad ya exige una propuesta personalizada.',
+        title: 'No sé qué información enviar',
+        response: 'El borrador local permite reunir medidas, forma y referencias. El canal de envío comercial sigue pendiente de confirmación.',
       },
     ],
     primaryCta: {

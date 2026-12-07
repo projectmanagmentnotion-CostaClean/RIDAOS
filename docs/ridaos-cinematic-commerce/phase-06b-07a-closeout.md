@@ -83,3 +83,10 @@ El adaptador del formulario está preparado, pero sigue `local-only`. Para conec
 - El recorrido repetido sobre `dist` comprobó 3 ciclos × 22 rutas = 66 transiciones con H1/hash coincidente, mismo `performance.timeOrigin` y cero errores observados. Informe: `qa-artifacts/phase-07a-2026-12-07T11-41-36-037Z/navigation-loop-report.json`.
 - Verificación final tras los cambios de esta continuación: suite 134/134, ESLint, TypeScript/Vite build, `node --check` del runner y `git diff --check`.
 - La matriz por familia y la retrospectiva delimitan explícitamente la cobertura manual/heurística y los bloqueos del propietario. El último commit local queda registrado en el historial Git de esta rama.
+
+## Corrección de divulgación comercial (continuación posterior)
+
+- La revisión del render de `#/servicios/neones` mostró un rango legacy €300–€600 y avisos genéricos de pago/IVA sin aprobación localizable en el registro de decisiones. La ficha ahora opera como presupuesto sin importe publicado, sin avisos de pago por defecto y con el plazo sujeto a revisión técnica; los detalles de instalación quedan por confirmar.
+- Se corrigieron las frases residuales que aludían a un “rango base” y se añadió una regresión para impedir volver a publicar rango/condiciones genéricas en esta ruta.
+- El preview local confirmó “Precio: A consultar” y “Total: A consultar”, sin el rango ni los avisos genéricos. La pregunta para el propietario se consolidó como Q-08; no se modificó DTI ni su política.
+- Evidencia de código y verificación se registra en los commits locales posteriores a `3c513a9`.

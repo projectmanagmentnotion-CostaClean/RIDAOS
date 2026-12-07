@@ -1,5 +1,4 @@
 import { commonArtworkFormats } from '../configurators/commonArtworkFormats'
-import { defaultCommercialNoticeKeys } from '../notices/legalNotices'
 import type { CatalogEntry, ConfiguratorField } from '../../types/product'
 
 const baseServiceField: ConfiguratorField = { key: 'variant', type: 'variant', label: 'Servicio', required: true, options: [] }
@@ -12,10 +11,10 @@ export const neonesEntries: CatalogEntry[] = [
     category: 'neones',
     name: 'Cartel decorativo neon',
     description: 'Pieza decorativa personalizada. Variacion de precio segun complejidad del diseno.',
-    shortDescription: 'Neon decorativo con rango orientativo y confirmacion personalizada.',
+    shortDescription: 'Neon decorativo sujeto a propuesta y confirmacion personalizada.',
     route: '#/servicios/neones',
     purchaseMode: 'quote',
-    pricingMode: 'range',
+    pricingMode: 'quote',
     upload: { required: false, acceptedFormats: [...commonArtworkFormats] },
     configuratorFields: [
       baseServiceField,
@@ -23,12 +22,11 @@ export const neonesEntries: CatalogEntry[] = [
       { key: 'height', type: 'text', label: 'Alto' },
       { key: 'file', type: 'file', label: 'Archivo', accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg' },
     ],
-    legalNotes: defaultCommercialNoticeKeys,
+    legalNotes: ['production_subject_to_review'],
     cta: { type: 'request_quote', href: '#/presupuesto?service=neones', label: 'Solicitar presupuesto', serviceKey: 'neones' },
     manualReviewRequired: true,
-    range: { min: 300, max: 600 },
     badge: 'A consultar',
-    notes: ['Mas de 3 colores: consultar presupuesto.', 'No incluye instalacion.'],
+    notes: [],
     catalogGroups: ['quote', 'services'],
     visualKey: 'banner',
   },
@@ -49,7 +47,7 @@ export const neonesEntries: CatalogEntry[] = [
       { key: 'details', type: 'textarea', label: 'Detalles del proyecto', required: true, rows: 4 },
       { key: 'file', type: 'file', label: 'Archivo', accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg' },
     ],
-    legalNotes: defaultCommercialNoticeKeys,
+    legalNotes: ['production_subject_to_review'],
     cta: { type: 'request_quote', href: '#/presupuesto?service=neones', label: 'Solicitar presupuesto', serviceKey: 'neones' },
     manualReviewRequired: true,
     badge: 'A consultar',

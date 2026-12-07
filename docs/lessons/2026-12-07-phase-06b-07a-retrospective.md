@@ -22,3 +22,9 @@ No se identifica una lección reusable con evidencia suficiente para proponer al
 ## Siguiente acción
 
 Conservar el preview local activo y las cinco páginas principales abiertas. Mantener el RC bloqueado hasta completar revisión renderizada de las 22 familias, accesibilidad y rendimiento, prueba DTI sintética aislada, recursos autorizados y hechos comerciales pendientes.
+
+## Continuación — 2026-12-07
+
+- La regresión automatizada del enlace de salto añadió evidencia para 22 familias a 390 y 1440 px: 44/44 casos correctos, con foco visible y sin navegación a NotFound. Se registra en `qa-artifacts/phase-07a-2026-12-07T17-01-07-153Z/skip-link-regression-report.json` y en el commit `34c3ef0`.
+- Una comprobación posterior con la UI de Chrome confirmó que la pestaña Contacto sirve desde la Preview local. Se restauró el zoom de esa pestaña a 100 %; la UI de Chrome no permitió controlar de forma fiable el aumento para producir nueva evidencia de 200 %. La prueba nativa de 200 % solo está documentada para Home, no para el resto de rutas.
+- No se repitió la suite ni el build porque no hubo cambios de aplicación. No se realizó tráfico a proveedores, pagos, acciones remotas ni cambios en Production. El trabajo restante depende de la certificación de zoom/Axe/tecnología asistiva y de los accesos, documentos y recursos del propietario ya listados en el cierre.

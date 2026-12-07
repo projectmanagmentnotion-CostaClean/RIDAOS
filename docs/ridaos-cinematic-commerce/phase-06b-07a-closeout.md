@@ -135,3 +135,10 @@ La lista única de acciones externas restantes es: (1) facilitar los documentos 
 - Se extendió `scripts/ridaos-cinematic-route-matrix.mjs` con `--skip-link-only`, que inicia Chrome headless sobre `dist` mediante servidor estático temporal de loopback, intercepta la red externa y no genera capturas.
 - `SKIP_LINK_REGRESSION_STATUS=PASS`: 22 familias, viewports 390/1440, 44/44 casos; cero fallos de foco, contorno sólido de 2 px, hash o ruta NotFound. Reporte: `qa-artifacts/phase-07a-2026-12-07T17-01-07-153Z/skip-link-regression-report.json` con `branchCommitHint=7aff5f6`.
 - `node --check scripts/ridaos-cinematic-route-matrix.mjs`, `npm run lint` y `git diff --check`: PASS. El cambio del harness y su reporte se guardan en un commit local trazable.
+
+## Continuación de auditoría de foco — 2026-12-07
+
+- Checkpoint local: `34c3ef0` en `feat/ridaos-cinematic-commerce-phase-01`; árbol de trabajo rastreado limpio al iniciar esta actualización. El commit anterior incluye la regresión del enlace de salto en 22 familias y 2 anchos (44 casos).
+- Se abrió Contacto en la Preview local de Chrome y se confirmó que muestra dirección, horario confirmado, correo, teléfono, enlace a WhatsApp y la nota de cita previa. La URL activa fue `http://127.0.0.1:5188/#/contacto`.
+- La interfaz nativa de Chrome permitió restaurar Contacto al zoom 100 %. No se obtuvo evidencia de 200 % para Contacto u otras rutas; el único resultado previo de zoom nativo al 200 % continúa siendo Home en `qa-artifacts/phase-07a-2026-12-07T10-43-22-537Z/report.json`.
+- No se modificó código ni se repitieron las 147 pruebas: este seguimiento no cambió la aplicación. La certificación completa de zoom por familia, Axe/Lighthouse y tecnología asistiva permanece abierta. Preview en `http://127.0.0.1:5188/`; Production y servicios remotos sin cambios.

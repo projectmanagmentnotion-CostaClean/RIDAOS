@@ -2,7 +2,7 @@
 
 ## Contexto
 
-Continuación del cierre RIDAOS 06B + 07A sobre `feat/ridaos-cinematic-commerce-phase-01`, desde `b682c697642564bb9e19153d860a2c05b87d57c5`; implementación guardada en `96e1a48cc518c1b63143362ae4d2debdfab6141b`, fixes de accesibilidad `ca7a1c3` y `853b664`. El propietario confirmó canales, horario, dirección, cita previa, tarifa general de diseño y modalidad quote-only de rotulación, wrapping y PPF.
+Continuación del cierre RIDAOS 06B + 07A sobre `feat/ridaos-cinematic-commerce-phase-01`, desde `b682c697642564bb9e19153d860a2c05b87d57c5`; implementación guardada en `96e1a48cc518c1b63143362ae4d2debdfab6141b`, fixes de accesibilidad `ca7a1c3`, `853b664` y `e135e6a`. El propietario confirmó canales, horario, dirección, cita previa, tarifa general de diseño y modalidad quote-only de rotulación, wrapping y PPF.
 
 ## Problema y solución
 
@@ -17,6 +17,7 @@ La revisión del modelo serverless identificó que un contador en memoria no ofr
 - El backend fue probado mediante provider y rate store sintéticos; se confirmó respuesta sandbox `sandbox_no_delivery`. No hubo entrega real de correo ni recepción conectada al formulario.
 - No hubo cambios en producción, pagos o Supabase remoto; no se transfirieron secretos.
 - Seguimiento de accesibilidad sobre el build: 27 rutas enlazadas sin overflow horizontal ni controles interactivos sin nombre a 509 CSS px; dos jerarquías de encabezado corregidas. La emulación de movimiento reducido confirmó las transiciones globales a 0.01 ms y scroll auto, y luego se restauró la preferencia del navegador. `npm run lint`, `npm run build` y `git diff --check` pasaron; la suite de 145 tests no se repitió para cambios semánticos/CSS.
+- Revisión complementaria encontró que GSAP mantenía fades de escritorio y no observaba cambios del sistema mientras el menú estaba abierto. El hook ahora escucha el cambio, cancela el timeline y aplica estado final estático cuando la preferencia pasa a reducir movimiento. Playwright local confirmó el menú visible, transform nulo/estable y cierre instantáneo; preferencia restaurada. `npm run lint` y `npm run build` pasaron.
 
 ## Aprendizaje reusable y límites
 

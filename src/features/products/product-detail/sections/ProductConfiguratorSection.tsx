@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useCallback, useMemo, useRef, type ReactNode } from 'react'
 import ConfiguratorSupportBlock from '../../../../components/ConfiguratorSupportBlock'
 import SectionHeader from '../../../../components/SectionHeader'
 import type { ConfigState } from '../../../../lib/configuratorState'
@@ -46,6 +46,25 @@ export function ProductConfiguratorSection({
   const artworkField = fields.find((field) => field.type === 'file')
   const { success } = useLiveToast()
   const confirmedToastShownRef = useRef(false)
+  const validationContext = useMemo(
+    () => ({ configuration: config, productName: entry.name }),
+    [config, entry.name],
+  )
+  const handleArtworkStateChange = useCallback((state: {
+    metadata: ArtworkUploadFlowState['metadata']
+    summary: ArtworkPreviewSummary | null
+    acceptance: ArtworkUploadFlowState['acceptance']
+    confirmed: boolean
+  }) => {
+    onArtworkStateChange?.(state)
+
+    if (state.confirmed && !confirmedToastShownRef.current) {
+      confirmedToastShownRef.current = true
+      success('Archivo confirmado', 'La pieza queda lista para continuar con tu pedido.', 2200)
+    } else if (!state.confirmed) {
+      confirmedToastShownRef.current = false
+    }
+  }, [onArtworkStateChange, success])
   const visibleFields = fields.filter((field) => {
     if (field.type === 'file') {
       return false
@@ -172,16 +191,7 @@ export function ProductConfiguratorSection({
             description="Sube el archivo, revisa la guia de impresion y confirma la pieza antes de continuar."
             file={selectedFile}
             onFileChange={(file) => onFileChange?.(artworkField.key, file)}
-            onStateChange={(state) => {
-              onArtworkStateChange?.(state)
-
-              if (state.confirmed && !confirmedToastShownRef.current) {
-                confirmedToastShownRef.current = true
-                success('Archivo confirmado', 'La pieza queda lista para continuar con tu pedido.', 2200)
-              } else if (!state.confirmed) {
-                confirmedToastShownRef.current = false
-              }
-            }}
+            onStateChange={handleArtworkStateChange}
             ruleKey={artworkRuleKey}
             summaryItems={visibleFields
               .map((field) => {
@@ -203,7 +213,7 @@ export function ProductConfiguratorSection({
               })
               .filter(Boolean) as Array<{ label: string; value: string }>}
             title="Sube tu diseno y revisa la vista previa"
-            validationContext={{ configuration: config, productName: entry.name }}
+            validationContext={validationContext}
           />
         ) : null}
 

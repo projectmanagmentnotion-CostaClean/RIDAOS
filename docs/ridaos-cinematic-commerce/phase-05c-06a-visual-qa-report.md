@@ -1,6 +1,6 @@
 # RIDAOS Phase 05C + 06A — Visual, route and release-readiness QA
 
-Updated: 2026-12-06  
+Updated: 2026-12-07
 Project: `RIDAOS`, branch `feat/ridaos-cinematic-commerce-phase-01`  
 Local URL: `http://127.0.0.1:5175/`  
 Figma reference: [RIDAOS — Industrial Cinema](https://www.figma.com/design/SLWZmkktoyKNJZ0mQ175wA)
@@ -8,6 +8,20 @@ Figma reference: [RIDAOS — Industrial Cinema](https://www.figma.com/design/SLW
 ## Result
 
 The frontend is a **local review candidate**, not a Release Candidate. The public route families exist, the DTI-only publication rule is still in place, and the DTI path has meaningful automated coverage. Contact, quote submission, non-DTI commerce, media rights, full cinematic motion, accessibility certification and field performance remain open. No production service was changed or contacted.
+
+## Phase 06B — React loop resolved and live QA
+
+- Reproduced `Maximum update depth exceeded` by opening the pegatinas product page. Its `ProductConfiguratorSection` created `onStateChange` and `validationContext` inline; `ArtworkUploadFlow` notified the parent in an effect, the parent updated its artwork state, and the next render recreated the callback and context. This retriggered the notification effect.
+- Stabilized the state callback with `useCallback` and the validation context with `useMemo`. Added two source-level regression tests to prevent restoring either unstable prop.
+- Live browser evidence before the fix: the pegatinas configurator mounted and emitted new React depth errors. After the fix, the same page rendered the full upload/configurator with no new depth errors. A clean browser session then traversed 22 page families and a 16-route repeat cycle without console errors or warnings. The original Chrome tab retains buffered pre-fix messages; they are not new events.
+- Local checks after the fix: **130/130 tests**, ESLint and TypeScript/Vite build all passed. Production-preview access was attempted, but the browser returned `ERR_CONNECTION_TIMED_OUT` on port 5176 and `ERR_CONNECTION_REFUSED` on port 5177. Vite printed ready URLs, but neither PowerShell TCP checks nor Chrome could reach the listeners. Stale Vite lock records referred to PIDs that were no longer running; bypassing those locks did not restore connectivity. Production-build browser metrics are not measured.
+
+## Current DTI QA snapshot — read-only, 2026-12-07
+
+- Supabase project `Ridaos DTI QA` is `ACTIVE_HEALTHY`, PostgreSQL 17. A read-only query confirms public publication flags remain `dti_only_mode=true` and `published_product_codes=["dti-innuro"]`.
+- DTI payment, webhook, artwork, order, and acceptance Edge Functions are listed active. Direct aggregate reads of QA tables returned three test orders (two paid, one failed), three accepted/passed artwork versions, and four processed Stripe-event records. No IDs, contact fields, storage paths, secrets or individual customer rows were read. No SQL writes, payment requests, file uploads, email sends, or configuration changes were made.
+- This confirms historical QA records remain present, but not the live status of objects in Stripe's TEST dashboard. There is no Stripe connector in the available tools. Existing DTI Performance Lab reports record a successful TEST PaymentIntent and signed webhook, upload/acceptance E2E, unique idempotency constraints, retry behavior, and payment-state tests. These are QA evidence at their recorded SHAs, not a re-certification of the current cinematic branch.
+- Remaining DTI certification gaps: inspect Stripe TEST objects using the authorized Stripe dashboard/API; exercise the current branch's complete QA checkout against an isolated synthetic order; verify duplicate PaymentIntent and duplicate webhook replay in QA; confirm storage cleanup/recovery policy; and validate customer-facing confirmation from an authorized QA session. Do not use any existing QA order for another checkout or delete/alter the retained fixtures.
 
 ## Twenty-two page families
 
@@ -94,7 +108,7 @@ Statuses below distinguish code presence from acceptance. `Partial` means the pa
 
 The project had substantial pre-existing dirty and untracked work on this branch. The scoped website source, tests and Phase 05C/06A documents were committed locally after reviewing the staged path list. Existing untracked skills, framework notes, QA scripts/backups and earlier phase documents were left untouched. No push, merge or deployment occurred.
 
-Latest commands on 2026-12-06 after the quote-copy change: `npm test -- --test-reporter=dot` passed **128/128**; `npm run lint` passed; `npm run build -- --logLevel error` (includes `tsc -b`) passed. One intermediate build caught and led to correction of a TypeScript call-site type; the final build passed. `git diff --check` remains to be run after documentation updates. The suite does not contain browser-based E2E cases.
+Latest commands on 2026-12-07 after the artwork-loop fix and documentation updates: `npm test -- --test-reporter=dot` passed **130/130**; `npm run lint` passed; `npm run build -- --logLevel error` (includes `tsc -b`) passed; `git diff --check` passed. The suite does not contain browser-based E2E cases. Browser access to the production preview remains blocked as described above.
 
 ## Owner questions required for the release gate
 

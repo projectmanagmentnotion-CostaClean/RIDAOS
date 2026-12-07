@@ -1,6 +1,6 @@
 # Phase 05C + 06A — Continuation checkpoint
 
-Updated: 2026-12-06
+Updated: 2026-12-07
 
 ## Objective and safety boundaries
 
@@ -39,22 +39,30 @@ Continue the user's brief `RIDAOS CINEMATIC COMMERCE — FASE 05C + 06A` from th
 
 ## Verification state
 
-- After the quote-copy change, `npm test -- --test-reporter=dot` passed **128/128**, `npm run lint` passed, and `npm run build -- --logLevel error` (runs `tsc -b`) passed. One intermediate build error was corrected and the build rerun. `git diff --check` remains to be run after documentation edits.
+- After the quote-copy change, `npm test -- --test-reporter=dot` passed **128/128**, `npm run lint` passed, and `npm run build -- --logLevel error` (runs `tsc -b`) passed. The Phase 06B regression fix has since passed **130/130** tests, lint, and build; rerun after remaining edits.
 - The tests include publication-policy, DTI pricing/checkout/file/order/privacy/edge protections and van selection/hash logic. No live QA integration was invoked from browser.
 - No separately managed E2E, Axe, or Lighthouse dependency exists. Do not install tools. Keyboard checks exist for the mobile menu from the preceding pass; complete keyboard, focus, 200% zoom, contrast, reduced-motion and route/state accessibility review remains open.
 - Browser passed only local visual observations for representative pages and the fresh 22-route render/responsive structure. CUA screenshots were inspected live but were not saved as local files in this bridge.
-- The prior browser pass confirmed utility titles/noindex, linked required-detail errors and a local draft without PII. The continuation pass verified mobile-menu focus/escape/return, the 16 vehicle selections, quote prefill and Back restoration. Chrome remains on DTI Innuro. The viewport and 200% zoom are not authoritatively verified. Two older buffered console errors were not reproduced by the later route/form pass; keep them as a low-confidence follow-up if they recur.
+- The prior browser pass confirmed utility titles/noindex, linked required-detail errors and a local draft without PII. The continuation pass verified mobile-menu focus/escape/return, the 16 vehicle selections, quote prefill and Back restoration. Chrome is on DTI Innuro. The viewport and 200% zoom are not authoritatively verified. The older buffered console errors were later reproduced on the pegatinas product page and traced to its unstable artwork state callback/context; Phase 06B fixed the cause. The clean-session retest produced no new console errors/warnings.
 - Final copy check confirmed no unsupported Barcelona/Blanes/Girona/Costa Brava claims in the catalog or van product surface; DTI retains its confirmed pickup address only.
 - No route-level repeatable Lighthouse/LCP/CLS lab run or field Core Web Vitals data exists. One unthrottled CDP document-load sample reported DCL 137 ms and FMP 275 ms, not route-specific and not comparable as a stable baseline to an earlier DCL 147 ms / FMP 527 ms run; this is not Core Web Vitals.
 - Do not claim a full cinematic motion implementation: vehicle selector remains a CSS/SVG concept, and specified PPF zones, wrapping/storefront transitions, textile lookbook and neon day/night are unverified or unimplemented.
 
 ## Required next actions
 
-1. Review the final source and documentation diff, run `git diff --check`, and make a scoped local commit while preserving the existing untracked user files.
-2. Verify true 200% browser zoom, current viewport, reduced-motion and route focus behavior; inspect current console logs. Keep the external Google iframe unloaded. Save desktop/mobile screenshots only if an approved export path is available.
-3. If a browser performance API is available, capture repeatable unthrottled local navigation/paint/CLS diagnostic metrics and label them as lab data; never infer INP or field Core Web Vitals from them.
+1. Rebuild and serve production preview locally, then capture repeatable route-level navigation/paint/CLS diagnostics. If the browser cannot reach the local preview, record the exact limitation; never infer INP or field Core Web Vitals.
+2. Verify 200% browser zoom, viewport, reduced-motion and route focus behavior; keep the external Google iframe unloaded. Save screenshots only if an approved export path is available.
+3. Review the final source and documentation diff, run `git diff --check`, and make a scoped local commit while preserving existing untracked user files.
 4. Continue remaining page-level visual, accessibility and motion review. The vehicle quote path received a strong interaction check, but the other 21 route families did not receive equivalent interaction acceptance in this pass.
 5. The quote field's `aria-invalid` and `aria-describedby` association was verified in the prior 05C browser pass; this pass rechecked only the required-details message. Repeat the linked-attribute check if the field renderer changes again.
 6. Finish owner questions listed once at the end of the user-facing delivery. They cover official contact/submission channel, pickup and map, actual service/territory/installation scope, assets/rights and 16 van templates, non-DTI terms, review source, and €35/hour adaptation applicability.
 7. Preserve the active goal. This is not a Release Candidate until gates in the QA report are satisfied.
+
+## Phase 06B + 07A continuation — 2026-12-07
+
+- Root cause reproduced on `#/producto/pegatinas-personalizadas`: `ProductConfiguratorSection` passed a new callback and validation-context object to `ArtworkUploadFlow` on every render. Its notification effect called the parent state setter, causing the callback/context to change and the effect to run again. Fixed with `useCallback`/`useMemo`; regression tests protect those props.
+- Browser after fix: product page upload/configurator visible and stable; 22-family sweep plus 16 repeated route changes in a clean browser context produced no new console errors/warnings. Main review tab left on DTI Innuro. No customer data/file was entered and no external action occurred.
+- Current QA read-only snapshot: Supabase Ridaos DTI QA active, PostgreSQL 17, DTI-only true with DTI Innuro only; required DTI Edge Functions are active. Aggregate tables show 3 retained test orders, 3 accepted/passed artwork records and 4 processed Stripe-event records. No record-level PII was read or changed. Stripe TEST dashboard objects were not directly inspectable through available tools.
+- Latest local checks on 2026-12-07 after documentation updates: 130/130 tests, lint, TypeScript/Vite build, and `git diff --check` pass. Vite printed ready URLs for both dev and preview, but PowerShell TCP checks could not reach their listeners and Chrome reported timeout/refused connections. Vite's stale lock records named PIDs that were no longer running; `--bypass-lock` did not restore access. Keep production-preview metrics unclaimed until the local browser can reach the preview.
+- Remains open: full cinematic implementation and source imagery, 200% zoom, complete viewport visual review, reduced-motion + focus QA on all page types, automated Axe/Lighthouse/E2E tooling unavailable, production-build browser performance, Stripe TEST dashboard audit, current-branch QA checkout/replay, and owner-confirmed business/legal facts.
 

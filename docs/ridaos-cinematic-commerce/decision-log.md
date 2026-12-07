@@ -35,7 +35,7 @@
 | Q-05 | Resolved: graphic design is available across services at 35 €/h + VAT, subject to a quote and prior acceptance | Owner confirmation in the active closeout request | Resolved; implemented locally |
 | Q-06 | Resolved: owner selected Concept A — Industrial Cinema | Selection explicitly delegated by owner | Resolved |
 | Q-07 | Confirm exact garment/finish availability and technical scope for vehicle, PPF, and business-sign work | Avoid unsupported specifications and claims | Before replacing clearly labeled concepts or technical copy |
-| Q-08 | Confirm neon pricing and applicable quote terms; provide approved legal texts and privacy notice version | Do not restore an unverified legacy range or publish unapproved legal terms | Before general catalog launch or enabling server-side quote intake |
+| Q-08 | Resolved in part: quote-only services remain without public prices under the owner-confirmed commercial policy. Still provide the approved legal documents/version and the privacy notice applicable to server-side quote intake; confirm only any remaining non-DTI technical scope/terms before publishing them. | Owner confirmation; do not restore legacy neon ranges or invent legal/service terms | Before enabling server-side quote intake or publishing unconfirmed non-DTI specifications |
 
 ## Unverified items
 

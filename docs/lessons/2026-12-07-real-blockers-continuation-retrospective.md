@@ -36,3 +36,7 @@ Una respuesta saludable del proyecto y la presencia de funciones desplegadas no 
 ## Aplicabilidad, riesgos y propuesta al estándar
 
 Aplicable a QA de integraciones transaccionales con backend remoto. La evidencia está anonimizada en esta lección; los identificadores específicos permanecen solo en el checkpoint local del proyecto. No se propone cambio al Digital Development Framework: sus límites de autorización y separación de ambientes ya cubren este caso. `framework/VERSION` continúa en 1.1.0; no se sincronizó información ni se creó PR al repositorio maestro.
+
+### Continuación: mantener decisiones confirmadas coherentes
+
+La lectura del Preview confirmó que la implementación comercial ya coincidía con los datos del propietario, pero documentos heredados seguían marcando la dirección/visitas y el precio de neones como preguntas abiertas. Se sincronizaron selectivamente el checkpoint y los documentos fuente usados para producción/recorridos; las preguntas restantes ahora corresponden solo a datos o permisos sin evidencia. La validación fue lectura de la UI y `git diff --check`; como no se tocó código, no se repitió la regresión 145/145 ya ejecutada después del cambio de contraste.

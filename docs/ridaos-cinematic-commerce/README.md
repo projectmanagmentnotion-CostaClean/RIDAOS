@@ -3,6 +3,7 @@
 ## Active objective closeout — 06B + 07A (2026-12-07)
 
 - Latest continuation: [owner-confirmed commercial configuration and closeout checkpoint](phase-06b-07a-owner-decisions-continuation.md); source base reviewed: `b682c69`; commercial implementation: `96e1a48`. The checkpoint distinguishes the new 145-test regression result from the prior 154-capture/66-transition report and lists only unresolved legal, accessibility, DTI QA, asset/review, and full-catalog gates.
+- Accessibility follow-up commits: `ca7a1c3` and `853b664`; keyboard focus reveals the hidden header, semantic section headings are present on Guide and Orders, and reduced-motion transitions/scroll are globally minimized. Targeted rendered route evidence and remaining WCAG gates are recorded in the continuation checkpoint and acceptance matrix.
 - Continuation audited from local commit `2f4c9fd8fa26a9b57b2f2ab844ba471d99f7b6af` on `feat/ridaos-cinematic-commerce-phase-01`; see the [06B + 07A technical closeout](phase-06b-07a-closeout.md) and [unified acceptance matrix](phase-06b-07a-acceptance-matrix.md).
 - QA and documentation checkpoint: `bfc3eb0` (local only).
 - Quote-truthfulness corrections: `ea64a4d`, `1bc074f`; current checkpoint: `1bc074f` (local only).

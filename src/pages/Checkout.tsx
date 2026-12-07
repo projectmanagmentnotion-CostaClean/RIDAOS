@@ -21,6 +21,7 @@ import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, 
 import { DtiStripePayment } from '../features/dtf/DtiStripePayment'
 import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
 import { getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
+import { restoreDtiGuestOrderAccess } from '../features/dtf/dtiGuestOrderAccess.mjs'
 import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptationQuoteCard'
 import type { DtiAdaptationQuote } from '../features/dtf/useDtiGuestOrder'
 import { usePublicationPolicy } from '../config/publicationContext'
@@ -78,7 +79,6 @@ function Checkout() {
   const cartShippingMethod = useCartStore((state) => state.shippingMethod)
   const clearCart = useCartStore((state) => state.clearCart)
   const summary = useCartSummary()
-  const [step, setStep] = useState<CheckoutStep>('review')
   const [selectedPayment, setSelectedPayment] = useState<PaymentMockId>(paymentMocks[0].id)
   const [submittedSummary, setSubmittedSummary] = useState<CartSummary | null>(null)
   const [customer, setCustomer] = useState<CustomerData>({
@@ -122,21 +122,13 @@ function Checkout() {
   const [dtiAddress, setDtiAddress] = useState<DtiAddress>({ line1: '', city: '', province: '', postalCode: '' })
   const [dtiStatus, setDtiStatus] = useState('')
   const [dtiClientAccepted, setDtiClientAccepted] = useState(false)
-  const [dtiOrderAccess, setDtiOrderAccess] = useState<DtiOrderAccess | null>(() => {
-    const saved = sessionStorage.getItem('dti-current-order')
-    if (!saved) return null
-    try {
-      const orderAccess = JSON.parse(saved) as DtiOrderAccess
-      return orderAccess.itemId === cartItems[0]?.id ? orderAccess : null
-    } catch { return null }
-  })
+  const [dtiOrderAccess, setDtiOrderAccess] = useState<DtiOrderAccess | null>(() =>
+    restoreDtiGuestOrderAccess(sessionStorage.getItem('dti-current-order'), cartItems[0]?.id),
+  )
+  const [step, setStep] = useState<CheckoutStep>(() => dtiOrderAccess ? 'payment' : 'review')
   const [dtiRetryFile, setDtiRetryFile] = useState<File | null>(() => {
-    const saved = sessionStorage.getItem('dti-current-order')
-    if (!saved) return null
-    try {
-      const orderAccess = JSON.parse(saved) as DtiOrderAccess
-      return getDtiArtwork(orderAccess.itemId) ?? null
-    } catch { return null }
+    if (!dtiOrderAccess) return null
+    return getDtiArtwork(dtiOrderAccess.itemId) ?? null
   })
   const [dtiRemoteOrder, setDtiRemoteOrder] = useState<DtiRemoteOrderResponse | null>(null)
   const dtiValidatedServerTotalCents = dtiRemoteOrder?.order

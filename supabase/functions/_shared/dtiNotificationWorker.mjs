@@ -156,18 +156,96 @@ export function createResendDtiProvider({ apiKey, from, fetchImpl = fetch }) {
   }
 }
 
-/** Brevo adapter for the same provider-neutral worker contract. */
-export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, replyToName, fetchImpl = fetch }) {
-  if (!apiKey || !from) throw new TypeError('Email provider configuration is incomplete')
+/** Brevo adapter using a scoped, short-lived OAuth M2M token. */
+export function createBrevoDtiProvider({ clientId, clientSecret, from, senderName, replyTo, replyToName, fetchImpl = fetch, now = () => Date.now() }) {
+  if (!clientId || !clientSecret || !from) throw new TypeError('Email provider configuration is incomplete')
+
+  const tokenUrl = 'https://api.brevo.com/realms/partner/oauth/token'
+  const requiredScope = 'transactional.email:write'
+  let cachedToken
+  let tokenExpiresAt = 0
+  let tokenRequest
+
+  async function getAccessToken() {
+    if (cachedToken && now() < tokenExpiresAt - 30_000) return { ok: true, accessToken: cachedToken }
+    if (tokenRequest) return tokenRequest
+
+    tokenRequest = (async () => {
+      let response
+      try {
+        response = await fetchImpl(tokenUrl, {
+          method: 'POST',
+          headers: {
+            accept: 'application/json',
+            'content-type': 'application/x-www-form-urlencoded',
+          },
+          body: new URLSearchParams({
+            grant_type: 'client_credentials',
+            client_id: clientId,
+            client_secret: clientSecret,
+            scope: requiredScope,
+          }).toString(),
+          signal: AbortSignal.timeout(8_000),
+        })
+      } catch {
+        return { ok: false, retryable: true }
+      }
+
+      if (!response.ok) {
+        return response.status === 429 || response.status >= 500
+          ? { ok: false, retryable: true }
+          : { ok: false, permanent: true }
+      }
+
+      let body
+      try {
+        body = await response.json()
+      } catch {
+        return { ok: false, permanent: true }
+      }
+
+      const expiresIn = Number(body?.expires_in)
+      if (
+        typeof body?.access_token !== 'string'
+        || body.access_token.length === 0
+        || typeof body?.token_type !== 'string'
+        || body.token_type.toLowerCase() !== 'bearer'
+        || body.scope !== requiredScope
+        || !Number.isFinite(expiresIn)
+        || expiresIn <= 0
+      ) {
+        return { ok: false, permanent: true }
+      }
+
+      cachedToken = body.access_token
+      tokenExpiresAt = now() + expiresIn * 1000
+      return { ok: true, accessToken: cachedToken }
+    })()
+
+    try {
+      return await tokenRequest
+    } finally {
+      tokenRequest = undefined
+    }
+  }
+
   return {
     async send({ to, subject, html, text, idempotencyKey }) {
       let providerKey
       try {
         providerKey = await brevoIdempotencyUuid(idempotencyKey)
+      } catch {
+        return { ok: false, retryable: true }
+      }
+
+      const token = await getAccessToken()
+      if (!token.ok) return token
+
+      try {
         const response = await fetchImpl('https://api.brevo.com/v3/smtp/email', {
           method: 'POST',
           headers: {
-            'api-key': apiKey,
+            authorization: 'Bearer ' + token.accessToken,
             'content-type': 'application/json',
           },
           body: JSON.stringify({
@@ -193,12 +271,11 @@ export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, repl
         if (response.status >= 500 || response.status === 409) return { ok: false, uncertain: true, reconciliationKey: providerKey }
         return { ok: false, permanent: response.status >= 400 }
       } catch {
-        return { ok: false, uncertain: true, ...(providerKey ? { reconciliationKey: providerKey } : {}) }
+        return { ok: false, uncertain: true, reconciliationKey: providerKey }
       }
     },
   }
 }
-
 /** Deterministic UUID required by Brevo; derived only from the non-PII outbox key. */
 export async function brevoIdempotencyUuid(idempotencyKey) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(idempotencyKey))))
@@ -210,12 +287,13 @@ export async function brevoIdempotencyUuid(idempotencyKey) {
 }
 
 /** Selects a transport adapter without exposing provider details to business events. */
-export function createDtiEmailProvider({ provider, apiKey, from, senderName, replyTo, replyToName, fetchImpl = fetch }) {
+export function createDtiEmailProvider({ provider, apiKey, clientId, clientSecret, from, senderName, replyTo, replyToName, fetchImpl = fetch }) {
   if (provider === 'resend') return createResendDtiProvider({ apiKey, from, fetchImpl })
   if (provider === 'brevo') {
     const useDtiIdentityDefaults = from == null
     return createBrevoDtiProvider({
-      apiKey,
+      clientId,
+      clientSecret,
       from: useDtiIdentityDefaults ? DTI_BREVO_SENDER.email : from,
       senderName: senderName ?? (useDtiIdentityDefaults ? DTI_BREVO_SENDER.name : undefined),
       replyTo: replyTo ?? (useDtiIdentityDefaults ? DTI_BREVO_REPLY_TO.email : undefined),
@@ -225,7 +303,6 @@ export function createDtiEmailProvider({ provider, apiKey, from, senderName, rep
   }
   throw new TypeError('Unsupported DTI email provider')
 }
-
 export function authorizeDtiWorker(request, expectedToken) {
   const supplied = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? ''
   if (!expectedToken || expectedToken.length < 32 || supplied.length !== expectedToken.length) return false

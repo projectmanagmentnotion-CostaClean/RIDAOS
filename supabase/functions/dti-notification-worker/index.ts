@@ -19,13 +19,14 @@ Deno.serve(async (request: Request) => {
   const url = Deno.env.get('SUPABASE_URL')
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   const providerName = Deno.env.get('DTI_EMAIL_PROVIDER')
-  const providerKey = providerName === 'brevo'
-    ? Deno.env.get('BREVO_API_KEY')
-    : providerName === 'resend'
-      ? Deno.env.get('RESEND_API_KEY')
-      : undefined
+  const providerKey = providerName === 'resend' ? Deno.env.get('RESEND_API_KEY') : undefined
+  const brevoClientId = providerName === 'brevo' ? Deno.env.get('BREVO_CLIENT_ID') : undefined
+  const brevoClientSecret = providerName === 'brevo' ? Deno.env.get('BREVO_CLIENT_SECRET') : undefined
   const from = providerName === 'brevo' ? undefined : Deno.env.get('DTI_EMAIL_FROM')
-  if (!url || !serviceKey || !providerKey || !providerName || (providerName !== 'brevo' && !from)) {
+  const credentialsMissing = providerName === 'brevo'
+    ? !brevoClientId || !brevoClientSecret
+    : !providerKey || !from
+  if (!url || !serviceKey || !providerName || credentialsMissing) {
     return Response.json({ error: 'worker_configuration_missing' }, { status: 503, headers: { 'cache-control': 'no-store' } })
   }
 
@@ -33,7 +34,7 @@ Deno.serve(async (request: Request) => {
     const body = await request.json().catch(() => ({}))
     const batchSize = Number.isInteger(body?.batchSize) ? Math.max(1, Math.min(body.batchSize, 25)) : 10
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
-    const provider = createDtiEmailProvider({ provider: providerName, apiKey: providerKey, from })
+    const provider = createDtiEmailProvider({ provider: providerName, apiKey: providerKey, clientId: brevoClientId, clientSecret: brevoClientSecret, from })
     const summary = await processDtiNotificationBatch({
       admin,
       provider,

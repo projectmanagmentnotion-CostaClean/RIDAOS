@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createDtiMarketingUnsubscribeToken, verifyDtiMarketingUnsubscribeToken, canSendDtiMarketing, DTI_MARKETING_NOTICE_TEXT as serverNotice, DTI_MARKETING_NOTICE_VERSION as serverVersion } from '../supabase/functions/_shared/dtiMarketing.mjs'
+import { buildDtiMarketingUnsubscribeUrl, createDtiMarketingUnsubscribeToken, renderDtiMarketingEmail, verifyDtiMarketingUnsubscribeToken, canSendDtiMarketing, DTI_MARKETING_NOTICE_TEXT as serverNotice, DTI_MARKETING_NOTICE_VERSION as serverVersion } from '../supabase/functions/_shared/dtiMarketing.mjs'
 import { DTI_MARKETING_NOTICE_TEXT as checkoutNotice, DTI_MARKETING_NOTICE_VERSION as checkoutVersion, isDtiMarketingConsentCaptureEnabled } from '../src/features/dtf/dtiMarketingConsent.mjs'
 
 const secret = 'qa-only-test-secret-value-with-at-least-32-bytes'
@@ -31,6 +31,34 @@ test('unsubscribe token rejects tampering, malformed IDs and weak secrets', asyn
   assert.equal(await verifyDtiMarketingUnsubscribeToken(secret, 'v1.not-a-contact-id.abc'), null)
   assert.equal(await verifyDtiMarketingUnsubscribeToken('short', token), null)
   await assert.rejects(() => createDtiMarketingUnsubscribeToken('short', contactId), /unavailable/)
+})
+
+test('marketing unsubscribe URL is HTTPS, host-limited and bound to the existing SPA route', async () => {
+  const url = await buildDtiMarketingUnsubscribeUrl('https://dti.ridaosprint.com/', secret, contactId)
+  assert.match(url, /^https:\/\/dti\.ridaosprint\.com\/#\/marketing\/baja\?token=v1\./)
+  const parsed = new URL(url)
+  assert.equal(await verifyDtiMarketingUnsubscribeToken(secret, new URLSearchParams(parsed.hash.split('?')[1]).get('token')), contactId)
+  await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('http://dti.ridaosprint.com/', secret, contactId), /unavailable/)
+  await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('https://attacker.example/', secret, contactId), /unavailable/)
+  await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('https://dti.ridaosprint.com/?next=https://attacker.example', secret, contactId), /unavailable/)
+})
+
+test('marketing email renderer always includes a safe visible unsubscribe link', async () => {
+  const unsubscribeUrl = await buildDtiMarketingUnsubscribeUrl('https://dti.ridaosprint.com/', secret, contactId)
+  const html = renderDtiMarketingEmail({
+    subject: 'Novedades DTI <especiales>',
+    preheader: 'Ideas y novedades',
+    heading: 'DTI Innuro & novedades',
+    message: 'Producto <profesional>\n\n15 €/m IVA incluido.',
+    unsubscribeUrl,
+  })
+  assert.match(html, /Darme de baja de comunicaciones comerciales/)
+  assert.match(html, /href="https:\/\/dti\.ridaosprint\.com\/#\/marketing\/baja\?token=v1\./)
+  assert.match(html, /Novedades DTI &lt;especiales&gt;/)
+  assert.match(html, /Producto &lt;profesional&gt;/)
+  assert.doesNotMatch(html, /<profesional>/)
+  assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: 'https://attacker.example/#/marketing/baja?token=fake' }), /unavailable/)
+  assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: 'https://dti.ridaosprint.com/#/marketing/baja?token=fake' }), /unavailable/)
 })
 
 test('marketing send eligibility excludes unsubscribed, missing and invalid states', () => {

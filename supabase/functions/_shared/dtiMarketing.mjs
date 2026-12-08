@@ -8,7 +8,10 @@ const DTI_MARKETING_ALLOWED_HOSTS = new Set([
 ])
 
 export function canSendDtiMarketing(contact) {
-  return contact?.status === 'subscribed' && !contact?.unsubscribed_at
+  return contact?.status === 'subscribed'
+    && !contact?.unsubscribed_at
+    && !contact?.suppressed_at
+    && !contact?.suppression_reason
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i

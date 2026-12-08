@@ -61,10 +61,16 @@ test('marketing email renderer always includes a safe visible unsubscribe link',
   assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: 'https://dti.ridaosprint.com/#/marketing/baja?token=fake' }), /unavailable/)
 })
 
-test('marketing send eligibility excludes unsubscribed, missing and invalid states', () => {
-  assert.equal(canSendDtiMarketing({ status: 'subscribed', unsubscribed_at: null }), true)
+test('marketing send eligibility excludes unsubscribed, invalid, bounced, complained and suppressed contacts', () => {
+  assert.equal(canSendDtiMarketing({ status: 'subscribed', unsubscribed_at: null, suppressed_at: null, suppression_reason: null }), true)
   assert.equal(canSendDtiMarketing({ status: 'subscribed', unsubscribed_at: '2026-12-07T10:00:00Z' }), false)
   assert.equal(canSendDtiMarketing({ status: 'unsubscribed', unsubscribed_at: null }), false)
+  assert.equal(canSendDtiMarketing({ status: 'suppressed', suppression_reason: 'hard_bounce' }), false)
+  assert.equal(canSendDtiMarketing({ status: 'bounced' }), false)
+  assert.equal(canSendDtiMarketing({ status: 'complained' }), false)
+  assert.equal(canSendDtiMarketing({ status: 'invalid' }), false)
+  assert.equal(canSendDtiMarketing({ status: 'subscribed', suppressed_at: '2026-12-08T10:00:00Z' }), false)
+  assert.equal(canSendDtiMarketing({ status: 'subscribed', suppression_reason: 'complaint' }), false)
   assert.equal(canSendDtiMarketing(null), false)
 })
 

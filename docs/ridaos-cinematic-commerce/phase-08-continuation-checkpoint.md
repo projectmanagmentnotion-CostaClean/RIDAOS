@@ -107,6 +107,16 @@
 - The owner confirmed the Stripe TEST refund; the scoped QA synthetic-order cleanup is already complete as recorded above. DTI QA is not repeated in this continuation. No live transaction, email, merge, or Production change occurred.
 - `RC_STATUS=NOT_READY`. Owner actions remain: approve the single QA-only rate-limit schema/permission migration; finish and approve the legal/privacy questionnaire and Brevo DPA/retention; add a Brevo key only to Preview/QA after those approvals and explicitly authorize the synthetic send; supply publication-cleared visual originals (particularly vehicle views/masks/mobile crops). Keep the site local-draft/sandbox and the public catalog policy unchanged until these gates pass.
 
+## Owner-approved quote limiter migration — 2026-12-09
+
+- The owner explicitly approved the single QA-only migration after the first automatic review rejection. Applied only to verified project `Ridaos DTI QA` (`uzldkpnenmfjfwqfkhre`); Production was not involved.
+- Supabase recorded migration versions `20261209180739_quote_submission_shared_rate_limit` and `20261209180927_quote_submission_shared_rate_limit_least_fix`. The first execution exposed a PostgreSQL syntax issue (`LEAST` cannot be schema-qualified); its failed test transaction rolled back. The follow-up migration corrected it before integration testing.
+- The private table has RLS enabled and stores only an HMAC hash, window start, and capped count. The public RPC is `SECURITY INVOKER`, has an empty search path, rejects malformed bounds, atomically allows four requests per 15-minute window, and prunes up to 100 rows older than 24 hours per call. Table CRUD and RPC execution are available to `service_role`; checks confirm neither `anon` nor `authenticated` can read the table or execute the RPC. The function is not `SECURITY DEFINER`.
+- QA SQL verification used one synthetic hash: calls returned four allowed then one rejected, malformed hash was refused, and the synthetic row was deleted. Post-check found zero rows. No customer data or quote form body was sent.
+- `supabase` CLI is unavailable in this workspace. The exact server-generated migration versions were mirrored as local files after applying with the connected Supabase migration tool; no timestamp was invented. Local migration replay still needs a CLI/clean-room check when available.
+- The Preview server adapter remains closed until secrets/configuration and legal/DPA gates are approved. It permits only the verified QA URL and refuses `VERCEL_ENV=production`. No Brevo key was configured and no email was sent. Other RC gates remain: legal approval, Brevo DPA/subprocessor/retention and Preview/QA key setup plus a separate synthetic-send approval, and publication-cleared final visual assets.
+- Production, DTI-only settings, Stripe TEST state, and Vercel protection were unchanged by this migration.
+
 ## Refund-aware QA cleanup continuation — 2026-12-09
 
 - The exact synthetic guest order still exists in Supabase QA (`uzldkpnenmfjfwqfkhre`): synthetic key/email, null owner, `paid_awaiting_technical_review` / `paid`, €15.00, one private artwork file, one succeeded TEST attempt and one persisted Stripe success event. Its two outbox records remain `pending`, attempt count 0, with no sent/claimed/suppressed timestamp.

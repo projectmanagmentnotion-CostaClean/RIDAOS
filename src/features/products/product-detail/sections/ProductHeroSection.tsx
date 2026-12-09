@@ -1,4 +1,5 @@
 import SectionHeader from '../../../../components/SectionHeader'
+import { handleSectionAnchor } from '../../../../lib/sectionAnchors.mjs'
 import { ProductVisualHero } from '../../../product-options'
 import type { ProductHeroVisual } from '../../../product-options'
 
@@ -37,7 +38,16 @@ export function ProductHeroSection({
       />
       <div className="catalog-cta-row">
         {primaryHref ? (
-          <a className="action-button action-link-button" href={primaryHref}>
+          <a
+            className="action-button action-link-button"
+            href={primaryHref}
+            onClick={(event) => handleSectionAnchor(
+              event,
+              primaryHref,
+              document,
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            )}
+          >
             Ir al configurador
           </a>
         ) : null}

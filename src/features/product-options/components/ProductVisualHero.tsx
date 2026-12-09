@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { handleSectionAnchor } from '../../../lib/sectionAnchors.mjs'
 import type { ProductHeroVisual } from '../types/productOptions'
 
 type ProductVisualHeroProps = {
@@ -23,7 +24,16 @@ export function ProductVisualHero({ hero, primaryHref, secondaryHref }: ProductV
           <p className="section-copy">{hero.description}</p>
           <div className="catalog-cta-row">
             {primaryHref ? (
-              <a className="action-button action-link-button" href={primaryHref}>
+              <a
+                className="action-button action-link-button"
+                href={primaryHref}
+                onClick={(event) => handleSectionAnchor(
+                  event,
+                  primaryHref,
+                  document,
+                  window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                )}
+              >
                 {hero.primaryCtaLabel}
               </a>
             ) : null}

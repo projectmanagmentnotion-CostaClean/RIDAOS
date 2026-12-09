@@ -1,4 +1,5 @@
 import { getPublicCtaHref } from '../../lib/navigation'
+import { handleSectionAnchor } from '../../lib/sectionAnchors.mjs'
 import './homeEditorialHero.css'
 
 /** Static editorial still keeps the message and both conversion paths visible at first paint. */
@@ -24,7 +25,19 @@ function HeroSection() {
         </div>
         <span className="home-editorial-hero__caption">Concepto visual provisional · no representa un trabajo realizado por Ridaos</span>
       </div>
-      <a className="home-editorial-hero__scroll" href="#home-services-title" aria-label="Explorar los servicios">Explorar servicios <span aria-hidden="true">↓</span></a>
+      <a
+        aria-label="Explorar los servicios"
+        className="home-editorial-hero__scroll"
+        href="#home-services-title"
+        onClick={(event) => handleSectionAnchor(
+          event,
+          '#home-services-title',
+          document,
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        )}
+      >
+        Explorar servicios <span aria-hidden="true">↓</span>
+      </a>
     </section>
   )
 }

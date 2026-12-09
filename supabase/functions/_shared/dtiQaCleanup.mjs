@@ -97,7 +97,7 @@ export function validateDtiQaGuestOrderCleanup({ projectUrl, orderId, confirmati
     || order.guest_access_token_hash.toLowerCase() !== guestTokenHash.toLowerCase()) {
     return { ok: false, reason: 'not_synthetic_guest_order' }
   }
-  if (!Array.isArray(paymentAttempts) || paymentAttempts.length === 0
+  if (!Array.isArray(paymentAttempts)
     || paymentAttempts.some((attempt) => typeof attempt.stripe_payment_intent_id !== 'string'
       || !attempt.stripe_payment_intent_id.startsWith('pi_') || attempt.status !== 'cancelled')) {
     return { ok: false, reason: 'payment_attempt_not_cancelled' }

@@ -1,4 +1,5 @@
 import type { CartItem } from '../../types/ecommerce'
+import { dtiOrderIdempotencyPrefix } from './dtiOrderIdempotency.mjs'
 
 const filesByCartItem = new Map<string, File>()
 const env = import.meta.env as ImportMetaEnv & { VITE_DTI_SUPABASE_URL?: string; VITE_DTI_SUPABASE_ANON_KEY?: string; VITE_DTI_STRIPE_PUBLISHABLE_KEY?: string }
@@ -12,11 +13,11 @@ export function dtiBackendConfigured() { return Boolean(env.VITE_DTI_SUPABASE_UR
 export function dtiStripeTestConfigured() { return Boolean(env.VITE_DTI_STRIPE_PUBLISHABLE_KEY?.startsWith('pk_test_')) }
 export function dtiStripePublishableKey() { return env.VITE_DTI_STRIPE_PUBLISHABLE_KEY ?? '' }
 
-function getSessionValue(name: string, size = 32) {
+function getSessionValue(name: string, size = 32, prefix = '') {
   const existing = sessionStorage.getItem(name)
   if (existing) return existing
   const bytes = crypto.getRandomValues(new Uint8Array(size))
-  const value = btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
+  const value = `${prefix}${btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')}`
   sessionStorage.setItem(name, value)
   return value
 }
@@ -56,6 +57,6 @@ export async function callDtiFunction<T>(name: string, body: Record<string, unkn
 }
 
 export function dtiIdempotencyKey(orderId: string) { return getSessionValue(`dti-upload:${orderId}`, 18) }
-export function dtiOrderKey() { return getSessionValue('dti-order-key', 18) }
+export function dtiOrderKey() { return getSessionValue('dti-order-key', 18, dtiOrderIdempotencyPrefix(env.VITE_DTI_SUPABASE_URL)) }
 export function dtiRecoveryKey() { return getSessionValue('dti-recovery-key') }
 export function finishDtiOrderAttempt() { sessionStorage.removeItem('dti-order-key') }

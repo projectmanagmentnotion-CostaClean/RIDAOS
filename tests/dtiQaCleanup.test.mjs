@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { validateDtiQaArtworkCleanup, validateDtiQaGuestOrderCleanup } from '../supabase/functions/_shared/dtiQaCleanup.mjs'
+import { dtiOrderIdempotencyPrefix, DTI_QA_ORDER_IDEMPOTENCY_PREFIX } from '../src/features/dtf/dtiOrderIdempotency.mjs'
 
 const orderId = 'c11a031e-aee8-4c7a-bac7-e28ba34f0c27'
 const fileId = '6b66e9d8-11aa-46c1-8f02-d68e0ea9e218'
@@ -76,6 +77,7 @@ test('allows deletion only for a token-matched guest QA order with canceled test
   const base = { projectUrl: 'https://uzldkpnenmfjfwqfkhre.supabase.co', orderId, confirmation: `DELETE_DTI_QA_ORDER:${orderId}`,
     order: guestOrder, guestTokenHash: tokenHash, paymentAttempts: attempts, stripeIntents }
   assert.deepEqual(validateDtiQaGuestOrderCleanup(base), { ok: true })
+  assert.deepEqual(validateDtiQaGuestOrderCleanup({ ...base, paymentAttempts: [], stripeIntents: [] }), { ok: true })
   assert.deepEqual(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, adaptation_requested: false } }), { ok: true })
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, guestTokenHash: 'b'.repeat(64) }).reason, 'not_synthetic_guest_order')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, stripeIntents: [{ ...stripeIntents[0], livemode: true }] }).reason, 'stripe_test_intent_not_cancelled')
@@ -83,4 +85,12 @@ test('allows deletion only for a token-matched guest QA order with canceled test
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, paymentAttempts: [{ ...attempts[0], status: 'requires_payment_method' }] }).reason, 'payment_attempt_not_cancelled')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, idempotency_key: 'real-order' } }).reason, 'not_synthetic_guest_order')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, customer_email: 'real@example.com' } }).reason, 'not_synthetic_guest_order')
+})
+
+test('checkout uses the cleanup marker only for the exact isolated QA Supabase host', () => {
+  assert.equal(dtiOrderIdempotencyPrefix('https://uzldkpnenmfjfwqfkhre.supabase.co'), DTI_QA_ORDER_IDEMPOTENCY_PREFIX)
+  assert.equal(DTI_QA_ORDER_IDEMPOTENCY_PREFIX, 'dti-qa-e2e-')
+  assert.equal(dtiOrderIdempotencyPrefix('http://uzldkpnenmfjfwqfkhre.supabase.co'), '')
+  assert.equal(dtiOrderIdempotencyPrefix('https://other-project.supabase.co'), '')
+  assert.equal(dtiOrderIdempotencyPrefix('not a url'), '')
 })

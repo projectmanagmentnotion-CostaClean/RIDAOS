@@ -20,6 +20,15 @@
 - **Privacidad/alcance:** no se leyó ningún secreto ni fila con datos personales; no se transmitieron datos de clientes, no se enviaron correos, no hubo pagos, mutaciones remotas, push, merge ni despliegue. Producción sin cambios.
 - **Transferencia al Digital Development Framework:** sin aprendizaje reutilizable adicional ni duplicado que proponer; retrospectiva local actualizada conforme a Framework 1.1.0. No se modificó/sincronizó el maestro y no se creó PR.
 
+## Continuación 07B — diagnóstico final de subida QA
+
+- **Resultado verificable:** la Preview protegida quedó en `dpl_6HPHyKFA8GPKrGFVtjnqo6QUbsEE` (READY, commit `48e0dfe`). En el pedido QA sintético, el navegador recibió el preflight `OPTIONS 200`, pero la traza de funciones no registró un POST de `dti-artwork`; el checkout reportó `Failed to fetch`. No se inició Stripe ni se registró arte, webhook o correo.
+- **Limpieza:** con aprobación expresa del propietario, se eliminó únicamente el pedido invitado sintético ya identificado. Estaba en QA, no pagado, sin intentos de pago ni arte; el número global de eventos Stripe se conservó. El pedido ya no existe remotamente, aunque la pestaña abierta conserva su estado local obsoleto.
+- **Causa pendiente:** el OPTIONS correcto por sí solo no certifica el POST. El shell local no resuelve el host de Supabase y por ello no ofrece una ruta alternativa de red. No se modificaron secretos ni se debilitó CORS. El helper local acepta cero intentos solo si no existe ningún PaymentIntent y el checkout nuevo del host QA añade el prefijo sintético que exige la limpieza; las claves de sesión preexistentes se conservan para respetar los reintentos idempotentes. La suite focalizada cubre esas condiciones.
+- **Límite de despliegue:** la Edge Function remota activa v24 contiene `_shared/dtiBrevoIdentity.mjs`, que no está en el árbol local. Se evitó reemplazar la función QA con un bundle potencialmente incompleto. El código de limpieza modificado continúa sin desplegarse; la limpieza del pedido anterior sí se verificó y completó bajo la autorización específica del propietario.
+- **Aprendizaje transferible:** no se propone uno. Mantener la diferencia entre preflight, ejecución de función y escritura confirmada evita confundir conectividad parcial con una subida completada. Esto ya está cubierto por la guía de evidencias del proyecto; no se modifica el framework maestro.
+- **Estado y límites:** certificación DTI bloqueada antes de upload; sin PaymentIntent, webhook o pruebas de reintento/idempotencia de pago. Producción y DTI-only intactos; Preview protegida y separada. No hay aprendizaje transferible adicional ni cambio propuesto al framework maestro.
+
 ## Continuación Phase 07B — Preview privada y preflight DTI
 
 - **Base y resultado:** se retomó `d047b4c` en la rama autorizada, se publicó el branch y Vercel generó una Preview READY protegida por SSO. El navegador confirmó siete rutas principales. Solo se usaron variables de Preview/QA y el dominio generado; no se creó bypass.

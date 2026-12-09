@@ -4,6 +4,7 @@ export const businessContact = Object.freeze({
   phoneUri: '+34625660343',
   whatsappNumber: '34625660343',
   address: 'Carrer d’Aragó 423, 08013 Barcelona',
+  googleMapsPlaceUrl: 'https://www.google.com/maps/place/Ridao%27s+Print+-+Rotulaci%C3%B3n+de+Veh%C3%ADculos,+Wrapping,+Vinilado+y+Letreros+Publicitarios+en+Barcelona/@41.4015088,2.1768988,17z/data=!3m1!4b1!4m6!3m5!1s0x12a4a3f947e746d7:0xaed288c76286ba27!8m2!3d41.4015088!4d2.1768988!16s%2Fg%2F11vp_q9pj3',
   hours: '09:30–18:30',
   appointmentOnly: true,
   graphicDesignRate: '35 €/h + IVA',

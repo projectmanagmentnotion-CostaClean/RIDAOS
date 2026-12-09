@@ -4,6 +4,7 @@ export const businessContact: Readonly<{
   phoneUri: string
   whatsappNumber: string
   address: string
+  googleMapsPlaceUrl: string
   hours: string
   appointmentOnly: true
   graphicDesignRate: string

@@ -1,0 +1,108 @@
+# RIDAOS PRINT — borrador jurídico para revisión del titular
+
+**Estado: BORRADOR INTERNO. No aprobado, no constituye asesoramiento jurídico y no debe publicarse ni conectarse a formularios.**
+
+Fecha de preparación: 9 de diciembre de 2026. La búsqueda en repositorio y Google Drive no localizó versiones legales aprobadas. Este documento conserva los datos comerciales ya confirmados y deja entre corchetes los hechos que solo el titular o su asesoría pueden completar. No se presume que la dirección de atención/recogida sea el domicilio social.
+
+## 1. Aviso legal — borrador
+
+El sitio web `https://ridaosprint.com` ofrece información y canales de contacto de Ridaos Print.
+
+- **Titular/operador legal:** [nombre o razón social exacta].
+- **NIF/CIF:** [número].
+- **Domicilio social o dirección legal:** [dirección completa]. No sustituir por el punto de atención/recogida salvo confirmación expresa.
+- **Datos registrales, si procede:** [registro, tomo, folio, hoja e inscripción].
+- **Nombre comercial:** Ridaos Print.
+- **Contacto publicado:** [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com) · [+34 625 660 343](tel:+34625660343).
+- **Atención y recogida:** Carrer d’Aragó 423, 08013 Barcelona, con cita previa. Este dato describe el punto de atención/recogida confirmado; no declara domicilio fiscal o social.
+
+El titular debe confirmar la identidad jurídica, domicilio y datos registrales antes de publicar. Deben incorporarse aquí las condiciones definitivas de propiedad intelectual, responsabilidad y uso del sitio tras revisión jurídica.
+
+## 2. Política de privacidad — borrador
+
+### Responsable y contacto
+
+Responsable del tratamiento: **[nombre/razón social y NIF]**, con domicilio en **[dirección legal completa]**. Contacto de privacidad: **[email o canal designado]**. Delegado de protección de datos, si procede: **[identidad y contacto, o confirmar que no aplica]**.
+
+### Qué datos puede tratar el sitio
+
+Según la función utilizada, podrían tratarse datos identificativos y de contacto, descripción y medidas del proyecto, mensajes, configuración de producto, datos de pedido y pago, y archivos que el usuario decida aportar. **La versión actual del presupuesto es un borrador local: no transmite ni almacena el borrador ni el archivo.** No enviar archivos por un canal externo hasta mostrar instrucciones y condiciones aprobadas.
+
+### Finalidades y base jurídica
+
+Completar esta tabla con la operación real y validar cada base antes de activar el formulario:
+
+| Finalidad | Base propuesta para revisión | Datos/plazo que debe confirmar el titular |
+| --- | --- | --- |
+| Responder a una consulta o preparar una propuesta solicitada | Medidas precontractuales solicitadas por la persona | Datos estrictamente necesarios; plazo de consultas no convertidas en pedido: [plazo] |
+| Gestionar pedido, producción, entrega, soporte e incidencias | Ejecución del contrato y obligaciones legales aplicables | Expediente y plazos fiscales/mercantiles: [criterio y plazo] |
+| Seguridad, fraude y defensa de reclamaciones | Interés legítimo u obligación legal, según el caso | Registro mínimo y periodo: [plazo] |
+| Comunicaciones comerciales posteriores | Solo con base y consentimiento separados, cuando sean exigibles | Canal, retirada y conservación: [confirmar]; no está habilitado por este borrador |
+
+Una solicitud de presupuesto no debe convertir automáticamente al remitente en suscriptor comercial.
+
+### Destinatarios, proveedores y transferencias
+
+Indicar únicamente proveedores que reciban realmente datos y para qué finalidad: **[hosting/CDN]**, **[base de datos/almacenamiento]**, **[correo]**, **[pagos]**, **[asesoría/gestión]**. El sitio cuenta con infraestructura de Vercel y Supabase para Preview/QA/DTI; el titular debe verificar cuáles se usan en Production, regiones, subencargados, contratos y transferencias internacionales.
+
+Brevo está preparado como posible transporte de correo, pero **no está aprobado/configurado ni enviará datos** hasta verificar contrato/DPA, región y transferencias, remitente, controles de privacidad y aprobación expresa para activar el canal. No se debe incorporar Brevo como destinatario efectivo hasta completar esas comprobaciones.
+
+### Conservación, derechos y reclamación
+
+- Plazos por finalidad: **[completar periodos concretos o criterios objetivos]**.
+- Derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad cuando procedan: solicitud a **[canal de privacidad]**, indicando cómo verificar identidad de forma proporcional.
+- Reclamación ante la Agencia Española de Protección de Datos: [enlace e información aprobados].
+- Datos obligatorios u opcionales y consecuencias de no facilitarlos: **[especificar en cada formulario]**.
+- Decisiones automatizadas/perfiles: **[confirmar inventario; no afirmar que no existen sin verificar todas las integraciones]**.
+
+### Servicios externos y carga del mapa
+
+El mapa incrustado no debe cargarse antes de la acción/consentimiento que se defina tras revisión de cookies y privacidad. El enlace a Google Maps abre la ficha oficial a petición del usuario. La ficha encontrada corresponde a “Ridao’s Print - Rotulación de Vehículos, Wrapping, Vinilado y Letreros Publicitarios en Barcelona”, Carrer d’Aragó 423, Eixample, 08013 Barcelona. Las reseñas y su valoración permanecen en Google; el sitio solo enlaza la fuente.
+
+## 3. Cookies y almacenamiento local — borrador
+
+Publicar solo después de inventariar cookies, `localStorage`, `sessionStorage`, IndexedDB, SDKs, píxeles, analítica, iframes y peticiones a terceros en todas las rutas y estados.
+
+- Elementos técnicos necesarios: **[nombre, finalidad, proveedor y duración verificados]**.
+- Analítica, personalización o publicidad: **[inventario y bloqueo previo a consentimiento, si aplica]**.
+- Google Maps: actualmente existe carga bajo acción del visitante; confirmar si esa interfaz satisface la opción de consentimiento que apruebe el asesor.
+- Cómo configurar o retirar preferencias y cómo hacerlo desde navegador: **[añadir mecanismo operativo]**.
+
+No declarar “solo cookies técnicas” ni ausencia de rastreo hasta verificar el build y los proveedores efectivamente activos. El consentimiento no debe deducirse de inactividad o del mero uso de la web. Revisar la Guía de cookies AEPD (mayo de 2024) y la configuración real.
+
+## 4. Condiciones de contratación y presupuestos — borrador
+
+Ridaos Print prepara propuestas según producto, materiales, medidas, cantidades, archivos, instalación y desplazamiento. Un formulario de consulta o presupuesto **no confirma** pedido, disponibilidad, calendario, fabricación, instalación ni pago. No iniciar trabajo ni cobrar por una propuesta sin aceptación expresa y sin mostrar antes precio final, impuestos, entrega, alcance y condiciones que correspondan.
+
+Los productos configurables de compra directa deben mostrar antes de confirmar la operación: identidad del vendedor, características, precio total e impuestos, gastos de envío/entrega, medios y calendario de pago/entrega, reclamaciones, y cualquier derecho de desistimiento aplicable. La política pública de catálogo sigue siendo **DTI-only**; no habilitar ventas no-DTI por publicar este borrador.
+
+Para productos hechos bajo especificaciones o claramente personalizados, el titular y su asesoría deben analizar caso por caso la excepción legal de desistimiento y comunicarla antes de la compra. No presentar esa excepción como una exclusión universal ni limitar derechos legales de garantía, conformidad o reclamación.
+
+- Proceso de aprobación del arte/diseño, tolerancias y responsabilidades: **[revisar con operaciones]**.
+- Producción, disponibilidad, envío, recogida, instalación y desplazamiento: **[condiciones y plazos aprobados por producto/zona]**.
+- Pago, impuestos, factura, modificaciones/cancelación y atención de incidencias: **[completar]**.
+- Precio ya confirmado para diseño gráfico: **35 €/h + IVA**, siempre con presupuesto y aceptación previa. No iniciar el trabajo sin esa aceptación.
+- Reglas específicas DTI Innuro: deben permanecer en el recorrido y textos DTI ya aprobados; no reemplazar por estas condiciones genéricas.
+
+## 5. Devoluciones, incidencias y archivos — borrador
+
+Definir un canal de incidencias, datos que debe enviar el cliente, plazo razonable de respuesta y remedios compatibles con la normativa de consumidores. No limitar derechos imperativos ni fijar plazos de reclamación no aprobados.
+
+Antes de habilitar una subida de archivos en un presupuesto, documentar formatos/tamaño, finalidad, quién puede acceder, dónde se almacenan, periodo de borrado, controles técnicos, permiso de tratamiento y procedimiento de eliminación. La ruta de presupuesto no debe reutilizar la subida DTI ni su política operativa.
+
+## Lista consolidada de revisión del propietario/asesoría
+
+1. Identidad jurídica exacta, NIF/CIF, domicilio legal y datos registrales; confirmar si el punto de atención/recogida también es domicilio legal.
+2. Canal de privacidad, contacto para ejercer derechos, DPO si aplica, finalidades/bases por flujo, plazos de conservación, proveedores/transferencias y textos para los formularios.
+3. Inventario real de cookies/SDK/analítica/almacenamiento y comportamiento final del mapa externo.
+4. Condiciones no-DTI por producto: precios/impuestos, entrega, pago, instalación/desplazamiento, aprobación de arte, incidencias y desistimiento; revisión de asesoría.
+5. Si se activa correo Brevo: aceptar/revisar DPA y subencargados, transferencias/región, verificar remitente, guardar credencial en secretos QA, aprobar el texto de privacidad/versionado, y autorizar explícitamente el modo de envío que se quiera activar. El modo sandbox/drop no equivale a recepción real.
+
+## Fuentes jurídicas para la revisión
+
+- [Ley 34/2002 (LSSI), texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758) — identidad e información del prestador (art. 10), entre otras obligaciones.
+- [Real Decreto Legislativo 1/2007, texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555&p=20261104&tn=+1+) — información y contratos de consumo; desistimiento y excepciones (arts. 97, 102 y 103).
+- [Reglamento (UE) 2016/679, RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) — transparencia (arts. 12–14), bases y derechos.
+- [Guía sobre el uso de las cookies, AEPD (mayo de 2024)](https://www.aepd.es/es/documento/guia-cookies.pdf) — consentimiento, información y configuración.
+
+**Control de publicación:** sustituir los campos `[entre corchetes]`; revisión por asesoría; aprobación/versionado del titular; actualizar `#/legal` y los enlaces/formularios solamente después de esa revisión. Hasta entonces, este documento permanece interno y la página Legal sigue siendo un aviso de contenido pendiente.

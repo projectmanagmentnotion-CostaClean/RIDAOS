@@ -76,7 +76,8 @@ function Contacto() {
       <section aria-labelledby="contact-reviews-title" className="content-card contact-faq">
         <p className="section-label">Opiniones</p>
         <h2 id="contact-reviews-title">Reseñas auténticas de Google.</h2>
-        <p>La web mostrará reseñas reales cuando esté verificada la ficha de origen y su permiso de uso. No se publican valoraciones ni testimonios sin esa comprobación.</p>
+        <p>Consulta las opiniones directamente en la ficha de Ridao’s Print en Google. El contenido de las reseñas permanece en Google.</p>
+        <a className="card-link" href={businessContact.googleMapsPlaceUrl} rel="noopener noreferrer" target="_blank">Ver reseñas en Google Maps <span aria-hidden="true">↗</span></a>
       </section>
 
       <section aria-labelledby="contact-faq-title" className="contact-faq content-card">

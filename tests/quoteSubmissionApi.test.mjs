@@ -81,6 +81,8 @@ function memoryRateLimitForTest() {
 
 test('direct quote contacts use the confirmed email and WhatsApp number', () => {
   assert.equal(businessContact.email, 'tiendaridaosprint@gmail.com')
+  assert.match(businessContact.googleMapsPlaceUrl, /google\.com\/maps\/place\/Ridao/)
+  assert.match(businessContact.googleMapsPlaceUrl, /0xaed288c76286ba27/)
   const email = getQuoteMailtoHref({ service: 'PPF', details: 'Consulta breve' })
   assert.ok(email.startsWith('mailto:tiendaridaosprint@gmail.com?'))
   assert.match(decodeURIComponent(email), /Consulta breve/)

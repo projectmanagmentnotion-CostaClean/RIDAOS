@@ -9,6 +9,17 @@
 - **Privacidad/alcance:** no se leyeron ni mostraron secretos o filas de usuario; sin escrituras, respuestas de invocación, pagos, cambios remotos, push o despliegue. Producción permanece sin cambios.
 - **Transferencia al Digital Development Framework:** no hay aprendizaje nuevo que transferir. Se conserva localmente conforme a Framework 1.1.0; no se modificó ni sincronizó el repositorio maestro y no se creó PR.
 
+## Continuación 07B — 2026-12-09
+
+- **Contexto:** continuar sobre `2d1d300` con las nuevas decisiones del propietario, sin rehacer capturas/auditorías aprobadas ni modificar Production.
+- **Resultado verificable:** Google Maps mostró la ficha exacta de Ridaos Print en la dirección confirmada. Se integró un enlace a Google Maps manteniendo las reseñas alojadas en Google. Drive no devolvió documentos legales coincidentes; se añadió un borrador interno con campos de identidad y prácticas por confirmar. Se comprobó que ya existe la API aislada `api/quote-submissions.mjs`, que continúa fail-closed y desconectada del formulario.
+- **Problema/corrección:** la documentación previa decía que no había acceso a la ficha Google. La evidencia actual permitió cerrar ese dato e implementar un enlace a la fuente; no se copió contenido de reseñas ni se insertó un widget que las rehostee.
+- **Verificación:** `npm test` 147/147, lint PASS y build TypeScript/Vite PASS. Un primer build detectó que el tipo de la declaración `.d.mts` no incluía la URL pública; se corrigió y la repetición pasó.
+- **Riesgos/límites:** la búsqueda vacía de Drive no demuestra que no exista una copia fuera de las unidades accesibles. El borrador legal no está aprobado ni publicado. El backend de presupuesto usa sandbox con mock en pruebas, está desactivado sin aprobaciones y carece de rate limit compartido de runtime; no se envió nada. Logs vacíos no confirman el cambio del CORS QA. DTI E2E y la RC permanecen bloqueados.
+- **Aprendizaje transferible:** enlazar la fuente oficial permite consultar reseñas auténticas sin copiar o rehostear contenido de terceros; conservar atribución y verificar dirección antes de vincular. La evidencia es específica del proyecto y no amerita modificar el framework maestro.
+- **Privacidad/alcance:** no se leyó ningún secreto ni fila con datos personales; no se transmitieron datos de clientes, no se enviaron correos, no hubo pagos, mutaciones remotas, push, merge ni despliegue. Producción sin cambios.
+- **Transferencia al Digital Development Framework:** sin aprendizaje reutilizable adicional ni duplicado que proponer; retrospectiva local actualizada conforme a Framework 1.1.0. No se modificó/sincronizó el maestro y no se creó PR.
+
 ## Continuación Phase 07B — Preview privada y preflight DTI
 
 - **Base y resultado:** se retomó `d047b4c` en la rama autorizada, se publicó el branch y Vercel generó una Preview READY protegida por SSO. El navegador confirmó siete rutas principales. Solo se usaron variables de Preview/QA y el dominio generado; no se creó bypass.

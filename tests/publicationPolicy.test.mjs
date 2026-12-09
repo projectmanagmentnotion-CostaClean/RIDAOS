@@ -41,7 +41,7 @@ test('an exact public host fails closed to DTI when config is missing or invalid
   }
 })
 
-test('the exact protected QA Preview applies DTI-only fail-closed rules', () => {
+test('protected branch previews show the complete private storefront while public DTI remains gated', () => {
   const protectedQaAliases = [
     'ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',
     'ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app',
@@ -50,16 +50,16 @@ test('the exact protected QA Preview applies DTI-only fail-closed rules', () => 
   for (const host of protectedQaAliases) {
     const preview = resolvePublicationPolicy(host)
 
-    assert.equal(preview.isPublicLaunch, true, host)
-    assert.equal(preview.dtiOnlyMode, true, host)
+    assert.equal(preview.isPublicLaunch, false, host)
+    assert.equal(preview.dtiOnlyMode, false, host)
     assert.equal(isPublicationRouteAllowed('#/producto/dti-por-metro', preview), true, host)
-    assert.equal(isPublicationRouteAllowed('#/producto/textil-personalizado', preview), false, host)
-    assert.equal(isPublicationRouteAllowed('#/presupuesto?service=rotulacion', preview), false, host)
-    assert.equal(isPublicationRouteAllowed('#/mi-cuenta/archivos', preview), false, host)
-    assert.equal(isPublicationRouteAllowed('#/admin', preview), false, host)
+    assert.equal(isPublicationRouteAllowed('#/producto/textil-personalizado', preview), true, host)
+    assert.equal(isPublicationRouteAllowed('#/presupuesto?service=rotulacion', preview), true, host)
+    assert.equal(isPublicationRouteAllowed('#/mi-cuenta/archivos', preview), true, host)
+    assert.equal(isPublicationRouteAllowed('#/admin', preview), true, host)
     assert.equal(isPublicationRouteAllowed('#/admin/production', preview), true, host)
-    assert.equal(resolvePublicationRoute('adminProduction', preview), 'adminProduction')
-    assert.equal(isPublicationRouteAllowed('#/admin/orders', preview), false, host)
+    assert.equal(resolvePublicationRoute('home', preview), 'home')
+    assert.equal(isPublicationRouteAllowed('#/admin/orders', preview), true, host)
   }
 })
 

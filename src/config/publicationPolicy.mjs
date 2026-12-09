@@ -79,11 +79,9 @@ export const PUBLICATION_ROUTE_BY_KEY = Object.freeze({
 })
 
 const publicLaunchHosts = new Set([
+  // Only public storefront hosts use the remote launch flags. Protected branch
+  // previews keep the full private catalog available for owner review.
   'dti.ridaosprint.com',
-  // Exact protected branch alias used for DTI QA. Keep this allowlist explicit:
-  // arbitrary Vercel previews must retain the full private storefront.
-  'ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',
-  'ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app',
 ])
 
 const alwaysAvailableRoutes = new Set([

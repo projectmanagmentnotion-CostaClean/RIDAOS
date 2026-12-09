@@ -9,27 +9,33 @@ const DTI_QA_PREVIEW_ORIGINS = [
   'https://ridaos-r4tbexqbc-projectmanagmentnotion-costacleans-projects.vercel.app',
 ]
 
-export function dtiCorsOriginsForProject(configuredOrigins, supabaseUrl) {
+const splitDtiOrigins = (value) => String(value ?? '').split(',').map((origin) => origin.trim()).filter(Boolean)
+
+const isExactHttpOrigin = (value) => {
+  try {
+    const parsed = new URL(value)
+    return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === value && !parsed.username && !parsed.password
+  } catch {
+    return false
+  }
+}
+
+export function dtiCorsOriginsForProject(configuredOrigins, supabaseUrl, extraOrigins = '', appendOrigins = '') {
+  const configured = String(configuredOrigins ?? '')
   try {
     const projectUrl = new URL(supabaseUrl)
-    if (projectUrl.hostname !== `${DTI_QA_PROJECT_REF}.supabase.co`) return String(configuredOrigins ?? '')
-    return [String(configuredOrigins ?? ''), ...DTI_QA_PREVIEW_ORIGINS].filter(Boolean).join(',')
+    if (projectUrl.hostname !== `${DTI_QA_PROJECT_REF}.supabase.co`) return configured
+    const extra = splitDtiOrigins(extraOrigins).filter(isExactHttpOrigin)
+    const appended = splitDtiOrigins(appendOrigins).filter(isExactHttpOrigin)
+    return [...new Set([...splitDtiOrigins(configured), ...extra, ...appended, ...DTI_QA_PREVIEW_ORIGINS])].join(',')
   } catch {
-    return String(configuredOrigins ?? '')
+    return configured
   }
 }
 
 export function dtiCorsHeaders(request, configuredOrigins, allowedHeaders, allowedMethods) {
   const origin = request.headers.get('origin')
-  const allowed = new Set(String(configuredOrigins ?? '').split(',').map((value) => value.trim()).filter((value) => {
-    if (!value) return false
-    try {
-      const parsed = new URL(value)
-      return ['http:', 'https:'].includes(parsed.protocol) && parsed.origin === value && !parsed.username && !parsed.password
-    } catch {
-      return false
-    }
-  }))
+  const allowed = new Set(splitDtiOrigins(configuredOrigins).filter(isExactHttpOrigin))
   const headers = new Headers({
     'access-control-allow-headers': allowedHeaders,
     'access-control-allow-methods': allowedMethods,

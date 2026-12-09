@@ -46,6 +46,25 @@ test('QA order and artwork functions add only the exact protected preview origin
   assert.equal(productionDenied.has('access-control-allow-origin'), false)
 })
 
+test('QA append-only origin composes with existing origins and is ignored by other projects', () => {
+  const configured = 'http://localhost:5173,https://previous-preview.example'
+  const extra = 'https://older-extra.example'
+  const appended = 'https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app'
+  const qaOrigins = dtiCorsOriginsForProject(configured, 'https://uzldkpnenmfjfwqfkhre.supabase.co', extra, appended)
+
+  for (const origin of [...configured.split(','), extra, appended]) {
+    const allowed = dtiCorsHeaders(new Request('https://qa.supabase.co/functions/v1/dti-orders', { headers: { origin } }), qaOrigins, 'content-type', 'POST, OPTIONS')
+    assert.equal(allowed.get('access-control-allow-origin'), origin)
+  }
+
+  const malformedAppend = dtiCorsOriginsForProject(configured, 'https://uzldkpnenmfjfwqfkhre.supabase.co', extra, '*.vercel.app,https://example.invalid/path')
+  assert.equal(dtiCorsHeaders(new Request('https://qa.supabase.co/functions/v1/dti-orders', { headers: { origin: 'https://example.invalid' } }), malformedAppend, 'content-type', 'POST, OPTIONS').has('access-control-allow-origin'), false)
+
+  const productionOrigins = dtiCorsOriginsForProject(configured, 'https://production-ref.supabase.co', extra, appended)
+  assert.equal(productionOrigins, configured)
+  assert.equal(dtiCorsHeaders(new Request('https://production.supabase.co/functions/v1/dti-orders', { headers: { origin: appended } }), productionOrigins, 'content-type', 'POST, OPTIONS').has('access-control-allow-origin'), false)
+})
+
 test('all six browser DTI functions apply the exact QA preview origin without changing other projects', () => {
   const origins = [
     'https://ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',

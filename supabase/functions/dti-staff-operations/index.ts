@@ -5,7 +5,7 @@ import { dtiNotificationIdempotencyKey } from '../_shared/dtiNotifications.mjs'
 import { brevoIdempotencyUuid } from '../_shared/dtiNotificationWorker.mjs'
 import { validateDtiNotificationResolution } from '../_shared/dtiNotificationReconciliation.mjs'
 
-const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? ''), 'authorization, apikey, content-type, idempotency-key', 'POST, OPTIONS')
+const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('DTI_ALLOWED_ORIGIN_EXTRA') ?? '', Deno.env.get('DTI_ALLOWED_ORIGIN_APPEND') ?? ''), 'authorization, apikey, content-type, idempotency-key', 'POST, OPTIONS')
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
 
 Deno.serve(async (request) => {

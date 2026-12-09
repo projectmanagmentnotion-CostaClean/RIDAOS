@@ -25,7 +25,7 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
           : null
 
   return (
-    <div className="vehicle-concept" data-coverage={coverage ?? 'none'} data-size={size ?? 'none'} key={combinationId ?? 'unselected'}>
+    <div className="vehicle-concept" data-coverage={coverage ?? 'none'} data-size={size ?? 'none'}>
       <div aria-hidden="true" className="vehicle-concept__light" />
       <svg aria-hidden="true" className="vehicle-concept__van" viewBox="0 0 640 290">
         <defs>

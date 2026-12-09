@@ -12,8 +12,10 @@ The first TypeScript build after adding optional imagery to a heterogeneous lite
 
 - Final `npm test`: 147/147 pass.
 - Final lint, TypeScript/Vite build, and `git diff --check`: pass.
+- The targeted van transition correction passed 8/8 vehicle/motion tests, file-scoped ESLint, TypeScript/Vite build and `git diff --check`. Removing the keyed SVG remount activates its existing CSS size/coverage transitions without changing selection or quote behavior.
 - The protected Vercel branch Preview at `d0ca226` was browser-checked on eight changed routes; all 16 van options updated their quote state correctly, relevant concept imagery/disclosures rendered, and no console errors were observed. The browser viewport override was inconsistent, so this is scoped rendered evidence, not a complete responsive/accessibility audit.
-- Read-only Supabase QA `OPTIONS` from the stable Preview origin returned 403 without `Access-Control-Allow-Origin`. Available Supabase tooling exposes neither secret-value SHA-256 comparison nor Edge Function invocation, so no remote write/payment was attempted and DTI E2E remains owner/tooling-gated.
+- Supabase QA's dashboard exposed the SHA-256 digest (not the secret value). No candidate list made from documented historical origins matched it; the secret was left unchanged. Read-only `OPTIONS` from the stable Preview origin returned 403 without `Access-Control-Allow-Origin`, so no remote write/payment was attempted and DTI E2E remains owner-gated.
+- The Brevo Free dashboard showed 300 of 300 daily sends available; the RIDAOS sender/domain are already verified/authenticated. No API key was created, no email sent, and no DNS change made.
 - During this continuation, Vercel API metadata reads returned 403 and the mapped CLI inspection failed to load authentication. Existing deployment/SSO details remain recorded as last-known metadata and were not claimed as freshly reverified.
 - No transferable framework lesson was identified; this was a project-specific typing/content-contract correction.
 

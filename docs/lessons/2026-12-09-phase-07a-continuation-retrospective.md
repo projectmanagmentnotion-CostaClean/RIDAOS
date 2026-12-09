@@ -8,3 +8,12 @@
 - **Riesgos/límites:** agregados de solo lectura y código fuente no equivalen a E2E; dos versiones de arte no tienen objeto coincidente. Preview y quote permanecen fuera de servicio/configuración de publicación. No se repitieron tests/build porque no hubo cambio de aplicación.
 - **Privacidad/alcance:** no se leyeron ni mostraron secretos o filas de usuario; sin escrituras, respuestas de invocación, pagos, cambios remotos, push o despliegue. Producción permanece sin cambios.
 - **Transferencia al Digital Development Framework:** no hay aprendizaje nuevo que transferir. Se conserva localmente conforme a Framework 1.1.0; no se modificó ni sincronizó el repositorio maestro y no se creó PR.
+
+## Continuación Phase 07B — Preview privada y preflight DTI
+
+- **Base y resultado:** se retomó `d047b4c` en la rama autorizada, se publicó el branch y Vercel generó una Preview READY protegida por SSO. El navegador confirmó siete rutas principales. Solo se usaron variables de Preview/QA y el dominio generado; no se creó bypass.
+- **Hallazgo operativo:** la página podía cargar y mostrar “Stripe TEST” aunque la llamada de escritura todavía no pudiera alcanzar el Edge Function por CORS. El preflight visible en los logs de `dti-orders` devolvió 403 para el nuevo origen. La forma segura de reportarlo es distinguir “UI configurada” de “E2E funcional”; el error se detectó antes de crear un pedido.
+- **Cuidado de datos:** el archivo de prueba fue validado en local, pero no se subió ni se registró un pedido. Después del fallo, el agregado del prefijo idempotente específico continuó en cero y se borró solo el fixture temporal local.
+- **Siguiente paso:** el propietario añadirá el origen a `DTI_ALLOWED_ORIGIN_EXTRA` en el proyecto QA, conservando los orígenes existentes. El E2E no se reintentará hasta esa confirmación. No se propone desplegar una función nueva ni tocar Production.
+- **Aprendizaje transferible:** una previsualización autenticada puede estar correctamente protegida y aun así requerir un allowlist CORS propio; verificar el `OPTIONS` real desde el origen final detecta el bloqueo sin escribir datos. No hay aprendizaje nuevo que transferir al framework maestro ni duplicado que añadir; se conserva localmente bajo Framework 1.1.0.
+- **Límites:** SSO, Preview READY y smoke checks no equivalen a certificación de pagos, webhooks, idempotencia o reintentos. La política DTI-only se mantuvo activa; no se hicieron pagos reales ni se tocaron Production/DNS.

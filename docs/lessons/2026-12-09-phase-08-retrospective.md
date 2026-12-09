@@ -19,6 +19,14 @@ The first TypeScript build after adding optional imagery to a heterogeneous lite
 - After the earlier metadata-access failure, the authenticated Vercel connector became available. It verified deployment `dpl_FqNreAxbu4sZH56KtgRrPEMoi2Sc` (`READY`, source `79932cb4609e1755e7eac362feedcdaf4fc0937e`) and confirmed that the stable branch alias points to it. Project metadata reports SSO enabled for non-custom domains; an authenticated HTTP fetch returned 200. No protection or production settings were changed.
 - No transferable framework lesson was identified; this was a project-specific typing/content-contract correction.
 
+## E2E continuation — 2026-12-09
+
+- The DTI browser checkout appeared unavailable because the open tab retained an older Vite chunk; a full reload fetched the current stable Preview bundle and checkout rendered. Refresh deployment/browser evidence before changing source routing when the stable URL and its compiled chunks disagree.
+- A generated synthetic PNG passed the actual QA file validation. The complete isolated journey created one QA guest order, uploaded and accepted the file, created a €15.00 Stripe TEST PaymentIntent, and received the `payment_intent.succeeded` webhook. Replaying that exact TEST event produced a second HTTP 200 delivery but only one persisted success event, confirming the webhook's idempotent result.
+- The QA cleanup contract correctly refused the now-succeeded TEST PaymentIntent because it only permits no-intent or canceled intents. Stripe cannot cancel a succeeded PaymentIntent. Do not bypass the guard or silently reinterpret “cancel” as “refund”; obtain owner approval for a full TEST refund and an explicit refund-aware, exact-order cleanup check first.
+- Stripe's existing TEST dashboard also showed a `ridaosprint.com/?wc-api=wc_stripe` destination returning 405 for the automatic test event. The QA function returned 200; no manual replay went to the Production URL. Review that test-mode endpoint separately before another test. No production data/configuration was changed.
+- No real email, real payment, production deployment, merge, or DNS edit occurred. Production is unchanged. The DDF 1.1.0 process remains unchanged; the project lesson generator is absent, and no reusable framework lesson is proposed.
+
 ## Follow-up
 
 Keep the branch Preview SSO-protected. Complete legal, email privacy/sender, and original-photo approvals before publication. Keep the framework at the project's adopted 1.1.0; no master framework changes are proposed.

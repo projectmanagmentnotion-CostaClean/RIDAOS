@@ -3,6 +3,7 @@ import { callDtiFunction, dtiStripePublishableKey, dtiStripeTestConfigured } fro
 import { createStripeClientCache } from './stripeClientCache.mjs'
 import { getDtiPaymentResultMessage } from './dtiPaymentResult.mjs'
 import { DtiPaymentFeedback } from './DtiPaymentFeedback.mjs'
+import { canRequestDtiPaymentIntent } from './dtiPaymentIntentGate.mjs'
 
 type StripeElement = { mount(target: HTMLElement): void; unmount(): void }
 type StripeElements = { create(type: 'payment', options?: Record<string, unknown>): StripeElement; submit(): Promise<{ error?: { message?: string } }> }
@@ -54,6 +55,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
   const mountRef = useRef<HTMLDivElement | null>(null)
   const stripeRef = useRef<StripeClient | null>(null)
   const elementsRef = useRef<StripeElements | null>(null)
+  const [paymentRequested, setPaymentRequested] = useState(false)
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [confirmationPending, setConfirmationPending] = useState(false)
@@ -62,7 +64,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
   useEffect(() => {
     let disposed = false
     let paymentElement: StripeElement | null = null
-    if (!dtiStripeTestConfigured()) return
+    if (!canRequestDtiPaymentIntent({ paymentRequested, testMode: dtiStripeTestConfigured() })) return
     void (async () => {
       try {
         const response = await callDtiFunction<{ clientSecret?: string; paymentConfirmationPending?: boolean }>('dti-payment-intent', { orderId }, { orderToken })
@@ -79,7 +81,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
       } catch (cause) { if (!disposed) setMessage(cause instanceof Error ? cause.message : 'No se pudo iniciar el pago de prueba.') }
     })()
     return () => { disposed = true; paymentElement?.unmount(); stripeRef.current = null; elementsRef.current = null }
-  }, [orderId, orderToken])
+  }, [orderId, orderToken, paymentRequested])
 
   const pay = async () => {
     const stripe = stripeRef.current
@@ -99,5 +101,6 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
   }
 
   if (!dtiStripeTestConfigured()) return <p className="inline-notice">Pago test no configurado. Añade una clave pública `pk_test_` junto con los secretos test del backend para habilitar el Payment Element.</p>
+  if (!paymentRequested) return <div className="dti-stripe-payment"><p>El intento de pago solo se prepara cuando eliges continuar al pago de prueba.</p><button className="action-button" onClick={() => setPaymentRequested(true)} type="button">Preparar pago de prueba</button></div>
   return <div className="dti-stripe-payment"><div ref={mountRef} /><DtiPaymentFeedback message={message} /><button className="action-button" disabled={!ready || busy || confirmationPending} onClick={pay} type="button">{busy ? 'Procesando…' : confirmationPending ? 'Esperando confirmación…' : 'Pagar en entorno de prueba'}</button></div>
 }

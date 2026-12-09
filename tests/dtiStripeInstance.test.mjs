@@ -2,9 +2,18 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { createStripeClientCache } from '../src/features/dtf/stripeClientCache.mjs'
+import { canRequestDtiPaymentIntent } from '../src/features/dtf/dtiPaymentIntentGate.mjs'
 
 const componentSource = await readFile(new URL('../src/features/dtf/DtiStripePayment.tsx', import.meta.url), 'utf8')
 const checkoutSource = await readFile(new URL('../src/pages/Checkout.tsx', import.meta.url), 'utf8')
+
+test('DTI PaymentIntent stays idle until an explicit request in test mode', () => {
+  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: false, testMode: true }), false)
+  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: true, testMode: false }), false)
+  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: true, testMode: true }), true)
+  assert.match(componentSource, /canRequestDtiPaymentIntent\(\{ paymentRequested, testMode: dtiStripeTestConfigured\(\) \}\)/)
+  assert.match(componentSource, /onClick=\{\(\) => setPaymentRequested\(true\)\}/)
+})
 
 test('Stripe client cache shares one instance for Payment Element creation and confirmation', async () => {
   const getOrCreateStripe = createStripeClientCache()

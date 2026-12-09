@@ -21,4 +21,14 @@ The first TypeScript build after adding optional imagery to a heterogeneous lite
 
 ## Follow-up
 
-Keep the branch Preview SSO-protected. The next safe QA step is digest-verified preservation of the existing CORS origin list, followed by a read-only preflight and isolated synthetic flow through an authorized function-invocation path. Complete legal, email privacy/sender, and original-photo approvals before publication. Keep the framework at the project's adopted 1.1.0; no master framework changes are proposed.
+Keep the branch Preview SSO-protected. Complete legal, email privacy/sender, and original-photo approvals before publication. Keep the framework at the project's adopted 1.1.0; no master framework changes are proposed.
+
+## QA CORS continuation — 2026-12-09
+
+- The old CORS secret digest could not be reconstructed from checkpoint history, so it was preserved. After explicit owner approval, a separate `DTI_ALLOWED_ORIGIN_APPEND` secret was added in Supabase QA with only the stable branch Preview origin.
+- Deployed only the six browser-facing DTI QA functions, preserving each source returned by Supabase and keeping `verify_jwt=false`: dti-orders v17, dti-artwork v15, dti-accept-artwork v15, dti-payment-intent v15, dti-adaptation-quotes v15, and dti-staff-operations v22. Stripe webhook and notification worker were not redeployed.
+- Chromium issued real preflight requests from the stable Preview for all six functions. Each returned HTTP 200, the exact stable origin, and the function's expected method/header allow-list. A `{}` dti-orders guard probe returned 400 before insertion. A nonexistent UUID sent to dti-payment-intent returned 404 rather than `test_payment_unavailable`, proving the server-side `sk_test_` check passed before database lookup; no PaymentIntent was created.
+- A read-only QA query found zero canonical synthetic owners/orders. The existing artwork-cleanup path requires an authenticated synthetic owner and forbids any payment attempt, so the new guest-order + PaymentIntent flow cannot yet be safely cleaned. No order, upload, PaymentIntent, webhook, or email mutation was run.
+- Vercel confirmed commit `75aabec` is READY at the stable protected Preview alias; project SSO remains enabled for all non-custom domains and Production has no active target. Supabase QA's existing origin secret remains unchanged. No Production or domain/DNS change occurred.
+- No transferable framework lesson was identified; the blocker is specific to the current QA cleanup contract. The next step is owner approval of a narrowly scoped cleanup mechanism before running the remote synthetic flow.
+- The project instruction's `scripts/lesson.py` generator is absent, so this continuation used the local retrospective structure from `framework/FEEDBACK.md`; no framework-master change is proposed.

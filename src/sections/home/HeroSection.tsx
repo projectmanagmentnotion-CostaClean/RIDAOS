@@ -10,7 +10,7 @@ function HeroSection() {
         className="home-editorial-hero__image"
         fetchPriority="high"
         height={1080}
-        src="/frames/ezgif-frame-001.jpg"
+        src="/assets/editorial/home/home-hero-industrial-concept-r01.jpg"
         width={1920}
       />
       <div aria-hidden="true" className="home-editorial-hero__shade" />
@@ -22,7 +22,7 @@ function HeroSection() {
           <a className="cinema-button cinema-button--primary" href={getPublicCtaHref('catalogo')}>Ver catálogo <span aria-hidden="true">↗</span></a>
           <a className="cinema-button cinema-button--quiet" href={getPublicCtaHref('presupuesto')}>Solicitar presupuesto</a>
         </div>
-        <span className="home-editorial-hero__caption">Visual conceptual · imagen de recurso, no trabajo realizado por Ridaos</span>
+        <span className="home-editorial-hero__caption">Concepto visual provisional · no representa un trabajo realizado por Ridaos</span>
       </div>
       <a className="home-editorial-hero__scroll" href="#home-services-title" aria-label="Explorar los servicios">Explorar servicios <span aria-hidden="true">↓</span></a>
     </section>

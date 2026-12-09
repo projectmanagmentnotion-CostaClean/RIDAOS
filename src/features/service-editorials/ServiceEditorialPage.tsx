@@ -16,6 +16,7 @@ type ServiceEditorial = {
   description: string
   visualTitle: string
   visualNote: string
+  visualSrc?: string
   selectionLabels?: string[]
   cta: string
   detailTitle: string
@@ -28,7 +29,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'wrapping', service: 'wrapping', composition: 'vehicle', eyebrow: 'Vehículo particular · propuesta a medida',
     title: 'Un acabado nuevo para tu vehículo.',
     description: 'Cuéntanos qué vehículo quieres transformar, qué acabado tienes en mente y qué resultado buscas. El alcance se concreta en una propuesta.',
-    visualTitle: 'Cambio de acabado', visualNote: 'Visualización conceptual; no representa un vehículo ni un trabajo realizado por Ridaos.',
+    visualTitle: 'Cambio de acabado', visualNote: 'Concepto visual provisional; no representa un vehículo ni un trabajo realizado por Ridaos.', visualSrc: '/assets/editorial/wrapping/wrapping-vehicle-concept-r01.jpg',
     cta: 'Pedir propuesta de wrapping', detailTitle: 'Primero, el vehículo. Después, el acabado.',
     detailCopy: 'La propuesta parte del modelo, el estado del soporte y el acabado que quieres explorar. Los materiales, la instalación y la viabilidad se confirman al revisar el proyecto.',
     nextSteps: ['Modelo y año del vehículo', 'Acabado o referencia visual', 'Zona y alcance que quieres consultar'],
@@ -37,7 +38,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'ppf', service: 'ppf', composition: 'precision', eyebrow: 'PPF · alcance por valorar',
     title: 'Protección PPF, definida para tu proyecto.',
     description: 'Indica qué zonas quieres consultar o pide orientación si todavía no lo tienes claro. La compatibilidad y el alcance exactos se revisan con el instalador.',
-    visualTitle: 'Mapa conceptual de consulta', visualNote: 'Las zonas son referencias para la conversación; no constituyen una especificación técnica ni una promesa de cobertura.',
+    visualTitle: 'Mapa conceptual de consulta', visualNote: 'Las zonas son referencias para la conversación; no constituyen una especificación técnica ni una promesa de cobertura. Fotografía conceptual provisional; no es un trabajo de Ridaos.', visualSrc: '/assets/editorial/ppf/ppf-panel-concept-r01.jpg',
     selectionLabels: ['Zona frontal', 'Zona lateral', 'Quiero orientación'],
     cta: 'Consultar PPF', detailTitle: 'Una consulta técnica antes de cerrar el alcance.',
     detailCopy: 'El vehículo, la superficie y las zonas de interés se revisan antes de proponer una solución. No se asignan materiales, prestaciones ni garantías desde esta página.',
@@ -47,7 +48,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'rotulacion-comercial', service: 'rotulacion-comercial', composition: 'architecture', eyebrow: 'Rotulación comercial · negocios',
     title: 'Tu espacio también habla de tu marca.',
     description: 'Prepara una propuesta para rotulación de negocio, con el soporte y el alcance por concretar tras conocer el espacio.',
-    visualTitle: 'Espacio comercial', visualNote: 'Composición arquitectónica conceptual; no es una instalación real de Ridaos.',
+    visualTitle: 'Espacio comercial', visualNote: 'Concepto visual provisional; no representa un comercio ni una instalación real de Ridaos.', visualSrc: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
     selectionLabels: ['Fachada', 'Superficie interior', 'Otro soporte'],
     cta: 'Consultar rotulación comercial', detailTitle: 'La propuesta empieza por entender el lugar.',
     detailCopy: 'Comparte el tipo de espacio, las medidas que conozcas y el objetivo de comunicación. La solución, los materiales y cualquier instalación se valoran para cada proyecto.',
@@ -57,7 +58,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'escaparates', service: 'escaparates', composition: 'glass', eyebrow: 'Escaparates · comunicación en cristal',
     title: 'Haz sitio a una nueva idea en tu escaparate.',
     description: 'Cuéntanos qué quieres comunicar, qué superficie tienes y si ya cuentas con diseño o necesitas prepararlo.',
-    visualTitle: 'Estudio de escaparate', visualNote: 'Boceto conceptual para explicar la composición; no representa un comercio ni un trabajo terminado.',
+    visualTitle: 'Estudio de escaparate', visualNote: 'Concepto visual provisional; no representa un comercio ni un trabajo terminado.', visualSrc: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
     selectionLabels: ['Comunicar una campaña', 'Revisar el diseño', 'Explorar una propuesta'],
     cta: 'Plantear mi escaparate', detailTitle: 'Una propuesta pensada para el espacio real.',
     detailCopy: 'La lectura del cristal, las medidas y el mensaje determinan el planteamiento. Los materiales, la colocación y el alcance se confirman después de revisar la referencia.',
@@ -113,7 +114,8 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           data-view={conceptView}
           data-zone={content.composition === 'precision' ? selected ?? 'none' : undefined}
         >
-          <div aria-hidden="true" className="service-concept__frame">
+          <div aria-hidden="true" className="service-concept__frame" data-has-photo={content.visualSrc ? 'true' : undefined}>
+            {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" loading="lazy" src={content.visualSrc} /> : null}
             <div className="service-concept__grid" />
             <div className="service-concept__object">
               {content.composition === 'precision' ? (

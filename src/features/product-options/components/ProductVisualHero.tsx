@@ -41,8 +41,8 @@ export function ProductVisualHero({ hero, primaryHref, secondaryHref }: ProductV
           <div className="product-visual-hero__image" aria-hidden="true" data-parallax data-parallax-strength="5" />
           <div className="product-visual-hero__asset-card">
             <p className="section-label">{hero.asset.label}</p>
-            <strong>Referencia principal del producto</strong>
-            <span>Preparado para configuracion, revision y produccion.</span>
+            <strong>{hero.asset.status === 'mock' ? 'Concepto visual provisional' : 'Referencia principal del producto'}</strong>
+            <span>{hero.asset.status === 'mock' ? 'No representa un trabajo de Ridaos; pendiente de sustituir por fotografía original autorizada.' : 'Preparado para configuracion, revision y produccion.'}</span>
             <p>{hero.asset.purpose}</p>
           </div>
         </div>

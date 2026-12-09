@@ -13,9 +13,19 @@ import {
 } from './vehicleOptions.mjs'
 import './vehicleConfigurator.css'
 
-function VanConcept({ combinationId }: { combinationId: string | null }) {
+function VanConcept({ combinationId, size, coverage }: { combinationId: string | null; size: VehicleSize | null; coverage: VehicleCoverage | null }) {
+  const coveragePath = coverage === 'basica'
+    ? 'M104 180h204v8H104z'
+    : coverage === 'parcial'
+      ? 'M101 104h207v84H101z'
+      : coverage === 'semi-integral'
+        ? 'M97 101h326v88H97z'
+        : coverage === 'integral'
+          ? 'M78 83h350c16 0 29 7 39 20l70 91c6 8 9 18 9 28v25H54v-35c0-17 5-32 14-48l10-17V83Z'
+          : null
+
   return (
-    <div className="vehicle-concept" key={combinationId ?? 'unselected'}>
+    <div className="vehicle-concept" data-coverage={coverage ?? 'none'} data-size={size ?? 'none'} key={combinationId ?? 'unselected'}>
       <div aria-hidden="true" className="vehicle-concept__light" />
       <svg aria-hidden="true" className="vehicle-concept__van" viewBox="0 0 640 290">
         <defs>
@@ -30,6 +40,7 @@ function VanConcept({ combinationId }: { combinationId: string | null }) {
           </linearGradient>
         </defs>
         <path d="M78 83h350c16 0 29 7 39 20l70 91c6 8 9 18 9 28v25H54v-35c0-17 5-32 14-48l10-17V83Z" fill="url(#vehicle-body)" stroke="#9ab4af" strokeOpacity=".56" strokeWidth="2" />
+        {coveragePath ? <path className="vehicle-concept__coverage" d={coveragePath} /> : null}
         <path d="M424 101h-93v93h182l-59-76c-7-11-17-17-30-17Z" fill="url(#vehicle-window)" stroke="#83a8a4" strokeOpacity=".52" strokeWidth="1.5" />
         <path d="M310 101H98v93h212v-93Z" fill="#202827" stroke="#83a8a4" strokeOpacity=".28" strokeWidth="1.5" />
         <path d="M310 100v127M99 100v126M521 196h28M76 197h18" fill="none" stroke="#c5d2ce" strokeOpacity=".42" strokeWidth="2" />
@@ -75,11 +86,11 @@ export function VehicleConfigurator() {
 
       <div className="vehicle-experience__layout">
         <div className="vehicle-experience__visual-panel cinema-card">
-          <VanConcept combinationId={combinationId} />
+          <VanConcept combinationId={combinationId} coverage={coverage} size={size} />
           <p aria-live="polite" className="vehicle-experience__selection">
             {summary ?? 'Aún no has seleccionado una combinación.'}
           </p>
-          <p className="vehicle-experience__asset-note">Ilustración conceptual: no es una fotografía ni representa un trabajo realizado por RIDAOS. La imagen específica de esta combinación está pendiente de autorización.</p>
+          <p className="vehicle-experience__asset-note">Ilustración conceptual: no es una fotografía ni representa un trabajo de RIDAOS. El resaltado solo identifica la selección y no especifica la cobertura final.</p>
         </div>
 
         <div className="vehicle-experience__controls">

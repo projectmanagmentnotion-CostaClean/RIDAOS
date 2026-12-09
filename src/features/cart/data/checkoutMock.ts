@@ -2,7 +2,7 @@ export const checkoutSteps = [
   { id: 'review', label: 'Revision' },
   { id: 'shipping', label: 'Entrega' },
   { id: 'payment', label: 'Confirmacion' },
-  { id: 'success', label: 'Confirmacion' },
+  { id: 'success', label: 'Completado' },
 ] as const
 
 export const paymentMocks = [

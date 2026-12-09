@@ -83,7 +83,19 @@
   justify-self: center;
   padding-inline: 0.5rem;
   filter: drop-shadow(0 1.4rem 1.2rem rgba(0, 0, 0, 0.4));
+  transform-origin: center;
+  transition: transform 320ms var(--cinema-ease-out);
 }
+
+.vehicle-concept__coverage { fill: #d9ff00; opacity: .3; transition: opacity 320ms ease, fill 320ms ease; }
+.vehicle-concept[data-size='S'] .vehicle-concept__van { transform: scaleX(.82); }
+.vehicle-concept[data-size='M'] .vehicle-concept__van { transform: scaleX(.91); }
+.vehicle-concept[data-size='L'] .vehicle-concept__van { transform: scaleX(1); }
+.vehicle-concept[data-size='XL'] .vehicle-concept__van { transform: scaleX(1.08); }
+.vehicle-concept[data-coverage='basica'] .vehicle-concept__coverage { opacity: .48; }
+.vehicle-concept[data-coverage='parcial'] .vehicle-concept__coverage { opacity: .3; }
+.vehicle-concept[data-coverage='semi-integral'] .vehicle-concept__coverage { opacity: .34; }
+.vehicle-concept[data-coverage='integral'] .vehicle-concept__coverage { opacity: .4; }
 
 .vehicle-concept__caption {
   position: absolute;
@@ -284,6 +296,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vehicle-concept { animation: none; }
+  .vehicle-concept__van, .vehicle-concept__coverage { transition: none; }
   .vehicle-choice,
   .vehicle-matrix__cell { transition: none; }
 }

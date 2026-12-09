@@ -18,6 +18,7 @@ export function NeonLightingStudySection() {
       </div>
       <figure className="neon-light-study__visual" data-scene={scene}>
         <div aria-hidden="true" className="neon-light-study__room">
+          <img alt="" className="neon-light-study__photo" decoding="async" loading="lazy" src="/assets/editorial/neons/neon-light-form-concept-r01.jpg" />
           <div className="neon-light-study__tube" />
           <span className="neon-light-study__marker">LUZ / {scene === 'day' ? '01' : '02'}</span>
         </div>

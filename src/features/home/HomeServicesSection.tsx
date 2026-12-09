@@ -1,7 +1,17 @@
 import { getProductPageHref, getPublicHref } from '../../lib/navigation'
 import './homeServices.css'
 
-const services = [
+const services: Array<{
+  number: string
+  name: string
+  description: string
+  action: string
+  href: string
+  accent: string
+  mode: string
+  visual: string
+  image?: string
+}> = [
   {
     number: '01',
     name: 'DTI Innuro',
@@ -11,6 +21,7 @@ const services = [
     accent: 'acid',
     mode: 'Compra directa',
     visual: 'transfer',
+    image: '/assets/editorial/dti/dti-transfer-film-concept-r01.jpg',
   },
   {
     number: '02',
@@ -21,6 +32,7 @@ const services = [
     accent: 'teal',
     mode: 'Configura opciones',
     visual: 'stickers',
+    image: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
   },
   {
     number: '03',
@@ -31,6 +43,7 @@ const services = [
     accent: 'plum',
     mode: 'Presupuesto',
     visual: 'van',
+    image: '/assets/editorial/vehicles/van-showcase-concept-r01.jpg',
   },
   {
     number: '04',
@@ -41,6 +54,7 @@ const services = [
     accent: 'teal',
     mode: 'Presupuesto',
     visual: 'wrapping',
+    image: '/assets/editorial/wrapping/wrapping-vehicle-concept-r01.jpg',
   },
   {
     number: '05',
@@ -51,6 +65,7 @@ const services = [
     accent: 'acid',
     mode: 'Presupuesto',
     visual: 'ppf',
+    image: '/assets/editorial/ppf/ppf-panel-concept-r01.jpg',
   },
   {
     number: '06',
@@ -61,6 +76,7 @@ const services = [
     accent: 'plum',
     mode: 'Presupuesto',
     visual: 'commercial',
+    image: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
   },
   {
     number: '07',
@@ -71,6 +87,7 @@ const services = [
     accent: 'teal',
     mode: 'Presupuesto',
     visual: 'lighted',
+    image: '/assets/editorial/neons/neon-light-form-concept-r01.jpg',
   },
   {
     number: '08',
@@ -81,6 +98,7 @@ const services = [
     accent: 'acid',
     mode: 'Configura opciones',
     visual: 'textile',
+    image: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
   },
   {
     number: '09',
@@ -121,6 +139,7 @@ function HomeServicesSection() {
         <p className="home-services__eyebrow">Impresión · rotulación · diseño</p>
         <h2 id="home-services-title">Tu idea, lista para hacerse visible.</h2>
         <p>Configura los productos disponibles o cuéntanos el alcance del proyecto para preparar una propuesta.</p>
+        <p className="home-services__concept-note">Las imágenes de esta selección son conceptos visuales provisionales; no representan trabajos de clientes.</p>
       </header>
 
       <div className="home-services__grid">
@@ -128,6 +147,7 @@ function HomeServicesSection() {
           <a
             className="home-service-card cinema-card"
             data-accent={service.accent}
+            data-has-image={service.image ? 'true' : undefined}
             data-visual={service.visual}
             data-cursor="interest"
             href={service.href}
@@ -138,6 +158,7 @@ function HomeServicesSection() {
               <span className="cinema-badge">{service.mode}</span>
             </div>
             <div aria-hidden="true" className="home-service-card__visual">
+              {service.image ? <img alt="" className="home-service-card__image" loading="lazy" src={service.image} /> : null}
               <span className="home-service-card__visual-mark" />
               <span className="home-service-card__visual-line" />
               <span className="home-service-card__visual-code">RP / {service.number}</span>

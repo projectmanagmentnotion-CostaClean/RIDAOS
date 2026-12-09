@@ -199,7 +199,9 @@ function DTFPage() {
           </div>
           <div className="dti-hero__meta"><span>01 / 04</span><span>IMPRESIÓN TRANSFER · BARCELONA</span></div>
         </div>
-        <div className="dti-hero__visual" aria-label="Representación ilustrativa del rollo DTI Innuro; no es una fotografía real del producto" role="img">
+        <div className="dti-hero__visual" aria-label="Concepto visual provisional de DTI Innuro; no es una fotografía del producto real" role="img">
+          <img alt="" className="dti-hero__photo" decoding="async" fetchPriority="high" src="/assets/editorial/dti/dti-transfer-film-concept-r01.jpg" />
+          <div aria-hidden="true" className="dti-hero__photo-shade" />
           <div className="dti-visual__glow" />
           <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>
           <svg className="dti-roll-diagram" aria-hidden="true" viewBox="0 0 320 120">
@@ -227,7 +229,7 @@ function DTFPage() {
           </svg>
           <div className="dti-film-roll"><div className="dti-film-roll__core" /><div className="dti-film-roll__edge" /></div>
           <div className="dti-visual__stamp"><span>DTI</span><small>MADE FOR<br />YOUR NEXT MOVE</small></div>
-          <div className="dti-visual__caption"><span>Representación ilustrativa · no fotografía real</span><strong>DTI INNURO</strong></div>
+          <div className="dti-visual__caption"><span>Concepto visual provisional · no representa un trabajo de Ridaos</span><strong>DTI INNURO</strong></div>
         </div>
       </section>
 

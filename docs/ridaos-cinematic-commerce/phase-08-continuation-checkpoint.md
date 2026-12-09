@@ -6,7 +6,7 @@
 
 ## Implemented
 
-- Replaced the Home hero still with an original, clearly labeled conceptual image. Added provisional concept photography to the Home service cards, DTI, stickers, vehicle and textile product heroes, wrapping, PPF, commercial signage, storefront and neon studies. All concepts are explicitly distinguished from Ridaos customer work; source files remain easy to replace with authorized originals.
+- Replaced the Home hero still with an original, clearly labeled conceptual image. Integrated a conceptual DTI image into the actual Innuro hero (with price/configurator copy preserved). Added provisional concept photography to the Home service cards, stickers, vehicle and textile product heroes, wrapping, PPF, commercial signage, storefront and neon studies. All concepts are explicitly distinguished from Ridaos customer work; source files remain easy to replace with authorized originals.
 - Improved the responsive service hero composition at intermediate widths (761–1080 px), adding visible hover/focus transitions to existing choices and preserving reduced-motion behavior.
 - The van configurator still has exactly 16 size/coverage choices. Its conceptual van now changes proportions for S/M/L/XL and highlights the selected coverage; copy explicitly says this is not a technical coverage specification. Quote/WhatsApp selection and hash persistence remain intact.
 - Corrected the checkout step rail's duplicate completion label.

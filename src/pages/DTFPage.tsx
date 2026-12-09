@@ -199,52 +199,6 @@ function DTFPage() {
           </div>
           <div className="dti-hero__meta"><span>01 / 04</span><span>IMPRESIÓN TRANSFER · BARCELONA</span></div>
         </div>
-        <div className="dti-hero__visual" aria-label="Esquema ilustrativo del rollo DTI Innuro; no es una fotografía del producto" role="img">
-          <div className="dti-visual__glow" />
-          <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>
-          <svg className="dti-roll-diagram" aria-hidden="true" viewBox="0 0 320 120">
-            <defs>
-              <linearGradient id="dti-film-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
-                <stop offset="0%" stopColor="#292a2d" />
-                <stop offset="60%" stopColor="#1f1f23" />
-                <stop offset="100%" stopColor="#0d0e11" />
-              </linearGradient>
-              <linearGradient id="dti-accent-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
-                <stop offset="0%" stopColor="#d2f835" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#00daf3" stopOpacity="0.7" />
-              </linearGradient>
-            </defs>
-            <path d="M95 28h180l-20 64H75z" fill="url(#dti-film-gradient)" stroke="#454934" strokeWidth="1.2" />
-            <path d="M108 42h148" stroke="url(#dti-accent-gradient)" strokeDasharray="4 3" strokeWidth="1.5" />
-            <path d="M100 60h148" stroke="#e3e2e6" strokeOpacity=".2" />
-            <path d="M92 78h148" stroke="#00daf3" strokeOpacity=".45" strokeWidth="1.2" />
-            <ellipse cx="78" cy="60" fill="#1b1b1f" rx="22" ry="34" stroke="#8f937a" strokeWidth="1.4" />
-            <ellipse cx="78" cy="60" fill="#121316" rx="14" ry="22" stroke="#454934" />
-            <ellipse cx="78" cy="60" fill="#0d0e11" rx="6" ry="10" stroke="#d2f835" strokeWidth="1.4" />
-            <path d="m286 28-20 64" stroke="#00daf3" strokeWidth="1.2" />
-            <circle cx="286" cy="28" r="2" fill="#00daf3" />
-            <circle cx="266" cy="92" r="2" fill="#00daf3" />
-          </svg>
-          <div className="dti-film-roll"><div className="dti-film-roll__core" /><div className="dti-film-roll__edge" /></div>
-          <div className="dti-visual__stamp"><span>DTI</span><small>MADE FOR<br />YOUR NEXT MOVE</small></div>
-          <div className="dti-visual__caption"><span>ESQUEMA ILUSTRATIVO · 55 CM ÚTILES</span><strong>DTI INNURO</strong></div>
-        </div>
-      </section>
-
-      <section className="dti-spec-strip" id="dti-specifications" tabIndex={-1} data-animate="reveal">
-        <article><span>PRECIO</span><strong>15 €/m</strong><p>IVA incluido</p></article>
-        <article><span>ANCHO ÚTIL</span><strong>55 cm</strong><p>Continuo</p></article>
-        <article><span>MÍNIMO</span><strong>1 m</strong><p>Por pedido</p></article>
-      </section>
-
-      <section className="dti-lead-times" data-animate="reveal">
-        <div><p className="dti-eyebrow"><span /> PREPARACIÓN EN TALLER</p><h2>Plazos claros.<br /><em>Sin sorpresas.</em></h2></div>
-        <div className="dti-lead-times__rows">
-          <p><span>01 — HASTA 5 M</span><strong>48 horas laborables</strong></p>
-          <p><span>02 — MÁS DE 5 Y HASTA 10 M</span><strong>3 días laborables</strong></p>
-          <p><span>03 — MÁS DE 10 M</span><strong>Plazo bajo consulta</strong></p>
-          <small>Pedidos antes de las 18:30 Europe/Madrid cuentan desde ese día laborable; después, desde el siguiente. El transporte se añade al plazo de preparación.</small>
-        </div>
       </section>
 
       <section className="dti-configurator" id="dti-configurator" tabIndex={-1} data-animate="reveal">
@@ -326,6 +280,55 @@ function DTFPage() {
             )}
             <p className="dti-order-card__disclaimer">Solicitud de prueba local. No se envía un pedido real ni se realiza ningún cobro.</p>
           </aside>
+        </div>
+      </section>
+
+      <section className="dti-spec-strip" id="dti-specifications" tabIndex={-1} data-animate="reveal">
+        <article><span>PRECIO</span><strong>15 €/m</strong><p>IVA incluido</p></article>
+        <article><span>ANCHO ÚTIL</span><strong>55 cm</strong><p>Continuo</p></article>
+        <article><span>MÍNIMO</span><strong>1 m</strong><p>Por pedido</p></article>
+      </section>
+
+      <section className="dti-product-showcase" aria-label="Detalle del producto DTI Innuro" data-animate="reveal">
+        <div className="dti-hero__visual" aria-label="Esquema ilustrativo del rollo DTI Innuro; no es una fotografía del producto" role="img">
+          <div className="dti-visual__glow" />
+          <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>
+          <svg className="dti-roll-diagram" aria-hidden="true" viewBox="0 0 320 120">
+            <defs>
+              <linearGradient id="dti-film-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                <stop offset="0%" stopColor="#292a2d" />
+                <stop offset="60%" stopColor="#1f1f23" />
+                <stop offset="100%" stopColor="#0d0e11" />
+              </linearGradient>
+              <linearGradient id="dti-accent-gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+                <stop offset="0%" stopColor="#d2f835" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#00daf3" stopOpacity="0.7" />
+              </linearGradient>
+            </defs>
+            <path d="M95 28h180l-20 64H75z" fill="url(#dti-film-gradient)" stroke="#454934" strokeWidth="1.2" />
+            <path d="M108 42h148" stroke="url(#dti-accent-gradient)" strokeDasharray="4 3" strokeWidth="1.5" />
+            <path d="M100 60h148" stroke="#e3e2e6" strokeOpacity=".2" />
+            <path d="M92 78h148" stroke="#00daf3" strokeOpacity=".45" strokeWidth="1.2" />
+            <ellipse cx="78" cy="60" fill="#1b1b1f" rx="22" ry="34" stroke="#8f937a" strokeWidth="1.4" />
+            <ellipse cx="78" cy="60" fill="#121316" rx="14" ry="22" stroke="#454934" />
+            <ellipse cx="78" cy="60" fill="#0d0e11" rx="6" ry="10" stroke="#d2f835" strokeWidth="1.4" />
+            <path d="m286 28-20 64" stroke="#00daf3" strokeWidth="1.2" />
+            <circle cx="286" cy="28" r="2" fill="#00daf3" />
+            <circle cx="266" cy="92" r="2" fill="#00daf3" />
+          </svg>
+          <div className="dti-film-roll"><div className="dti-film-roll__core" /><div className="dti-film-roll__edge" /></div>
+          <div className="dti-visual__stamp"><span>DTI</span><small>MADE FOR<br />YOUR NEXT MOVE</small></div>
+          <div className="dti-visual__caption"><span>ESQUEMA ILUSTRATIVO · 55 CM ÚTILES</span><strong>DTI INNURO</strong></div>
+        </div>
+      </section>
+
+      <section className="dti-lead-times" data-animate="reveal">
+        <div><p className="dti-eyebrow"><span /> PREPARACIÓN EN TALLER</p><h2>Plazos claros.<br /><em>Sin sorpresas.</em></h2></div>
+        <div className="dti-lead-times__rows">
+          <p><span>01 — HASTA 5 M</span><strong>48 horas laborables</strong></p>
+          <p><span>02 — MÁS DE 5 Y HASTA 10 M</span><strong>3 días laborables</strong></p>
+          <p><span>03 — MÁS DE 10 M</span><strong>Plazo bajo consulta</strong></p>
+          <small>Pedidos antes de las 18:30 Europe/Madrid cuentan desde ese día laborable; después, desde el siguiente. El transporte se añade al plazo de preparación.</small>
         </div>
       </section>
 

@@ -377,6 +377,30 @@
   .dti-mobile-cta .dti-button { min-width: 0; padding-inline: 9px; font-size: .61rem; }
 }
 
+/* Option B · configurator first across breakpoints, with the schematic kept clearly secondary. */
+.dti-hero {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
+  padding-block: clamp(24px, 4vw, 52px) clamp(18px, 3vw, 34px);
+}
+.dti-hero__copy { width: 100%; max-width: 1100px; margin-inline: auto; }
+.dti-configurator { margin-bottom: clamp(52px, 8vw, 104px); }
+.dti-product-showcase { width: min(100%, 980px); margin: 0 auto clamp(64px, 9vw, 120px); }
+.dti-product-showcase .dti-hero__visual { min-height: 360px; }
+
+@media (max-width: 680px) {
+  .dti-hero { padding-block: 0 14px; }
+  .dti-hero__price { grid-row: 4; display: flex; margin: 3px 0 0; }
+  .dti-hero__price strong { font-size: 2.05rem; }
+  .dti-hero__price span { font-size: .65rem; }
+  .dti-spec-strip { order: 3; }
+  .dti-configurator { order: 2; margin-bottom: 34px; }
+  .dti-product-showcase { order: 4; margin: 0 0 28px; }
+  .dti-product-showcase .dti-hero__visual { min-height: 154px; }
+  .dti-lead-times { order: 5; }
+  .dti-final-note { order: 6; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dti-button, .dti-artwork-picker { transition: none; }
 }

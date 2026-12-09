@@ -31,6 +31,13 @@ The first TypeScript build after adding optional imagery to a heterogeneous lite
 
 Keep the branch Preview SSO-protected. Complete legal, email privacy/sender, and original-photo approvals before publication. Keep the framework at the project's adopted 1.1.0; no master framework changes are proposed.
 
+## Refund-aware QA cleanup — 2026-12-09
+
+- **What changed:** after explicit owner authorization, the QA-only cleanup contract now accepts an exact fully refunded TEST payment in addition to the pre-existing canceled-intent path. It verifies the PaymentIntent and expanded charge are non-live, IDs/order/attempt match, full amount was received and refunded, amount and currency align with the QA database, and a paid cleanup has exactly one attempt. Outbox rows must still be unclaimed, unsent, unattempted and unsuppressed. The only remote change is `dti-staff-operations` version 25 in Supabase QA; all remote-only source files were preserved.
+- **Evidence:** focused cleanup tests 8/8; full suite 151/151; lint, app build, diff check pass. The real QA row is the one synthetic guest order with one private artwork object, €15.00, one succeeded TEST PI, one canonical success event and two untouched pending notices. A local QA build is unchanged and no Production data/configuration was touched.
+- **What remains:** browser financial-action policy requires the owner to submit the full refund in Stripe TEST. The precise PaymentIntent page is open. After the owner returns, read back `livemode=false` and full charge refund before invoking the narrow cleanup and verifying scoped absence. Do not retry the pre-existing Production URL that returned 405 for an automatic Stripe TEST webhook.
+- **Learning:** cleanup eligibility must be based on authoritative Stripe charge refund fields, not just PaymentIntent status or a client claim; browser-mediated financial actions need a human handoff even after explicit authorization. This is specific to the project's synthetic QA workflow and the computer-use boundary, so no change to Digital Development Framework 1.1.0 or master lesson set is proposed.
+
 ## QA CORS continuation — 2026-12-09
 
 - The old CORS secret digest could not be reconstructed from checkpoint history, so it was preserved. After explicit owner approval, a separate `DTI_ALLOWED_ORIGIN_APPEND` secret was added in Supabase QA with only the stable branch Preview origin.

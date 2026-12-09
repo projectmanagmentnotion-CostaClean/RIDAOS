@@ -26,21 +26,21 @@ Deno.serve(async (request) => {
         || typeof body.guestAccessToken !== 'string' || body.guestAccessToken.length < 32 || body.guestAccessToken.length > 256) return reply(request, { error: 'invalid_cleanup_request' }, 400)
       const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
       const { data: order, error: orderError } = await admin.from('dti_orders')
-        .select('id,idempotency_key,customer_email,owner_id,guest_access_token_hash,adaptation_requested,status,payment_status,adaptation_quote_id')
+        .select('id,idempotency_key,customer_email,owner_id,guest_access_token_hash,adaptation_requested,status,payment_status,total_cents,currency_code,adaptation_quote_id')
         .eq('id', orderId).maybeSingle()
       if (orderError) return reply(request, { error: 'cleanup_unavailable' }, 503)
       if (!order) return reply(request, { orderId, alreadyCleaned: true })
       const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body.guestAccessToken)))
       const guestTokenHash = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
       const { data: attempts, error: attemptsError } = await admin.from('dti_payment_attempts')
-        .select('id,status,stripe_payment_intent_id').eq('order_id', orderId)
+        .select('id,status,stripe_payment_intent_id,amount_cents,currency_code').eq('order_id', orderId)
       if (attemptsError) return reply(request, { error: 'cleanup_unavailable' }, 503)
       const stripeKey = Deno.env.get('STRIPE_SECRET_KEY') ?? ''
       if (!stripeKey.startsWith('sk_test_')) return reply(request, { error: 'test_stripe_unavailable' }, 503)
       const stripeIntents = []
       for (const attempt of attempts ?? []) {
         if (typeof attempt.stripe_payment_intent_id !== 'string') return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
-        const stripeResponse = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(attempt.stripe_payment_intent_id)}`, {
+        const stripeResponse = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(attempt.stripe_payment_intent_id)}?expand%5B%5D=latest_charge`, {
           headers: { authorization: `Bearer ${stripeKey}` },
         })
         if (!stripeResponse.ok) return reply(request, { error: 'stripe_test_verification_failed' }, 502)
@@ -60,11 +60,16 @@ Deno.serve(async (request) => {
         : { data: [], error: null }
       if (versionsError) return reply(request, { error: 'cleanup_unavailable' }, 503)
       const pathsCheck = validateDtiQaArtworkCleanup({ projectUrl: url, orderId, confirmation: `DELETE_DTI_QA_ARTWORK:${orderId}`,
-        order: { ...order, adaptation_requested: true, payment_status: 'not_ready' }, owner: { id: null, email: order.customer_email, app_metadata: { dti_qa_synthetic: true } },
+        order: { ...order, status: 'awaiting_artwork_review', adaptation_requested: true, payment_status: 'not_ready' }, owner: { id: null, email: order.customer_email, app_metadata: { dti_qa_synthetic: true } },
         paymentAttempts: [], bucket: bucketData, artworkFiles: artworkFiles ?? [], artworkVersions: artworkVersions ?? [] })
       if (!pathsCheck.ok) return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
-      const { data: outbox, error: outboxError } = await admin.from('dti_notification_outbox').select('id').eq('order_id', orderId)
+      const { data: outbox, error: outboxError } = await admin.from('dti_notification_outbox')
+        .select('id,delivery_status,attempt_count,sent_at,claimed_at,send_suppressed_at').eq('order_id', orderId)
       if (outboxError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      if ((outbox ?? []).some((item) => item.delivery_status !== 'pending' || item.attempt_count !== 0
+        || item.sent_at !== null || item.claimed_at !== null || item.send_suppressed_at !== null)) {
+        return reply(request, { error: 'cleanup_notification_not_unsent' }, 409)
+      }
       if ((outbox ?? []).length) {
         const { count, error: reconciliationError } = await admin.from('dti_notification_reconciliations').select('id', { count: 'exact', head: true }).in('outbox_id', outbox.map((item) => item.id))
         if (reconciliationError || (count ?? 0) > 0) return reply(request, { error: 'cleanup_audit_reference_present' }, 409)

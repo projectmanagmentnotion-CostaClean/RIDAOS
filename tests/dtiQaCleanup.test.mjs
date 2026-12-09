@@ -69,7 +69,7 @@ test('returns no paths when the synthetic order has no artwork metadata', () => 
   assert.deepEqual(result, { ok: true, paths: [] })
 })
 
-test('allows deletion only for a token-matched guest QA order with canceled test intents', () => {
+test('allows deletion only for a token-matched guest QA order with canceled test intents or one fully refunded TEST payment', () => {
   const tokenHash = 'a'.repeat(64)
   const guestOrder = { ...safeCase().order, owner_id: null, guest_access_token_hash: tokenHash }
   const attempts = [{ id: 'attempt-1', stripe_payment_intent_id: 'pi_test_1', status: 'cancelled' }]
@@ -82,9 +82,20 @@ test('allows deletion only for a token-matched guest QA order with canceled test
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, guestTokenHash: 'b'.repeat(64) }).reason, 'not_synthetic_guest_order')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, stripeIntents: [{ ...stripeIntents[0], livemode: true }] }).reason, 'stripe_test_intent_not_cancelled')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, stripeIntents: [{ ...stripeIntents[0], status: 'succeeded' }] }).reason, 'stripe_test_intent_not_cancelled')
-  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, paymentAttempts: [{ ...attempts[0], status: 'requires_payment_method' }] }).reason, 'payment_attempt_not_cancelled')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, paymentAttempts: [{ ...attempts[0], status: 'requires_payment_method' }] }).reason, 'stripe_test_intent_not_fully_refunded')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, idempotency_key: 'real-order' } }).reason, 'not_synthetic_guest_order')
   assert.equal(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, customer_email: 'real@example.com' } }).reason, 'not_synthetic_guest_order')
+
+  const refundedAttempt = { ...attempts[0], status: 'succeeded', amount_cents: 1500, currency_code: 'eur' }
+  const charge = { id: 'ch_test_1', payment_intent: 'pi_test_1', livemode: false, refunded: true, amount: 1500, amount_refunded: 1500, currency: 'eur' }
+  const refundedIntent = { id: 'pi_test_1', livemode: false, status: 'succeeded', amount: 1500, amount_received: 1500, currency: 'eur', latest_charge: charge }
+  const refundedOrder = { ...guestOrder, status: 'paid_awaiting_technical_review', payment_status: 'paid', total_cents: 1500, currency_code: 'eur' }
+  const refundedCase = { ...base, order: refundedOrder, paymentAttempts: [refundedAttempt], stripeIntents: [refundedIntent] }
+  assert.deepEqual(validateDtiQaGuestOrderCleanup(refundedCase), { ok: true })
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...refundedCase, stripeIntents: [{ ...refundedIntent, livemode: true }] }).reason, 'stripe_test_intent_not_fully_refunded')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...refundedCase, stripeIntents: [{ ...refundedIntent, latest_charge: { ...charge, amount_refunded: 1499, refunded: false } }] }).reason, 'stripe_test_intent_not_fully_refunded')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...refundedCase, stripeIntents: [{ ...refundedIntent, latest_charge: { ...charge, payment_intent: 'pi_other' } }] }).reason, 'stripe_test_intent_not_fully_refunded')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...refundedCase, paymentAttempts: [{ ...refundedAttempt, amount_cents: 1499 }] }).reason, 'stripe_test_intent_not_fully_refunded')
 })
 
 test('checkout uses the cleanup marker only for the exact isolated QA Supabase host', () => {

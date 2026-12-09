@@ -10,6 +10,7 @@ type DtiArtworkValidationSummary = NonNullable<DtiGuestOrder['latestArtwork']>['
 
 export function getDtiConfirmedMilestones(order: DtiGuestOrder['order']): DtiConfirmedMilestone[]
 export function getDtiStatusLabel(status: string): string
+export function getDtiCheckoutOrderStatusLabel(status: string, artworkValidation?: string | null): string
 export function getDtiArtworkValidationLabel(validation: string): string
 export function getDtiArtworkValidationNotes(summary: DtiArtworkValidationSummary): string[]
 export function getDtiAdaptationQuoteStatusLabel(status: string): string

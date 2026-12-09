@@ -63,6 +63,38 @@ export function getDtiStatusLabel(status) {
   return statusMilestones[status]?.label ?? 'Estado actualizado'
 }
 
+export function getDtiCheckoutOrderStatusLabel(status, artworkValidation) {
+  if (status === 'awaiting_artwork') {
+    const artworkLabels = {
+      pending_upload: 'Esperando el archivo',
+      pending_server_validation: 'Archivo recibido · validación técnica en curso',
+      passed: 'Archivo recibido · validación técnica superada',
+      failed: 'Archivo recibido · requiere corrección',
+      manual_review: 'Archivo recibido · revisión profesional pendiente',
+    }
+    if (artworkLabels[artworkValidation]) return artworkLabels[artworkValidation]
+  }
+
+  const labels = {
+    awaiting_artwork: 'Esperando el archivo',
+    awaiting_artwork_review: 'Revisión inicial del archivo',
+    awaiting_manual_timeline: 'Plazo bajo consulta',
+    awaiting_payment: 'Pendiente de pago',
+    paid_awaiting_technical_review: 'Pago confirmado · revisión técnica pendiente',
+    queued_for_production: 'Aprobado · pendiente de producción',
+    in_production: 'En producción',
+    quality_control: 'Control de calidad',
+    rework_required: 'Ajuste de producción',
+    preparing_dispatch: 'Preparando el pedido',
+    ready_for_dispatch: 'Listo para envío',
+    dispatched: 'Despachado',
+    ready_for_pickup: 'Listo para recoger en Barcelona',
+    picked_up: 'Recogido',
+    cancelled: 'Cancelado',
+  }
+  return labels[status] ?? 'En revisión por el equipo'
+}
+
 export function getDtiArtworkValidationLabel(validation) {
   const labels = {
     pending_upload: 'Archivo pendiente de subida',

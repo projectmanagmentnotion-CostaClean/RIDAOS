@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { getDtiAdaptationQuoteStatusLabel, getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiCheckoutTotalCents, getDtiConfirmedMilestones, getDtiStatusLabel } from '../src/features/dtf/dtiOrderPresentation.mjs'
+import { getDtiAdaptationQuoteStatusLabel, getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiCheckoutOrderStatusLabel, getDtiCheckoutTotalCents, getDtiConfirmedMilestones, getDtiStatusLabel } from '../src/features/dtf/dtiOrderPresentation.mjs'
 
 const fixture = (overrides = {}) => ({
   id: '00000000-0000-4000-8000-000000000001',
@@ -81,6 +81,14 @@ test('orders confirmed backend timestamps chronologically and never adds future 
 
 test('falls back to a neutral status label for unknown backend values', () => {
   assert.equal(getDtiStatusLabel('unexpected_state'), 'Estado actualizado')
+})
+
+test('checkout reports server artwork validation even while the order is awaiting artwork', () => {
+  assert.equal(getDtiCheckoutOrderStatusLabel('awaiting_artwork', 'passed'), 'Archivo recibido · validación técnica superada')
+  assert.equal(getDtiCheckoutOrderStatusLabel('awaiting_artwork', 'pending_server_validation'), 'Archivo recibido · validación técnica en curso')
+  assert.equal(getDtiCheckoutOrderStatusLabel('awaiting_artwork', 'manual_review'), 'Archivo recibido · revisión profesional pendiente')
+  assert.equal(getDtiCheckoutOrderStatusLabel('awaiting_artwork', 'pending_upload'), 'Esperando el archivo')
+  assert.equal(getDtiCheckoutOrderStatusLabel('awaiting_payment', 'passed'), 'Pendiente de pago')
 })
 
 test('maps artwork validation to customer language and reads only known safe metadata', () => {

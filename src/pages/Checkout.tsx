@@ -20,7 +20,7 @@ import type { CartItem, CustomerData, SimulatedOrder } from '../types/ecommerce'
 import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripeTestConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { DtiStripePayment } from '../features/dtf/DtiStripePayment'
 import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
-import { getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
+import { getDtiCheckoutOrderStatusLabel, getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
 import { restoreDtiGuestOrderAccess } from '../features/dtf/dtiGuestOrderAccess.mjs'
 import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptationQuoteCard'
 import type { DtiAdaptationQuote } from '../features/dtf/useDtiGuestOrder'
@@ -43,24 +43,6 @@ const formatCurrency = (value: number) =>
     style: 'currency',
     currency: pricingContent.currency,
   }).format(value)
-
-const dtiOrderStatusLabels: Record<string, string> = {
-  awaiting_artwork: 'Esperando el archivo',
-  awaiting_artwork_review: 'Revisión inicial del archivo',
-  awaiting_manual_timeline: 'Plazo bajo consulta',
-  awaiting_payment: 'Pendiente de pago',
-  paid_awaiting_technical_review: 'Pago confirmado · revisión técnica pendiente',
-  queued_for_production: 'Aprobado · pendiente de producción',
-  in_production: 'En producción',
-  quality_control: 'Control de calidad',
-  rework_required: 'Ajuste de producción',
-  preparing_dispatch: 'Preparando el pedido',
-  ready_for_dispatch: 'Listo para envío',
-  dispatched: 'Despachado',
-  ready_for_pickup: 'Listo para recoger en Barcelona',
-  picked_up: 'Recogido',
-  cancelled: 'Cancelado',
-}
 
 function needsArtworkApproval(item: CartItem) {
   const acceptance = item.artwork.acceptance
@@ -498,7 +480,10 @@ function Checkout() {
                     catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo actualizar el pedido.') }
                   }}>Consultar estado y presupuesto</button>
                   {typeof dtiRemoteOrder?.order?.status === 'string' ? <div className="inline-notice" role="status">
-                    <strong>Estado del pedido: {dtiOrderStatusLabels[dtiRemoteOrder.order.status] ?? 'En revisión por el equipo'}</strong>
+                    <strong>Estado del pedido: {getDtiCheckoutOrderStatusLabel(
+                      dtiRemoteOrder.order.status,
+                      typeof dtiRemoteOrder.latestArtwork?.validation === 'string' ? dtiRemoteOrder.latestArtwork.validation : null,
+                    )}</strong>
                     {typeof dtiRemoteOrder.order.trackingReference === 'string' ? <p>Referencia de seguimiento: {dtiRemoteOrder.order.trackingReference}</p> : null}
                     {typeof dtiRemoteOrder.order.dispatchedAt === 'string' ? <p>Despachado el {new Date(dtiRemoteOrder.order.dispatchedAt).toLocaleDateString('es-ES')}</p> : null}
                     {typeof dtiRemoteOrder.order.pickedUpAt === 'string' ? <p>Recogido el {new Date(dtiRemoteOrder.order.pickedUpAt).toLocaleDateString('es-ES')}</p> : null}

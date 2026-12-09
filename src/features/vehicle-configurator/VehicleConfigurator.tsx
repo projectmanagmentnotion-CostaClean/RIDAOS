@@ -11,23 +11,16 @@ import {
   type VehicleCoverage,
   type VehicleSize,
 } from './vehicleOptions.mjs'
+import { getVehicleConceptGeometry } from './vehicleConcept.mjs'
 import './vehicleConfigurator.css'
 
 function VanConcept({ combinationId, size, coverage }: { combinationId: string | null; size: VehicleSize | null; coverage: VehicleCoverage | null }) {
-  const coveragePath = coverage === 'basica'
-    ? 'M104 180h204v8H104z'
-    : coverage === 'parcial'
-      ? 'M101 104h207v84H101z'
-      : coverage === 'semi-integral'
-        ? 'M97 101h326v88H97z'
-        : coverage === 'integral'
-          ? 'M78 83h350c16 0 29 7 39 20l70 91c6 8 9 18 9 28v25H54v-35c0-17 5-32 14-48l10-17V83Z'
-          : null
+  const { rear, wheel, bodyPath, coveragePath } = getVehicleConceptGeometry(size, coverage)
 
   return (
     <div className="vehicle-concept" data-coverage={coverage ?? 'none'} data-size={size ?? 'none'}>
       <div aria-hidden="true" className="vehicle-concept__light" />
-      <svg aria-hidden="true" className="vehicle-concept__van" viewBox="0 0 640 290">
+      <svg aria-hidden="true" className="vehicle-concept__van" key={`${size ?? 'none'}:${coverage ?? 'none'}`} viewBox="0 0 640 290">
         <defs>
           <linearGradient id="vehicle-body" x1="0" x2="1" y1="0" y2="1">
             <stop offset="0" stopColor="#2c3231" />
@@ -39,22 +32,22 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
             <stop offset="1" stopColor="#446261" stopOpacity="0.16" />
           </linearGradient>
         </defs>
-        <path d="M78 83h350c16 0 29 7 39 20l70 91c6 8 9 18 9 28v25H54v-35c0-17 5-32 14-48l10-17V83Z" fill="url(#vehicle-body)" stroke="#9ab4af" strokeOpacity=".56" strokeWidth="2" />
+        <path d={bodyPath} fill="url(#vehicle-body)" stroke="#9ab4af" strokeOpacity=".56" strokeWidth="2" />
         {coveragePath ? <path className="vehicle-concept__coverage" d={coveragePath} /> : null}
         <path d="M424 101h-93v93h182l-59-76c-7-11-17-17-30-17Z" fill="url(#vehicle-window)" stroke="#83a8a4" strokeOpacity=".52" strokeWidth="1.5" />
-        <path d="M310 101H98v93h212v-93Z" fill="#202827" stroke="#83a8a4" strokeOpacity=".28" strokeWidth="1.5" />
-        <path d="M310 100v127M99 100v126M521 196h28M76 197h18" fill="none" stroke="#c5d2ce" strokeOpacity=".42" strokeWidth="2" />
-        <path d="M110 211h360" fill="none" stroke="#e2ff41" strokeOpacity=".56" strokeWidth="2" />
-        <path d="M58 212h29M528 212h20" fill="none" stroke="#e2ff41" strokeOpacity=".72" strokeWidth="4" />
-        <circle cx="158" cy="231" r="34" fill="#090b0b" stroke="#8c9995" strokeWidth="3" />
-        <circle cx="158" cy="231" r="15" fill="#252b29" stroke="#c4d2cc" strokeOpacity=".48" strokeWidth="2" />
+        <path d={`M310 101H${rear + 14}v93h${310 - rear - 14}v-93Z`} fill="#202827" stroke="#83a8a4" strokeOpacity=".28" strokeWidth="1.5" />
+        <path d={`M310 100v127M${rear + 14} 100v126M521 196h28M${rear - 2} 197h18`} fill="none" stroke="#c5d2ce" strokeOpacity=".42" strokeWidth="2" />
+        <path d={`M${rear + 22} 211h${448 - rear}`} fill="none" stroke="#e2ff41" strokeOpacity=".56" strokeWidth="2" />
+        <path d={`M${rear - 16} 212h29M528 212h20`} fill="none" stroke="#e2ff41" strokeOpacity=".72" strokeWidth="4" />
+        <circle cx={wheel} cy="231" r="34" fill="#090b0b" stroke="#8c9995" strokeWidth="3" />
+        <circle cx={wheel} cy="231" r="15" fill="#252b29" stroke="#c4d2cc" strokeOpacity=".48" strokeWidth="2" />
         <circle cx="463" cy="231" r="34" fill="#090b0b" stroke="#8c9995" strokeWidth="3" />
         <circle cx="463" cy="231" r="15" fill="#252b29" stroke="#c4d2cc" strokeOpacity=".48" strokeWidth="2" />
-        <path d="M70 248h484M89 80h315" fill="none" stroke="#e2ff41" strokeOpacity=".2" strokeWidth="1" />
+        <path d={`M${rear - 8} 248h${492 - rear}M${rear + 11} 80h${315 - rear}`} fill="none" stroke="#e2ff41" strokeOpacity=".2" strokeWidth="1" />
       </svg>
       <div className="vehicle-concept__caption">
         <span>ILUSTRACIÓN CONCEPTUAL</span>
-        <strong>{combinationId ? 'Vista de referencia' : 'Elige una combinación'}</strong>
+        <strong>{combinationId ? `Talla ${size} · vista conceptual` : 'Elige una combinación'}</strong>
       </div>
     </div>
   )

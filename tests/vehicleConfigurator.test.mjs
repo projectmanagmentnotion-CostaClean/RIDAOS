@@ -10,6 +10,7 @@ import {
   VEHICLE_COVERAGES,
   VEHICLE_SIZES,
 } from '../src/features/vehicle-configurator/vehicleOptions.mjs'
+import { getVehicleConceptGeometry } from '../src/features/vehicle-configurator/vehicleConcept.mjs'
 
 test('vehicle matrix contains each of the 16 size and coverage pairs once', () => {
   assert.equal(VEHICLE_SIZES.length, 4)
@@ -22,6 +23,16 @@ test('vehicle matrix contains each of the 16 size and coverage pairs once', () =
       assert.ok(VEHICLE_COMBINATIONS.some((option) => option.size === size && option.coverage === coverage.id))
     }
   }
+})
+
+test('all 16 conceptual van visuals share the cab shape and vary body length with selected coverage overlay', () => {
+  const visuals = VEHICLE_COMBINATIONS.map(({ size, coverage }) => getVehicleConceptGeometry(size, coverage))
+  const cabShape = 'c16 0 29 7 39 20l70 91c6 8 9 18 9 28v25'
+  assert.equal(new Set(visuals.map((visual) => `${visual.bodyPath}|${visual.coveragePath}`)).size, 16)
+  assert.ok(visuals.every((visual) => visual.bodyPath.includes(cabShape)))
+  assert.equal(new Set(VEHICLE_SIZES.map((size) => getVehicleConceptGeometry(size, null).wheel)).size, 4)
+  assert.equal(new Set(VEHICLE_SIZES.map((size) => getVehicleConceptGeometry(size, null).bodyPath)).size, 4)
+  assert.equal(getVehicleConceptGeometry('invalid', 'invalid').coveragePath, null)
 })
 
 test('unselected or invalid combinations cannot enter a quote or WhatsApp handoff', () => {

@@ -119,6 +119,30 @@ test('quote API remains unavailable until a shared rate-limit store is supplied'
   assert.deepEqual(res.payload, { code: 'quote_delivery_unavailable' })
 })
 
+test('quote API uses the QA shared rate-limit RPC by default when configured', async () => {
+  let rpcCalls = 0
+  const calls = []
+  const handler = createQuoteSubmissionHandler({
+    env: configuredEnv({
+      QUOTE_RATE_LIMIT_SUPABASE_URL: 'https://uzldkpnenmfjfwqfkhre.supabase.co',
+      QUOTE_RATE_LIMIT_SUPABASE_SECRET_KEY: 'synthetic-qa-secret',
+    }),
+    fetchImpl: async (url) => {
+      assert.equal(url, 'https://uzldkpnenmfjfwqfkhre.supabase.co/rest/v1/rpc/consume_quote_submission_rate_limit')
+      rpcCalls += 1
+      return { ok: true, async json() { return true } }
+    },
+    makeProvider: fakeProvider(calls),
+  })
+  const res = response()
+  await handler(request(), res)
+  assert.equal(res.statusCode, 202)
+  assert.deepEqual(res.payload, { status: 'sandbox_no_delivery' })
+  assert.equal(rpcCalls, 1)
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].config.sandbox, true)
+})
+
 test('quote API allows only a synthetic sandbox send and states that nothing was delivered', async () => {
   const calls = []
   const handler = createQuoteSubmissionHandler({ env: configuredEnv(), makeProvider: fakeProvider(calls), consumeRateLimit: memoryRateLimitForTest() })

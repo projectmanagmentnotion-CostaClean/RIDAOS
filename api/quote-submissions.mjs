@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { businessContact } from '../src/config/businessContact.mjs'
 import { createDtiEmailProvider } from '../supabase/functions/_shared/dtiNotificationWorker.mjs'
+import { createSupabaseQuoteRateLimitConsumer } from './quote-rate-limit.mjs'
 
 const MAX_BODY_BYTES = 12_000
 const RATE_WINDOW_MS = 15 * 60 * 1000
@@ -89,7 +90,7 @@ export function createQuoteSubmissionHandler({
   env = process.env,
   fetchImpl = fetch,
   now = () => Date.now(),
-  consumeRateLimit = null,
+  consumeRateLimit = createSupabaseQuoteRateLimitConsumer({ env, fetchImpl }),
   makeProvider = createDtiEmailProvider,
 } = {}) {
   return async function handleQuoteSubmission(request, response) {

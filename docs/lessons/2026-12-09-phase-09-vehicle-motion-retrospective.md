@@ -14,3 +14,11 @@ This is a low-risk, project-specific conceptual cue only. It must not be interpr
 
 ## Transfer
 No reusable framework lesson proposed: the change concerns one Ridaos-specific illustrative selector and no general DDF standard needs revision.
+
+## Closeout continuation — section links and shared limiter
+
+The rendered Preview exposed a router edge case in hero CTAs: fragment-only section links were parsed as application routes. A shared helper now intercepts those links, scrolls to the target, leaves `#/...` routes alone, and respects reduced motion. Home and both product hero implementations use it. Browser checks on the protected Preview confirmed that the two affected CTAs scroll without changing the route; regression coverage includes route hashes and missing targets.
+
+The quote API gained a server-side adapter contract for a shared Supabase rate limiter, restricted to the verified QA project and fail-closed in Production or when configuration/network access is unavailable. It sends only a salted HMAC of the client address to the limiter. Local tests pass, but the QA database migration was rejected by automatic approval review because explicit authorization for the persistent schema and role grants was missing. No schema change or workaround was made. Do not configure live quote delivery until privacy/DPA gates and the QA limiter are approved and verified.
+
+Evidence for this continuation: 160/160 tests, lint, TypeScript/Vite build, and diff check passed. The Preview for `d4a2b99` was READY and SSO protected. Production remains unchanged. No general framework lesson is proposed; the SPA anchor issue and approval boundary are project-specific.

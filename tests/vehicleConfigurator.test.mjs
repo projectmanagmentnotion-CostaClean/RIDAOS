@@ -35,6 +35,18 @@ test('all 16 conceptual van visuals share the cab shape and vary body length wit
   assert.equal(getVehicleConceptGeometry('invalid', 'invalid').coveragePath, null)
 })
 
+test('conceptual coverage steps stay visually distinct and ordered without implying final measurements', () => {
+  const [basic, partial, semiIntegral, integral] = VEHICLE_COVERAGES.map(({ id }) =>
+    getVehicleConceptGeometry('L', id).coveragePath,
+  )
+
+  assert.match(basic, / 180h/)
+  assert.match(partial, / 143h/)
+  assert.match(semiIntegral, / 101h/)
+  assert.equal(integral, getVehicleConceptGeometry('L', null).bodyPath)
+  assert.equal(new Set([basic, partial, semiIntegral, integral]).size, 4)
+})
+
 test('unselected or invalid combinations cannot enter a quote or WhatsApp handoff', () => {
   assert.equal(getVehicleSelectionSummary(null, null), null)
   assert.equal(getVehicleQuoteHref('S', null), null)

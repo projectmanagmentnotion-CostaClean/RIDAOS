@@ -13,7 +13,7 @@ export function getVehicleConceptGeometry(size, coverage) {
   const coveragePath = coverage === 'basica'
     ? `M${rear + 8} 180h${310 - rear - 12}v8H${rear + 8}z`
     : coverage === 'parcial'
-      ? `M${rear + 8} 104h${310 - rear - 8}v84H${rear + 8}z`
+      ? `M${rear + 8} 143h${310 - rear - 8}v46H${rear + 8}z`
       : coverage === 'semi-integral'
         ? `M${rear + 8} 101h${415 - rear - 8}v88H${rear + 8}z`
         : coverage === 'integral'

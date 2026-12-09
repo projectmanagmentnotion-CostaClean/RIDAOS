@@ -92,11 +92,17 @@ Antes de habilitar una subida de archivos en un presupuesto, documentar formatos
 
 ## Lista consolidada de revisión del propietario/asesoría
 
-1. Identidad jurídica exacta, NIF/CIF, domicilio legal y datos registrales; confirmar si el punto de atención/recogida también es domicilio legal.
-2. Canal de privacidad, contacto para ejercer derechos, DPO si aplica, finalidades/bases por flujo, plazos de conservación, proveedores/transferencias y textos para los formularios.
-3. Inventario real de cookies/SDK/analítica/almacenamiento y comportamiento final del mapa externo.
-4. Condiciones no-DTI por producto: precios/impuestos, entrega, pago, instalación/desplazamiento, aprobación de arte, incidencias y desistimiento; revisión de asesoría.
-5. Si se activa correo Brevo: aceptar/revisar DPA y subencargados, transferencias/región, verificar remitente, guardar credencial en secretos QA, aprobar el texto de privacidad/versionado, y autorizar explícitamente el modo de envío que se quiera activar. El modo sandbox/drop no equivale a recepción real.
+Resolver estas preguntas en una única revisión. Las opciones recomendadas son conservadoras y no publicables sin aprobación:
+
+| Pregunta pendiente | Respuesta del titular/asesoría | Recomendación para revisión |
+| --- | --- | --- |
+| ¿Cuál es la razón social/nombre legal, NIF/CIF, domicilio legal y registro aplicable? ¿Aragó 423 también es domicilio legal? | [completar] | Mantener por separado domicilio legal y punto de atención hasta confirmación. |
+| ¿Qué canal atiende privacidad y qué finalidades, bases, plazos, proveedores/regiones y transferencias corresponden a Production? ¿Hay DPO? | [completar] | No activar envío de presupuestos ni analítica; conservar el mapa como enlace que solo abre el usuario. |
+| ¿Qué condiciones no-DTI deben publicarse para precios/impuestos, entrega, instalación, aprobación de arte, cancelación, incidencias y garantías? | [completar] | Mantener los servicios a medida en solicitud de presupuesto y DTI-only para compra directa. |
+| Para Brevo: ¿se aprueban su DPA, subencargados, región/transferencias y conservación? ¿Se autoriza un envío sintético a QA después de configurar la clave únicamente en secretos Preview/QA? | [completar] | Mantener sandbox y sin transmisión hasta verificar todos los puntos y recibir autorización expresa para ese envío de prueba. |
+| ¿Qué fotografías/mockups cuentan con permiso de publicación y qué datos de clientes deben ocultarse? | [completar] | Usar solo los conceptos ya identificados; no publicar las 40 capturas de referencia. |
+
+El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343` y el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, ya están confirmados; no se vuelven a preguntar. Esta tabla no aprueba los borradores jurídicos ni constituye asesoramiento legal.
 
 ## Fuentes jurídicas para la revisión
 

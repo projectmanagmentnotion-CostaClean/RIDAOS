@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { dtiCorsHeaders, dtiCorsOriginsForProject } from '../_shared/dtiCommerce.mjs'
-import { DTI_QA_CLEANUP_PROJECT_REF, validateDtiQaArtworkCleanup } from '../_shared/dtiQaCleanup.mjs'
+import { DTI_QA_CLEANUP_PROJECT_REF, validateDtiQaArtworkCleanup, validateDtiQaGuestOrderCleanup } from '../_shared/dtiQaCleanup.mjs'
 import { dtiNotificationIdempotencyKey } from '../_shared/dtiNotifications.mjs'
 import { brevoIdempotencyUuid } from '../_shared/dtiNotificationWorker.mjs'
 import { validateDtiNotificationResolution } from '../_shared/dtiNotificationReconciliation.mjs'
@@ -14,12 +14,82 @@ Deno.serve(async (request) => {
   try {
     const url = Deno.env.get('SUPABASE_URL'), serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
     if (!url || !serviceKey) return reply(request, { error: 'service_unavailable' }, 503)
+    const body = await request.json()
+    if (body.action === 'cleanup_qa_synthetic_guest_order') {
+      let projectHost = ''
+      try { projectHost = new URL(url).hostname } catch { return reply(request, { error: 'cleanup_unavailable' }, 503) }
+      if (projectHost !== `${DTI_QA_CLEANUP_PROJECT_REF}.supabase.co` || !cors(request).has('access-control-allow-origin')) return reply(request, { error: 'cleanup_unavailable' }, 403)
+      const cleanupIdempotencyKey = request.headers.get('idempotency-key')
+      if (!cleanupIdempotencyKey || !/^[A-Za-z0-9_-]{16,100}$/.test(cleanupIdempotencyKey)) return reply(request, { error: 'idempotency_key_required' }, 400)
+      const orderId = body.orderId
+      if (typeof orderId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)
+        || typeof body.guestAccessToken !== 'string' || body.guestAccessToken.length < 32 || body.guestAccessToken.length > 256) return reply(request, { error: 'invalid_cleanup_request' }, 400)
+      const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
+      const { data: order, error: orderError } = await admin.from('dti_orders')
+        .select('id,idempotency_key,customer_email,owner_id,guest_access_token_hash,adaptation_requested,status,payment_status,adaptation_quote_id')
+        .eq('id', orderId).maybeSingle()
+      if (orderError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      if (!order) return reply(request, { orderId, alreadyCleaned: true })
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body.guestAccessToken)))
+      const guestTokenHash = Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('')
+      const { data: attempts, error: attemptsError } = await admin.from('dti_payment_attempts')
+        .select('id,status,stripe_payment_intent_id').eq('order_id', orderId)
+      if (attemptsError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const stripeKey = Deno.env.get('STRIPE_SECRET_KEY') ?? ''
+      if (!stripeKey.startsWith('sk_test_')) return reply(request, { error: 'test_stripe_unavailable' }, 503)
+      const stripeIntents = []
+      for (const attempt of attempts ?? []) {
+        if (typeof attempt.stripe_payment_intent_id !== 'string') return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
+        const stripeResponse = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(attempt.stripe_payment_intent_id)}`, {
+          headers: { authorization: `Bearer ${stripeKey}` },
+        })
+        if (!stripeResponse.ok) return reply(request, { error: 'stripe_test_verification_failed' }, 502)
+        const intent = await stripeResponse.json()
+        stripeIntents.push(intent)
+      }
+      const validated = validateDtiQaGuestOrderCleanup({ projectUrl: url, orderId, confirmation: body.confirmation, order,
+        guestTokenHash, paymentAttempts: attempts ?? [], stripeIntents })
+      if (!validated.ok) return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
+      const { data: bucketData, error: bucketError } = await admin.storage.getBucket('dti-artwork')
+      if (bucketError || !bucketData) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const { data: artworkFiles, error: filesError } = await admin.from('dti_artwork_files').select('id,order_id').eq('order_id', orderId)
+      if (filesError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const fileIds = (artworkFiles ?? []).map((file) => file.id)
+      const { data: artworkVersions, error: versionsError } = fileIds.length
+        ? await admin.from('dti_artwork_versions').select('artwork_file_id,bucket_id,storage_path').in('artwork_file_id', fileIds)
+        : { data: [], error: null }
+      if (versionsError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      const pathsCheck = validateDtiQaArtworkCleanup({ projectUrl: url, orderId, confirmation: `DELETE_DTI_QA_ARTWORK:${orderId}`,
+        order: { ...order, adaptation_requested: true, payment_status: 'not_ready' }, owner: { id: null, email: order.customer_email, app_metadata: { dti_qa_synthetic: true } },
+        paymentAttempts: [], bucket: bucketData, artworkFiles: artworkFiles ?? [], artworkVersions: artworkVersions ?? [] })
+      if (!pathsCheck.ok) return reply(request, { error: 'cleanup_order_not_eligible' }, 409)
+      const { data: outbox, error: outboxError } = await admin.from('dti_notification_outbox').select('id').eq('order_id', orderId)
+      if (outboxError) return reply(request, { error: 'cleanup_unavailable' }, 503)
+      if ((outbox ?? []).length) {
+        const { count, error: reconciliationError } = await admin.from('dti_notification_reconciliations').select('id', { count: 'exact', head: true }).in('outbox_id', outbox.map((item) => item.id))
+        if (reconciliationError || (count ?? 0) > 0) return reply(request, { error: 'cleanup_audit_reference_present' }, 409)
+      }
+      if (pathsCheck.paths.length) {
+        const { error: removeError } = await admin.storage.from('dti-artwork').remove(pathsCheck.paths)
+        if (removeError) return reply(request, { error: 'cleanup_failed' }, 502)
+      }
+      if ((attempts ?? []).length) {
+        const { error: paymentDeleteError } = await admin.from('dti_payment_attempts').delete().eq('order_id', orderId)
+        if (paymentDeleteError) return reply(request, { error: 'cleanup_failed' }, 502)
+      }
+      if (order.adaptation_quote_id) {
+        const { error: quoteLinkError } = await admin.from('dti_orders').update({ adaptation_quote_id: null }).eq('id', orderId)
+        if (quoteLinkError) return reply(request, { error: 'cleanup_failed' }, 502)
+      }
+      const { error: orderDeleteError } = await admin.from('dti_orders').delete().eq('id', orderId)
+      if (orderDeleteError) return reply(request, { error: 'cleanup_failed' }, 502)
+      return reply(request, { orderId, objectsRemoved: pathsCheck.paths.length, paymentAttemptsRemoved: attempts?.length ?? 0, orderRemoved: true, stripeWebhookEventsPreserved: true })
+    }
     const authorization = request.headers.get('authorization')
     if (!authorization) return reply(request, { error: 'authentication_required' }, 401)
     const userClient = createClient(url, Deno.env.get('SUPABASE_ANON_KEY') ?? '', { global: { headers: { Authorization: authorization } } })
     const { data: { user }, error: authError } = await userClient.auth.getUser()
     if (authError || !user) return reply(request, { error: 'invalid_authentication' }, 401)
-    const body = await request.json()
     if (body.action === 'cleanup_qa_synthetic_artwork') {
       let projectHost = ''
       try { projectHost = new URL(url).hostname } catch { return reply(request, { error: 'cleanup_unavailable' }, 503) }

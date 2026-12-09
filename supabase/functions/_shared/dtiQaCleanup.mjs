@@ -81,3 +81,31 @@ export function validateDtiQaArtworkCleanup({
 
   return { ok: true, paths }
 }
+
+/** Additional guard for deleting one guest-owned synthetic QA order. */
+export function validateDtiQaGuestOrderCleanup({ projectUrl, orderId, confirmation, order, guestTokenHash, paymentAttempts, stripeIntents }) {
+  if (!isDtiQaProjectUrl(projectUrl)) return { ok: false, reason: 'wrong_project' }
+  if (typeof orderId !== 'string' || !UUID_PATTERN.test(orderId) || confirmation !== `DELETE_DTI_QA_ORDER:${orderId}`) {
+    return { ok: false, reason: 'confirmation_required' }
+  }
+  if (!order || order.id !== orderId || order.owner_id !== null
+    || typeof order.idempotency_key !== 'string' || !order.idempotency_key.startsWith(DTI_QA_SYNTHETIC_ORDER_PREFIX)
+    || typeof order.customer_email !== 'string' || !order.customer_email.toLowerCase().endsWith(DTI_QA_SYNTHETIC_EMAIL_SUFFIX)
+    || typeof order.adaptation_requested !== 'boolean' || !CLEANUP_ORDER_STATUSES.has(order.status)
+    || !['not_ready', 'unpaid', 'failed', 'cancelled'].includes(order.payment_status)
+    || typeof order.guest_access_token_hash !== 'string' || !/^[0-9a-f]{64}$/i.test(guestTokenHash ?? '')
+    || order.guest_access_token_hash.toLowerCase() !== guestTokenHash.toLowerCase()) {
+    return { ok: false, reason: 'not_synthetic_guest_order' }
+  }
+  if (!Array.isArray(paymentAttempts) || paymentAttempts.length === 0
+    || paymentAttempts.some((attempt) => typeof attempt.stripe_payment_intent_id !== 'string'
+      || !attempt.stripe_payment_intent_id.startsWith('pi_') || attempt.status !== 'cancelled')) {
+    return { ok: false, reason: 'payment_attempt_not_cancelled' }
+  }
+  if (!Array.isArray(stripeIntents) || stripeIntents.length !== paymentAttempts.length
+    || stripeIntents.some((intent) => intent?.livemode !== false || intent?.status !== 'canceled')
+    || paymentAttempts.some((attempt) => !stripeIntents.some((intent) => intent.id === attempt.stripe_payment_intent_id))) {
+    return { ok: false, reason: 'stripe_test_intent_not_cancelled' }
+  }
+  return { ok: true }
+}

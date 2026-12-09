@@ -32,3 +32,11 @@ Keep the branch Preview SSO-protected. Complete legal, email privacy/sender, and
 - Vercel confirmed commit `75aabec` is READY at the stable protected Preview alias; project SSO remains enabled for all non-custom domains and Production has no active target. Supabase QA's existing origin secret remains unchanged. No Production or domain/DNS change occurred.
 - No transferable framework lesson was identified; the blocker is specific to the current QA cleanup contract. The next step is owner approval of a narrowly scoped cleanup mechanism before running the remote synthetic flow.
 - The project instruction's `scripts/lesson.py` generator is absent, so this continuation used the local retrospective structure from `framework/FEEDBACK.md`; no framework-master change is proposed.
+
+## QA cleanup and Preview route diagnosis — 2026-12-09
+
+- After explicit owner approval, added and deployed only a bounded guest-order cleanup action to Supabase QA `dti-staff-operations` v24. The action verifies the Preview origin, QA project, guest token hash, canonical synthetic order identifiers, TEST-only Stripe key, and each PaymentIntent's canceled/non-live state. It supports DTI-only and adaptation orders, preserves Stripe webhook event history, and rejects orders with notification reconciliation references.
+- The validation helper's focused suite passes 7/7; complete suite now passes 149/149. Lint, TypeScript/Vite build and whitespace checks pass.
+- The browser could add a synthetic image to the DTI cart, but following its checkout link hit the Not Found view because the expected dynamically imported `Checkout-CeK6iGdM.js` failed to load from the current protected Preview alias. Source routing and policy include `#/checkout`; local build emits `Checkout-BjbaJeC-.js`. No order or file upload reached QA, so payment, webhook and cleanup runtime behavior remain unverified.
+- Keep `RC_STATUS=NOT_READY` until a newly built protected Preview loads checkout and the isolated end-to-end passes. This failure is a deployment asset mismatch, not evidence to loosen DTI-only or publication gates. Production remains unchanged.
+- Framework stays at 1.1.0. Generator `scripts/lesson.py` is unavailable; this retrospective follows `framework/FEEDBACK.md`. No reusable framework change is proposed.

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateDtiQaArtworkCleanup } from '../supabase/functions/_shared/dtiQaCleanup.mjs'
+import { validateDtiQaArtworkCleanup, validateDtiQaGuestOrderCleanup } from '../supabase/functions/_shared/dtiQaCleanup.mjs'
 
 const orderId = 'c11a031e-aee8-4c7a-bac7-e28ba34f0c27'
 const fileId = '6b66e9d8-11aa-46c1-8f02-d68e0ea9e218'
@@ -66,4 +66,21 @@ test('requires the private DTI bucket and refuses unassociated or cross-order pa
 test('returns no paths when the synthetic order has no artwork metadata', () => {
   const result = validateDtiQaArtworkCleanup(safeCase({ artworkFiles: [], artworkVersions: [] }))
   assert.deepEqual(result, { ok: true, paths: [] })
+})
+
+test('allows deletion only for a token-matched guest QA order with canceled test intents', () => {
+  const tokenHash = 'a'.repeat(64)
+  const guestOrder = { ...safeCase().order, owner_id: null, guest_access_token_hash: tokenHash }
+  const attempts = [{ id: 'attempt-1', stripe_payment_intent_id: 'pi_test_1', status: 'cancelled' }]
+  const stripeIntents = [{ id: 'pi_test_1', livemode: false, status: 'canceled' }]
+  const base = { projectUrl: 'https://uzldkpnenmfjfwqfkhre.supabase.co', orderId, confirmation: `DELETE_DTI_QA_ORDER:${orderId}`,
+    order: guestOrder, guestTokenHash: tokenHash, paymentAttempts: attempts, stripeIntents }
+  assert.deepEqual(validateDtiQaGuestOrderCleanup(base), { ok: true })
+  assert.deepEqual(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, adaptation_requested: false } }), { ok: true })
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, guestTokenHash: 'b'.repeat(64) }).reason, 'not_synthetic_guest_order')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, stripeIntents: [{ ...stripeIntents[0], livemode: true }] }).reason, 'stripe_test_intent_not_cancelled')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, stripeIntents: [{ ...stripeIntents[0], status: 'succeeded' }] }).reason, 'stripe_test_intent_not_cancelled')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, paymentAttempts: [{ ...attempts[0], status: 'requires_payment_method' }] }).reason, 'payment_attempt_not_cancelled')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, idempotency_key: 'real-order' } }).reason, 'not_synthetic_guest_order')
+  assert.equal(validateDtiQaGuestOrderCleanup({ ...base, order: { ...guestOrder, customer_email: 'real@example.com' } }).reason, 'not_synthetic_guest_order')
 })

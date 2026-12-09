@@ -76,4 +76,4 @@
 
 - `npm test`: 150/150 passed. `npm run lint`: passed. `npm run build`: passed after adding the `.d.mts` type declaration required by the JavaScript QA-host helper. `git diff --check`: passed.
 - Build remains based on conceptual/provisional imagery. Local bundle figures are laboratory build output, not field performance measurements.
-- No Supabase deployment, push, merge, or Production change was made during this continuation; the push authorization remains available for a reviewed branch update. DTI E2E is still blocked before upload POST, and the protected Preview deployment shown above remains on commit `48e0dfe` until a later authorized branch push creates a new Preview.
+- The branch push was authorized and completed; Vercel deployment `dpl_AFD4uKPCiKFpsx28YweMPzNaRm19` is READY from `04c366169abf04035bf055061044b754f75f56e8` and owns the stable protected branch alias. The three open review tabs were reloaded against that alias. No Supabase deployment, merge, or Production change was made. DTI E2E remains blocked before upload POST.

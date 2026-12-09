@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { dtiArtworkCanEnterCart, dtiArtworkFileWasAccepted, dtiOrderCanRetryArtwork } from '../src/features/dtf/dtiArtworkGate.mjs'
+import { dtiArtworkCanEnterCart, dtiArtworkFileWasAccepted, dtiArtworkReferenceCanBeConfirmed, dtiOrderCanRetryArtwork } from '../src/features/dtf/dtiArtworkGate.mjs'
 
 const file = { name: 'qa-artwork.png' }
 
@@ -17,6 +17,14 @@ test('DTI acceptance is bound to the selected File instance', () => {
   assert.equal(dtiArtworkFileWasAccepted(file, file), true)
   assert.equal(dtiArtworkFileWasAccepted(replacement, file), false)
   assert.equal(dtiArtworkFileWasAccepted(null, file), false)
+})
+
+test('DTI local pre-review warnings never block explicit client reference confirmation', () => {
+  assert.equal(dtiArtworkReferenceCanBeConfirmed('ready-for-approval', true), true)
+  assert.equal(dtiArtworkReferenceCanBeConfirmed('needs-correction', true), true)
+  assert.equal(dtiArtworkReferenceCanBeConfirmed('manual-review', true), true)
+  assert.equal(dtiArtworkReferenceCanBeConfirmed('needs-correction', false), false)
+  assert.equal(dtiArtworkReferenceCanBeConfirmed('rejected', true), false)
 })
 
 test('DTI artwork retry stays available only while the order accepts file changes', () => {

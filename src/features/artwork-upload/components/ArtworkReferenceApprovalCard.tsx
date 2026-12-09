@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { ArtworkPreview, ArtworkReferenceAcceptance } from '../../../domain/storage'
+import { dtiArtworkReferenceCanBeConfirmed } from '../../dtf/dtiArtworkGate.mjs'
 import { getArtworkAcceptanceDisplayStatus } from '../utils/formatArtworkAcceptance'
 
 type SummaryItem = {
@@ -41,7 +42,9 @@ export function ArtworkReferenceApprovalCard({
   dtiPresentation = false,
 }: ArtworkReferenceApprovalCardProps) {
   const checkboxId = useId()
-  const canAccept = acceptance.status === 'ready-for-approval' && approvalChecked
+  const canAccept = dtiPresentation
+    ? dtiArtworkReferenceCanBeConfirmed(acceptance.status, approvalChecked)
+    : acceptance.status === 'ready-for-approval' && approvalChecked
   const reviewTimestamp = dtiPresentation ? null : formatTimestamp(acceptance.lastCheckedAt)
   const acceptedTimestamp = formatTimestamp(acceptance.acceptedAt)
 

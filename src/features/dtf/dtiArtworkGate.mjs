@@ -2,6 +2,16 @@ export function dtiArtworkFileWasAccepted(file, acceptedFile) {
   return Boolean(file && file === acceptedFile)
 }
 
+const dtiConfirmableArtworkStatuses = new Set([
+  'ready-for-approval',
+  'needs-correction',
+  'manual-review',
+])
+
+export function dtiArtworkReferenceCanBeConfirmed(status, approvalChecked) {
+  return Boolean(approvalChecked && dtiConfirmableArtworkStatuses.has(String(status)))
+}
+
 export function dtiArtworkCanEnterCart(file, acceptance) {
   return Boolean(file && acceptance && (acceptance.clientAccepted || acceptance.designerHelpRequested))
 }

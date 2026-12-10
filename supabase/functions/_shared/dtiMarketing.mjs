@@ -2,6 +2,7 @@ export const DTI_MARKETING_NOTICE_VERSION = 'ridaos-dti-marketing-draft-2026-12-
 export const DTI_MARKETING_NOTICE_TEXT = 'Quiero recibir por email novedades, ofertas y contenidos de Ridaos Print. Es opcional, no afecta a mi pedido y puedo darme de baja cuando quiera.'
 export const DTI_MARKETING_PURPOSE = 'ridaos_print_updates'
 export const DTI_MARKETING_UNSUBSCRIBE_ROUTE = '#/marketing/baja'
+export const DTI_MARKETING_NOTICE_APPROVAL_EVIDENCED = false
 const DTI_MARKETING_ALLOWED_HOSTS = new Set([
   'dti.ridaosprint.com',
   'ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',
@@ -12,6 +13,10 @@ export function canSendDtiMarketing(contact) {
     && !contact?.unsubscribed_at
     && !contact?.suppressed_at
     && !contact?.suppression_reason
+}
+
+export function isDtiMarketingConsentCaptureEnabled(value, noticeApprovalEvidenced = DTI_MARKETING_NOTICE_APPROVAL_EVIDENCED) {
+  return noticeApprovalEvidenced === true && value === 'true'
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -39,7 +44,8 @@ export async function buildDtiMarketingUnsubscribeUrl(baseUrl, secret, contactId
   }
   const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)
   const isApprovedHost = DTI_MARKETING_ALLOWED_HOSTS.has(base.hostname)
-  if ((!isLocalhost && (!isApprovedHost || base.protocol !== 'https:')) || base.username || base.password || base.search || base.hash || base.pathname !== '/') {
+  const isSafeLocalhost = isLocalhost && ['http:', 'https:'].includes(base.protocol)
+  if ((!isSafeLocalhost && (!isApprovedHost || base.protocol !== 'https:' || base.port)) || base.username || base.password || base.search || base.hash || base.pathname !== '/') {
     throw new TypeError('marketing_unsubscribe_url_unavailable')
   }
   const token = await createDtiMarketingUnsubscribeToken(secret, contactId)
@@ -60,12 +66,15 @@ export function renderDtiMarketingEmail({ subject, preheader = '', heading, mess
   }
   const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(parsedUnsubscribeUrl.hostname)
   const isApprovedHost = DTI_MARKETING_ALLOWED_HOSTS.has(parsedUnsubscribeUrl.hostname)
-  const [route, query] = parsedUnsubscribeUrl.hash.slice(1).split('?', 2)
-  const unsubscribeToken = new URLSearchParams(query ?? '').get('token')
-  if ((!isLocalhost && (!isApprovedHost || parsedUnsubscribeUrl.protocol !== 'https:'))
+  const isSafeLocalhost = isLocalhost && ['http:', 'https:'].includes(parsedUnsubscribeUrl.protocol)
+  const expectedHashPrefix = `${DTI_MARKETING_UNSUBSCRIBE_ROUTE}?token=`
+  const unsubscribeToken = parsedUnsubscribeUrl.hash.startsWith(expectedHashPrefix)
+    ? parsedUnsubscribeUrl.hash.slice(expectedHashPrefix.length)
+    : ''
+  if ((!isSafeLocalhost && (!isApprovedHost || parsedUnsubscribeUrl.protocol !== 'https:' || parsedUnsubscribeUrl.port))
     || parsedUnsubscribeUrl.username || parsedUnsubscribeUrl.password || parsedUnsubscribeUrl.search
-    || route !== DTI_MARKETING_UNSUBSCRIBE_ROUTE.slice(1)
-    || !/^v1\.[0-9a-f-]{36}\.[0-9a-f]{64}$/i.test(unsubscribeToken ?? '')) {
+    || parsedUnsubscribeUrl.pathname !== '/'
+    || !/^v1\.[0-9a-f-]{36}\.[0-9a-f]{64}$/i.test(unsubscribeToken)) {
     throw new TypeError('marketing_unsubscribe_url_unavailable')
   }
   const paragraphs = message.split(/\n\s*\n/).map((text) => `<p>${escapeHtml(text).replace(/\n/g, '<br>')}</p>`).join('')

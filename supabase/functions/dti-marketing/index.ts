@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { dtiCorsHeaders, dtiCorsOriginsForProject, sha256Hex } from '../_shared/dtiCommerce.mjs'
-import { DTI_MARKETING_NOTICE_TEXT, DTI_MARKETING_NOTICE_VERSION, verifyDtiMarketingUnsubscribeToken } from '../_shared/dtiMarketing.mjs'
+import { DTI_MARKETING_NOTICE_TEXT, DTI_MARKETING_NOTICE_VERSION, isDtiMarketingConsentCaptureEnabled, verifyDtiMarketingUnsubscribeToken } from '../_shared/dtiMarketing.mjs'
 
 const cors = (request: Request) => dtiCorsHeaders(
   request,
@@ -29,6 +29,7 @@ Deno.serve(async (request) => {
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
 
     if (body.action === 'subscribe') {
+      if (!isDtiMarketingConsentCaptureEnabled(Deno.env.get('DTI_MARKETING_CONSENT_ENABLED'))) return reply(request, { error: 'consent_capture_disabled' }, 503)
       if (body.consent !== true || typeof body.orderId !== 'string' || !UUID.test(body.orderId)) return reply(request, { error: 'explicit_consent_required' }, 400)
       const authorization = request.headers.get('authorization')
       const authClient = authorization

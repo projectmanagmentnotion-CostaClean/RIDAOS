@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { buildDtiMarketingUnsubscribeUrl, createDtiMarketingUnsubscribeToken, renderDtiMarketingEmail, verifyDtiMarketingUnsubscribeToken, canSendDtiMarketing, DTI_MARKETING_NOTICE_TEXT as serverNotice, DTI_MARKETING_NOTICE_VERSION as serverVersion } from '../supabase/functions/_shared/dtiMarketing.mjs'
+import { buildDtiMarketingUnsubscribeUrl, createDtiMarketingUnsubscribeToken, renderDtiMarketingEmail, verifyDtiMarketingUnsubscribeToken, canSendDtiMarketing, isDtiMarketingConsentCaptureEnabled as isServerMarketingConsentCaptureEnabled, DTI_MARKETING_NOTICE_TEXT as serverNotice, DTI_MARKETING_NOTICE_VERSION as serverVersion } from '../supabase/functions/_shared/dtiMarketing.mjs'
 import { DTI_MARKETING_NOTICE_TEXT as checkoutNotice, DTI_MARKETING_NOTICE_VERSION as checkoutVersion, isDtiMarketingConsentCaptureEnabled } from '../src/features/dtf/dtiMarketingConsent.mjs'
 
 const secret = 'qa-only-test-secret-value-with-at-least-32-bytes'
@@ -11,6 +11,10 @@ test('marketing consent capture stays fail-closed until legal notice approval is
   assert.equal(isDtiMarketingConsentCaptureEnabled(undefined), false)
   assert.equal(isDtiMarketingConsentCaptureEnabled('TRUE'), false)
   assert.equal(isDtiMarketingConsentCaptureEnabled('true'), false)
+  assert.equal(isServerMarketingConsentCaptureEnabled(undefined), false)
+  assert.equal(isServerMarketingConsentCaptureEnabled('true'), false)
+  assert.equal(isServerMarketingConsentCaptureEnabled('TRUE', true), false)
+  assert.equal(isServerMarketingConsentCaptureEnabled('true', true), true)
 })
 
 test('checkout and server share the exact consent wording and version', () => {
@@ -39,6 +43,7 @@ test('marketing unsubscribe URL is HTTPS, host-limited and bound to the existing
   const parsed = new URL(url)
   assert.equal(await verifyDtiMarketingUnsubscribeToken(secret, new URLSearchParams(parsed.hash.split('?')[1]).get('token')), contactId)
   await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('http://dti.ridaosprint.com/', secret, contactId), /unavailable/)
+  await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('https://dti.ridaosprint.com:8443/', secret, contactId), /unavailable/)
   await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('https://attacker.example/', secret, contactId), /unavailable/)
   await assert.rejects(() => buildDtiMarketingUnsubscribeUrl('https://dti.ridaosprint.com/?next=https://attacker.example', secret, contactId), /unavailable/)
 })
@@ -59,6 +64,10 @@ test('marketing email renderer always includes a safe visible unsubscribe link',
   assert.doesNotMatch(html, /<profesional>/)
   assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: 'https://attacker.example/#/marketing/baja?token=fake' }), /unavailable/)
   assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: 'https://dti.ridaosprint.com/#/marketing/baja?token=fake' }), /unavailable/)
+  assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: unsubscribeUrl.replace('https://dti.ridaosprint.com/', 'https://dti.ridaosprint.com:8443/') }), /unavailable/)
+  assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: unsubscribeUrl.replace('dti.ridaosprint.com/#', 'dti.ridaosprint.com/nested/#') }), /unavailable/)
+  assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: `${unsubscribeUrl}&token=duplicate` }), /unavailable/)
+  assert.throws(() => renderDtiMarketingEmail({ subject: 'Oferta', heading: 'Oferta', message: 'Mensaje', unsubscribeUrl: `${unsubscribeUrl}&redirect=https://attacker.example` }), /unavailable/)
 })
 
 test('marketing send eligibility excludes unsubscribed, invalid, bounced, complained and suppressed contacts', () => {
@@ -81,6 +90,7 @@ test('marketing endpoint is separate from transaction worker and has no delivery
   assert.match(endpoint, /owner_id,guest_access_token_hash,customer_email/)
   assert.doesNotMatch(endpoint, /dti-notification-worker|dti_notification_outbox|BREVO_API_KEY|DTI_EMAIL_TRANSPORT_ENABLED/)
   assert.doesNotMatch(endpoint, /fetch\s*\(/)
+  assert.match(endpoint, /if \(body\.action === 'subscribe'\) \{\s*if \(!isDtiMarketingConsentCaptureEnabled\(Deno\.env\.get\('DTI_MARKETING_CONSENT_ENABLED'\)\)\) return reply\(request, \{ error: 'consent_capture_disabled' \}, 503\)/)
 })
 
 test('local SQL draft isolates private marketing records behind server-only RPCs', () => {

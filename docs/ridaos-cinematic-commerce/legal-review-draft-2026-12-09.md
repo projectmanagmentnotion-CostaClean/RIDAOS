@@ -2,7 +2,7 @@
 
 **Estado: BORRADOR INTERNO. No aprobado, no constituye asesoramiento jurídico y no debe publicarse ni conectarse a formularios.**
 
-Fecha de preparación: 9 de diciembre de 2026. La búsqueda en repositorio y Google Drive no localizó versiones legales aprobadas. Este documento conserva los datos comerciales ya confirmados y deja entre corchetes los hechos que solo el titular o su asesoría pueden completar. Los datos de identidad fiscal y el canal de privacidad constan en registros privados con confirmación del titular; sus valores no se duplican aquí ni se vuelven a solicitar. No se presume que la dirección de atención/recogida sea el domicilio social.
+Preparado el 9 y actualizado el 10 de diciembre de 2026. La búsqueda en el repositorio y Google Drive no localizó versiones legales aprobadas. Este documento conserva los datos ya confirmados y deja pendientes únicamente los hechos que requieren evidencia registral, configuración efectiva de Production o revisión jurídica. Los valores fiscales y el canal de privacidad constan en registros privados confirmados por el titular; no se duplican aquí ni se vuelven a solicitar. La dirección de atención/recogida no se presenta como domicilio legal.
 
 ## 1. Aviso legal — borrador
 
@@ -10,7 +10,7 @@ El sitio web `https://ridaosprint.com` ofrece información y canales de contacto
 
 - **Titular/operador legal:** [usar el dato del registro privado confirmado por el titular].
 - **NIF/CIF:** [usar el dato del registro privado confirmado por el titular].
-- **Domicilio social o dirección legal:** [confirmar si coincide con el domicilio fiscal que ya consta en el registro privado]. No sustituir por el punto de atención/recogida salvo confirmación expresa.
+- **Domicilio social o dirección legal:** coincide con el domicilio fiscal registrado, según confirmación expresa del titular. Transcribirlo solo desde el registro privado vigente. No sustituir por el punto de atención/recogida.
 - **Datos registrales, si procede:** [registro, tomo, folio, hoja e inscripción].
 - **Nombre comercial:** Ridaos Print.
 - **Contacto publicado:** [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com) · [+34 625 660 343](tel:+34625660343).
@@ -22,11 +22,11 @@ No volver a solicitar identidad jurídica, NIF ni domicilio fiscal, ya registrad
 
 ### Responsable y contacto
 
-Responsable del tratamiento: **[usar entidad, NIF y domicilio fiscal del registro privado confirmado por el titular; confirmar únicamente si el domicilio social difiere]**. Contacto de privacidad: **[usar el canal ya registrado en el expediente privado confirmado]**. Delegado de protección de datos, si procede: **[confirmar si hay DPO formalmente designado; completar identidad y contacto solo si existe]**.
+Responsable del tratamiento: **[transcribir entidad, NIF y domicilio fiscal desde el registro privado confirmado por el titular; el titular confirmó que el domicilio legal coincide con el fiscal]**. Contacto de privacidad: **[transcribir el canal que ya consta en el expediente privado confirmado; no volver a pedirlo al titular]**. Delegado de protección de datos, si procede: **[la asesoría debe comprobar si existe designación formal o si corresponde designarlo; completar identidad y contacto solo si procede]**.
 
 ### Qué datos puede tratar el sitio
 
-Según la función utilizada, podrían tratarse datos identificativos y de contacto, descripción y medidas del proyecto, mensajes, configuración de producto, datos de pedido y pago, y archivos que el usuario decida aportar. **La versión actual del presupuesto es un borrador local: no transmite ni almacena el borrador ni el archivo.** No enviar archivos por un canal externo hasta mostrar instrucciones y condiciones aprobadas.
+Según la función utilizada, pueden tratarse datos identificativos y de contacto, descripción y medidas del proyecto, configuración de producto, datos de pedido/pago y, en DTI, archivos de producción que el usuario aporta. **El formulario de presupuesto actualmente mantiene un borrador local; no lo guarda en el servidor ni transmite el archivo.** Solo prepara un mensaje; si la persona pulsa el enlace de correo o WhatsApp, los datos incluidos pasan a la aplicación/proveedor externo elegido por ella y el envío queda bajo su confirmación. El formulario solo incluye el nombre del archivo como referencia y no adjunta sus bytes.
 
 ### Finalidades y base jurídica
 
@@ -43,9 +43,22 @@ Una solicitud de presupuesto no debe convertir automáticamente al remitente en 
 
 ### Destinatarios, proveedores y transferencias
 
-Indicar únicamente proveedores que reciban realmente datos y para qué finalidad: **[hosting/CDN]**, **[base de datos/almacenamiento]**, **[correo]**, **[pagos]**, **[asesoría/gestión]**. El sitio cuenta con infraestructura de Vercel y Supabase para Preview/QA/DTI; el titular debe verificar cuáles se usan en Production, regiones, subencargados, contratos y transferencias internacionales.
+### Proveedores y flujos comprobados en el código (pendientes de contraste con Production)
 
-Brevo está preparado como posible transporte de correo, pero **no está aprobado/configurado ni enviará datos** hasta verificar contrato/DPA, región y transferencias, remitente, controles de privacidad y aprobación expresa para activar el canal. No se debe incorporar Brevo como destinatario efectivo hasta completar esas comprobaciones.
+| Servicio | Uso observable | Estado y verificación pendiente |
+| --- | --- | --- |
+| Vercel | Hosting del Preview protegido de esta rama. | No prueba el hosting, región ni configuración de Production; confirmar deployment y DPA/subencargados aplicables. |
+| Supabase | Autenticación DTI, creación y consulta de pedidos, carga y validación de archivos en el recorrido DTI. | QA está separado; confirmar proyecto, región, retención y proveedores de Production antes de describirlo como proveedor productivo. |
+| Stripe | Stripe.js/Elements en el checkout DTI; en QA se usa el entorno TEST. | No hubo pagos reales. Confirmar configuración de Production, contrato/DPA, flujo de datos y texto de pago antes de publicar. |
+| Brevo | No recibe actualmente presupuestos desde la interfaz: el adaptador de UI sigue en modo local y las variables de Preview para presupuestos no están configuradas. | Remitente `pedidos@tx.ridaosprint.com` y dominio `tx.ridaosprint.com` verificados en la cuenta. La clave Ridaos QA que se creó quedó desactivada; no se envió al proyecto. Sin prueba sandbox ni correo enviado. Revisar DPA, subencargados y transferencias antes de activarlo. |
+| WhatsApp y correo | La página prepara enlaces `wa.me` y `mailto`; la persona inicia la apertura y confirma el envío en su aplicación. | Describir qué campos se incluyen en el mensaje y que la política del proveedor rige una vez que la persona abandona el sitio. |
+| Google Maps | El iframe solo se inserta tras marcar la casilla de mapas y pulsar “Cargar mapa de Google”; las reseñas enlazan a la ficha externa. | El consentimiento del mapa no sustituye un panel general de cookies. Revisar petición, cookies y aviso en runtime antes de publicar. |
+
+La tabla describe el código y los controles vistos en Preview/QA; no demuestra el inventario de proveedores o transferencias de Production. No incorporar un proveedor como destinatario efectivo hasta comprobar el deployment correspondiente.
+
+El backend de presupuestos contiene un endpoint preparado que exige consentimiento y versión de aviso, pero el formulario actual no está conectado a ese endpoint ni presenta ese aviso. Mantener el adaptador local y no conectar el backend hasta aprobar el texto de privacidad y alinear interfaz, versión, destino y pruebas. Existe además una página de QA separada, restringida por código a la Preview protegida y a la rama autorizada, que solo puede enviar una carga sintética fija a Brevo sandbox con el destinatario `.invalid`; no está conectada a formularios ni admite datos del visitante.
+
+El propietario autorizó preparar Brevo Free y una prueba sintética aislada, pero **el transporte de presupuestos no está activado**: faltan una clave Preview nueva, revisión del DPA/transferencias y la comprobación sandbox. No se han enviado datos de clientes ni correos. La operación real seguirá deshabilitada hasta revisión jurídica y autorización explícita de activación.
 
 ### Conservación, derechos y reclamación
 
@@ -61,12 +74,15 @@ El mapa incrustado no debe cargarse antes de la acción/consentimiento que se de
 
 ## 3. Cookies y almacenamiento local — borrador
 
-Publicar solo después de inventariar cookies, `localStorage`, `sessionStorage`, IndexedDB, SDKs, píxeles, analítica, iframes y peticiones a terceros en todas las rutas y estados.
+El código revisado persiste el carrito, el estado de usuario y pedidos del storefront en `localStorage`; el checkout DTI guarda en `sessionStorage` datos de acceso temporal al pedido y claves de recuperación/idempotencia. La sesión de personal DTI incluye tokens de sesión en `sessionStorage`. Estos almacenes sobreviven a la navegación de acuerdo con su ciclo de vida del navegador y no son cookies HTTP; el sitio no ofrece todavía un control central de preferencias para borrarlos. Confirmar campos y plazos, sobre todo los datos de pedido/usuario y credenciales de sesión, antes de publicar esta sección.
 
-- Elementos técnicos necesarios: **[nombre, finalidad, proveedor y duración verificados]**.
-- Analítica, personalización o publicidad: **[inventario y bloqueo previo a consentimiento, si aplica]**.
-- Google Maps: actualmente existe carga bajo acción del visitante; confirmar si esa interfaz satisface la opción de consentimiento que apruebe el asesor.
-- Cómo configurar o retirar preferencias y cómo hacerlo desde navegador: **[añadir mecanismo operativo]**.
+Antes de publicar, completar el inventario de cookies, almacenamiento y recursos en el build servido, incluidas preferencias de consentimiento, SDKs, analítica, iframes y solicitudes a terceros en todas las rutas y estados. Una búsqueda de código no demuestra qué cookies o solicitudes se producen realmente en Production.
+
+- Elementos técnicos necesarios: **[inventario de cookies HTTP, proveedor, finalidad y caducidad verificadas en runtime]**.
+- Analítica, personalización o publicidad: **[confirmar inventario en Preview y Production; no afirmar ausencia solo por búsqueda estática]**.
+- Google Maps: iframe bloqueado hasta la casilla y el botón; confirmar la información que se muestra antes de la carga y la validez jurídica del control.
+- `localStorage` / `sessionStorage`: identificar nombre, categorías de datos, finalidad, duración, mecanismo de borrado y si cada elemento es estrictamente necesario; ofrecer controles adecuados cuando proceda.
+- Cómo configurar o retirar preferencias y borrar almacenamiento: **[añadir mecanismo operativo aprobado]**.
 
 No declarar “solo cookies técnicas” ni ausencia de rastreo hasta verificar el build y los proveedores efectivamente activos. El consentimiento no debe deducirse de inactividad o del mero uso de la web. Revisar la Guía de cookies AEPD (mayo de 2024) y la configuración real.
 
@@ -102,7 +118,7 @@ No requieren nueva decisión las condiciones ya aprobadas de DTI ni la política
 
 ## Estado de revisión de Brevo
 
-La interfaz autenticada de Brevo confirma el remitente pedidos@tx.ridaosprint.com verificado y el dominio/subdominio de correo tx.ridaosprint.com autenticado y con branding. El tracking por destinatario está activado y los contactos con consentimiento desconocido no se rastrean; es un ajuste de cuenta, ya guardado. La retención existente aplica a todos los remitentes por un mes y las vistas previas transaccionales nuevas no se guardan; se dejó sin cambios por ser global de cuenta. No se creó ni utilizó una clave, no se ejecutó el probe, no se enviaron correos. La pantalla de claves muestra credenciales existentes con permiso Full access; no se deben reutilizar para Ridaos.
+La interfaz autenticada de Brevo confirma el remitente `pedidos@tx.ridaosprint.com` verificado y el dominio/subdominio `tx.ridaosprint.com` autenticado y con branding. El tracking por destinatario está activado y los contactos con consentimiento desconocido no se rastrean; la retención actual es un mes para todos los remitentes y las vistas previas nuevas no se guardan. No se cambiaron estos ajustes globales. Se generó una clave restringida para Ridaos QA y se confirmó que está **desactivada**; nunca se añadió a Vercel ni a archivos. No se ejecutó el probe ni se enviaron correos. Las claves preexistentes con permiso Full access no deben reutilizarse.
 El propietario ya autorizó mantener los recursos conceptuales claramente identificados como provisionales hasta que entregue fotografías originales. No se necesitan más mockups ni se bloquea la web por esas fotos; cualquier original solo se integrará tras confirmar sus derechos de publicación y las redacciones necesarias.
 
 El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343`, el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, la identidad fiscal, el canal de privacidad y el uso provisional de conceptos visuales ya constan como confirmados; no se vuelven a preguntar ni se copian valores personales del registro privado. Esta lista no aprueba los borradores jurídicos ni constituye asesoramiento legal.

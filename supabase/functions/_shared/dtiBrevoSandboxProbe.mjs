@@ -2,7 +2,7 @@ const BREVO_SEND_EMAIL_URL = 'https://api.brevo.com/v3/smtp/email'
 const SANDBOX_HEADER = 'X-Sib-Sandbox'
 const SANDBOX_VALUE = 'drop'
 const QA_RECIPIENT = 'dti-sandbox@example.invalid'
-const SENDER = { email: 'pedidos@ridaosprint.com', name: 'RIDAOS PRINT' }
+const SENDER = { email: 'pedidos@tx.ridaosprint.com', name: 'RIDAOS PRINT' }
 
 /**
  * Sends a format-only request to Brevo sandbox. This module has no Supabase,

@@ -7,9 +7,9 @@
 
 - Repository: `C:\Users\USUARIO\Documents\ChatGPT\Ridaos\RIDAOS`
 - Branch: `feat/ridaos-cinematic-commerce-phase-01`
-- Base HEAD before this handoff refresh: `eb041b25e422514b55764939c06948bdfba18e8a`. This refresh is committed separately; use `git log -1` for the resulting exact HEAD.
-- Upstream: `origin/feat/ridaos-cinematic-commerce-phase-01`; verified equal to the base HEAD (0 commits ahead/behind) before this documentation-only refresh.
-- The tracked worktree was clean before this documentation-only refresh. Source and project documentation are pushed to the authorized development branch.
+- Current source HEAD: `cc5d70a0b2ab8b0eb19e3ddaa91195448340a9af` (`motion: settle service concept imagery`), branch `feat/ridaos-cinematic-commerce-phase-01`.
+- Upstream: `origin/feat/ridaos-cinematic-commerce-phase-01`; the local remote-tracking ref matched this HEAD at the last check, and the preceding session reported the push succeeded. A fresh `git ls-remote` check on 2026-12-10 could not resolve `github.com`; verify remote equality after network/DNS returns.
+- Current tracked source changes are committed. The source change passed `npm test` (162/162), `npm run lint`, `npm run build`, and `git diff --check`; the existing retrospective records the scope. Browser profile/QA material remains untracked and untouched.
 - Private protected Preview: `https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/#/`
 - Production, merge to `main`, and deployment to Production remain unauthorized and untouched.
 
@@ -22,7 +22,7 @@
 
 ## Delivery state and open gates
 
-- Home hero cinematic settle is implemented in CSS, gated by `prefers-reduced-motion: no-preference`; browser verification and reduced-motion behavior are documented in the phase-08 checkpoint and retrospective.
+- Home hero and service concept camera settles are implemented in CSS, gated by `prefers-reduced-motion: no-preference`; reduced-motion behavior and the 760 ms service settle are documented in the phase-08 checkpoint and retrospective. Current code commit: `cc5d70a0b2ab8b0eb19e3ddaa91195448340a9af`.
 - Existing motion, concept image inventory, 16 van configurations, and QA evidence are documented in the phase-08 checkpoint and existing visual/motion documents.
 - DTI QA certification and scoped synthetic cleanup are recorded in the existing checkpoint. DTI-only remains active; no Production changes.
 - Brevo integration remains fail-closed. No API key was created or placed in Preview, no real email was sent, and quote requests remain local drafts until the owner privacy and activation gates are resolved.
@@ -52,4 +52,4 @@ Local preservation archives are stored beside the repository: `RIDAOS-local-untr
 
 ## Verification scope
 
-At this handoff, the last material code change had passed the focused build, lint, and diff checks documented in the retrospective; this handoff itself changes documentation only. Historical suite results remain recorded in the existing checkpoint. No full audit, email, payment, remote QA mutation, merge, or Production change was run for this save operation.
+At this handoff, the last material code change passed `npm test` 162/162, lint, build and diff checks; see the retrospective. Vercel CLI verification of a new deployment for this SHA could not complete because the host/network lookup failed (`fetch failed` / `Could not resolve host: github.com`), so the current Preview deployment SHA is not newly certified here. The protected stable Preview remains available at the URL above; verify the new deployment after connectivity returns. No full audit, email, payment, remote QA mutation, merge, or Production change was run for this save operation.

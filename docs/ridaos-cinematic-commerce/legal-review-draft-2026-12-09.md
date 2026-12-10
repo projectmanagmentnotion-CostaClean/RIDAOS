@@ -92,17 +92,19 @@ Antes de habilitar una subida de archivos en un presupuesto, documentar formatos
 
 ## Lista consolidada de revisión del propietario/asesoría
 
-Resolver estas preguntas en una única revisión. Las opciones recomendadas son conservadoras y no publicables sin aprobación:
+Responder solo lo que sigue pendiente. En cada número basta elegir una opción y añadir el dato indicado. Ninguna respuesta convierte este borrador en texto aprobado para publicar.
 
-| Pregunta pendiente | Respuesta del titular/asesoría | Recomendación para revisión |
-| --- | --- | --- |
-| ¿El domicilio social coincide con el domicilio fiscal ya registrado y qué datos registrales aplican? | [completar solo la coincidencia y los datos registrales pendientes] | No volver a solicitar identidad ni NIF; mantener separado el punto de atención. |
-| Para Production, ¿qué finalidades, bases, plazos, proveedores/regiones y transferencias aplican? ¿Hay DPO formalmente designado? | [completar] | El canal de privacidad ya consta en el registro privado confirmado; no volver a solicitarlo. No activar envíos ni analítica. |
-| ¿Qué condiciones no-DTI deben publicarse para precios/impuestos, entrega, instalación, aprobación de arte, cancelación, incidencias y garantías? | [completar] | Mantener los servicios a medida en solicitud de presupuesto y DTI-only para compra directa. |
-| Para Brevo: ¿se aprueban su DPA, subencargados, región/transferencias y conservación? ¿Se autoriza un envío sintético a QA después de configurar la clave únicamente en secretos Preview/QA? | [completar] | Mantener sandbox y sin transmisión hasta verificar todos los puntos y recibir autorización expresa para ese envío de prueba. |
-| ¿Qué fotografías/mockups cuentan con permiso de publicación y qué datos de clientes deben ocultarse? | [completar] | Usar solo los conceptos ya identificados; no publicar las 40 capturas de referencia. |
+1. **Domicilio legal y registro.** ¿El domicilio social/registrado coincide con el domicilio fiscal que ya consta en el expediente? Elige **A)** Sí; **B)** No, indicar únicamente el domicilio social que debe publicarse. Para los datos registrales elige **C)** No aplican; **D)** Sí aplican, indicar registro, tomo, folio, hoja e inscripción. *Recomendación: A+C si son correctas; no volver a enviar identidad, NIF ni domicilio fiscal.*
 
-El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343`, el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, la identidad fiscal y el canal de privacidad ya constan como confirmados; no se vuelven a preguntar ni se copian valores personales del registro privado. Esta tabla no aprueba los borradores jurídicos ni constituye asesoramiento legal.
+2. **Privacidad real de Production.** ¿Quién valida los usos, bases jurídicas, plazos de conservación, proveedores/regiones/transferencias y el inventario de cookies y terceros? Elige **A)** mantener desactivadas las nuevas funciones de presupuesto por correo, analítica/marketing y mapa incrustado hasta revisión; **B)** asesoría revisa la matriz completa de los servicios que ya funcionan y devuelve cambios aprobados. Añade solo la persona/equipo revisor y, si existe, confirma **DPO formalmente designado: sí/no**. *Recomendación: A mientras B no esté completada; conservar el recorrido DTI actual y describirlo fielmente en la política.*
+
+3. **Condiciones comerciales no-DTI.** Elige **A)** mantener servicios y productos no-DTI como consulta/presupuesto manual, sin checkout ni aceptación online; **B)** facilitar condiciones aprobadas por asesoría para el/los servicio(s) que puedan contratarse online, incluidos alcance, precio total/impuestos, entrega/instalación, aprobación del arte, cambios/cancelación e incidencias. *Recomendación: A hasta recibir los textos de B. DTI-only y las condiciones DTI ya aprobadas no se reabren.*
+
+4. **Brevo Free y prueba.** Tras revisar el DPA, subencargados, región/transferencias, conservación y el aviso de cumplimiento de remitente, elige **A)** no aprobar el tratamiento todavía y mantener presupuestos sin envío; **B)** aprobar Brevo Free con su branding para una prueba aislada en Preview/QA, primero en sandbox sin entrega, y autorizar explícitamente la prueba sintética sin destinatarios reales. *Recomendación: A hasta que la revisión de privacidad y del proveedor quede documentada. La limitación compartida de QA ya está aprobada e instalada; no hace falta volver a decidirla. No se requiere plan de pago.*
+
+5. **Fotografías y derechos.** Elige **A)** seguir usando los conceptos visuales provisionales identificados, sin imágenes de clientes; **B)** entregar originales y confirmar por cada grupo permiso de publicación, titularidad/autorización y datos que deben ocultarse, incluyendo las 16 combinaciones de furgoneta. *Recomendación: A hasta recibir material autorizado; las capturas privadas no se publican.*
+
+El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343`, el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, la identidad fiscal y el canal de privacidad ya constan como confirmados; no se vuelven a preguntar ni se copian valores personales del registro privado. Esta lista no aprueba los borradores jurídicos ni constituye asesoramiento legal.
 
 ## Fuentes jurídicas para la revisión
 

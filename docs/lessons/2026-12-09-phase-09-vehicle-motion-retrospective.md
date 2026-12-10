@@ -15,6 +15,10 @@ This is a low-risk, project-specific conceptual cue only. It must not be interpr
 ## Transfer
 No reusable framework lesson proposed: the change concerns one Ridaos-specific illustrative selector and no general DDF standard needs revision.
 
+## Handoff accuracy follow-up — 2026-12-10
+
+The original design brief still said the selector was unimplemented after the 4×4 conceptual selector shipped. Updated that existing brief and the roadmap to distinguish the delivered SVG-based interaction from the 16 licensed photographs and technical coverage specification that remain owner-asset-dependent. No source code or behavior changed in this follow-up; no new framework lesson is proposed.
+
 ## Closeout continuation — section links and shared limiter
 
 The rendered Preview exposed a router edge case in hero CTAs: fragment-only section links were parsed as application routes. A shared helper now intercepts those links, scrolls to the target, leaves `#/...` routes alone, and respects reduced motion. Home and both product hero implementations use it. Browser checks on the protected Preview confirmed that the two affected CTAs scroll without changing the route; regression coverage includes route hashes and missing targets.

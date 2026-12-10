@@ -174,3 +174,9 @@
 - A read-only aggregate query against the verified `Ridaos DTI QA` project found all four historical fixture rows suppressed, with zero currently claim-eligible, processing, or sent. No identifiers were copied into this checkpoint; no remote writes, secret reads, worker invocations, email sends, or payment activity occurred.
 - Focused local verification: Brevo adapter, sandbox probe, and suppression tests passed 13/13. The sandbox request uses Brevo's no-delivery header and the non-deliverable `.invalid` recipient; this does not certify a live provider configuration or authorize sending.
 - The worker code returns `transport_disabled` unless `DTI_EMAIL_TRANSPORT_ENABLED` is exactly `true`; this turn did not read the remote secret state. Do not set that flag or invoke the worker until the legal/compliance gates, API-key configuration, and separate send authorization are complete. `RC_STATUS=NOT_READY`; Production unchanged.
+
+## Home hero motion polish — 2026-12-10
+
+- Added a one-time 760 ms camera-settle transform to the existing labeled conceptual Home hero image. It runs only with `prefers-reduced-motion: no-preference`; the still image remains the default and no text, disclaimer, CTA, focus order, or route waits for motion. No new runtime or external asset was added.
+- `npm run build`, `npm run lint`, and `git diff --check` pass for the change. The local Vite Preview process printed its URL but did not accept loopback HTTP; PowerShell and Chrome both timed out. The process was stopped. This local failure is separate from the SSO-protected Vercel Preview; inspect the branch deployment after the following authorized push.
+- This material source change and the current checkpoint are intended to ship together on `feat/ridaos-cinematic-commerce-phase-01`. Resolve the exact SHA from `git rev-parse HEAD`. Production, DTI certification, and Brevo configuration were not changed.

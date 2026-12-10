@@ -2,7 +2,7 @@
 
 **Phase:** Recovery & Final Delivery<br>
 **Date:** 2026-12-10<br>
-**Result:** recovery checkpoint synchronized; external owner gates remain open; no application source changed.
+**Result:** recovery checkpoint remains the source of truth; a focused Home motion polish was built and checked; external owner gates remain open.
 
 ## Context
 
@@ -21,8 +21,10 @@ Application history, browser state, tracked source, and untracked local evidence
 - Earlier read-only checks recorded Brevo Free/sender state and Figma/Magnific inventory. No email, image generation, payment, remote configuration, DTI transaction, merge, or Production change was performed in this recovery continuation.
 - A preserved local Brevo readiness note was checked against current code and QA data. The tracked suppression migration supersedes the note's old claim-query finding; a read-only aggregate found four historical fixture rows suppressed and none eligible, processing, or sent. Focused Brevo adapter/sandbox/outbox tests passed 13/13. No IDs, credentials, or row values were copied to Git.
 - Located nine already-integrated, labeled concept images and 25 Magnific pilot items; no approval signal was recorded for the pilot outputs. No image was copied and no generation was run.
-- No payment, email, remote configuration, DTI transaction, merge, or Production change was made. Existing 160/160 tests and source/build checks were not repeated because this recovery changed documentation only.
+- Added a one-time 760 ms scale settle to the already visible conceptual Home hero image, gated by `prefers-reduced-motion: no-preference`. The content, disclaimer and CTAs remain available immediately. `npm run build`, `npm run lint`, and `git diff --check` passed.
+- The local Vite Preview process did not accept loopback HTTP even though it printed its URL; PowerShell and Chrome timed out, so the process was stopped. Do not report the local visual as browser-verified. The SSO-protected remote Preview remains separate and can be verified after the authorized branch push.
+- No payment, email, remote configuration, DTI transaction, merge, or Production change was made. Existing 160/160 tests and source/build checks were not repeated because this was a scoped CSS and documentation change.
 
 ## Applicability, risks, and framework proposal
 
-This evidence is project-specific. Keep browser profiles, QA artifacts, backups, credential helpers, and QA notes containing record identifiers local until their contents are reviewed; do not mistake their exclusion from Git for deletion. For owner-confirmed legal facts stored in a private local record, avoid duplicating values in checkpoints while also removing redundant questions; point the draft to that record and retain only unresolved decisions. Reconcile local readiness notes with later migrations and live QA aggregates before treating them as current. No transferable framework lesson or master-framework PR is proposed.
+This evidence is project-specific. Keep browser profiles, QA artifacts, backups, credential helpers, and QA notes containing record identifiers local until their contents are reviewed; do not mistake their exclusion from Git for deletion. For owner-confirmed legal facts stored in a private local record, avoid duplicating values in checkpoints while also removing redundant questions; point the draft to that record and retain only unresolved decisions. Reconcile local readiness notes with later migrations and live QA aggregates before treating them as current. For local preview work, verify the HTTP listener from both the shell and browser; a printed development-server URL alone is not evidence that the site is reachable. This is repository-specific and no master-framework change is proposed.

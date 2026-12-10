@@ -27,6 +27,7 @@ Application history, browser state, tracked source, and untracked local evidence
 - Reconciled the phase checkpoint's opening status table with its later verified records: the latest protected Preview is READY from `836728a`, DTI QA remains PASS_AND_CLEANED, and the QA quote limiter is already approved/applied. Replaced the stale E2E-blocked owner actions rather than repeating them.
 - Converted the existing legal owner list into five numbered A/B choices and excluded the already-confirmed tax, contact, pickup, and privacy-channel facts. Read-only inspection of the exact Vercel Preview environment page found no quote/Brevo variables; no values were revealed. The correct page, protected Preview, Brevo API settings, Supabase QA secrets, and Stripe TEST login remain open for owner intervention.
 - This checkpoint/questionnaire reconciliation is documentation-only; no test suite was rerun. Framework 1.1.0 remains unchanged and no generalizable framework lesson or master-repository PR is proposed.
+- Checked current official Brevo help before asking for vendor approval: its stated database hosting is EU-based, the DPA is in its terms, Free branding and send cap are documented, and email-event retention is conditional on account volume. The owner checklist now links to these sources and distinguishes Brevo's platform event policy from Ridaos's own retention decision. No account setting, DNS, credential, or send was changed.
 
 ## Applicability, risks, and framework proposal
 

@@ -152,6 +152,7 @@ test('quote API allows only a synthetic sandbox send and states that nothing was
   assert.deepEqual(res.payload, { status: 'sandbox_no_delivery' })
   assert.equal(calls.length, 1)
   assert.equal(calls[0].config.sandbox, true)
+  assert.equal(calls[0].config.anonymousTracking, true)
   assert.equal(calls[0].message.to, businessContact.email)
   assert.equal(calls[0].message.idempotencyKey, idempotencyKey)
   assert.match(calls[0].message.text, /Consulta sintética/)

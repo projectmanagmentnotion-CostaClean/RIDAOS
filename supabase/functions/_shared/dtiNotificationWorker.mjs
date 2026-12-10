@@ -156,7 +156,7 @@ export function createResendDtiProvider({ apiKey, from, fetchImpl = fetch }) {
 }
 
 /** Brevo adapter for the same provider-neutral worker contract. */
-export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, sandbox = false, fetchImpl = fetch }) {
+export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, sandbox = false, anonymousTracking = false, fetchImpl = fetch }) {
   if (!apiKey || !from) throw new TypeError('Email provider configuration is incomplete')
   return {
     async send({ to, subject, html, text, idempotencyKey }) {
@@ -171,7 +171,7 @@ export function createBrevoDtiProvider({ apiKey, from, senderName, replyTo, sand
           },
           body: JSON.stringify({
             sender: { email: from, ...(senderName ? { name: senderName } : {}) },
-            to: [{ email: to }],
+            to: [{ email: to, ...(anonymousTracking ? { contactPixelTrackingConsent: false } : {}) }],
             ...(replyTo ? { replyTo: { email: replyTo } } : {}),
             subject,
             htmlContent: html,
@@ -209,9 +209,9 @@ export async function brevoIdempotencyUuid(idempotencyKey) {
 }
 
 /** Selects a transport adapter without exposing provider details to business events. */
-export function createDtiEmailProvider({ provider, apiKey, from, senderName, replyTo, sandbox = false, fetchImpl = fetch }) {
+export function createDtiEmailProvider({ provider, apiKey, from, senderName, replyTo, sandbox = false, anonymousTracking = false, fetchImpl = fetch }) {
   if (provider === 'resend') return createResendDtiProvider({ apiKey, from, fetchImpl })
-  if (provider === 'brevo') return createBrevoDtiProvider({ apiKey, from, senderName, replyTo, sandbox, fetchImpl })
+  if (provider === 'brevo') return createBrevoDtiProvider({ apiKey, from, senderName, replyTo, sandbox, anonymousTracking, fetchImpl })
   throw new TypeError('Unsupported DTI email provider')
 }
 

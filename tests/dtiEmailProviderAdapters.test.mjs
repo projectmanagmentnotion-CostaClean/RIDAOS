@@ -22,6 +22,7 @@ test('Brevo adapter implements the neutral send contract and stable provider UUI
   assert.equal(request.options.headers['idempotency-key'], undefined)
   const body = JSON.parse(request.options.body)
   assert.deepEqual(body.to, [{ email: message.to }])
+  assert.equal(body.to[0].contactPixelTrackingConsent, undefined)
   assert.deepEqual(body.sender, { email: 'qa@ridaosprint.com' })
   assert.equal(body.textContent, message.text)
   assert.equal(body.headers.idempotencyKey !== undefined, true)
@@ -29,6 +30,17 @@ test('Brevo adapter implements the neutral send contract and stable provider UUI
   assert.match(body.headers.idempotencyKey, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
   assert.equal(body.headers.idempotencyKey, (await provider.send(message), JSON.parse(request.options.body).headers.idempotencyKey))
   assert.doesNotMatch(request.options.body, /private-file|token|artworkUrl/i)
+})
+
+test('Brevo adapter can explicitly anonymize tracking for a selected email flow', async () => {
+  let request
+  const provider = createDtiEmailProvider({
+    provider: 'brevo', apiKey: 'test-key', from: 'qa@ridaosprint.com', anonymousTracking: true,
+    fetchImpl: async (url, options) => { request = { url, options }; return new Response(null, { status: 201 }) },
+  })
+  await provider.send({ to: 'recipient@example.invalid', subject: 'Test', text: 'Test', idempotencyKey })
+  const body = JSON.parse(request.options.body)
+  assert.deepEqual(body.to, [{ email: 'recipient@example.invalid', contactPixelTrackingConsent: false }])
 })
 
 test('Brevo sender identity supports a display name and reply-to through documented body fields', async () => {

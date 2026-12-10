@@ -137,6 +137,7 @@ export function createQuoteSubmissionHandler({
       from: env.QUOTE_EMAIL_FROM,
       senderName: 'RIDAOS PRINT',
       sandbox,
+      anonymousTracking: true,
       fetchImpl,
     })
     const message = renderQuoteMessage(quote)

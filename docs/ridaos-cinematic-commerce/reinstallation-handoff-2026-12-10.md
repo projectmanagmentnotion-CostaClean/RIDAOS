@@ -26,8 +26,8 @@
 - Existing motion, concept image inventory, 16 van configurations, and QA evidence are documented in the phase-08 checkpoint and existing visual/motion documents.
 - DTI QA certification and scoped synthetic cleanup are recorded in the existing checkpoint. DTI-only remains active; no Production changes.
 - Brevo integration remains fail-closed. No API key was created or placed in Preview, no real email was sent, and quote requests remain local drafts until the owner privacy and activation gates are resolved.
-- Legal draft is internal and unapproved for publication. Remaining commercial, privacy/legal, Brevo, and image-rights questions are the numbered owner questionnaire already presented in the active chat; do not ask again for facts already confirmed in project records.
-- `RC_STATUS=NOT_READY` until required owner gates and original visual asset rights are resolved.
+- Legal draft is internal and unapproved for publication. The four unresolved legal/privacy/Brevo decisions are recorded in the numbered questionnaire in `docs/ridaos-cinematic-commerce/legal-review-draft-2026-12-09.md`. The owner has already approved use of clearly labeled conceptual visuals; original photos are optional and are not a current blocker. Do not ask again for facts or approvals already confirmed in project records.
+- `RC_STATUS=NOT_READY` until legal/privacy and Brevo activation gates are resolved and final delivery acceptance is approved. The owner-approved conceptual assets do not block delivery; original photography is optional replacement work.
 
 ## Local-only material preserved
 

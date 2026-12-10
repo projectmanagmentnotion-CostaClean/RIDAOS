@@ -7,16 +7,16 @@
 
 - Repository: `C:\Users\USUARIO\Documents\ChatGPT\Ridaos\RIDAOS`
 - Branch: `feat/ridaos-cinematic-commerce-phase-01`
-- HEAD at handoff: `02e5e8a7e7a279727ff58a136f367375d23b4ccf`
-- Upstream: `origin/feat/ridaos-cinematic-commerce-phase-01`; verified equal to HEAD (0 commits ahead/behind).
-- The tracked worktree was clean. The source and project documentation are already pushed to the authorized development branch.
+- Base HEAD before this handoff refresh: `eb041b25e422514b55764939c06948bdfba18e8a`. This refresh is committed separately; use `git log -1` for the resulting exact HEAD.
+- Upstream: `origin/feat/ridaos-cinematic-commerce-phase-01`; verified equal to the base HEAD (0 commits ahead/behind) before this documentation-only refresh.
+- The tracked worktree was clean before this documentation-only refresh. Source and project documentation are pushed to the authorized development branch.
 - Private protected Preview: `https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/#/`
 - Production, merge to `main`, and deployment to Production remain unauthorized and untouched.
 
 ## Resume safely
 
 1. Reopen this ChatGPT chat if it remains in account history. If the chat is unavailable, open the repository path above and read this handoff, `docs/ridaos-cinematic-commerce/phase-08-continuation-checkpoint.md`, and `docs/lessons/2026-12-10-recovery-final-delivery-retrospective.md`.
-2. Check `git status --short --branch` before making changes. Preserve the local untracked QA material listed below; do not clean/reset it or add it wholesale to Git.
+2. Check `git status --short --branch` before making changes. Preserve the local untracked QA material listed below; do not clean/reset it or add it wholesale to Git. If local artifacts are absent after restoring Windows, use the local archives beside the repository described below.
 3. Use the protected Preview link above for review. The Preview alias is SSO protected. Reopen Home and DTI routes after app restoration if browser tabs were not retained.
 4. Continue only the unresolved owner gates and useful visual integration. Do not repeat completed broad audits or DTI certification absent a relevant code/config change.
 
@@ -33,13 +33,22 @@
 
 The following paths are intentionally untracked and were left untouched because QA/profile/backup material may contain private or synthetic test data. They are present in the local repository and should not be pushed without reviewing and redacting them:
 
-- `.codex/` — 566 files, about 16.7 MB.
-- `qa-artifacts/` — 484 files, about 118.1 MB, including screenshots and test output.
+- `.codex/` — local browser/profile and design/QA files; includes temporary browser session data. Keep it local and do not upload it.
+- `qa-artifacts/` — screenshots and test output.
 - `qa-backups/` — one local backup file, about 64 KB.
 - `docs/dti-qa-brevo-readiness-2026-12-04.md` and `docs/lessons/2026-12-07-dti-checkout-id-reconciliation.md` — untracked local notes; review before sharing.
 - `scripts/INICIAR-restablecimiento-qa.cmd` and `scripts/reset-dti-qa-staff-password.mjs` — local QA helpers; do not run without the matching QA authorization and environment verification.
+- The current untracked set at this refresh contains 1,025 files (about 128.29 MiB). The primary archive contains byte-for-byte SHA-256 matches for 1,021 current files. The four untracked notes/helpers listed above are in the separate addendum archive.
 
-A separate local archive of these untracked paths is stored beside the repository as `RIDAOS-local-untracked-backup-2026-12-10.zip`. It is a preservation copy, not a Git deliverable. Protect it as local QA material and do not upload it to a public or production service.
+Local preservation archives are stored beside the repository: `RIDAOS-local-untracked-backup-2026-12-10.zip` and `RIDAOS-local-untracked-addendum-2026-12-10.zip`. The primary archive was SHA-256 checked against the current files it contains. The archives preserve private QA/browser material, are not Git deliverables, and must not be uploaded to a public or Production service.
+
+## Browser review tabs left open
+
+- Protected Ridaos Preview: `https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/`
+- Vercel Preview environment settings.
+- Supabase **Ridaos DTI QA** Edge Function secrets (not SARIBA or another project).
+- Stripe TEST dashboard.
+- Brevo API keys and Brevo DPA pages.
 
 ## Verification scope
 

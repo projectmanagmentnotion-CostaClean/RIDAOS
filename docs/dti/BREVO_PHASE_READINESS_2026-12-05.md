@@ -1,6 +1,12 @@
 # RIDAOS DTI — Brevo: preparación de prueba aislada
 
-**Estado:** preparado localmente el 5 de diciembre de 2026. Revisión solo de lectura en Supabase QA. No se llamó a Brevo, no se invocó el worker, no se habilitó el transporte, no se envió correo y no se modificó DNS.
+**Estado inicial documentado:** preparado localmente el 5 de diciembre de 2026. Revisión solo de lectura en Supabase QA; esa sesión no llamó a Brevo, no invocó el worker, no habilitó transporte, no envió correo y no modificó DNS.
+
+## Actualización posterior — remitente verificado
+
+En una sesión posterior, se comprobó en la cuenta de Brevo que `tx.ridaosprint.com` aparece autenticado y con marca, mientras que el dominio raíz `ridaosprint.com` permanece sin autenticar. Como el remitente no existía, se registró `RIDAOS PRINT <pedidos@tx.ridaosprint.com>` y la lista lo mostró como **Verificado**. Brevo no pidió ni envió código de verificación. El formulario no ofrece Reply-To; el adaptador de correo DTI y la sonda local fijan `tiendaridaosprint@gmail.com` con nombre `RIDAOS PRINT`.
+
+No se enviaron correos ni códigos, no se ejecutó la sonda remota, no se invocó el worker, no se cambió la configuración del transporte, DNS, secretos, Supabase, Stripe o Production, y no se aceptó ningún contrato. Los datos de retención, previews, tracking y revisión del DPA siguen pendientes.
 
 ## Alcance y observaciones
 

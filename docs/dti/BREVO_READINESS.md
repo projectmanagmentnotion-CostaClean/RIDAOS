@@ -1,22 +1,20 @@
-# Ridaos DTI — preparación Brevo (propuesta, no aplicada)
+# Ridaos DTI — preparación Brevo
 
-## Remitente propuesto (pendiente de guardar en Brevo)
+## Remitente registrado en Brevo
 
 - Dominio transaccional: `tx.ridaosprint.com`
 - Dirección From: `pedidos@tx.ridaosprint.com`
 - Nombre visible: `RIDAOS PRINT`
 - Reply-To: `tiendaridaosprint@gmail.com` (Gmail habitual confirmado por el propietario)
-- Retención de logs transaccionales: 3 meses
-- Previews: no guardar
-- Seguimiento de aperturas y clics: desactivado inicialmente
+- Estado del remitente: verificado (comprobado en la cuenta el 5 de diciembre de 2026)
 
-La configuración anterior es una propuesta documentada, todavía no guardada como remitente en Brevo. El transporte de correo permanece desactivado.
+Brevo muestra `tx.ridaosprint.com` autenticado y con marca. El remitente exacto `RIDAOS PRINT <pedidos@tx.ridaosprint.com>` se guardó y aparece verificado. El formulario del remitente no configura Reply-To; el adaptador DTI fija `tiendaridaosprint@gmail.com` al enviar cada mensaje. No se guardaron ajustes de retención, previews o tracking. El transporte permanece desactivado y no se envió ningún correo.
 
 La API transaccional admite `sender.name` y `replyTo.email` en `POST /v3/smtp/email`; el adaptador local puede incluir ambos opcionalmente. La retención, previews y seguimiento son ajustes de cuenta/proveedor: este cambio de código no los aplica. La API de evento e individual y la de batches comparten endpoint, pero la guía vigente sobre idempotencia está titulada y delimitada a batch. El changelog de Brevo documenta 15 minutos para el endpoint individual; se conserva ese modelo de test, no se eleva a 30 minutos por extrapolación. En todos los casos, una entrega incierta requiere conciliación humana y nunca reenvío automático.
 
-## Configuración de dominio pendiente
+## Configuración del dominio y límites pendientes
 
-Brevo tiene preparado `tx.ridaosprint.com`; su panel muestra el dominio sin autenticar y siete registros pendientes (código TXT, dos CNAME DKIM, TXT DMARC y tres CNAME de marca/seguimiento). No se han publicado en Vercel DNS ni se ha guardado un remitente. El Reply-To confirmado es el Gmail indicado arriba; no existe un buzón empresarial confirmado.
+El dominio raíz `ridaosprint.com` se muestra sin autenticar; el subdominio transaccional `tx.ridaosprint.com` sí aparece autenticado y con marca. No se modificó DNS durante esta fase. El Reply-To usa el Gmail confirmado; no se ha confirmado un buzón receptor para `pedidos@tx.ridaosprint.com`, pero la verificación automática del dominio permitió registrar el remitente sin solicitar un código.
 
 Los MX, SPF y DMARC del dominio raíz deben permanecer intactos. La aprobación para enviar informes agregados DMARC a `rua@dmarc.brevo.com` sigue pendiente, igual que la aprobación del DPA vigente de Brevo. No publicar el registro DMARC del subdominio con `rua` hasta aprobar expresamente ese envío de informes. El transporte permanece desactivado y no se han enviado correos.
 

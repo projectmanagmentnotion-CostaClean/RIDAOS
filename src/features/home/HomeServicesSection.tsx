@@ -1,6 +1,8 @@
 import { getProductPageHref, getPublicHref } from '../../lib/navigation'
 import './homeServices.css'
 
+const parallaxVisuals = new Set<string>(['transfer', 'stickers', 'van', 'wrapping', 'ppf', 'commercial', 'lighted', 'textile'])
+
 const services: Array<{
   number: string
   name: string
@@ -158,7 +160,15 @@ function HomeServicesSection() {
               <span className="cinema-badge">{service.mode}</span>
             </div>
             <div aria-hidden="true" className="home-service-card__visual">
-              {service.image ? <img alt="" className="home-service-card__image" loading="lazy" src={service.image} /> : null}
+              {service.image ? (
+                <div
+                  className="home-service-card__image-layer"
+                  data-parallax={parallaxVisuals.has(service.visual) ? '' : undefined}
+                  data-parallax-strength="3"
+                >
+                  <img alt="" className="home-service-card__image" loading="lazy" src={service.image} />
+                </div>
+              ) : null}
               <span className="home-service-card__visual-mark" />
               <span className="home-service-card__visual-line" />
               <span className="home-service-card__visual-code">RP / {service.number}</span>

@@ -1,5 +1,16 @@
 # Phase 08 — cinematic experience checkpoint
 
+## Phase 09 local recovery addendum — 2026-12-10
+
+- Re-entry: branch `feat/ridaos-cinematic-commerce-phase-01`, starting commit `b77ae76a369a37f72bfaf90e040a497c56c8e0bc`. The Home cinematic cleanup and service-image parallax edits were present locally but uncommitted at re-entry; they are being retained and verified as a scoped follow-up commit.
+- Motion scope: the Home service images for DTI, stickers, vans, wrapping, PPF, commercial signage, illuminated signs and textile use the existing desktop scroll-parallax hook at restrained strength. Existing CSS/GSAP motion and reduced-motion handling remain in use; no new animation dependency or asset was introduced.
+- Verification at re-entry: the previous implementation had passed 167/167 tests, lint, build and diff check before the parallax set was expanded. Final checks and commit ID will be recorded in the recovery index after the scoped commit.
+- Visual preview remains the protected Vercel Preview alias below. The visible Home content and concept disclosures were already checked in the browser; this change still requires a fresh deployment before it appears on the remote Preview.
+- Brevo: the account is currently at its email/password login form. The one-time code supplied in chat was not saved; it cannot complete login by itself. No API key, account setting, sandbox request or email was created or sent. The existing Brevo tab is kept open for owner handoff.
+- Recovery hygiene: existing untracked QA screenshots, local helpers, `.codex` data and backup archives were preserved and excluded from Git. Only reviewed source, focused regression evidence and recovery/retrospective documentation belong in the feature branch.
+
+`RC_STATUS=NOT_READY` until the owner/legal review and Brevo privacy/key gate are completed. DTI QA remains `PASS_AND_CLEANED`; Production, DNS and `main` are unchanged.
+
 **Date:** 2026-12-09
 **Base:** `80750b868f15fd4ac8291d539d7cc33e69cb171b` on `feat/ridaos-cinematic-commerce-phase-01`; visual commits `e1203a8` and `d0ca226`.
 **Scope:** visual integration and verification of new changes only. DTI-only, the official domain, and Production remain unchanged.

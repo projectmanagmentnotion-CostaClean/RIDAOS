@@ -71,7 +71,6 @@ export function useCinematicScroll({ scopeRef, overlayRef, scenes }: UseCinemati
               const zone = scope.querySelector<HTMLElement>(`[data-zone="${scene.triggerZoneId}"]`)
               const sceneEl = overlay.querySelector<HTMLElement>(`[data-scene="${scene.id}"]`)
               const orb = sceneEl?.querySelector<HTMLElement>('[data-cinematic-layer="orb"]')
-              const placeholder = sceneEl?.querySelector<HTMLElement>('[data-cinematic-layer="placeholder"]')
               const shimmer = sceneEl?.querySelector<HTMLElement>('[data-cinematic-layer="shimmer"]')
 
               if (!zone || !sceneEl) {
@@ -79,14 +78,14 @@ export function useCinematicScroll({ scopeRef, overlayRef, scenes }: UseCinemati
               }
 
               gsap.set(sceneEl, {
-                autoAlpha: isDesktop ? 0.5 : 0.36,
+                autoAlpha: isDesktop ? 0.24 : 0.1,
                 scale: 0.96,
                 xPercent: 0,
                 yPercent: 0,
               })
 
               gsap.to(sceneEl, {
-                autoAlpha: isDesktop ? 0.9 : 0.64,
+                autoAlpha: isDesktop ? 0.58 : 0.28,
                 scale: 1 + scene.depth * 0.12 * motionScale,
                 xPercent: (index % 2 === 0 ? 10 : -10) * motionScale,
                 yPercent: -12 * motionScale,
@@ -117,29 +116,6 @@ export function useCinematicScroll({ scopeRef, overlayRef, scenes }: UseCinemati
                       start: 'top bottom',
                       end: 'bottom top',
                       scrub: isDesktop ? 0.9 : 0.55,
-                    },
-                  },
-                )
-              }
-
-              if (placeholder) {
-                gsap.fromTo(
-                  placeholder,
-                  {
-                    scale: 0.92,
-                    rotate: (index % 2 === 0 ? -5 : 5) * motionScale,
-                    yPercent: 8 * motionScale,
-                  },
-                  {
-                    scale: 1.02 + scene.depth * 0.08,
-                    rotate: (index % 2 === 0 ? 3 : -3) * motionScale,
-                    yPercent: -6 * motionScale,
-                    ease: 'none',
-                    scrollTrigger: {
-                      trigger: zone,
-                      start: 'top 88%',
-                      end: 'bottom 24%',
-                      scrub: isDesktop ? 0.75 : 0.5,
                     },
                   },
                 )

@@ -1,5 +1,4 @@
 import type { RefObject } from 'react'
-import { cinematicAssets } from './cinematicAssets'
 import './cinematic.css'
 import { cinematicScenes } from './cinematicScenes'
 import type { CinematicSceneDefinition } from './cinematic.types'
@@ -16,9 +15,7 @@ type CinematicHomeScrollProps = {
  * Assets: src/motion/cinematic/cinematicAssets.ts
  * Hook: src/motion/cinematic/useCinematicScroll.ts
  */
-function CinematicScenePlaceholder({ scene }: { scene: CinematicSceneDefinition }) {
-  const asset = cinematicAssets[scene.assetKey]
-
+function CinematicSceneGlow({ scene }: { scene: CinematicSceneDefinition }) {
   return (
     <div
       className={`cinematic-scene-layer ${scene.className}`}
@@ -27,14 +24,6 @@ function CinematicScenePlaceholder({ scene }: { scene: CinematicSceneDefinition 
       style={{ ['--scene-accent' as string]: scene.accent }}
     >
       <div className="cinematic-scene-orb" data-cinematic-layer="orb" />
-      <div className="cinematic-scene-placeholder" data-cinematic-layer="placeholder">
-        <div className="cinematic-scene-outline" />
-        <div className="cinematic-scene-shape" />
-        <div className="cinematic-scene-copy">
-          <span>{scene.label}</span>
-          <small>{asset.label}</small>
-        </div>
-      </div>
       <div className="cinematic-scene-shimmer" data-cinematic-layer="shimmer" />
     </div>
   )
@@ -57,7 +46,7 @@ function CinematicHomeScroll({ scopeRef }: CinematicHomeScrollProps) {
     >
       <div className="cinematic-home-scroll__viewport">
         {cinematicScenes.map((scene) => (
-          <CinematicScenePlaceholder key={scene.id} scene={scene} />
+          <CinematicSceneGlow key={scene.id} scene={scene} />
         ))}
       </div>
     </div>

@@ -36,7 +36,6 @@
 }
 
 .cinematic-scene-orb,
-.cinematic-scene-placeholder,
 .cinematic-scene-shimmer {
   position: absolute;
   inset: 0;
@@ -46,48 +45,6 @@
   border-radius: 999px;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 72%);
   mix-blend-mode: screen;
-}
-
-.cinematic-scene-placeholder {
-  display: grid;
-  place-items: center;
-}
-
-.cinematic-scene-outline,
-.cinematic-scene-shape {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.cinematic-scene-outline {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
-}
-
-.cinematic-scene-shape {
-  inset: 10%;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02)),
-    rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  clip-path: polygon(14% 22%, 76% 8%, 92% 44%, 82% 86%, 26% 94%, 8% 58%);
-}
-
-.cinematic-scene-copy {
-  position: absolute;
-  inset: auto 16px 16px;
-  display: grid;
-  gap: 4px;
-  color: rgba(246, 239, 231, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.66rem;
-}
-
-.cinematic-scene-copy small {
-  color: rgba(246, 239, 231, 0.42);
-  letter-spacing: 0.08em;
 }
 
 .cinematic-scene-shimmer {
@@ -102,19 +59,11 @@
   height: clamp(200px, 24vw, 360px);
 }
 
-.scene-hero-cinematic .cinematic-scene-shape {
-  clip-path: polygon(18% 16%, 82% 8%, 94% 50%, 78% 90%, 22% 88%, 10% 42%);
-}
-
 .scene-textile-dtf {
   top: 42vh;
   left: clamp(4vw, 8vw, 10vw);
   width: clamp(220px, 22vw, 320px);
   height: clamp(280px, 30vw, 420px);
-}
-
-.scene-textile-dtf .cinematic-scene-shape {
-  clip-path: polygon(22% 8%, 72% 8%, 86% 28%, 82% 88%, 18% 94%, 10% 28%);
 }
 
 .scene-vehicle-wrap {
@@ -124,10 +73,6 @@
   height: clamp(140px, 18vw, 260px);
 }
 
-.scene-vehicle-wrap .cinematic-scene-shape {
-  clip-path: polygon(8% 58%, 22% 28%, 68% 18%, 92% 44%, 86% 72%, 54% 84%, 14% 82%);
-}
-
 .scene-production-detail {
   top: 86vh;
   left: clamp(10vw, 16vw, 20vw);
@@ -135,19 +80,11 @@
   height: clamp(180px, 20vw, 280px);
 }
 
-.scene-production-detail .cinematic-scene-shape {
-  clip-path: polygon(10% 18%, 88% 8%, 94% 66%, 78% 92%, 12% 86%, 4% 42%);
-}
-
 .scene-final-brand {
   bottom: 10vh;
   right: clamp(8vw, 14vw, 18vw);
   width: clamp(180px, 22vw, 300px);
   height: clamp(180px, 22vw, 300px);
-}
-
-.scene-final-brand .cinematic-scene-shape {
-  clip-path: polygon(50% 4%, 88% 18%, 94% 54%, 70% 92%, 28% 96%, 6% 56%, 16% 16%);
 }
 
 .home-page > * {

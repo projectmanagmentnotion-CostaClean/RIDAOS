@@ -4,7 +4,7 @@ export const cinematicScenes: CinematicSceneDefinition[] = [
   {
     id: 'HERO_CINEMATIC',
     label: 'Hero cinematico',
-    description: 'Profundidad suave y glow editorial sobre la secuencia principal sin tapar el contenido.',
+    description: 'Glow editorial muy sutil sobre la secuencia principal, sin tapar el contenido.',
     triggerZoneId: 'HOME_HERO',
     assetKey: 'dtfRollTransparent',
     className: 'scene-hero-cinematic',
@@ -14,7 +14,7 @@ export const cinematicScenes: CinematicSceneDefinition[] = [
   {
     id: 'TEXTILE_DTF_TRANSITION',
     label: 'Transicion textil y DTF',
-    description: 'Placeholder para sudadera/camiseta y volumen textil despues del hero.',
+    description: 'Acento de luz suave para la transición de textura textil.',
     triggerZoneId: 'HOME_FOUNDATION',
     assetKey: 'textileHoodieTransparent',
     className: 'scene-textile-dtf',
@@ -24,7 +24,7 @@ export const cinematicScenes: CinematicSceneDefinition[] = [
   {
     id: 'VEHICLE_WRAP_TRANSITION',
     label: 'Transicion rotulacion vehiculo',
-    description: 'Placeholder horizontal para coche o volumen de wrapping sobre el bloque de proceso.',
+    description: 'Acento horizontal de luz para la secuencia de vehículos y wrapping.',
     triggerZoneId: 'HOME_PROCESS',
     assetKey: 'vehicleWrapCarTransparent',
     className: 'scene-vehicle-wrap',
@@ -34,7 +34,7 @@ export const cinematicScenes: CinematicSceneDefinition[] = [
   {
     id: 'PRODUCTION_DETAIL_TRANSITION',
     label: 'Transicion detalle de produccion',
-    description: 'Placeholder para maquina, tinta, manos y detalle tecnico sobre la parte editorial.',
+    description: 'Acento de luz cian para la escena editorial de producción.',
     triggerZoneId: 'HOME_EDITORIAL',
     assetKey: 'printMachineDetail',
     className: 'scene-production-detail',

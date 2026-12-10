@@ -1,5 +1,9 @@
 # RIDAOS Cinematic Commerce — Phases 01–06
 
+## Recovery pointer — 2026-12-10
+
+Resume from the [Phase 08 continuation checkpoint](phase-08-continuation-checkpoint.md). It records the recovery branch sync, protected Preview verification, and current Brevo, legal, asset, and owner-approval gates; Production is unchanged.
+
 ## Active objective closeout — 06B + 07A (2026-12-07)
 
 - Latest continuation: [owner-confirmed commercial configuration and closeout checkpoint](phase-06b-07a-owner-decisions-continuation.md); source base reviewed: `b682c69`; commercial implementation: `96e1a48`. The checkpoint distinguishes the new 145-test regression result from the prior 154-capture/66-transition report and lists only unresolved legal, accessibility, DTI QA, asset/review, and full-catalog gates.

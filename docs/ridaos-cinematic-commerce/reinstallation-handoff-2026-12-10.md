@@ -7,9 +7,9 @@
 
 - Repository: `C:\Users\USUARIO\Documents\ChatGPT\Ridaos\RIDAOS`
 - Branch: `feat/ridaos-cinematic-commerce-phase-01`
-- Current source HEAD: `cc5d70a0b2ab8b0eb19e3ddaa91195448340a9af` (`motion: settle service concept imagery`), branch `feat/ridaos-cinematic-commerce-phase-01`.
-- The latest handoff/checkpoint update is included in the branch history; run `git log -1` for the exact local HEAD. The last direct Vercel panel check confirms the source commit's Preview is READY.
-- Current tracked source changes are committed. The source change passed `npm test` (162/162), `npm run lint`, `npm run build`, and `git diff --check`; the existing retrospective records the scope. Browser profile/QA material remains untracked and untouched.
+- Current local HEAD: `0023e1a28d390643b9551f92f9a61519b7dddc18` (`docs: record verified Ridaos preview`), tree `81531e8819bd3fae12c04382a2957a302c54d691`.
+- Verified remote branch HEAD: `c7cab18c7713e3eaf3a0a72cda0b0360471d47d9` (`docs: record verified Ridaos preview`), with the same tree as local HEAD. This remote commit is a sibling of the local documentation commit because the GitHub connector was used while GitHub DNS was unavailable to the local Git client. The local `origin/feat/ridaos-cinematic-commerce-phase-01` tracking ref still points to `a9cbca1191277a11b4938db0df82545e2a5ffd1f`; after network access returns, fetch the branch and reconcile the identical-tree commits before the next push. Do not force-push.
+- Latest code change: `cc5d70a0b2ab8b0eb19e3ddaa91195448340a9af` (`motion: settle service concept imagery`). Its source checks passed: `npm test` (162/162), `npm run lint`, `npm run build`, and `git diff --check`. Later changes are documentation only. The Vercel panel verified the earlier source deployment `a9cbca1191277a11b4938db0df82545e2a5ffd1f` as READY; do not infer that the documentation-only remote commit triggered a new deployment.
 - Private protected Preview: `https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/#/`
 - Production, merge to `main`, and deployment to Production remain unauthorized and untouched.
 
@@ -40,7 +40,7 @@ The following paths are intentionally untracked and were left untouched because 
 - `scripts/INICIAR-restablecimiento-qa.cmd` and `scripts/reset-dti-qa-staff-password.mjs` — local QA helpers; do not run without the matching QA authorization and environment verification.
 - The current untracked set at this refresh contains 1,025 files (about 128.29 MiB). The primary archive contains byte-for-byte SHA-256 matches for 1,021 current files. The four untracked notes/helpers listed above are in the separate addendum archive.
 
-Local preservation archives are stored beside the repository: `RIDAOS-local-untracked-backup-2026-12-10.zip` and `RIDAOS-local-untracked-addendum-2026-12-10.zip`. The primary archive was SHA-256 checked against the current files it contains. The archives preserve private QA/browser material, are not Git deliverables, and must not be uploaded to a public or Production service.
+Local preservation archives are stored beside the repository: `RIDAOS-local-untracked-backup-2026-12-10.zip` and `RIDAOS-local-untracked-addendum-2026-12-10.zip`. The primary archive was SHA-256 checked against the current files it contains. The archives preserve private QA/browser material, are not Git deliverables, and must not be uploaded to a public or Production service. SHA-256: primary `76DE2E2D5BFEC66714E337A52BF08112D03125EA4FB1D8DB5C389C5EE09C923B`; addendum `1B21D9A541F846992B7889EA843E35268248529AF736DC758EB6C4D2760EF5F6`.
 
 ## Browser review tabs left open
 

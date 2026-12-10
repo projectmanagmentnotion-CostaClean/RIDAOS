@@ -1,7 +1,5 @@
-import CommercialNotice from '../components/CommercialNotice'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
-import TrustGrid from '../components/TrustGrid'
 
 const legalSections = [
   {
@@ -61,13 +59,10 @@ function Legal() {
       </section>
 
       <section className="content-section" data-animate="reveal">
-        <SectionHeader eyebrow="Confianza" title="Compromisos visibles para pedidos y presupuestos." />
-        <TrustGrid />
-      </section>
-
-      <section className="content-section" data-animate="reveal">
-        <SectionHeader eyebrow="Condiciones comerciales" title="Condiciones visibles antes de confirmar el pedido." />
-        <CommercialNotice />
+        <SectionHeader eyebrow="Estado comercial" title="Información aplicable al flujo actual." />
+        <p className="inline-notice" role="note">
+          DTI Innuro muestra su precio y opciones de entrega en el configurador antes de añadir al carrito. El precio indicado allí incluye IVA. Los demás servicios visibles en esta Preview se consultan mediante presupuesto: el formulario conserva un borrador local y no lo envía ni confirma un pedido, precio, disponibilidad, fabricación o pago.
+        </p>
       </section>
     </PageShell>
   )

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createDtiEmailProvider } from '../supabase/functions/_shared/dtiNotificationWorker.mjs'
+import { createBrevoDtiProvider, createDtiEmailProvider } from '../supabase/functions/_shared/dtiNotificationWorker.mjs'
 
 const idempotencyKey = 'dti:8cfdf97c-4e16-4e9c-9f66-f1616dd0e19b:order_received'
 const tokenUrl = 'https://api.brevo.com/realms/partner/oauth/token'
@@ -59,6 +59,65 @@ test('Brevo adapter requests only the approved M2M scope and uses a cached Beare
   assert.equal(body.headers.idempotencyKey, JSON.parse(emailRequests[1].options.body).headers.idempotencyKey)
   assert.doesNotMatch(emailRequest.options.body, /private-file|token|artworkUrl/i)
   assert.doesNotMatch(JSON.stringify(emailRequest.options.headers), /test-client-secret/)
+})
+
+test('Brevo adapter refreshes its cached token inside the expiry safety window', async () => {
+  let now = Date.now()
+  let tokenRequests = 0
+  let emailRequests = 0
+  const provider = createBrevoDtiProvider({
+    clientId: credentials.clientId,
+    clientSecret: credentials.clientSecret,
+    from: credentials.from,
+    now: () => now,
+    fetchImpl: async (url) => {
+      if (url === tokenUrl) {
+        tokenRequests += 1
+        return tokenResponse()
+      }
+      emailRequests += 1
+      return new Response(null, { status: 201 })
+    },
+  })
+
+  assert.deepEqual(await provider.send(message), { ok: true })
+  now += 3_570_001
+  assert.deepEqual(await provider.send(message), { ok: true })
+  assert.equal(tokenRequests, 2)
+  assert.equal(emailRequests, 2)
+})
+
+test('Brevo 401 invalidates only the rejected cached token and retries on the next outbox attempt', async () => {
+  let tokenRequests = 0
+  let emailRequests = 0
+  const authorizations = []
+  const provider = createBrevoDtiProvider({
+    clientId: credentials.clientId,
+    clientSecret: credentials.clientSecret,
+    from: credentials.from,
+    fetchImpl: async (url, options) => {
+      if (url === tokenUrl) {
+        tokenRequests += 1
+        return Response.json({
+          access_token: `short-lived-test-token-${tokenRequests}`,
+          token_type: 'Bearer',
+          expires_in: 3600,
+          scope: 'transactional.email:write',
+        }, { status: 200 })
+      }
+      emailRequests += 1
+      authorizations.push(options.headers.authorization)
+      return emailRequests === 1
+        ? new Response('private expired-token response', { status: 401 })
+        : new Response(null, { status: 201 })
+    },
+  })
+
+  assert.deepEqual(await provider.send(message), { ok: false, retryable: true })
+  assert.deepEqual(await provider.send(message), { ok: true })
+  assert.equal(tokenRequests, 2)
+  assert.equal(emailRequests, 2)
+  assert.notEqual(authorizations[0], authorizations[1])
 })
 
 test('Brevo sender identity supports a display name and reply-to through documented body fields', async () => {

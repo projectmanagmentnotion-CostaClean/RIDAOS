@@ -261,6 +261,14 @@ export function createBrevoDtiProvider({ clientId, clientSecret, from, senderNam
           signal: AbortSignal.timeout(8_000),
         })
         if (response.ok) return { ok: true }
+        if (response.status === 401) {
+          // Drop only the rejected token; the outbox will retry with a fresh token.
+          if (cachedToken === token.accessToken) {
+            cachedToken = undefined
+            tokenExpiresAt = 0
+          }
+          return { ok: false, retryable: true }
+        }
         if (response.status === 400) {
           const body = await response.json().catch(() => null)
           if (body?.code === 'duplicate_parameter') {

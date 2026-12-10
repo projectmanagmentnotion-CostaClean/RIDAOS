@@ -2,7 +2,7 @@
 
 ## Recovery pointer — 2026-12-10
 
-Resume from the [Phase 08 continuation checkpoint](phase-08-continuation-checkpoint.md). It records the recovery branch sync, protected Preview verification, and current Brevo, legal, asset, and owner-approval gates; Production is unchanged.
+Resume from the [Phase 08 continuation checkpoint](phase-08-continuation-checkpoint.md), including the Phase 09 continuation dated 2026-12-10. It records the current protected Preview, legal review and owner action gates; Production is unchanged.
 
 ## Active objective closeout — 06B + 07A (2026-12-07)
 

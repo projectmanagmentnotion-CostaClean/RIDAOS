@@ -53,3 +53,9 @@ Local preservation archives are stored beside the repository: `RIDAOS-local-untr
 ## Verification scope
 
 At this handoff, the last source change passed `npm test` 162/162, lint, build and diff checks; see the retrospective. The branch histories were fetched and reconciled locally with matching trees and no source-code changes in the reconciliation. Brevo sender/domain and tracking-consent status were read in the authenticated UI; account-level tracking now requires recipient consent and unknown consent is not tracked. The retention UI was inspected read-only; its current all-senders one-month retention and no-preview setting were left unchanged. No sandbox probe, email, payment, DTI transaction, remote QA mutation, merge to `main`, or Production change was run for this save operation. Local QA/browser artifacts and backup archives remain untracked and intentionally excluded from Git; use the archive hashes above to verify local preservation.
+
+## Phase 09 save continuation — 2026-12-10
+
+- Source head at resume was `e3f89ccdd1bafd0d04dbb98b5ee71d771c252d2f` on the authorized feature branch. The targeted Legal route update now visibly labels legal text as under review and not approved. Verification: 166/166 tests, lint, build, and diff check passed. The main bundle measured 276.11 kB (83.82 kB gzip) in the local build.
+- Updated phase checkpoint, project recovery pointer and local retrospective. No QA artifact, browser profile, backup, QA reset helper, environment file, credential, or client asset was staged. The local-only untracked content remains preserved exactly as found.
+- Current Preview deployment must be checked after the normal branch push; Production, domain/DNS, `main`, DTI certification and Brevo send state remain unchanged. No Brevo key or test request/email was created or sent as part of this source change.

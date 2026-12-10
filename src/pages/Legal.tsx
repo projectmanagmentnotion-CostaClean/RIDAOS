@@ -39,14 +39,17 @@ function Legal() {
     <PageShell className="premium-page legal-page">
       <SectionHeader
         className="premium-hero legal-hero"
-        description="Resumen informativo de los puntos legales y comerciales que acompanaran pedidos, presupuestos, archivos y entregas."
+        description="Los textos legales de Ridaos están en preparación y revisión. Esta página no sustituye las condiciones definitivas de contratación ni una política de privacidad aprobada."
         eyebrow="Legal y confianza"
         hero
-        title="Informacion legal clara para revisar antes de comprar."
+        title="Documentación legal en revisión."
       />
 
       <section className="content-section" data-animate="reveal">
-        <SectionHeader eyebrow="Documentos" title="Bloques legales preparados para completar." />
+        <p className="inline-notice" role="note">
+          Aviso legal, privacidad, cookies y condiciones de venta pendientes de completar con los datos registrales acreditados y de revisión jurídica final. Las solicitudes de presupuesto no confirman pedidos, fabricación ni pagos.
+        </p>
+        <SectionHeader eyebrow="Documentos" title="Información pendiente de validación." />
         <div className="legal-grid">
           {legalSections.map((section) => (
             <article className="content-card panel-integrated legal-card hover-lift" data-animate="panel" key={section.title}>

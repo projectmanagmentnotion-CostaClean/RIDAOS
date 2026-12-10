@@ -14,8 +14,8 @@ Application history, browser state, tracked source, and untracked local evidence
 
 ## Resolution and evidence
 
-- Verified the local branch and GitHub remote at `44cdddd09b7e5c1b1f18ff078231b0d1550f22cb`; upstream tracking is present and all untracked files remain untouched.
-- Verified Vercel's latest deployment is READY for that exact SHA, has no Production target, and project SSO protection is enabled for deployment aliases; the project reports `live=false`.
+- Verified the local branch and GitHub remote at `d4d125eb9e2e264c67030acd9604fbbefb871854`; upstream tracking is present and all untracked files remain untouched.
+- Verified Vercel's deployment for that SHA is READY, has no Production target, and project SSO protection is enabled for deployment aliases; the project reports `live=false`.
 - Read-only checks reconfirmed Supabase DTI QA as ACTIVE_HEALTHY. Preview environment metadata was queried without decrypting values; it contains the existing client-side QA variables and no `BREVO_*` or `QUOTE_*` variables.
 - Found owner-confirmed fiscal identity/address and privacy-contact records in a separate local DTI worktree. No values were copied; the legal questionnaire was narrowed so those facts are not requested again, while unresolved legal, processing, terms, email, and image-rights decisions remain explicit.
 - Earlier read-only checks recorded Brevo Free/sender state and Figma/Magnific inventory. No email, image generation, payment, remote configuration, DTI transaction, merge, or Production change was performed in this recovery continuation.

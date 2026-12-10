@@ -2,27 +2,27 @@
 
 **Estado: BORRADOR INTERNO. No aprobado, no constituye asesoramiento jurídico y no debe publicarse ni conectarse a formularios.**
 
-Fecha de preparación: 9 de diciembre de 2026. La búsqueda en repositorio y Google Drive no localizó versiones legales aprobadas. Este documento conserva los datos comerciales ya confirmados y deja entre corchetes los hechos que solo el titular o su asesoría pueden completar. No se presume que la dirección de atención/recogida sea el domicilio social.
+Fecha de preparación: 9 de diciembre de 2026. La búsqueda en repositorio y Google Drive no localizó versiones legales aprobadas. Este documento conserva los datos comerciales ya confirmados y deja entre corchetes los hechos que solo el titular o su asesoría pueden completar. Los datos de identidad fiscal y el canal de privacidad constan en registros privados con confirmación del titular; sus valores no se duplican aquí ni se vuelven a solicitar. No se presume que la dirección de atención/recogida sea el domicilio social.
 
 ## 1. Aviso legal — borrador
 
 El sitio web `https://ridaosprint.com` ofrece información y canales de contacto de Ridaos Print.
 
-- **Titular/operador legal:** [nombre o razón social exacta].
-- **NIF/CIF:** [número].
-- **Domicilio social o dirección legal:** [dirección completa]. No sustituir por el punto de atención/recogida salvo confirmación expresa.
+- **Titular/operador legal:** [usar el dato del registro privado confirmado por el titular].
+- **NIF/CIF:** [usar el dato del registro privado confirmado por el titular].
+- **Domicilio social o dirección legal:** [confirmar si coincide con el domicilio fiscal que ya consta en el registro privado]. No sustituir por el punto de atención/recogida salvo confirmación expresa.
 - **Datos registrales, si procede:** [registro, tomo, folio, hoja e inscripción].
 - **Nombre comercial:** Ridaos Print.
 - **Contacto publicado:** [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com) · [+34 625 660 343](tel:+34625660343).
 - **Atención y recogida:** Carrer d’Aragó 423, 08013 Barcelona, con cita previa. Este dato describe el punto de atención/recogida confirmado; no declara domicilio fiscal o social.
 
-El titular debe confirmar la identidad jurídica, domicilio y datos registrales antes de publicar. Deben incorporarse aquí las condiciones definitivas de propiedad intelectual, responsabilidad y uso del sitio tras revisión jurídica.
+No volver a solicitar identidad jurídica, NIF ni domicilio fiscal, ya registrados con confirmación del titular. Antes de publicar, la asesoría debe contrastar la transcripción con el registro privado, confirmar si el domicilio social coincide con el fiscal y completar los datos registrales aplicables. Deben incorporarse aquí las condiciones definitivas de propiedad intelectual, responsabilidad y uso del sitio tras revisión jurídica.
 
 ## 2. Política de privacidad — borrador
 
 ### Responsable y contacto
 
-Responsable del tratamiento: **[nombre/razón social y NIF]**, con domicilio en **[dirección legal completa]**. Contacto de privacidad: **[email o canal designado]**. Delegado de protección de datos, si procede: **[identidad y contacto, o confirmar que no aplica]**.
+Responsable del tratamiento: **[usar entidad, NIF y domicilio fiscal del registro privado confirmado por el titular; confirmar únicamente si el domicilio social difiere]**. Contacto de privacidad: **[usar el canal ya registrado en el expediente privado confirmado]**. Delegado de protección de datos, si procede: **[confirmar si hay DPO formalmente designado; completar identidad y contacto solo si existe]**.
 
 ### Qué datos puede tratar el sitio
 
@@ -96,13 +96,13 @@ Resolver estas preguntas en una única revisión. Las opciones recomendadas son 
 
 | Pregunta pendiente | Respuesta del titular/asesoría | Recomendación para revisión |
 | --- | --- | --- |
-| ¿Cuál es la razón social/nombre legal, NIF/CIF, domicilio legal y registro aplicable? ¿Aragó 423 también es domicilio legal? | [completar] | Mantener por separado domicilio legal y punto de atención hasta confirmación. |
-| ¿Qué canal atiende privacidad y qué finalidades, bases, plazos, proveedores/regiones y transferencias corresponden a Production? ¿Hay DPO? | [completar] | No activar envío de presupuestos ni analítica; conservar el mapa como enlace que solo abre el usuario. |
+| ¿El domicilio social coincide con el domicilio fiscal ya registrado y qué datos registrales aplican? | [completar solo la coincidencia y los datos registrales pendientes] | No volver a solicitar identidad ni NIF; mantener separado el punto de atención. |
+| Para Production, ¿qué finalidades, bases, plazos, proveedores/regiones y transferencias aplican? ¿Hay DPO formalmente designado? | [completar] | El canal de privacidad ya consta en el registro privado confirmado; no volver a solicitarlo. No activar envíos ni analítica. |
 | ¿Qué condiciones no-DTI deben publicarse para precios/impuestos, entrega, instalación, aprobación de arte, cancelación, incidencias y garantías? | [completar] | Mantener los servicios a medida en solicitud de presupuesto y DTI-only para compra directa. |
 | Para Brevo: ¿se aprueban su DPA, subencargados, región/transferencias y conservación? ¿Se autoriza un envío sintético a QA después de configurar la clave únicamente en secretos Preview/QA? | [completar] | Mantener sandbox y sin transmisión hasta verificar todos los puntos y recibir autorización expresa para ese envío de prueba. |
 | ¿Qué fotografías/mockups cuentan con permiso de publicación y qué datos de clientes deben ocultarse? | [completar] | Usar solo los conceptos ya identificados; no publicar las 40 capturas de referencia. |
 
-El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343` y el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, ya están confirmados; no se vuelven a preguntar. Esta tabla no aprueba los borradores jurídicos ni constituye asesoramiento legal.
+El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343`, el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, la identidad fiscal y el canal de privacidad ya constan como confirmados; no se vuelven a preguntar ni se copian valores personales del registro privado. Esta tabla no aprueba los borradores jurídicos ni constituye asesoramiento legal.
 
 ## Fuentes jurídicas para la revisión
 

@@ -2,11 +2,11 @@
 
 **Phase:** Recovery & Final Delivery<br>
 **Date:** 2026-12-10<br>
-**Result:** project recovered; external owner gates remain open; no application source changed.
+**Result:** recovery checkpoint synchronized; external owner gates remain open; no application source changed.
 
 ## Context
 
-The ChatGPT/Codex application was reinstalled while the Ridaos project remained in the user's Documents workspace. The task was to resume the active branch without restarting completed phases or losing local evidence.
+The ChatGPT/Codex application was reinstalled while the Ridaos project remained in the user's Documents workspace. The task was to resume the active branch without restarting completed phases or losing local evidence, then ensure the recovery path survives a further app restore.
 
 ## Problem and cause
 
@@ -14,12 +14,14 @@ Application history, browser state, tracked source, and untracked local evidence
 
 ## Resolution and evidence
 
-- Verified the local branch and remote at `d6daeb93c7c295ec3d31dbf10c7e7d08e3fec2a1`; fetched the remote-tracking ref and preserved all untracked files.
-- Verified the Vercel Preview is READY, SSO-protected, sourced from the current commit, and separate from Production; rendered the DTI route in browser.
-- Read-only checks confirmed Supabase QA health, Brevo Free plan/sender state, the existing Figma and Magnific connections, and the absence of approved legal documents in the connected Drive search.
+- Verified the local branch and GitHub remote at `7297e44aafa4f6a09fd102f0912f7eb6d48d984f`; upstream tracking is present and all untracked files remain untouched.
+- Verified Vercel's latest deployment is READY for that exact SHA, has no Production target, and project SSO protection is enabled for deployment aliases; the project reports `live=false`.
+- Read-only checks reconfirmed Supabase DTI QA as ACTIVE_HEALTHY. Preview environment metadata was queried without decrypting values; it contains the existing client-side QA variables and no `BREVO_*` or `QUOTE_*` variables.
+- Found owner-confirmed fiscal identity/address and privacy-contact records in a separate local DTI worktree. No values were copied; the legal questionnaire was narrowed so those facts are not requested again, while unresolved legal, processing, terms, email, and image-rights decisions remain explicit.
+- Earlier read-only checks recorded Brevo Free/sender state and Figma/Magnific inventory. No email, image generation, payment, remote configuration, DTI transaction, merge, or Production change was performed in this recovery continuation.
 - Located nine already-integrated, labeled concept images and 25 Magnific pilot items; no approval signal was recorded for the pilot outputs. No image was copied and no generation was run.
 - No payment, email, remote configuration, DTI transaction, merge, or Production change was made. Existing 160/160 tests and source/build checks were not repeated because this recovery changed documentation only.
 
 ## Applicability, risks, and framework proposal
 
-This evidence is project-specific. Keep browser profiles, QA artifacts, backups, and credential helpers local until their contents are reviewed; do not mistake their exclusion from Git for deletion. No transferable framework lesson or master-framework PR is proposed.
+This evidence is project-specific. Keep browser profiles, QA artifacts, backups, and credential helpers local until their contents are reviewed; do not mistake their exclusion from Git for deletion. For owner-confirmed legal facts stored in a private local record, avoid duplicating values in checkpoints while also removing redundant questions; point the draft to that record and retain only unresolved decisions. No transferable framework lesson or master-framework PR is proposed.

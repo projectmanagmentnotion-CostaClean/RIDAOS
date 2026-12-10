@@ -1,0 +1,39 @@
+# Visual QA checklist
+
+No component is complete without relevant functional and visual evidence. Mark each check Pass, Fail, Not applicable, or Not tested; include viewport, route, state, and screenshot/trace reference.
+
+## Geometry and content
+
+- [ ] No unintended horizontal/vertical overflow; inspect document and nested scroll containers.
+- [ ] Text remains inside controls/cards/containers; long product names and Spanish labels wrap without clipping.
+- [ ] No unintended overlap, alignment drift, inconsistent spacing, or button resizing between states.
+- [ ] Menus, popovers, dialogs, and sticky elements stay in viewport and respect stacking order.
+- [ ] Images preserve intended aspect ratio/crop; alt text describes informative imagery.
+- [ ] No layout is “fixed” by indiscriminate clipping or hiding content.
+
+## Responsive and zoom
+
+- [ ] Check 320, 375, 390, 768, 1024, 1440, and 1920 CSS px for relevant templates.
+- [ ] Check browser zoom at 200%; controls, text, and content reflow without loss.
+- [ ] Check safe-area/mobile navigation and touch targets on touch layouts.
+- [ ] Verify desktop and mobile page art direction is intentional, not only compressed.
+
+## Interaction and accessibility
+
+- [ ] Keyboard-only path reaches and activates all controls; focus remains visible and ordered.
+- [ ] Labels, instructions, errors, success/status and required state are programmatically connected.
+- [ ] Color is not the only signal for selection, error, or status.
+- [ ] Drawer/modal focus, Escape behavior and return focus are correct.
+- [ ] prefers-reduced-motion removes nonessential motion; content and CTA still work.
+- [ ] Review contrast and semantics against WCAG 2.2 AA target.
+
+## State and commerce
+
+- [ ] Loading, empty, error, success, disabled and validation states are checked where applicable.
+- [ ] DTI artwork validation, cart, checkout, and order status regressions are checked.
+- [ ] DTI-only publication policy and full-catalog mode both retain intended routes/content.
+- [ ] Quote selection survives form/WhatsApp handoff; no unconfirmed prices/claims appear.
+
+## Evidence scope
+
+Existing DTI viewport scripts are focused checks, not full-site certification. Playwright was not present in the package at this audit. For browser automation, document the tool/version, route, viewport, state, actual results, and screenshots/trace. A screenshot alone does not certify keyboard or geometry behavior.

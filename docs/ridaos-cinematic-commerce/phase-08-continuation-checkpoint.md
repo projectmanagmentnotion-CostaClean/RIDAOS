@@ -117,6 +117,15 @@
 - The Preview server adapter remains closed until secrets/configuration and legal/DPA gates are approved. It permits only the verified QA URL and refuses `VERCEL_ENV=production`. No Brevo key was configured and no email was sent. Other RC gates remain: legal approval, Brevo DPA/subprocessor/retention and Preview/QA key setup plus a separate synthetic-send approval, and publication-cleared final visual assets.
 - Production, DTI-only settings, Stripe TEST state, and Vercel protection were unchanged by this migration.
 
+## Restore snapshot — 2026-12-10
+
+- Workspace: `C:\Users\USUARIO\Documents\ChatGPT\Ridaos\RIDAOS`; branch `feat/ridaos-cinematic-commerce-phase-01`.
+- Last committed checkpoint before this restore snapshot: `5bae46157ce9495d32f4ff3109f9fbc8f4b60678`. That commit was pushed successfully; Vercel reports READY Preview deployment `dpl_9VBbAP5x9x4Tc2JbE51AMaFw91Un` built from that exact SHA. Stable alias: `ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app`, SSO protected; `live=false`; no bypass configured.
+- Current tracked source changes are committed. `npm test` 160/160, ESLint, TypeScript/Vite build and `git diff --check` passed after the code changes. Latest build JS: 276.11 kB (83.82 kB gzip), a local build measurement.
+- DTI QA remains certified and cleaned; the TEST charge is fully refunded. The QA quote limiter is applied and verified with synthetic data; no Brevo key or email was used. Production remains unchanged.
+- The safe project guidance/design documents, specialists and DDF 1.1.0 copy are included in this recovery commit. Browser profile data, QA screenshot batches, QA backups and password-reset helper scripts remain local and are intentionally excluded from Git because they may contain credentials, private session data or QA records. They have not been deleted or altered.
+- Resume here: complete the owner questionnaire in `legal-review-draft-2026-12-09.md`; then store the QA limiter key and Brevo key directly in Vercel Preview secrets after privacy/DPA/retention approval, authorize a synthetic send separately, and provide publication-cleared vehicle/product photos. Keep RC not ready and do not deploy Production.
+
 ## Refund-aware QA cleanup continuation — 2026-12-09
 
 - The exact synthetic guest order still exists in Supabase QA (`uzldkpnenmfjfwqfkhre`): synthetic key/email, null owner, `paid_awaiting_technical_review` / `paid`, €15.00, one private artwork file, one succeeded TEST attempt and one persisted Stripe success event. Its two outbox records remain `pending`, attempt count 0, with no sent/claimed/suppressed timestamp.

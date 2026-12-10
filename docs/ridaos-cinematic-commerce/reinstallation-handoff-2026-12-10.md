@@ -56,6 +56,7 @@ At this handoff, the last source change passed `npm test` 162/162, lint, build a
 
 ## Phase 09 save continuation — 2026-12-10
 
+- Source and legal-page change are saved in local commit `3537dcb73be6fbd8684832ac7b7594c063d2410b` (`legal: clarify review status before publication`) on `feat/ridaos-cinematic-commerce-phase-01`.
 - Source head at resume was `e3f89ccdd1bafd0d04dbb98b5ee71d771c252d2f` on the authorized feature branch. The targeted Legal route update now visibly labels legal text as under review and not approved. Verification: 166/166 tests, lint, build, and diff check passed. The main bundle measured 276.11 kB (83.82 kB gzip) in the local build.
 - Updated phase checkpoint, project recovery pointer and local retrospective. No QA artifact, browser profile, backup, QA reset helper, environment file, credential, or client asset was staged. The local-only untracked content remains preserved exactly as found.
 - Current Preview deployment must be checked after the normal branch push; Production, domain/DNS, `main`, DTI certification and Brevo send state remain unchanged. No Brevo key or test request/email was created or sent as part of this source change.

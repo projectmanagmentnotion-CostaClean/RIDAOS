@@ -8,7 +8,7 @@
 - Repository: `C:\Users\USUARIO\Documents\ChatGPT\Ridaos\RIDAOS`
 - Branch: `feat/ridaos-cinematic-commerce-phase-01`
 - Current source HEAD: `cc5d70a0b2ab8b0eb19e3ddaa91195448340a9af` (`motion: settle service concept imagery`), branch `feat/ridaos-cinematic-commerce-phase-01`.
-- Upstream: `origin/feat/ridaos-cinematic-commerce-phase-01`; the local remote-tracking ref matched this HEAD at the last check, and the preceding session reported the push succeeded. A fresh `git ls-remote` check on 2026-12-10 could not resolve `github.com`; verify remote equality after network/DNS returns.
+- The latest handoff/checkpoint update is included in the branch history; run `git log -1` for the exact local HEAD. The last direct Vercel panel check confirms the source commit's Preview is READY.
 - Current tracked source changes are committed. The source change passed `npm test` (162/162), `npm run lint`, `npm run build`, and `git diff --check`; the existing retrospective records the scope. Browser profile/QA material remains untracked and untouched.
 - Private protected Preview: `https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/#/`
 - Production, merge to `main`, and deployment to Production remain unauthorized and untouched.
@@ -52,4 +52,4 @@ Local preservation archives are stored beside the repository: `RIDAOS-local-untr
 
 ## Verification scope
 
-At this handoff, the last material code change passed `npm test` 162/162, lint, build and diff checks; see the retrospective. Vercel CLI verification of a new deployment for this SHA could not complete because the host/network lookup failed (`fetch failed` / `Could not resolve host: github.com`), so the current Preview deployment SHA is not newly certified here. The protected stable Preview remains available at the URL above; verify the new deployment after connectivity returns. No full audit, email, payment, remote QA mutation, merge, or Production change was run for this save operation.
+At this handoff, the code change passed `npm test` 162/162, lint, build and diff checks; see the retrospective. Vercel's deployment panel confirms commit `a9cbca1191277a11b4938db0df82545e2a5ffd1f` as READY Preview `dpl_9RjVLH65RVqyEQEmkLqqHVdtXzqS`, attached to the stable protected branch alias above. Reloading that alias rendered Wrapping and its concept disclaimer; the computed image animation was `service-concept-photo-settle`. The Preview is protected by the previously verified project SSO configuration. No full audit, email, payment, remote QA mutation, merge, or Production change was run for this save operation.

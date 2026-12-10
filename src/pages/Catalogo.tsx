@@ -107,7 +107,8 @@ function Catalogo() {
           accent={brandTokens.neonGreen}
           className="storefront-catalog-hero__visual"
           eyebrow="RidaosPrint"
-          image="/assets/cinematic/wrap/wrap-van-side-transparent.webp"
+          image="/assets/editorial/vehicles/van-showcase-concept-r01.jpg"
+          visualDisclosure="Concepto visual provisional · no es un trabajo realizado por Ridaos."
           tags={['DTI', 'Rotulacion', 'Produccion visual']}
           title="Produccion visual para marcas que quieren verse distintas."
           variant="hero"
@@ -225,6 +226,7 @@ function Catalogo() {
                 className="storefront-family-card__visual"
                 eyebrow={family.productsCount}
                 image={family.image}
+                visualDisclosure={family.visualDisclosure}
                 tags={family.tags}
                 title={family.title}
                 variant="feature"
@@ -265,6 +267,7 @@ function Catalogo() {
                 className="storefront-family-card__visual storefront-family-card__visual--compact"
                 eyebrow={family.productsCount}
                 image={family.image}
+                visualDisclosure={family.visualDisclosure}
                 tags={family.tags}
                 title={family.title}
               />
@@ -303,7 +306,7 @@ function Catalogo() {
                 style={{ '--storefront-accent': family.accent } as CSSProperties}
                 tabIndex={0}
               >
-                <StorefrontFamilyVisual accent={family.accent} image={family.image} tags={family.tags} title={family.title} />
+                <StorefrontFamilyVisual accent={family.accent} image={family.image} tags={family.tags} title={family.title} visualDisclosure={family.visualDisclosure} />
                 <div className="storefront-spotlight-card__content">
                   <StatusBadge status={family.id === 'rotulacion' ? 'quote' : 'direct'}>
                     {family.id === 'rotulacion' ? 'Servicio guiado' : 'Compra directa'}

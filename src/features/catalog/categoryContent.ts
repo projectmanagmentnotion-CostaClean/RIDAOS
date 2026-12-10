@@ -8,6 +8,7 @@ export type CategoryLandingContent = {
   eyebrow: string
   description: string
   heroImage: string
+  visualDisclosure?: string
   accentColor: string
   primaryCtaLabel: string
   primaryCtaHref: string
@@ -26,7 +27,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'DTI por metro para talleres, marcas y produccion textil con ritmo.',
     eyebrow: 'Categoria DTI',
     description: 'Una categoria pensada para entender el flujo, revisar el archivo y entrar despues al configurador completo sin ruido.',
-    heroImage: '/assets/cinematic/dti/dti-roll-transparent.webp',
+    heroImage: '/assets/editorial/dti/dti-transfer-film-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accentColor: brandTokens.neonPink,
     primaryCtaLabel: 'Configurar DTI por metro',
     primaryCtaHref: getProductPageHref('dtf'),
@@ -51,7 +53,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'Rotulacion de furgonetas, flotas y vehiculos con presencia real en calle.',
     eyebrow: 'Categoria rotulacion',
     description: 'Explora la familia, entiende el alcance del proyecto y entra despues a la solicitud guiada para vehiculos y presencia comercial.',
-    heroImage: '/assets/cinematic/wrap/wrap-van-side-transparent.webp',
+    heroImage: '/assets/editorial/vehicles/van-showcase-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accentColor: brandTokens.neonGreen,
     primaryCtaLabel: 'Solicitar rotulacion de furgonetas',
     primaryCtaHref: getProductPageHref('productoRotulacion'),
@@ -76,7 +79,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'Textil personalizado para marca, uniforme y series cortas bien resueltas.',
     eyebrow: 'Categoria textil',
     description: 'Camisetas, sudaderas y prendas de equipo ordenadas para comparar rapido antes de entrar al producto principal.',
-    heroImage: '/assets/cinematic/home/textile-hoodie-transparent.webp',
+    heroImage: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accentColor: brandTokens.cyan,
     primaryCtaLabel: 'Configurar textil personalizado',
     primaryCtaHref: getProductPageHref('productoTextil'),
@@ -97,7 +101,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'Pegatinas personalizadas con corte, material y acabado listos para decidir.',
     eyebrow: 'Categoria pegatinas',
     description: 'Branding, packaging y exterior con una lectura clara de materiales y usos antes de entrar al configurador.',
-    heroImage: '/assets/previews/stickers/sticker-sheet-preview.webp',
+    heroImage: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accentColor: brandTokens.neonPink,
     primaryCtaLabel: 'Configurar pegatinas',
     primaryCtaHref: getProductPageHref('productoPegatinas'),
@@ -118,7 +123,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'Tarjetas de visita premium para una primera impresion que se siente.',
     eyebrow: 'Categoria tarjetas',
     description: 'Papeles, gramajes y acabados premium presentados como una familia clara antes de configurar la pieza final.',
-    heroImage: '/assets/previews/cards/business-card-stack-premium.webp',
+    heroImage: '/assets/editorial/print/paper-goods-concept-r01.jpg',
+    visualDisclosure: 'Mockup conceptual provisional · no es una fotografía de producción de Ridaos.',
     accentColor: brandTokens.softWhite,
     primaryCtaLabel: 'Configurar tarjetas de visita',
     primaryCtaHref: getProductPageHref('productoTarjetas'),
@@ -139,7 +145,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'Flyers y folletos para promocionar, repartir y dejar huella local.',
     eyebrow: 'Categoria flyers',
     description: 'Formatos, papel y doble cara resueltos como familia visual antes de entrar a la configuracion definitiva.',
-    heroImage: '/assets/previews/cards/flyer-stack-preview.webp',
+    heroImage: '/assets/editorial/print/paper-goods-concept-r01.jpg',
+    visualDisclosure: 'Mockup conceptual provisional · no es una fotografía de producción de Ridaos.',
     accentColor: brandTokens.cyan,
     primaryCtaLabel: 'Configurar flyers personalizados',
     primaryCtaHref: getProductPageHref('productoFlyers'),
@@ -160,7 +167,8 @@ export const categoryContent: Record<CatalogFamilyId, CategoryLandingContent> = 
     title: 'Vinilo impreso para retail, pared, escaparate y presencia fisica de marca.',
     eyebrow: 'Categoria vinilo impreso',
     description: 'Una familia pensada para comparar soportes y entrar despues al producto correcto con una decision clara.',
-    heroImage: '/assets/previews/vinyl/vinyl-panel-preview.webp',
+    heroImage: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
+    visualDisclosure: 'Concepto de aplicación provisional · no es un trabajo realizado por Ridaos.',
     accentColor: brandTokens.neonGreen,
     primaryCtaLabel: 'Configurar vinilo impreso',
     primaryCtaHref: getProductPageHref('productoVinilo'),

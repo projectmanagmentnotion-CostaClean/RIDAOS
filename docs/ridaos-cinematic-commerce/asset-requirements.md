@@ -6,6 +6,9 @@
 - Brand font: public/assets/fonts/Anybody-Italic-Latin.woff2 (verify intended usage and licensing before broader typography use).
 - Existing image/frame assets include public/frames/ and src/assets/hero.png; inventory their page/product use before reuse.
 - DTI has its own existing imagery and presentation work; preserve that technical/product context.
+- Provisional shared print concept: `public/assets/editorial/print/paper-goods-concept-r01.jpg` (1536 × 1024, 134,549 bytes), used by the business-card and flyer category views. It is an AI-generated editorial mockup, not a Ridaos product, production photo, or client project. The original photograph remains pending owner delivery and rights.
+
+  Prompt record: “Cinematic editorial product photograph of blank business cards and a folded flyer arranged on a dark charcoal industrial tabletop in a premium print studio. Matte warm-off-white paper, realistic texture, subtle lime and muted-magenta edge accents, soft controlled low-key lighting, wide 3:2 crop with negative space on the left. No text, logo, people, watermark, branded equipment, or claimed customer work.” Generated with the built-in ImageGen tool and converted from PNG to JPEG for web use.
 
 ## Required owner-supplied assets
 

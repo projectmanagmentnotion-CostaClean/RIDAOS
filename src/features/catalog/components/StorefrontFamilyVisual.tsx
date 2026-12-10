@@ -4,6 +4,7 @@ type StorefrontFamilyVisualProps = {
   title: string
   eyebrow?: string
   image?: string
+  visualDisclosure?: string
   accent: string
   tags?: string[]
   className?: string
@@ -14,6 +15,7 @@ export function StorefrontFamilyVisual({
   title,
   eyebrow,
   image,
+  visualDisclosure,
   accent,
   tags = [],
   className,
@@ -23,11 +25,13 @@ export function StorefrontFamilyVisual({
     '--storefront-accent': accent,
     '--storefront-image': image ? `url("${image}")` : 'none',
   } as CSSProperties
+  const accessibleDescription = [title, ...tags, visualDisclosure].filter(Boolean).join('. ')
 
   return (
     <div
-      aria-hidden="true"
+      aria-label={accessibleDescription}
       className={className ? `storefront-family-visual ${className}` : 'storefront-family-visual'}
+      role="img"
       data-variant={variant}
       style={style}
     >
@@ -45,6 +49,7 @@ export function StorefrontFamilyVisual({
             ))}
           </div>
         ) : null}
+        {visualDisclosure ? <span className="storefront-family-visual__disclosure">{visualDisclosure}</span> : null}
       </div>
     </div>
   )

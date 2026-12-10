@@ -16,6 +16,7 @@ export type CatalogFamily = {
   shortDescription: string
   href: string
   image: string
+  visualDisclosure?: string
   accent: string
   featured: boolean
   productsCount: string
@@ -29,7 +30,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'DTI por metro',
     shortDescription: 'Produccion textil directa para marcas, talleres y pedidos agiles.',
     href: getCatalogFamilyHref('catalogoDti'),
-    image: '/assets/cinematic/dti/dti-roll-transparent.webp',
+    image: '/assets/editorial/dti/dti-transfer-film-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accent: brandTokens.neonPink,
     featured: true,
     productsCount: 'Producto principal',
@@ -41,7 +43,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'Rotulacion',
     shortDescription: 'Furgonetas, flotas, escaparates y vehiculos de empresa con presencia de marca real.',
     href: getCatalogFamilyHref('rotulacion'),
-    image: '/assets/cinematic/wrap/wrap-van-side-transparent.webp',
+    image: '/assets/editorial/vehicles/van-showcase-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accent: brandTokens.neonGreen,
     featured: true,
     productsCount: 'Vehiculos y flotas',
@@ -53,7 +56,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'Textil personalizado',
     shortDescription: 'Camisetas, sudaderas y prendas de equipo con configuracion clara.',
     href: getCatalogFamilyHref('textil'),
-    image: '/assets/cinematic/home/textile-hoodie-transparent.webp',
+    image: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accent: brandTokens.cyan,
     featured: false,
     productsCount: 'Prendas y series cortas',
@@ -65,7 +69,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'Pegatinas personalizadas',
     shortDescription: 'Troquel, material y acabado para branding, packaging y exterior.',
     href: getCatalogFamilyHref('catalogoPegatinas'),
-    image: '/assets/previews/stickers/sticker-sheet-preview.webp',
+    image: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
+    visualDisclosure: 'Concepto visual provisional · no es un trabajo realizado por Ridaos.',
     accent: brandTokens.neonPink,
     featured: false,
     productsCount: 'Corte, kiss cut y exterior',
@@ -77,7 +82,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'Tarjetas de visita',
     shortDescription: 'Formato, papel y acabados premium para una primera impresion mas fuerte.',
     href: getCatalogFamilyHref('catalogoTarjetas'),
-    image: '/assets/previews/cards/business-card-stack-premium.webp',
+    image: '/assets/editorial/print/paper-goods-concept-r01.jpg',
+    visualDisclosure: 'Mockup conceptual provisional · no es una fotografía de producción de Ridaos.',
     accent: brandTokens.softWhite,
     featured: false,
     productsCount: 'Formatos y acabados',
@@ -89,7 +95,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'Flyers personalizados',
     shortDescription: 'Promocion local con formatos claros y papel listo para repartir.',
     href: getCatalogFamilyHref('catalogoFlyers'),
-    image: '/assets/previews/cards/flyer-stack-preview.webp',
+    image: '/assets/editorial/print/paper-goods-concept-r01.jpg',
+    visualDisclosure: 'Mockup conceptual provisional · no es una fotografía de producción de Ridaos.',
     accent: brandTokens.cyan,
     featured: false,
     productsCount: 'A6 a A3',
@@ -101,7 +108,8 @@ export const catalogFamilies: CatalogFamily[] = [
     title: 'Vinilo impreso',
     shortDescription: 'Vinilos y soportes impresos con lectura clara por superficie y acabado.',
     href: getCatalogFamilyHref('catalogoVinilo'),
-    image: '/assets/previews/vinyl/vinyl-panel-preview.webp',
+    image: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
+    visualDisclosure: 'Concepto de aplicación provisional · no es un trabajo realizado por Ridaos.',
     accent: brandTokens.neonGreen,
     featured: false,
     productsCount: 'Interior, exterior y retail',

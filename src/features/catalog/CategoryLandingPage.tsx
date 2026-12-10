@@ -92,6 +92,7 @@ export function CategoryLandingPage({ familyId }: CategoryLandingPageProps) {
           className="storefront-category-hero__visual"
           eyebrow={family.productsCount}
           image={content.heroImage}
+          visualDisclosure={content.visualDisclosure}
           tags={family.tags}
           title={family.title}
           variant="hero"
@@ -143,6 +144,7 @@ export function CategoryLandingPage({ familyId }: CategoryLandingPageProps) {
             className="storefront-category-primary__visual"
             eyebrow="Producto principal"
             image={content.heroImage}
+            visualDisclosure={content.visualDisclosure}
             tags={family.tags}
             title={family.title}
             variant="feature"

@@ -8057,6 +8057,13 @@ body.lenis {
   color: #f6efe7;
 }
 
+.storefront-family-visual__disclosure {
+  max-width: 42ch;
+  color: rgba(246, 239, 231, 0.74);
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
 .storefront-family-card__visual--compact .storefront-family-visual__title,
 .storefront-spotlight-card .storefront-family-visual__title {
   max-width: 16ch;

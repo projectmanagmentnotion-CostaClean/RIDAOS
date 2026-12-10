@@ -37,3 +37,9 @@ Application history, browser state, tracked source, and untracked local evidence
 ## Applicability, risks, and framework proposal
 
 This evidence is project-specific. Keep browser profiles, QA artifacts, backups, credential helpers, and QA notes containing record identifiers local until their contents are reviewed; do not mistake their exclusion from Git for deletion. For owner-confirmed legal facts stored in a private local record, avoid duplicating values in checkpoints while also removing redundant questions; point the draft to that record and retain only unresolved decisions. Reconcile local readiness notes with later migrations and live QA aggregates before treating them as current. For local preview work, verify the HTTP listener from both the shell and browser; a printed development-server URL alone is not evidence that the site is reachable. This is repository-specific and no master-framework change is proposed.
+
+## Service concept camera settle — 2026-12-10
+
+- Added a single 760 ms camera-settle motion to the already active conceptual service imagery used by Wrapping, PPF, storefront signage and escaparates. It scales from 1.035 to 1 without shifting text, controls or layout. `prefers-reduced-motion: reduce` explicitly disables the animation; no JavaScript, dependency or new image was added.
+- Verification: `npm run lint`, `npm run build`, the existing `npm test` suite (162/162), and `git diff --check` all pass. This was a targeted motion change, so the existing full visual/accessibility audit was not repeated.
+- It builds on the labeled provisional imagery already approved by the owner. No DTI, quote, Brevo, Supabase, Stripe, Preview protection, Framework or Production setting changed. Production remains unchanged; final RC still awaits the four owner decisions recorded in the legal draft.

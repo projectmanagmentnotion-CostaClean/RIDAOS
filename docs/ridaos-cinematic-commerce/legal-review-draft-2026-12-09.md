@@ -1,133 +1,144 @@
-# RIDAOS PRINT — borrador jurídico para revisión del titular
+# RIDAOS PRINT — borradores jurídicos integrales para revisión
 
-**Estado: BORRADOR INTERNO. No aprobado, no constituye asesoramiento jurídico y no debe publicarse ni conectarse a formularios.**
+**Estado: BORRADORES INTERNOS DE TRABAJO. Pendientes de prueba registral, validación de Production y revisión jurídica. No son asesoramiento jurídico ni textos aprobados para publicar.**
+**Fecha:** 10 de diciembre de 2026.
 
-Preparado el 9 y actualizado el 10 de diciembre de 2026. La búsqueda en el repositorio y Google Drive no localizó versiones legales aprobadas. Este documento conserva los datos ya confirmados y deja pendientes únicamente los hechos que requieren evidencia registral, configuración efectiva de Production o revisión jurídica. Los valores fiscales y el canal de privacidad constan en registros privados confirmados por el titular; no se duplican aquí ni se vuelven a solicitar. La dirección de atención/recogida no se presenta como domicilio legal.
+Las decisiones comerciales/fiscales ya confirmadas se conservan; no se vuelven a solicitar. El titular confirmó que el domicilio legal coincide con el fiscal registrado y que el Registro Mercantil aplica. La búsqueda disponible en el repositorio y Google Drive no localizó versiones legales aprobadas ni una certificación registral vigente. La identidad fiscal, NIF y domicilio fiscal constan en registros privados confirmados y no se copian aquí. Carrer d’Aragó 423 es un punto de atención/recogida, no se presenta como domicilio legal.
 
-## 1. Aviso legal — borrador
+## 1. Aviso legal — texto propuesto
 
-El sitio web `https://ridaosprint.com` ofrece información y canales de contacto de Ridaos Print.
+### Identificación del titular
 
-- **Titular/operador legal:** [usar el dato del registro privado confirmado por el titular].
-- **NIF/CIF:** [usar el dato del registro privado confirmado por el titular].
-- **Domicilio social o dirección legal:** coincide con el domicilio fiscal registrado, según confirmación expresa del titular. Transcribirlo solo desde el registro privado vigente. No sustituir por el punto de atención/recogida.
-- **Datos registrales, si procede:** [registro, tomo, folio, hoja e inscripción].
+El sitio web Ridaos Print es titularidad de:
+
+- **Titular/denominación legal:** [transcribir del registro privado ya confirmado y contrastar con certificación vigente].
+- **NIF:** [transcribir del registro privado ya confirmado; cotejo pendiente].
+- **Domicilio legal/fiscal:** [transcribir del registro privado confirmado y verificar con documentación registral vigente]. El titular confirmó que el domicilio legal coincide con el fiscal registrado.
+- **Datos del Registro Mercantil:** [registro, tomo, folio, hoja e inscripción acreditados].
 - **Nombre comercial:** Ridaos Print.
-- **Contacto publicado:** [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com) · [+34 625 660 343](tel:+34625660343).
-- **Atención y recogida:** Carrer d’Aragó 423, 08013 Barcelona, con cita previa. Este dato describe el punto de atención/recogida confirmado; no declara domicilio fiscal o social.
+- **Correo:** [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com).
+- **Teléfono y WhatsApp:** [+34 625 660 343](tel:+34625660343).
+- **Atención y recogida con cita previa:** Carrer d’Aragó 423, 08013 Barcelona. Esta ubicación es un punto de atención/recogida, no un domicilio legal.
 
-No volver a solicitar identidad jurídica, NIF ni domicilio fiscal, ya registrados con confirmación del titular. Antes de publicar, la asesoría debe contrastar la transcripción con el registro privado, confirmar si el domicilio social coincide con el fiscal y completar los datos registrales aplicables. Deben incorporarse aquí las condiciones definitivas de propiedad intelectual, responsabilidad y uso del sitio tras revisión jurídica.
+### Objeto y uso del sitio
 
-## 2. Política de privacidad — borrador
+Ridaos Print ofrece información sobre impresión, productos personalizables y servicios bajo presupuesto. DTI Innuro es el producto previsto para compra directa cuando la página y el checkout indiquen que la operación está habilitada. Rotulación, wrapping, PPF, rótulos luminosos y los demás trabajos a medida se atienden mediante presupuesto manual. Una consulta no constituye pedido, aceptación de precio, reserva de disponibilidad, autorización de fabricación ni obligación de pago.
+
+La persona usuaria se compromete a utilizar el sitio conforme a la ley y a no introducir contenidos ilícitos, dañinos o que vulneren derechos de terceros. La carga de un archivo no acredita que Ridaos lo haya revisado, aceptado o autorizado para producción.
+
+### Propiedad intelectual, enlaces y responsabilidad
+
+Los textos, identidad gráfica, diseños y demás contenidos pertenecen a Ridaos Print o se utilizan con autorización, sin perjuicio de los derechos de terceros. No se autoriza su reproducción o explotación fuera de los límites legales sin permiso de la persona titular.
+
+Los enlaces y servicios externos se ofrecen para la función indicada. Al acceder a ellos, la persona interactúa con el proveedor correspondiente bajo sus propios términos y políticas. Las reseñas de Google permanecen en Google; el sitio enlaza a su fuente y no reproduce reseñas como testimonios propios.
+
+Ridaos Print procurará que la información esté actualizada, pero las características, plazos y viabilidad de proyectos a medida deben confirmarse en una propuesta aceptada. Ninguna limitación de este aviso excluye responsabilidades o derechos irrenunciables reconocidos por la normativa aplicable.
+
+Las consultas pueden dirigirse al correo o teléfono indicados. Los datos registrales y la versión efectiva se completarán tras cotejo documental y revisión jurídica.
+
+## 2. Política de privacidad — texto propuesto
 
 ### Responsable y contacto
 
-Responsable del tratamiento: **[transcribir entidad, NIF y domicilio fiscal desde el registro privado confirmado por el titular; el titular confirmó que el domicilio legal coincide con el fiscal]**. Contacto de privacidad: **[transcribir el canal que ya consta en el expediente privado confirmado; no volver a pedirlo al titular]**. Delegado de protección de datos, si procede: **[la asesoría debe comprobar si existe designación formal o si corresponde designarlo; completar identidad y contacto solo si procede]**.
+El responsable será **[denominación legal y NIF transcritos de los registros privados ya confirmados, pendientes de cotejo]**, con domicilio legal/fiscal **[transcribir del registro confirmado y cotejar]**. El contacto para privacidad es [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com). Para consultas de pedido también pueden utilizarse ese correo y [+34 625 660 343](tel:+34625660343).
 
-### Qué datos puede tratar el sitio
+**Delegado de protección de datos:** [confirmar mediante análisis jurídico si existe designación obligatoria o voluntaria; incluir datos solo si procede]. No se afirma que exista o no exista hasta comprobarlo.
 
-Según la función utilizada, pueden tratarse datos identificativos y de contacto, descripción y medidas del proyecto, configuración de producto, datos de pedido/pago y, en DTI, archivos de producción que el usuario aporta. **El formulario de presupuesto actualmente mantiene un borrador local; no lo guarda en el servidor ni transmite el archivo.** Solo prepara un mensaje; si la persona pulsa el enlace de correo o WhatsApp, los datos incluidos pasan a la aplicación/proveedor externo elegido por ella y el envío queda bajo su confirmación. El formulario solo incluye el nombre del archivo como referencia y no adjunta sus bytes.
+### Datos, finalidades y bases propuestas
 
-### Finalidades y base jurídica
+Según la función utilizada, pueden tratarse datos identificativos y de contacto; información sobre producto, medidas, cantidades, opciones, entrega, proyecto y comunicaciones; archivos de diseño aportados para revisión y producción DTI; datos de pedido, entrega, facturación, pago y soporte; y datos técnicos necesarios para funcionamiento, autenticación, seguridad y diagnóstico.
 
-Completar esta tabla con la operación real y validar cada base antes de activar el formulario:
+Las finalidades son responder a una petición y preparar el presupuesto solicitado; tramitar un pedido aceptado, su pago, producción, entrega y soporte; cumplir obligaciones legales; y proteger la seguridad del sitio y la defensa de reclamaciones. Una solicitud de presupuesto no suscribe a la persona a comunicaciones comerciales.
 
-| Finalidad | Base propuesta para revisión | Datos/plazo que debe confirmar el titular |
-| --- | --- | --- |
-| Responder a una consulta o preparar una propuesta solicitada | Medidas precontractuales solicitadas por la persona | Datos estrictamente necesarios; plazo de consultas no convertidas en pedido: [plazo] |
-| Gestionar pedido, producción, entrega, soporte e incidencias | Ejecución del contrato y obligaciones legales aplicables | Expediente y plazos fiscales/mercantiles: [criterio y plazo] |
-| Seguridad, fraude y defensa de reclamaciones | Interés legítimo u obligación legal, según el caso | Registro mínimo y periodo: [plazo] |
-| Comunicaciones comerciales posteriores | Solo con base y consentimiento separados, cuando sean exigibles | Canal, retirada y conservación: [confirmar]; no está habilitado por este borrador |
+La base propuesta para consultas es la aplicación de medidas precontractuales solicitadas; para pedidos, la ejecución del contrato; para registros fiscales o contables, las obligaciones legales; y para seguridad, la obligación o interés legítimo proporcional que corresponda. Cualquier publicidad o analítica no necesaria requerirá su base jurídica y, cuando proceda, consentimiento separado, informado y revocable.
 
-Una solicitud de presupuesto no debe convertir automáticamente al remitente en suscriptor comercial.
+### Formulario de presupuesto, archivos y destinatarios
 
-### Destinatarios, proveedores y transferencias
+En la versión revisada, el formulario de presupuesto conserva un borrador local en el navegador y prepara un mensaje de correo o WhatsApp. La persona decide si continúa y confirma el envío desde su aplicación. El archivo seleccionado no se adjunta ni se transfiere por ese formulario; puede aparecer el nombre como referencia. El envío automático por servidor a Brevo no está activado y la interfaz no está conectada al endpoint de recepción. Esta descripción debe volver a verificarse si se cambia el flujo.
 
-### Proveedores y flujos comprobados en el código (pendientes de contraste con Production)
+La carga de archivos del recorrido DTI sirve para revisión técnica y gestión del pedido. Solo deben acceder las personas y proveedores necesarios. No debe iniciarse producción hasta completar las validaciones y aceptaciones previstas. Antes de publicar se documentarán el almacenamiento efectivo en Production, accesos, medidas de seguridad y plazo de borrado por tipo de dato.
 
-| Servicio | Uso observable | Estado y verificación pendiente |
-| --- | --- | --- |
-| Vercel | Hosting del Preview protegido de esta rama. | No prueba el hosting, región ni configuración de Production; confirmar deployment y DPA/subencargados aplicables. |
-| Supabase | Autenticación DTI, creación y consulta de pedidos, carga y validación de archivos en el recorrido DTI. | QA está separado; confirmar proyecto, región, retención y proveedores de Production antes de describirlo como proveedor productivo. |
-| Stripe | Stripe.js/Elements en el checkout DTI; en QA se usa el entorno TEST. | No hubo pagos reales. Confirmar configuración de Production, contrato/DPA, flujo de datos y texto de pago antes de publicar. |
-| Brevo | No recibe actualmente presupuestos desde la interfaz: el adaptador de UI sigue en modo local y las variables de Preview para presupuestos no están configuradas. | Remitente `pedidos@tx.ridaosprint.com` y dominio `tx.ridaosprint.com` verificados en la cuenta. La clave Ridaos QA que se creó quedó desactivada; no se envió al proyecto. Sin prueba sandbox ni correo enviado. Revisar DPA, subencargados y transferencias antes de activarlo. |
-| WhatsApp y correo | La página prepara enlaces `wa.me` y `mailto`; la persona inicia la apertura y confirma el envío en su aplicación. | Describir qué campos se incluyen en el mensaje y que la política del proveedor rige una vez que la persona abandona el sitio. |
-| Google Maps | El iframe solo se inserta tras marcar la casilla de mapas y pulsar “Cargar mapa de Google”; las reseñas enlazan a la ficha externa. | El consentimiento del mapa no sustituye un panel general de cookies. Revisar petición, cookies y aviso en runtime antes de publicar. |
+El código y la Preview/QA permiten observar integraciones con Vercel (hosting de Preview), Supabase (cuenta, pedido y archivos DTI), Stripe (pago DTI), correo y WhatsApp elegidos por la persona y Google Maps (contenido externo que la persona solicita cargar). Brevo está preparado en código para presupuestos, pero no está conectado al formulario, no tiene credencial Ridaos activa en Preview y no se ha enviado correo.
 
-La tabla describe el código y los controles vistos en Preview/QA; no demuestra el inventario de proveedores o transferencias de Production. No incorporar un proveedor como destinatario efectivo hasta comprobar el deployment correspondiente.
+La lista anterior no acredita qué proveedores están activos en Production, sus ubicaciones, subencargados, garantías de transferencia ni contratos. Antes de publicar se comprobarán inventario de Production, contratos de encargo, subencargados, ubicación, mecanismos de transferencia internacional y medidas aplicables. No se describirá un proveedor como destinatario productivo hasta verificarlo.
 
-El backend de presupuestos contiene un endpoint preparado que exige consentimiento y versión de aviso, pero el formulario actual no está conectado a ese endpoint ni presenta ese aviso. Mantener el adaptador local y no conectar el backend hasta aprobar el texto de privacidad y alinear interfaz, versión, destino y pruebas. Existe además una página de QA separada, restringida por código a la Preview protegida y a la rama autorizada, que solo puede enviar una carga sintética fija a Brevo sandbox con el destinatario `.invalid`; no está conectada a formularios ni admite datos del visitante.
+### Conservación, derechos y reclamaciones
 
-El propietario autorizó preparar Brevo Free y una prueba sintética aislada, pero **el transporte de presupuestos no está activado**: faltan una clave Preview nueva, revisión del DPA/transferencias y la comprobación sandbox. No se han enviado datos de clientes ni correos. La operación real seguirá deshabilitada hasta revisión jurídica y autorización explícita de activación.
+Los datos se conservarán durante el tiempo necesario para responder y gestionar la finalidad solicitada. Los expedientes de pedido y facturación se mantendrán durante los plazos exigidos por las normas fiscales, contables y mercantiles y, terminado ese plazo, se suprimirán o bloquearán cuando proceda. Los datos de presupuestos no aceptados, registros técnicos, archivos y copias de seguridad requieren un plazo o criterio objetivo aprobado antes de publicar: **[el titular y la asesoría aprobarán la tabla de conservación y borrado]**.
 
-### Conservación, derechos y reclamación
+La configuración leída en Brevo indica un mes de retención para registros transaccionales y que no se guardan nuevas previsualizaciones. Es un ajuste de cuenta, no equivale por sí mismo al plazo de conservación de Ridaos ni prueba que Brevo procese datos de clientes.
 
-- Plazos por finalidad: **[completar periodos concretos o criterios objetivos]**.
-- Derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad cuando procedan: solicitud a **[canal de privacidad]**, indicando cómo verificar identidad de forma proporcional.
-- Reclamación ante la Agencia Española de Protección de Datos: [enlace e información aprobados].
-- Datos obligatorios u opcionales y consecuencias de no facilitarlos: **[especificar en cada formulario]**.
-- Decisiones automatizadas/perfiles: **[confirmar inventario; no afirmar que no existen sin verificar todas las integraciones]**.
+La persona puede solicitar acceso, rectificación, supresión, oposición, limitación y portabilidad cuando procedan, y retirar un consentimiento para el futuro, sin afectar a tratamientos previos lícitos. Puede ejercerlos en [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com). Solo se solicitará información adicional proporcionada para verificar identidad. También puede reclamar ante la Agencia Española de Protección de Datos: [www.aepd.es](https://www.aepd.es/).
 
-### Servicios externos y carga del mapa
+Los campos obligatorios y las consecuencias de no facilitarlos se identificarán junto a cada formulario. El inventario de decisiones automatizadas debe confirmarse antes de publicar; no se afirma que existan ni que no existan sin verificarlo.
 
-El mapa incrustado no debe cargarse antes de la acción/consentimiento que se defina tras revisión de cookies y privacidad. El enlace a Google Maps abre la ficha oficial a petición del usuario. La ficha encontrada corresponde a “Ridao’s Print - Rotulación de Vehículos, Wrapping, Vinilado y Letreros Publicitarios en Barcelona”, Carrer d’Aragó 423, Eixample, 08013 Barcelona. Las reseñas y su valoración permanecen en Google; el sitio solo enlaza la fuente.
+## 3. Política de cookies y almacenamiento — texto propuesto
 
-## 3. Cookies y almacenamiento local — borrador
+Cookies y tecnologías similares se emplean para que el sitio funcione, mantener preferencias y, cuando proceda, recordar estados de compra o sesión. En la inspección de código se observan usos del almacenamiento del navegador para estado del carrito, cuenta/pedido y sesión DTI. Estos elementos incluyen almacenamiento local y almacenamiento de sesión; no son necesariamente cookies HTTP. La lista técnica exacta, claves, contenido, duración, finalidad y mecanismo de borrado se confirmarán en el build servido y en Production antes de publicar.
 
-El código revisado persiste el carrito, el estado de usuario y pedidos del storefront en `localStorage`; el checkout DTI guarda en `sessionStorage` datos de acceso temporal al pedido y claves de recuperación/idempotencia. La sesión de personal DTI incluye tokens de sesión en `sessionStorage`. Estos almacenes sobreviven a la navegación de acuerdo con su ciclo de vida del navegador y no son cookies HTTP; el sitio no ofrece todavía un control central de preferencias para borrarlos. Confirmar campos y plazos, sobre todo los datos de pedido/usuario y credenciales de sesión, antes de publicar esta sección.
+La página de Contacto no inserta Google Maps al cargar inicialmente: requiere que la persona marque la opción y pulse el botón. Al hacerlo, Google recibe datos técnicos de conexión y puede aplicar sus propias tecnologías bajo sus condiciones.
 
-Antes de publicar, completar el inventario de cookies, almacenamiento y recursos en el build servido, incluidas preferencias de consentimiento, SDKs, analítica, iframes y solicitudes a terceros en todas las rutas y estados. Una búsqueda de código no demuestra qué cookies o solicitudes se producen realmente en Production.
+- **Necesarias:** estado de sesión y pedido imprescindible para autenticación, carrito, recuperación de una operación y seguridad. [Validar qué elementos son estrictamente necesarios y su duración.]
+- **Preferencias:** [completar solo si se verifica almacenamiento de preferencias].
+- **Analítica o publicidad:** [no afirmar presencia ni ausencia hasta verificar peticiones, etiquetas y cookies en todas las rutas de Preview y Production].
 
-- Elementos técnicos necesarios: **[inventario de cookies HTTP, proveedor, finalidad y caducidad verificadas en runtime]**.
-- Analítica, personalización o publicidad: **[confirmar inventario en Preview y Production; no afirmar ausencia solo por búsqueda estática]**.
-- Google Maps: iframe bloqueado hasta la casilla y el botón; confirmar la información que se muestra antes de la carga y la validez jurídica del control.
-- `localStorage` / `sessionStorage`: identificar nombre, categorías de datos, finalidad, duración, mecanismo de borrado y si cada elemento es estrictamente necesario; ofrecer controles adecuados cuando proceda.
-- Cómo configurar o retirar preferencias y borrar almacenamiento: **[añadir mecanismo operativo aprobado]**.
+Las tecnologías no necesarias no deben ejecutarse antes del consentimiento válido cuando la normativa lo exija. La persona debe poder aceptar, rechazar y configurar por categorías con facilidad equivalente y cambiar su decisión después. El control previo de carga del mapa no sustituye un mecanismo general si se incorporan otras tecnologías no necesarias.
 
-No declarar “solo cookies técnicas” ni ausencia de rastreo hasta verificar el build y los proveedores efectivamente activos. El consentimiento no debe deducirse de inactividad o del mero uso de la web. Revisar la Guía de cookies AEPD (mayo de 2024) y la configuración real.
+En cualquier momento la persona podrá modificar sus preferencias mediante el panel y borrar datos desde la configuración del navegador. Antes de publicar se implementará y verificará el control, la retirada del consentimiento y la persistencia de la elección: [confirmar solución técnica y responsable]. No se afirmará «solo cookies técnicas» o «sin seguimiento» hasta completar la verificación de runtime de los entornos operativos.
 
-## 4. Condiciones de contratación y presupuestos — borrador
+## 4. Condiciones generales de compra — DTI Innuro — texto propuesto
 
-Ridaos Print prepara propuestas según producto, materiales, medidas, cantidades, archivos, instalación y desplazamiento. Un formulario de consulta o presupuesto **no confirma** pedido, disponibilidad, calendario, fabricación, instalación ni pago. No iniciar trabajo ni cobrar por una propuesta sin aceptación expresa y sin mostrar antes precio final, impuestos, entrega, alcance y condiciones que correspondan.
+### Ámbito, vendedor y presupuesto
 
-Los productos configurables de compra directa deben mostrar antes de confirmar la operación: identidad del vendedor, características, precio total e impuestos, gastos de envío/entrega, medios y calendario de pago/entrega, reclamaciones, y cualquier derecho de desistimiento aplicable. La política pública de catálogo sigue siendo **DTI-only**; no habilitar ventas no-DTI por publicar este borrador.
+Estas condiciones regulan únicamente una compra directa de DTI Innuro cuando la web muestre el producto habilitado y permita completar el checkout. La identidad del vendedor y sus datos registrales se completarán desde la documentación privada confirmada y se cotejarán antes de publicar. Los demás servicios y trabajos a medida se gestionan mediante presupuesto manual: una consulta no acepta una oferta, reserva agenda, autoriza fabricación ni crea obligación de pago.
 
-Para productos hechos bajo especificaciones o claramente personalizados, el titular y su asesoría deben analizar caso por caso la excepción legal de desistimiento y comunicarla antes de la compra. No presentar esa excepción como una exclusión universal ni limitar derechos legales de garantía, conformidad o reclamación.
+### Producto, precio y entrega
 
-- Proceso de aprobación del arte/diseño, tolerancias y responsabilidades: **[revisar con operaciones]**.
-- Producción, disponibilidad, envío, recogida, instalación y desplazamiento: **[condiciones y plazos aprobados por producto/zona]**.
-- Pago, impuestos, factura, modificaciones/cancelación y atención de incidencias: **[completar]**.
-- Precio ya confirmado para diseño gráfico: **35 €/h + IVA**, siempre con presupuesto y aceptación previa. No iniciar el trabajo sin esa aceptación.
-- Reglas específicas DTI Innuro: deben permanecer en el recorrido y textos DTI ya aprobados; no reemplazar por estas condiciones genéricas.
+DTI Innuro es un transfer textil vendido por metros lineales, con mínimo indicado de 1 metro y ancho útil indicado de 55 cm. El precio visible verificado en la candidata es 15 €/m, IVA incluido. La recogida con cita previa en Carrer d’Aragó 423, 08013 Barcelona, aparece como gratuita; el envío peninsular figura a 5 €, IVA incluido. Antes de confirmar, el checkout deberá mostrar el importe total, impuestos, entrega o recogida y demás datos exigidos.
 
-## 5. Devoluciones, incidencias y archivos — borrador
+La adaptación profesional de diseño se ofrece a 35 €/hora más IVA (42,35 €/hora con IVA al tipo mostrado); se prepara un presupuesto y no se cobra ni se inicia sin aceptación previa. No hay checkout directo para rotulación, wrapping, PPF, rótulos luminosos ni otros trabajos no-DTI.
 
-Definir un canal de incidencias, datos que debe enviar el cliente, plazo razonable de respuesta y remedios compatibles con la normativa de consumidores. No limitar derechos imperativos ni fijar plazos de reclamación no aprobados.
+Los plazos informativos actuales de preparación son: hasta 5 m, 48 horas laborables; más de 5 y hasta 10 m, 3 días laborables; más de 10 m, bajo consulta. Los pedidos anteriores a las 18:30 (Europe/Madrid) cuentan desde ese día laborable; después, desde el siguiente. El transporte añade su propio plazo. Son plazos de preparación, no una fecha garantizada de llegada. Cualquier compromiso individual se confirmará antes de aceptar.
 
-Antes de habilitar una subida de archivos en un presupuesto, documentar formatos/tamaño, finalidad, quién puede acceder, dónde se almacenan, periodo de borrado, controles técnicos, permiso de tratamiento y procedimiento de eliminación. La ruta de presupuesto no debe reutilizar la subida DTI ni su política operativa.
+### Pedido, archivo, validación y pago
 
-## Única lista de revisión del propietario y asesoría
+La persona configura los metros y entrega, aporta el arte final y revisa el resumen antes de aceptar. La carga o vista previa no implica validación técnica. Los archivos PNG y PDF reciben las comprobaciones iniciales indicadas por el sistema; AI, PSD, SVG y CDR requieren revisión manual. La fabricación solo puede empezar tras las comprobaciones aplicables, aceptación del archivo y confirmación de pedido según los pasos que muestre el checkout. Los avisos deben distinguir entre enviado, recibido, validado, pagado y autorizado para producción.
 
-Las decisiones siguientes ya están confirmadas y no se vuelven a preguntar: el domicilio legal coincide con el fiscal registrado; el registro mercantil aplica; los servicios no-DTI se atienden mediante presupuesto manual; se conserva DTI-only; los datos de contacto y el punto de atención ya constan en el expediente del propietario.
+Quien aporta un archivo declara que tiene permiso para usarlo y que su contenido no vulnera derechos de terceros. Ridaos puede detener la revisión y pedir aclaraciones ante problemas técnicos o de derechos. Antes de publicar se definirán cambios, cancelación, devolución de archivos y borrado de originales: [validar con operaciones y asesoría].
 
-1. **Aportar la fuente registral vigente:** señalar la ruta exacta del extracto/certificación oficial que contenga los datos registrales publicables (registro, tomo, folio, hoja e inscripción). No hace falta volver a comunicar la identidad fiscal, NIF ni domicilio fiscal. En la búsqueda accesible solo aparecieron plantillas de factura antiguas; no se usan como prueba registral.
-2. **Una revisión jurídica final:** revisar el contenido de aviso legal, privacidad, cookies y condiciones DTI con el extracto acreditado; confirmar bases jurídicas, plazos, proveedores/regiones y transferencias, derechos, conservación, gestión de archivos, garantías y desistimiento para productos personalizados; indicar si hay DPO formalmente designado o si la asesoría concluye que no procede. Devolver una única versión aprobada o una lista consolidada de correcciones.
-3. **Bloqueo operativo Brevo Preview:** generar una credencial API dedicada a Ridaos mediante el gestor seguro y añadirla solo como secreto de Vercel Preview QUOTE_EMAIL_API_KEY para la rama autorizada. No enviarla por chat o GitHub. Este paso permite ejecutar el probe sintético X-Sib-Sandbox: drop; no autoriza entrega real. La salida comercial seguirá desactivada hasta revisión legal y autorización de activación.
+Los medios de pago disponibles, momento del cargo y entidad proveedora deben mostrarse en el checkout vigente. Stripe TEST de QA no es un medio de pago real ni forma parte de una compra de Production. El envío de un formulario no confirma un pago. La confirmación del pedido se remitirá en soporte duradero con el resumen de la operación. [Confirmar el flujo y texto de Production.]
 
-No requieren nueva decisión las condiciones ya aprobadas de DTI ni la política de presupuestos manuales para no-DTI. La publicación de estos borradores y la ruta pública #/legal permanecen desactivadas hasta la aprobación jurídica y la autorización de publicación.
+### Desistimiento, conformidad, garantías e incidencias
 
-## Estado de revisión de Brevo
+Cuando sea aplicable, la persona consumidora conserva el derecho legal de desistimiento. La excepción para bienes hechos conforme a especificaciones o claramente personalizados solo se aplicará cuando el producto y la operación concreta cumplan los requisitos legales y se haya informado antes de contratar; no es una exclusión general para el catálogo. Aplicar una excepción de desistimiento no elimina los derechos legales por falta de conformidad, defectos o incumplimientos.
 
-La interfaz autenticada de Brevo confirma el remitente `pedidos@tx.ridaosprint.com` verificado y el dominio/subdominio `tx.ridaosprint.com` autenticado y con branding. El tracking por destinatario está activado y los contactos con consentimiento desconocido no se rastrean; la retención actual es un mes para todos los remitentes y las vistas previas nuevas no se guardan. No se cambiaron estos ajustes globales. Se generó una clave restringida para Ridaos QA y se confirmó que está **desactivada**; nunca se añadió a Vercel ni a archivos. No se ejecutó el probe ni se enviaron correos. Las claves preexistentes con permiso Full access no deben reutilizarse.
-El propietario ya autorizó mantener los recursos conceptuales claramente identificados como provisionales hasta que entregue fotografías originales. No se necesitan más mockups ni se bloquea la web por esas fotos; cualquier original solo se integrará tras confirmar sus derechos de publicación y las redacciones necesarias.
+Las solicitudes de desistimiento, incidencias o falta de conformidad pueden comunicarse a [tiendaridaosprint@gmail.com](mailto:tiendaridaosprint@gmail.com) o [+34 625 660 343](tel:+34625660343), indicando el pedido y el problema de forma suficiente. Ridaos aplicará los remedios, plazos y costes que correspondan legalmente, sin imponer penalizaciones ni reducir derechos irrenunciables. El procedimiento, formulario e instrucciones de devolución deben quedar definidos y revisados antes del lanzamiento.
 
-El email `tiendaridaosprint@gmail.com`, el teléfono/WhatsApp `+34 625 660 343`, el punto de atención/recogida de Carrer d’Aragó 423, Barcelona, la identidad fiscal, el canal de privacidad y el uso provisional de conceptos visuales ya constan como confirmados; no se vuelven a preguntar ni se copian valores personales del registro privado. Esta lista no aprueba los borradores jurídicos ni constituye asesoramiento legal.
+Las condiciones aplicables serán las facilitadas antes de la compra y conservadas en la confirmación correspondiente. Las modificaciones futuras se identificarán con fecha y versión y no alterarán retroactivamente pedidos aceptados. La ley y jurisdicción aplicables respetarán las normas imperativas de consumo que correspondan.
 
-## Fuentes jurídicas para la revisión
+## Hechos comprobados y límites
 
-- [Ley 34/2002 (LSSI), texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758) — identidad e información del prestador (art. 10), entre otras obligaciones.
-- [Real Decreto Legislativo 1/2007, texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555&p=20261104&tn=+1+) — información y contratos de consumo; desistimiento y excepciones (arts. 97, 102 y 103).
-- [Reglamento (UE) 2016/679, RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) — transparencia (arts. 12–14), bases y derechos.
+- Confirmado: domicilio legal igual al fiscal registrado; Registro Mercantil aplicable; no-DTI mediante presupuesto manual sin checkout; DTI-only en hosts públicos; conceptos visuales autorizados como provisionales.
+- La Preview/código muestra las condiciones DTI descritas. Los resultados remotos previos de Stripe TEST/Supabase QA están certificados PASS_AND_CLEANED; no se repitió ninguna transacción.
+- El formulario de presupuesto conserva un borrador local y no está conectado al API del servidor. Brevo permanece inactivo para envíos reales; no se ejecutó sandbox en esta continuación.
+- Pendiente de verificar: configuración de Production; DPA aceptado por cuenta, subencargados y transferencias reales; tabla empresarial de conservación; cookies/runtime completo; canal exacto de privacidad para publicar; obligación/designación de DPO.
+- Vercel informa SSO habilitado para Preview en dominios no personalizados y live=false. Production no se modificó.
+
+## Una sola lista de acciones del titular y asesoría
+
+1. **Prueba registral:** proporcionar la ruta del extracto/certificación vigente para cotejar titular y completar datos registrales. No volver a enviar identidad fiscal, NIF, domicilio fiscal, contactos, decisiones comerciales ni horarios confirmados.
+2. **Revisión jurídica única:** revisar conjuntamente los cuatro textos y devolver una sola versión aprobada o lista consolidada; confirmar bases/plazos, proveedores/DPA/subencargados y transferencias de Production, cookies/runtime, garantías/desistimiento, datos registrales, DPO cuando corresponda y operación de incidencias.
+3. **Brevo QA tras los controles:** decidir si la clave transaccional restringida la crea el agente tras confirmación en el momento de la acción o si el titular la crea e introduce directamente en Vercel Preview. Antes del sandbox, revisar/aceptar el DPA aplicable, confirmar subencargados/transferencias, mantener un periodo finito de registros y verificar los controles de privacidad. Ninguna clave se envía por chat o GitHub. La prueba sandbox no entrega correo ni autoriza envíos reales.
+
+El propietario autorizó los conceptos visuales provisionales. Las fotografías originales y máscaras técnicas de furgonetas no bloquean la RC mientras el sitio las identifique como conceptos y no afirme que representan trabajos ejecutados.
+
+## Fuentes oficiales para asesoría
+
+- [Ley 34/2002 (LSSI), texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758) — información del prestador y comunicaciones electrónicas.
+- [Reglamento (UE) 2016/679 (RGPD), texto español](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679) — transparencia, bases, derechos, encargados y transferencias.
+- [Ley Orgánica 3/2018 (LOPDGDD), texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673) — aplicación española y DPO cuando corresponda.
+- [Real Decreto Legislativo 1/2007, texto consolidado en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555&p=20261104&tn=1) — información precontractual, desistimiento, personalización y conformidad.
 - [Guía sobre el uso de las cookies, AEPD (mayo de 2024)](https://www.aepd.es/es/documento/guia-cookies.pdf) — consentimiento, información y configuración.
+- Proveedores: [DPA de Stripe](https://stripe.com/legal/dpa), [DPA de Supabase](https://supabase.com/legal/customer-resources/data-processing-addendum), [DPA de Vercel](https://vercel.com/legal/dpa), [DPA de Brevo](https://help.brevo.com/hc/en-us/articles/15403782599570-Where-can-I-find-the-Data-Processing-Agreement-DPA).
 
-**Control de publicación:** sustituir los campos `[entre corchetes]`; revisión por asesoría; aprobación/versionado del titular; actualizar `#/legal` y los enlaces/formularios solamente después de esa revisión. Hasta entonces, este documento permanece interno y la página Legal sigue siendo un aviso de contenido pendiente.
+**Publicación:** sustituir los campos entre corchetes solo con documentación verificada; comprobar Production y las preferencias/cookies en runtime; asesoría debe completar revisión; titular debe aprobar y versionar los textos. Hasta entonces, la página pública solo indica que los textos están en revisión.

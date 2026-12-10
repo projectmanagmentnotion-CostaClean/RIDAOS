@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHmac } from 'node:crypto'
 import test from 'node:test'
 import { businessContact, getQuoteMailtoHref, getQuoteWhatsAppHref } from '../src/config/businessContact.mjs'
 import { createQuoteSubmissionHandler } from '../api/quote-submissions.mjs'
@@ -193,4 +194,29 @@ test('quote API rate limits a single client without exposing provider or input d
   }
   assert.deepEqual(results, [202, 202, 202, 202, 429])
   assert.equal(calls.length, 4)
+})
+
+test('quote API uses the trusted Vercel client IP before the shared proxy socket address', async () => {
+  const salt = configuredEnv().QUOTE_RATE_LIMIT_SALT
+  const keys = []
+  const handler = createQuoteSubmissionHandler({
+    env: configuredEnv(),
+    consumeRateLimit: async ({ key }) => { keys.push(key); return true },
+    makeProvider: fakeProvider([]),
+  })
+  const addresses = ['198.51.100.10', '203.0.113.20']
+
+  for (const [index, address] of addresses.entries()) {
+    const req = request({
+      headers: { ...request().headers, 'x-vercel-forwarded-for': address },
+      socket: { remoteAddress: 'shared-vercel-proxy' },
+      body: { ...body, name: `Cliente sintético ${index}` },
+    })
+    const res = response()
+    await handler(req, res)
+    assert.equal(res.statusCode, 202)
+  }
+
+  assert.deepEqual(keys, addresses.map((address) => createHmac('sha256', salt).update(address).digest('hex')))
+  assert.notEqual(keys[0], keys[1])
 })

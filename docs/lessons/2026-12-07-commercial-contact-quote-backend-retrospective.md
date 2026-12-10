@@ -28,3 +28,11 @@ Una configuración de presupuesto serverless debe fallar cerrada si el limitador
 Aplicable a endpoints de formularios en funciones serverless. Antes de habilitar intake real, inyectar un limitador compartido autorizado y verificarlo en la plataforma de destino. No se propone cambiar el Digital Development Framework: su estándar de seguridad ya exige documentar proveedores, privacidad y tratamiento antes de transmitir datos. No hay aprendizaje anonimizado adicional que justifique PR al framework maestro.
 
 `framework/VERSION` permanece en 1.1.0. `scripts/lesson.py` no existe en el repositorio; se siguió la alternativa local indicada por `framework/FEEDBACK.md`. No se sincronizaron cambios al framework maestro.
+
+## Phase 09 — dirección de cliente de confianza detrás de Vercel — 2026-12-10
+
+- **Problema/evidencia:** el endpoint de presupuestos usaba `request.socket.remoteAddress` antes de `x-vercel-forwarded-for`. Detrás del proxy, eso podía agrupar a visitantes distintos en el mismo límite compartido.
+- **Cambio:** se prioriza el encabezado de cliente que Vercel sobrescribe en la solicitud entrante; el socket queda como fallback. Una prueba sintética usa dos IP reservadas de documentación y el mismo socket de proxy, y verifica que se generan claves HMAC diferentes.
+- **Verificación:** prueba enfocada 10/10; suite 167/167; lint, build y `git diff --check` pasan. No se llamó a Brevo, no se consultó/modificó Supabase y no se envió correo. Referencia primaria: https://vercel.com/docs/headers/request-headers.
+- **Límites y aprendizaje:** prueba de contrato y build locales; no es una prueba de entrega, tráfico real ni configuración runtime de Production. El envío del formulario sigue desconectado y cerrado hasta aprobar privacidad/proveedor y configurar secretos solo en Preview.
+- **Framework:** DDF 1.1.0 conserva su estándar; lección específica de Vercel, sin propuesta al framework maestro. `scripts/lesson.py` no existe en el repo y se usa esta ficha según `framework/FEEDBACK.md`.

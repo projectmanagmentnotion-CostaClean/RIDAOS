@@ -44,7 +44,7 @@ function sendJson(response, status, payload) {
 function clientAddress(request) {
   const forwarded = request.headers?.['x-vercel-forwarded-for']
   const fromPlatform = Array.isArray(forwarded) ? forwarded[0] : forwarded
-  return String(request.socket?.remoteAddress ?? fromPlatform ?? '').trim().slice(0, 100)
+  return String(fromPlatform ?? request.socket?.remoteAddress ?? '').trim().slice(0, 100)
 }
 
 async function rateLimitAllowed(request, env, now, consumeRateLimit) {

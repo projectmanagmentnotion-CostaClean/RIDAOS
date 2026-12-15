@@ -242,4 +242,6 @@
   .home-service-card { transition: none; }
   .home-service-card:hover,
   .home-service-card:focus-visible { transform: none; }
+  .home-service-card:hover .home-service-card__image,
+  .home-service-card:focus-visible .home-service-card__image { transform: none; }
 }

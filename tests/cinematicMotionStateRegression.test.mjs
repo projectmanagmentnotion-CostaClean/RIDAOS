@@ -8,6 +8,17 @@ const serviceStyles = await readFile(new URL('features/service-editorials/servic
 const neonSource = await readFile(new URL('features/products/product-detail/sections/NeonLightingStudySection.tsx', root), 'utf8')
 const neonStyles = await readFile(new URL('features/products/product-detail/sections/neonLightingStudy.css', root), 'utf8')
 const scrollMotion = await readFile(new URL('features/motion/scrollMotion.ts', root), 'utf8')
+const homeStyles = await readFile(new URL('features/home/homeServices.css', root), 'utf8')
+const quotePage = await readFile(new URL('pages/SolicitarPresupuesto.tsx', root), 'utf8')
+
+test('Home card imagery stays still with reduced motion, including keyboard focus', () => {
+  const reduced = homeStyles.slice(homeStyles.lastIndexOf('@media (prefers-reduced-motion: reduce)'))
+  assert.match(reduced, /\.home-service-card:hover \.home-service-card__image,\s*\.home-service-card:focus-visible \.home-service-card__image\s*\{\s*transform: none;/)
+})
+
+test('quote service selection exposes its selected state to assistive technology', () => {
+  assert.match(quotePage, /aria-pressed=\{form\.service === service\.key\}/)
+})
 
 test('PPF visual zone follows the selected conceptual interest and keeps the disclosure', () => {
   assert.match(serviceSource, /data-zone=\{content\.composition === 'precision' \? selected \?\? 'none' : undefined\}/)

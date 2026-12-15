@@ -178,6 +178,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
           <div className="service-selector-grid">
             {serviceOptions.map((service) => (
               <button
+                aria-pressed={form.service === service.key}
                 className={`service-selector-card${form.service === service.key ? ' is-selected' : ''}`}
                 data-cursor="sales"
                 key={service.key}

@@ -135,3 +135,7 @@ El propietario confirmó el uso de los doce diseños para una Preview privada. S
 Vercel informó READY, entorno Preview y `vercel_authentication`. Las peticiones sin sesión a la página y a los derivados devolvieron 302. La suite 183/183, lint y build pasaron. La comprobación autenticada de la galería remota queda pendiente. Los bloques opacos pueden cubrir parte del diseño y requieren revisión. Los derechos confirmados no autorizan Production. No se consumieron créditos adicionales.
 
 Se refinaron las máscaras de Tres Llunes y TecniLlaves para reducir la cobertura de ruedas y conservar ocultos los contactos. La [Preview actual](https://ridaos-pz3r2ds5u-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) corresponde a `49e5be9`, READY en Preview con autenticación. La aprobación individual de privacidad y fidelidad sigue pendiente. Phase 12 permanece en su worktree separado, con cambios propios sin alterar.
+
+## Entrega de revisión privada
+
+El código `8a8e713` vincula las decisiones exportadas al SHA-256 del inventario de derivados de escritorio y móvil. Las 184 pruebas, lint y build pasaron. Los 24 archivos del despliegue coincidieron con el inventario. La [Preview protegida](https://ridaos-crnu3wh7a-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) figura READY en Preview con autenticación Vercel. La página y un recurso devolvieron HTTP 302 sin sesión. La revisión autenticada individual queda pendiente. Los originales y referencias permanecen locales. No se consumieron créditos ni se modificaron Production o main.

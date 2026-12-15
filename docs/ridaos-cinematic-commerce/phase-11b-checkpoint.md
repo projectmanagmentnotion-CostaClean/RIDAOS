@@ -1,5 +1,7 @@
 # Checkpoint · Phase 11B
 
+El showroom local permite ahora revisar los doce originales sin parches en portfolio, producto de furgonetas y rotulación comercial. Chromium verificó 12 selecciones por ruta a 1440 y 390 px, incluida la preferencia de movimiento reducido. La activación local exige la variable de revisión y el servidor de recursos restringido a loopback. La Preview mantiene únicamente los tres diseños sin contactos visibles mientras se espera la confirmación solicitada para los otros nueve.
+
 La [Preview vigente](https://ridaos-l9583awqk-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) corresponde a `df9a705`, READY con autenticación. Añade el fundido GSAP entre los diseños elegibles tras cargar la imagen y elimina la transición con movimiento reducido. QA local sobre build aprobado en las tres rutas a 1440 y 390 px.
 
 ## Integración de originales sin parches

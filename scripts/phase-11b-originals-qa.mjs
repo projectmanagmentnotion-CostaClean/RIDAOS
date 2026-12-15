@@ -7,6 +7,7 @@ import path from 'node:path'
 const profile = await mkdtemp(path.join(os.tmpdir(), 'ridaos-originals-qa-'))
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const origin = 'http://127.0.0.1:5197'
+const localReview = process.env.RIDAOS_QA_ALL_ORIGINALS === '1'
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '5197', '--strictPort'], {
   env: { ...process.env, RIDAOS_PRIVATE_ASSET_REVIEW: '1', VITE_PHASE11B_AUTOMOTIVE: '1' }, stdio: 'ignore', windowsHide: true,
 })
@@ -54,11 +55,12 @@ try {
       await send('Page.navigate', { url: `${origin}/?width=${width}&route=${encodeURIComponent(route)}#${route}` })
       await wait(`!!document.querySelector('.automotive-concepts__stage img')`)
       const buttons = '.automotive-concepts__choices button'
-      assert.equal(await evaluate(`document.querySelectorAll('${buttons}').length`), 3)
-      for (let i = 0; i < 3; i++) {
+      const count = localReview ? 12 : 3
+      assert.equal(await evaluate(`document.querySelectorAll('${buttons}').length`), count)
+      for (let i = 0; i < count; i++) {
         await evaluate(`document.querySelectorAll('${buttons}')[${i}].click()`)
         await wait(`document.querySelectorAll('${buttons}')[${i}].getAttribute('aria-pressed') === 'true'`)
-        assert.ok(await evaluate(`document.querySelector('.automotive-concepts__stage img').decode().then(()=>true).catch(()=>false)`))
+        assert.ok(await evaluate(`document.querySelector('.automotive-concepts__stage picture img').decode().then(()=>true).catch(()=>false)`))
       }
       assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth`))
     }
@@ -66,7 +68,7 @@ try {
   await send('Page.navigate', { url: `${origin}/?matrix=1#/producto/rotulacion-furgonetas` })
   await wait(`!!document.querySelector('.vehicle-matrix')`)
   assert.equal(await evaluate(`document.querySelectorAll('.vehicle-matrix__cell').length`), 16)
-  console.log('ORIGINALS_RENDER_QA=PASS routes=3 designs=3 widths=1440,390 reduced-motion=PASS')
+  console.log(`ORIGINALS_RENDER_QA=PASS routes=3 designs-per-route=${localReview ? 12 : 3} widths=1440,390 reduced-motion=PASS`)
 } finally {
   socket?.close(); browser?.kill(); server.kill(); await sleep(300)
   await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })

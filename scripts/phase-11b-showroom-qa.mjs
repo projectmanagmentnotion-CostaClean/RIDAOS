@@ -28,7 +28,12 @@ try {
   let id = 0
   const pending = new Map()
   socket.addEventListener('message', event => { const msg = JSON.parse(event.data); const task = pending.get(msg.id); if (task) { pending.delete(msg.id); msg.error ? task.reject(msg.error) : task.resolve(msg.result) } })
-  const send = (method, params = {}) => new Promise((resolve, reject) => { const key = ++id; pending.set(key, { resolve, reject }); socket.send(JSON.stringify({ id: key, method, params })) })
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const key = ++id
+    const timeout = setTimeout(() => { pending.delete(key); reject(new Error(`CDP timeout: ${method}`)) }, 10000)
+    pending.set(key, { resolve: value => { clearTimeout(timeout); resolve(value) }, reject: error => { clearTimeout(timeout); reject(error) } })
+    socket.send(JSON.stringify({ id: key, method, params }))
+  })
   const evaluate = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
   await send('Page.enable')
   await send('Page.navigate', { url: `${origin}/#/portafolio` })
@@ -76,7 +81,20 @@ try {
   assert.equal(await evaluate(`document.querySelectorAll('.ppf-coverage-overlay .is-selected').length`), 1)
   await evaluate(`Array.from(document.querySelectorAll('.service-editorial-options button')).find(b=>b.textContent.includes('Zona lateral')).click()`)
   assert.equal(await evaluate(`document.querySelectorAll('.ppf-coverage-overlay .is-selected').length`), 1)
-  console.log('SHOWROOM_QA=PASS 12/12; references=PASS; retry=PASS; mobile=PASS; reduced-motion=PASS; wrapping keyboard=PASS; PPF=PASS')
+  await send('Page.navigate', { url: `${origin}/#/portafolio` })
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__review')`)); i++) await sleep(100)
+  assert.ok(await evaluate(`!!document.querySelector('.private-vehicle-showroom__review select')`))
+  await evaluate(`document.querySelector('.private-vehicle-showroom__review select').focus()`)
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 })
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 })
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+  await evaluate(`(() => { const el=document.querySelector('.private-vehicle-showroom__review select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(el,'revise'); el.dispatchEvent(new Event('change', {bubbles:true})); })()`)
+  assert.equal(await evaluate(`JSON.parse(localStorage.getItem('ridaos-phase11b-local-visual-review-v1') || '{}')['vehicle-01']?.visual`), 'revise')
+  await send('Page.reload')
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__review select')`)); i++) await sleep(100)
+  assert.equal(await evaluate(`document.querySelector('.private-vehicle-showroom__review select').value`), 'revise')
+  console.log('SHOWROOM_QA=PASS 12/12; references=PASS; retry=PASS; mobile=PASS; reduced-motion=PASS; wrapping keyboard=PASS; PPF=PASS; local review persistence=PASS')
 } finally {
   socket?.close(); browser?.kill(); server.kill()
   await sleep(500)

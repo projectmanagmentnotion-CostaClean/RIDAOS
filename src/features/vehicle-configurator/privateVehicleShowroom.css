@@ -11,6 +11,11 @@
 .private-vehicle-showroom__references figure { min-width: 0; margin: 0; }
 .private-vehicle-showroom__references img { width: 100%; height: auto; display: block; }
 .private-vehicle-showroom__references figcaption { padding: .5rem; }
+.private-vehicle-showroom__review { display: grid; gap: .75rem; min-width: 0; border: 1px solid var(--cinema-line); padding: 1rem; border-radius: var(--cinema-radius-card); }
+.private-vehicle-showroom__review label { display: grid; gap: .4rem; color: var(--cinema-text); }
+.private-vehicle-showroom__review select, .private-vehicle-showroom__review textarea { width: 100%; padding: .6rem; color: var(--cinema-text); background: var(--cinema-surface); border: 1px solid var(--cinema-line-strong); font: inherit; }
+.private-vehicle-showroom__review button { justify-self: start; padding: .6rem 1rem; color: var(--cinema-text); background: var(--cinema-surface); border: 1px solid var(--cinema-line-strong); font: inherit; cursor: pointer; }
+.private-vehicle-showroom__review :focus-visible { outline: 2px solid var(--cinema-accent); outline-offset: 3px; }
 .private-vehicle-showroom__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .65rem; }
 .private-vehicle-showroom__choices button { min-width: 0; padding: .5rem; border: 1px solid var(--cinema-line-strong); border-radius: var(--cinema-radius-control); color: var(--cinema-text); background: var(--cinema-surface); font: inherit; cursor: pointer; }
 .private-vehicle-showroom__choices button[aria-pressed='true'], .private-vehicle-showroom__choices button:focus-visible { border-color: var(--cinema-accent); outline: 2px solid var(--cinema-accent); outline-offset: 2px; }

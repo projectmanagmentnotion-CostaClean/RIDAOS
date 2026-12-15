@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { parseReviewEntries, reviewExport, reviewStorageKey, type ReviewEntries, type VisualDecision } from './vehicleReviewState'
 import './privateVehicleShowroom.css'
 
 const titles = ['Fourclima', 'Klimakvi', 'Siangas', 'Tecnifrio', 'Reparacions i Serveis', 'Fills Rocha López', 'Granados', 'Tres Llunes', 'Instal·lacions Manel', 'Fast Gas', 'TecniLlaves', 'Satinox']
@@ -14,6 +15,27 @@ export function PrivateVehicleShowroom() {
   const [readyIndex, setReadyIndex] = useState<number | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [reviews, setReviews] = useState<ReviewEntries>(() => {
+    try { return parseReviewEntries(localStorage.getItem(reviewStorageKey)) } catch { return {} }
+  })
+  const [storageAvailable, setStorageAvailable] = useState(true)
+  const reviewId = `vehicle-${String(selected + 1).padStart(2, '0')}`
+  const review = reviews[reviewId] ?? { visual: 'pending', note: '' }
+  const updateReview = (change: Partial<typeof review>) => {
+    const updated = { ...reviews, [reviewId]: { ...review, ...change } }
+    setReviews(updated)
+    try { localStorage.setItem(reviewStorageKey, JSON.stringify(updated)); setStorageAvailable(true) }
+    catch { setStorageAvailable(false) }
+  }
+  const exportReviews = () => {
+    const blob = new Blob([JSON.stringify(reviewExport(reviews), null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'ridaos-phase11b-visual-review.json'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
   const image = useRef<HTMLImageElement>(null)
   const outgoing = useRef<HTMLImageElement>(null)
   useLayoutEffect(() => {
@@ -72,6 +94,22 @@ export function PrivateVehicleShowroom() {
           </figure>)}
         </div>
       </details>
+      <fieldset className="private-vehicle-showroom__review">
+        <legend>Revisión visual de {titles[selected]}</legend>
+        <label>Resultado visual
+          <select value={review.visual} onChange={event => updateReview({ visual: event.target.value as VisualDecision })}>
+            <option value="pending">Pendiente</option>
+            <option value="accept">Aceptable visualmente</option>
+            <option value="revise">Necesita corrección</option>
+            <option value="reject">Rechazado</option>
+          </select>
+        </label>
+        <label>Observaciones locales
+          <textarea maxLength={1000} value={review.note} onChange={event => updateReview({ note: event.target.value })} />
+        </label>
+        <p>La valoración visual no concede derechos de publicación. {storageAvailable ? 'Los cambios se guardan en este navegador.' : 'El almacenamiento local no está disponible. Exporta antes de salir.'}</p>
+        <button type="button" onClick={exportReviews}>Exportar revisión JSON</button>
+      </fieldset>
       <div className="private-vehicle-showroom__choices" aria-label="Elegir referencia automotriz">
         {titles.slice(page * 4, page * 4 + 4).map((title, offset) => { const index = page * 4 + offset; return <button key={title} type="button" aria-pressed={selected === index} onClick={() => select(index)}>
           <img src={asset(index, 'thumb')} width="480" height="270" alt="" loading="lazy" />{title}

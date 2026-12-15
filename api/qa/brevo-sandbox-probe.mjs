@@ -32,7 +32,7 @@ button.addEventListener('click', async () => {
     const result = await response.json();
     status.textContent = result.status === 'accepted_no_delivery'
       ? 'Brevo aceptó el formato. No se entregó ningún correo.'
-      : 'La prueba no pudo completarse. No se entregó ningún correo.';
+      : 'La prueba no pudo completarse (HTTP ' + response.status + (Number.isInteger(result.providerStatus) ? ', Brevo ' + result.providerStatus : '') + '). No se solicitó entrega real.';
   } catch {
     status.textContent = 'No se pudo completar la petición. No se entregó ningún correo.';
   } finally {

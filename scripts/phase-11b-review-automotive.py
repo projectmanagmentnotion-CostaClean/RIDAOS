@@ -92,6 +92,22 @@ for index, (name, output, _) in enumerate(groups, 1):
         canvas = Image.new('RGBA', (1600, 900))
         image = ImageOps.contain(image, (1450, 820), Image.Resampling.LANCZOS)
         canvas.alpha_composite(image, ((1600-image.width)//2, (900-image.height)//2))
+        # Align the visible silhouette on a common stage with uniform scaling.
+        # Retain a margin around the alpha boundary and never stretch the vehicle.
+        alpha = canvas.getchannel('A')
+        bounds = alpha.point(lambda value: 255 if value > 64 else 0).getbbox()
+        if not bounds:
+            raise ValueError(f'Empty vehicle silhouette: {output}')
+        left, top, right, bottom = bounds
+        crop = (max(0, left-24), max(0, top-24), min(1600, right+24), min(900, bottom+24))
+        silhouette = canvas.crop(crop)
+        scale = min(1360 / (right-left), 660 / (bottom-top))
+        size = (round(silhouette.width * scale), round(silhouette.height * scale))
+        silhouette = silhouette.resize(size, Image.Resampling.LANCZOS)
+        canvas = Image.new('RGBA', (1600, 900))
+        x = round(800 - ((left+right)/2 - crop[0]) * scale)
+        y = round(810 - (bottom-crop[1]) * scale)
+        canvas.alpha_composite(silhouette, (x, y))
         stem = f'vehicle-{index:02d}'
         for label, width in [('desktop', 1600), ('mobile', 960), ('thumb', 480)]:
             resized = canvas.resize((width, round(width * 9 / 16)), Image.Resampling.LANCZOS)

@@ -69,3 +69,7 @@ La producción fotográfica definitiva, los derechos y la aprobación visual con
 ## Revisión local por diseño
 
 El showroom guarda decisiones visuales y notas en el navegador y permite exportarlas a JSON. La exportación excluye cualquier aprobación de derechos. Edge comprobó persistencia tras recarga. El script scripts/phase-11b-review-sheet.py produce una hoja local de candidatos; admite --decisions con el JSON exportado. La hoja permanece en review-assets, fuera de Git y Vercel.
+
+## Configurador sin deformación
+
+La [Preview verificada](https://ridaos-81iy67374-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a 82b8fd2, estado READY. HTTP 200 autenticado y 302 sin sesión. La transición de tamaño usa opacidad sobre la silueta estable. Se verificaron 179/179 pruebas, lint, build y showroom. Las decisiones locales pueden exportarse a JSON; no acreditan derechos. Los originales autorizados, derechos y aprobación final siguen pendientes.

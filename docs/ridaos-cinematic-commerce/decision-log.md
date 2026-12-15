@@ -1,5 +1,7 @@
 # Decision and open-question log
 
+La [Preview protegida de Phase 11B](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) incluye conceptos genéricos y excluye las doce referencias privadas. Se verificó la autenticación y se conserva la revisión automotriz local hasta aprobar derechos y privacidad.
+
 ## Phase 11B · Reutilización automotriz
 
 Se decidió conservar los doce PNG existentes fuera del bundle y habilitar un showroom de revisión local con máscaras. Los diseños conservan derechos pendientes. Las 16 combinaciones del configurador siguen independientes porque las imágenes de marcas distintas carecen de cámara y geometría equivalentes.

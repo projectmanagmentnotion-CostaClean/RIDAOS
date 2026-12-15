@@ -17,3 +17,5 @@ Tres muestras por ruta a 390 y 1440 px, caché desactivada, sin limitación de C
 | PPF | 416 / 384 | 0 / 0 | 0 / 0 |
 
 Son mediciones locales previas al showroom de desarrollo. El exceso de tareas largas es un indicador del ejecutor, sin equivalencia certificada con Lighthouse TBT o INP de campo. Las imágenes finales y las conexiones reales pueden cambiar los resultados. El showroom privado no forma parte del build normal.
+
+La prueba diferencial posterior del showroom comprobó 12/12 selecciones, carga de imágenes, móvil y movimiento reducido. La Preview protegida del checkpoint `c852930` respondió con la aplicación autenticada y HTTP 200 para los conceptos DTI y pegatinas y el SVG de furgonetas. El endpoint de revisión privada respondió 404. La comprobación no certifica visualmente los diseños de terceros.

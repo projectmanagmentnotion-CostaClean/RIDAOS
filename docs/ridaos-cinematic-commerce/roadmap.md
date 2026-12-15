@@ -1,5 +1,7 @@
 # Master roadmap
 
+La [Preview de conceptos de Phase 11B](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) está disponible con protección SSO. El [checkpoint](phase-11b-checkpoint.md) recoge los pendientes de fotografía y aprobación.
+
 ## Phase 11B · Reutilización visual
 
 La [revisión automotriz](phase-11b-automotive-reuse.md) recupera doce resultados y mantiene el showroom local separado del configurador. La aprobación de derechos, privacidad y fidelidad sigue pendiente antes de publicar.

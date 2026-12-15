@@ -9,3 +9,45 @@ El showroom privado funciona en desarrollo local con los archivos excluidos de G
 ## Evidencia de recuperación
 
 El [registro medido](phase-11b-automotive-evidence.json) cubre 12 originales, 36 derivados y 40 referencias históricas. La prueba local del showroom pasó 12/12, móvil, movimiento reducido y restricciones del endpoint. Los contactos residuales encontrados durante la inspección motivaron máscaras adicionales. Los derivados siguen pendientes de aprobación de privacidad y derechos. Se mantienen exclusivamente en local.
+
+## Preview protegida verificada
+
+El despliegue de revisión de conceptos corresponde al commit `c852930`, proyecto Ridaos, estado `READY`. [Abrir Preview](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/). Se verificó la redirección HTTP 302 sin sesión, la página autenticada en el navegador y respuestas 200 para DTI, pegatinas y el SVG del configurador. La ruta del showroom privado responde 404 en la Preview. Los originales y derivados de terceros se excluyeron del paquete. No se asignaron dominios ni se modificó Production.
+
+La Preview contiene el catálogo y conceptos genéricos aprobados para el piloto. La incorporación de las doce referencias de terceros queda pendiente de derechos y revisión de privacidad. El showroom local permite examinarlas. La aprobación visual final y las fotografías originales autorizadas siguen pendientes.
+
+## Estado de cierre
+
+| Estado | Resultado |
+| --- | --- |
+| ASSET_PIPELINE_COMPLETE | YES, procesamiento local y trazabilidad verificables |
+| ASSET_PRODUCTION_COMPLETE | NO, faltan originales autorizados y variantes fotográficas coherentes |
+| ASSET_INTEGRATION_COMPLETE | PARTIAL, conceptos genéricos integrados; referencias privadas solo locales |
+| FINAL_VISUAL_APPROVAL | PENDING_OWNER |
+| VAN_CONFIGURATOR_16_STATUS | 16/16 conceptos funcionales; fotografías aprobadas 0/16 |
+| NEW_GENERATIONS | 8 históricas del piloto autorizado, 0 adicionales durante la recuperación |
+| CREDITS_USED | 520 del piloto autorizado; 0 adicionales en la recuperación de las doce imágenes |
+
+El consumo histórico de 5.280 créditos de las doce imágenes precede a esta recuperación. El estado de derechos de las referencias y las diferencias de tipografía y cámara constan en la [revisión individual](phase-11b-automotive-reuse.md). La validación local de rendimiento no representa datos de usuarios reales.
+
+## Informe de entrega
+
+| Campo | Resultado |
+| --- | --- |
+| OBJECTIVE_STATUS | PARTIAL, faltan derechos, originales y aprobación final |
+| ORIGINALS_RECOVERED / EXISTING_ASSETS_REUSED | 12 / 12 resultados Magnific, más ocho pilotos previos y 16 ilustraciones |
+| NEW_ASSETS_GENERATED / CREDITS_USED | 8 pilotos previos / 520 créditos autorizados; 0 adicionales en la recuperación |
+| ASSETS_ENHANCED | 12 resultados con tres tamaños WebP cada uno |
+| ASSETS_REJECTED | Tres vistas piloto como variantes equivalentes; se conservan como conceptos independientes |
+| ASSETS_PENDING / RIGHTS_PENDING | Cuatro maestros y doce variantes fotográficas coherentes; derechos de los 12 resultados y referencias históricas pendientes |
+| MAGNIFIC_STATUS | 12 resultados completados y recuperados; 22 referencias registradas |
+| CREDITS_ESTIMATED / CREDITS_AUTHORIZED | Planes estimados en el presupuesto; piloto autorizado de 520 |
+| AUTOMOTIVE_LIBRARY_STATUS | Showroom local 12/12, separado del configurador |
+| VISUAL_FIDELITY_STATUS | Parcial, perspectiva, tipografía y bordes requieren revisión |
+| PERFORMANCE_STATUS | Mediciones locales en el informe QA; rendimiento final pendiente de originales |
+| VISUAL_QA_STATUS | QA renderizado diferencial y showroom aprobados con límites de contraste manual |
+| TESTS / BUILD | 177/177, lint, TypeScript, Vite y diff check PASS |
+| LOCAL_COMMIT / REMOTE_COMMIT | c852930 para la Preview; sin push de la rama |
+| PREVIEW_STATUS / PREVIEW_URL | READY, protegida, [abrir](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) |
+| OWNER_ACTIONS_REQUIRED | Confirmar derechos y privacidad por diseño, aprobar candidatos y entregar originales autorizados |
+| PRODUCTION_UNCHANGED | YES |

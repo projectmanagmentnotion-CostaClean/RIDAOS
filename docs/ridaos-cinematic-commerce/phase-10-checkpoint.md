@@ -4,11 +4,18 @@ Base de diagnóstico `eaf503ec`, rama `feat/ridaos-cinematic-commerce-phase-01`.
 
 ## Evidencia
 
-- [Matriz renderizada](phase-10-rendered-qa.md): 46 rutas, siete anchos (320, 375, 390, 768, 1024, 1440 y 1920), 322 capturas completas. Las rutas administrativas se comprobaron en modo de demostración local, sin acceso privilegiado.
+- [Matriz renderizada](phase-10-rendered-qa.md): 46 rutas, seis anchos (320, 375, 390, 768, 1024, 1440 y 1920), 322 capturas completas. Las rutas administrativas se comprobaron en modo de demostración local, sin acceso privilegiado.
 - [Capturas seleccionadas](phase-10-evidence/): Home, diseño gráfico, lonas, escaparates, cuenta, portfolio y servicios de vehículos. Las imágenes `historical-before` proceden de Phase 07A y sirven como referencia histórica, sin representar el estado inmediatamente anterior.
 - [Interacciones](phase-10-evidence/interactions.json): foco de salto visible, navegación por teclado, 16/16 combinaciones de furgonetas y persistencia tras recarga. El presupuesto valida un borrador sintético sin enviarlo.
 - [Manifiesto visual](../../src/lib/visualAssetManifest.json): 20 archivos gráficos físicos y 67 referencias previstas. El resolvedor impide solicitar referencias sin archivo. La procedencia indica conceptos provisionales, ilustraciones propias y marca.
-- Reproducción desde el build local con `npm run build`, `node scripts/phase10-run-shards.mjs` y `node scripts/ridaos-cinematic-route-matrix.mjs --phase-10 --interaction-only`. Configurar `CHROME_PATH` con un navegador Chromium compatible. Los lotes y capturas completos quedan en `qa-artifacts/` localmente.
+- Reproducción desde el build local con `npm run build`, `node scripts/ridaos-cinematic-route-matrix.mjs --phase-10 --interaction-only` y `node scripts/phase10-run-shards.mjs`. Configurar `CHROME_PATH` con un navegador Chromium compatible. Los lotes y capturas completos quedan en `qa-artifacts/` localmente.
+
+## Verificación y Preview
+
+- 174/174 pruebas, lint, TypeScript, build y `git diff --check` aprobados.
+- Reflujo adicional a 262 píxeles CSS en 46 rutas, con cero desbordamientos y cero títulos fuera de límites después de ajustar el panel interno.
+- Vercel registró el commit `e46e93c03ab12d56a9ebe359f6ec0ca728b48d57` como READY en Preview, con protección SSO activa. La vista de inicio y el catálogo completo se comprobaron en el navegador autenticado.
+- [Preview protegida](https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/). Production y main permanecen fuera del flujo de publicación.
 
 ## Hallazgos y resolución
 

@@ -17,7 +17,7 @@ export function CmsJsonEditor({ value, onChange, onApply }: CmsJsonEditorProps) 
           Aplicar JSON
         </button>
       </div>
-      <textarea className="form-input form-textarea cms-json-editor__textarea" onChange={(event) => onChange(event.target.value)} rows={18} value={value} />
+      <textarea aria-label="JSON del borrador local" className="form-input form-textarea cms-json-editor__textarea" onChange={(event) => onChange(event.target.value)} rows={18} value={value} />
     </article>
   )
 }

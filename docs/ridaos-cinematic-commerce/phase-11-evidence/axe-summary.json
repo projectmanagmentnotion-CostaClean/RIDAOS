@@ -1,0 +1,10 @@
+{
+  "cases": 92,
+  "violations": 0,
+  "ruleset": "WCAG 2 A/AA, 2.1 A/AA",
+  "incompleteRuleCounts": {
+    "aria-prohibited-attr": 11,
+    "color-contrast": 92,
+    "label-content-name-mismatch": 14
+  }
+}

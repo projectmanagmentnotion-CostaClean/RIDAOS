@@ -16,3 +16,6 @@
 ## Sequence and dependencies
 
 Do not generate more general Stitch proposals; continue from the approved concepts. Protect DTI Performance Lab as the publication priority, preserve full catalog code/content, and keep the DTI-only policy unchanged. Do not implement payment, authentication, or quote/contact submission from static prototypes. Resolve asset, contact, review-source, and service-scope questions before claims or examples reach a public UI. Complete screenshot review and runtime browser QA before design acceptance or implementation.
+# Phase 11 — Cierre de experiencia visual
+
+Implementación y comprobaciones en el [checkpoint](phase-11-checkpoint.md). La aprobación artística final depende de originales y derechos. La decisión de lanzamiento de Production permanece pendiente.\n

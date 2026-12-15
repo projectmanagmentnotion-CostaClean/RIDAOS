@@ -1,0 +1,47 @@
+import { useState } from 'react'
+import './materialDetailStudy.css'
+
+const studies = {
+  dti: {
+    image: '/assets/editorial/dti/dti-transfer-film-concept-r01.jpg',
+    title: 'DTI, de la lámina al detalle.',
+    overview: 'Observa la composición de la lámina antes de preparar tu archivo.',
+    detail: 'En el detalle, revisa la legibilidad de líneas y textos de tu diseño.',
+  },
+  textile: {
+    image: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
+    title: 'El acabado empieza en la prenda.',
+    overview: 'Valora la ubicación del diseño sobre la superficie de la prenda.',
+    detail: 'Revisa la textura como referencia visual al elegir la técnica.',
+  },
+  stickers: {
+    image: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
+    title: 'Contorno y superficie.',
+    overview: 'Visualiza la forma general de la pegatina y su composición.',
+    detail: 'Revisa los bordes de la referencia al definir el troquel.',
+  },
+} as const
+
+export function MaterialDetailStudy({ family }: { family: keyof typeof studies }) {
+  const [detail, setDetail] = useState(false)
+  const study = studies[family]
+  return (
+    <section className="material-study content-section" aria-labelledby="material-study-title">
+      <div className="material-study__copy">
+        <p className="home-services__eyebrow">ESTUDIO DE MATERIAL · CONCEPTO</p>
+        <h2 id="material-study-title">{study.title}</h2>
+        <p aria-live="polite">{detail ? study.detail : study.overview}</p>
+        <div className="material-study__controls" role="group" aria-label="Encuadre de referencia">
+          <button type="button" aria-pressed={!detail} onClick={() => setDetail(false)}>Vista general</button>
+          <button type="button" aria-pressed={detail} onClick={() => setDetail(true)}>Detalle</button>
+        </div>
+      </div>
+      <figure className="material-study__figure" data-detail={detail}>
+        <div className="material-study__frame">
+          <img src={study.image} alt="" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>Imagen conceptual provisional. El recorte es ilustrativo y no acredita un trabajo realizado.</figcaption>
+      </figure>
+    </section>
+  )
+}

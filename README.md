@@ -1,4 +1,14 @@
-# React + TypeScript + Vite
+# RIDAOS Cinematic Commerce
+
+La entrega visual de Phase 11 se documenta en el [checkpoint](docs/ridaos-cinematic-commerce/phase-11-checkpoint.md). La Preview de la rama mantiene el catálogo completo. Production conserva la política DTI-only.
+
+## Desarrollo local
+
+Instalar dependencias con `npm ci`. Ejecutar `npm run dev` para desarrollo y `npm run build` para generar `dist`. Las verificaciones habituales son `npm test` y `npm run lint`.
+
+La matriz de QA visual se reproduce según la [guía de QA](docs/ridaos-cinematic-commerce/phase-11-rendered-qa.md).
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

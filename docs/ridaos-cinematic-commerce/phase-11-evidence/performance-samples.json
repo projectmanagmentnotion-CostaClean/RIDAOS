@@ -1,0 +1,493 @@
+{
+  "browser": "Edg/159.0.4402.55",
+  "cache": "disabled",
+  "throttling": "none",
+  "samples": [
+    {
+      "route": "home",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 548,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "dti",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 432,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "vans",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 540,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "wrapping",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 408,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "ppf",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 428,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 80,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin-service",
+      "width": 390,
+      "iteration": 1,
+      "lcpMs": 360,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "home",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 388,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "dti",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 384,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "vans",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 520,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "wrapping",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 412,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "ppf",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 408,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 76,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin-service",
+      "width": 390,
+      "iteration": 2,
+      "lcpMs": 372,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "home",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 360,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "dti",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 368,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "vans",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 496,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "wrapping",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 444,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "ppf",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 404,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 88,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin-service",
+      "width": 390,
+      "iteration": 3,
+      "lcpMs": 360,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 504,
+      "cls": 0.012435087719298245,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.012435087719298245,
+          "sources": [
+            "FOOTER.site-footer"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "dti",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 528,
+      "cls": 0.0006477972709551657,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.0006477972709551657,
+          "sources": [
+            "#text",
+            "#text"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "vans",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 448,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "wrapping",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 476,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "ppf",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 380,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 436,
+      "cls": 0.21885751135392087,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.21885751135392087,
+          "sources": [
+            "DIV.admin-two-column",
+            "DIV.admin-overview-strip",
+            "ARTICLE.content-card admin-overview-card",
+            "ARTICLE.content-card admin-overview-card",
+            "undefined"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "admin-service",
+      "width": 1440,
+      "iteration": 1,
+      "lcpMs": 152,
+      "cls": 0.532283820662768,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.532283820662768,
+          "sources": [
+            "SECTION.admin-section",
+            "DIV.admin-two-column",
+            "DIV.admin-two-column",
+            "undefined"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 524,
+      "cls": 0.012435087719298245,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.012435087719298245,
+          "sources": [
+            "FOOTER.site-footer"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "dti",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 504,
+      "cls": 0.0006477972709551657,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.0006477972709551657,
+          "sources": [
+            "#text",
+            "#text"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "vans",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 488,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "wrapping",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 468,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "ppf",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 400,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 428,
+      "cls": 0.21885751135392087,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.21885751135392087,
+          "sources": [
+            "DIV.admin-two-column",
+            "DIV.admin-overview-strip",
+            "ARTICLE.content-card admin-overview-card",
+            "ARTICLE.content-card admin-overview-card",
+            "undefined"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "admin-service",
+      "width": 1440,
+      "iteration": 2,
+      "lcpMs": 148,
+      "cls": 0.532283820662768,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.532283820662768,
+          "sources": [
+            "SECTION.admin-section",
+            "DIV.admin-two-column",
+            "DIV.admin-two-column",
+            "undefined"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 496,
+      "cls": 0.012435087719298245,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.012435087719298245,
+          "sources": [
+            "FOOTER.site-footer"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "dti",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 508,
+      "cls": 0.0006477972709551657,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.0006477972709551657,
+          "sources": [
+            "#text",
+            "#text"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "vans",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 520,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "wrapping",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 500,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "ppf",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 392,
+      "cls": 0,
+      "longTaskBlockingMs": 0,
+      "shifts": []
+    },
+    {
+      "route": "admin",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 432,
+      "cls": 0.21885751135392087,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.21885751135392087,
+          "sources": [
+            "DIV.admin-two-column",
+            "DIV.admin-overview-strip",
+            "ARTICLE.content-card admin-overview-card",
+            "ARTICLE.content-card admin-overview-card",
+            "undefined"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "admin-service",
+      "width": 1440,
+      "iteration": 3,
+      "lcpMs": 172,
+      "cls": 0.532283820662768,
+      "longTaskBlockingMs": 0,
+      "shifts": [
+        {
+          "value": 0.532283820662768,
+          "sources": [
+            "SECTION.admin-section",
+            "DIV.admin-two-column",
+            "DIV.admin-two-column",
+            "undefined"
+          ]
+        }
+      ]
+    }
+  ]
+}

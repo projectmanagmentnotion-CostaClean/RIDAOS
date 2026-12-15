@@ -12,7 +12,8 @@ const distRoot = path.resolve(root, 'dist')
 const chromePath = process.env.CHROME_PATH || String.raw`C:\Program Files\Google\Chrome\Application\chrome.exe`
 const widths = [320, 375, 390, 768, 1024, 1440, 1920]
 const height = 900
-const phase10 = process.argv.includes('--phase-10')
+const phase11 = process.argv.includes('--phase-11')
+const phase10 = phase11 || process.argv.includes('--phase-10')
 const allRoutes = [
   { id: 'home', label: 'Home', hash: '#/', expectedHeading: 'Ideas que toman forma.\nMarcas que se hacen ver.' },
   { id: 'catalog', label: 'Catalog', hash: '#/catalogo', expectedHeading: 'DTI\nPARAPRODUCIR\nROTULACION\nPARAHACERSEVER' },
@@ -75,7 +76,7 @@ const navigationLoopOnly = process.argv.includes('--navigation-loop-only')
 const skipLinkOnly = process.argv.includes('--skip-link-only')
 const narrowReflowOnly = process.argv.includes('--narrow-reflow-only')
 const artifactsRoot = path.join(root, 'qa-artifacts')
-const artifactDir = path.join(artifactsRoot, `${phase10 ? 'phase-10' : 'phase-07a'}-${timestamp}`)
+const artifactDir = path.join(artifactsRoot, `${phase11 ? 'phase-11' : phase10 ? 'phase-10' : 'phase-07a'}-${timestamp}`)
 const profileRoot = await mkdtemp(path.join(os.tmpdir(), 'ridaos-phase-07a-chrome-'))
 const mimeTypes = new Map([
   ['.html', 'text/html; charset=utf-8'], ['.js', 'text/javascript; charset=utf-8'], ['.mjs', 'text/javascript; charset=utf-8'],
@@ -391,7 +392,10 @@ const vitalsObserverSource = `(() => {
     new PerformanceObserver(list => { for (const entry of list.getEntries()) window.__ridaosQaVitals.lcp = { startTimeMs: entry.startTime, size: entry.size, tag: entry.element?.tagName ?? null, id: entry.element?.id ?? null, url: entry.url ?? null }; }).observe({ type: 'largest-contentful-paint', buffered: true });
   } catch {}
   try {
-    new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__ridaosQaVitals.cls += entry.value; }).observe({ type: 'layout-shift', buffered: true });
+    new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+      window.__ridaosQaVitals.cls += entry.value;
+      (window.__ridaosQaVitals.shifts ??= []).push({ value: entry.value, sources: entry.sources?.map(source => source.node?.nodeName + (source.node?.className ? '.' + String(source.node.className).slice(0, 100) : '')) });
+    } }).observe({ type: 'layout-shift', buffered: true });
   } catch {}
   try {
     new PerformanceObserver(list => { for (const entry of list.getEntries()) { if (entry.duration > 50) { window.__ridaosQaVitals.longTaskCount += 1; window.__ridaosQaVitals.longTaskBlockingMs += Math.max(0, entry.duration - 50); } } }).observe({ type: 'longtask', buffered: true });
@@ -496,6 +500,7 @@ async function exerciseKeyboard() {
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
     await waitForCondition('document.querySelector(".ridaos-nav__mobile-toggle")?.getAttribute("aria-expanded") === "false"', 2500).catch(() => {})
     menuState.escapeClosed = await evaluate('document.querySelector(".ridaos-nav__mobile-toggle")?.getAttribute("aria-expanded") === "false"')
+    await waitForCondition('document.activeElement?.classList.contains("ridaos-nav__mobile-toggle")', 2500).catch(() => {})
     menuState.focusRestored = await evaluate('document.activeElement?.classList.contains("ridaos-nav__mobile-toggle") ?? false')
   }
   return { route: route.hash, viewport: 390, skipLinkFocus: skipFocus, tabSequence: records, menu: menuState }
@@ -807,6 +812,81 @@ async function run() {
     return report
   }
 
+  if (process.argv.includes('--axe-audit')) {
+    const axeSource = await readFile(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8')
+    const results = []
+    for (const width of [390, 1440]) {
+      for (const route of routes) {
+        await navigate(route, width, `axe-${width}-${route.id}-${Date.now()}`)
+        await evaluate(axeSource)
+        const result = await evaluate(`axe.run(document, {runOnly: {type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}).then(r => ({
+          violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),
+          incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.length})),passes:r.passes.length
+        }))`, true)
+        results.push({route:route.id,width,...result})
+      }
+    }
+    await writeFile(path.join(artifactDir,'axe-audit.json'),JSON.stringify({results},null,2))
+    return
+  }
+
+  if (process.argv.includes('--contrast-audit')) {
+    const results = []
+    for (const width of [390, 1440]) {
+      for (const route of routes) {
+        await navigate(route, width, `contrast-${width}-${route.id}-${Date.now()}`)
+        const scan = await evaluate(`(() => {
+          const rgba = value => {
+            const parts = value.match(/[\\d.]+/g)?.map(Number);
+            return parts && parts.length >= 3 ? [parts[0],parts[1],parts[2],parts[3] ?? 1] : null;
+          };
+          const over = (a,b) => [0,1,2].map(i => a[i]*a[3]+b[i]*(1-a[3])).concat(1);
+          const lum = c => c.slice(0,3).map(v => { v /= 255; return v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4 }).reduce((s,v,i) => s+v*[.2126,.7152,.0722][i],0);
+          const findings = []; let measured = 0, skipped = 0;
+          for (const el of document.querySelectorAll('main *')) {
+            if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+            const box = el.getBoundingClientRect(), style = getComputedStyle(el);
+            if (!box.width || !box.height || style.visibility !== 'visible' || el.closest('[aria-hidden="true"]')) continue;
+            const fg = rgba(style.color); let bg = [255,255,255,1], chain = [], complex = false;
+            for (let node = el; node; node = node.parentElement) {
+              const s = getComputedStyle(node);
+              const layer = rgba(s.backgroundColor);
+              if (Number(s.opacity) < 1 || s.backgroundImage !== 'none') complex = true;
+              chain.push(layer);
+              if (layer && layer[3] === 1) break;
+            }
+            if (!fg || complex) { skipped++; continue; }
+            for (const layer of chain.reverse()) if (layer) bg = over(layer,bg);
+            const text = over(fg,bg), a = lum(text), b = lum(bg);
+            const ratio = (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+            const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.66 && Number(style.fontWeight) >= 700);
+            measured++;
+            if (ratio < (large ? 3 : 4.5)) findings.push({text:el.textContent.trim().slice(0,65),className:String(el.className).slice(0,100),ratio:Math.round(ratio*100)/100,required:large?3:4.5});
+          }
+          return {measured,skipped,findings};
+        })()`)
+        results.push({route:route.id,width,...scan})
+      }
+    }
+    await writeFile(path.join(artifactDir, 'contrast-audit.json'), JSON.stringify({method:'Solid backgrounds only; images, gradients and opacity skipped. Review complex backgrounds manually.',results},null,2))
+    return
+  }
+
+  if (process.argv.includes('--performance-samples')) {
+    const samples = []
+    for (const width of [390, 1440]) {
+      for (let iteration = 0; iteration < 3; iteration++) {
+        const selected = process.argv.find(arg => arg.startsWith('--sample-routes='))?.split('=')[1].split(',')
+        for (const route of routes.filter(item => (selected ?? ['home', 'dti', 'vans', 'wrapping', 'ppf', 'admin', 'admin-service']).includes(item.id))) {
+          await navigate(route, width, `perf-${width}-${iteration}-${route.id}-${Date.now()}`)
+          const metrics = await evaluate(`(() => { const v=window.__ridaosQaVitals??{}; return {lcpMs:v.lcp?.startTimeMs??null,cls:v.cls??null,longTaskBlockingMs:v.longTaskBlockingMs??null,shifts:v.shifts??[]} })()`)
+          samples.push({ route: route.id, width, iteration: iteration + 1, ...metrics })
+        }
+      }
+    }
+    await writeFile(path.join(artifactDir, 'performance-samples.json'), JSON.stringify({ browser: browserVersion.product, cache: 'disabled', throttling: 'none', samples }, null, 2))
+    return
+  }
   const routeResults = []
   let navCounter = 0
   for (const route of routes) {

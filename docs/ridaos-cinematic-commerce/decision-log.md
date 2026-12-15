@@ -43,3 +43,9 @@
 - Owner supplied the address, appointment-only pickup/attention policy, and 09:30–18:30 hours; weekdays remain unspecified. The approved legal document/version is not present in the targeted local/cloud locations checked for this continuation.
 - No review API or authorized source was connected during this audit.
 - No current field performance baseline or complete cross-site browser QA certification exists.
+# Phase 11 — Decisiones visuales
+
+- Conservar la identidad Industrial Cinema y diferenciar las composiciones por servicio.
+- Mantener ilustraciones y fotografías conceptuales identificadas hasta recibir aprobación de publicación.
+- Limitar la limpieza de GSAP a las propiedades animadas y mantener el catálogo completo en Preview.
+- Conservar DTI-only en Production. Véase el [checkpoint](phase-11-checkpoint.md).\n

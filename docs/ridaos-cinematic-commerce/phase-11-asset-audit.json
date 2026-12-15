@@ -1,0 +1,554 @@
+{
+  "scope": "Repositorio público. Las dimensiones SVG corresponden a su viewBox. Los derechos y las aprobaciones requieren evidencia del propietario.",
+  "historicalVehicleLibrary": {
+    "count": 40,
+    "format": "PNG screenshots",
+    "status": "RIGHTS_PENDING",
+    "notes": "Inspección local de 40 archivos distintos, aproximadamente 20 pares lateral/trasera. Incluyen marcas, teléfonos o matrículas visibles y encuadres variables. No se han incorporado a public."
+  },
+  "physical": [
+    {
+      "path": "/assets/brand/ridaos-logo-black.svg",
+      "status": "RIGHTS_PENDING",
+      "provenance": "brand",
+      "bytes": 13116,
+      "dimensions": [
+        21677.84,
+        3689.53
+      ],
+      "sha256": "cc8d407d81f5e4f40fdb8faefdead2b54bc08093ec03ae730d95f03e447306c1"
+    },
+    {
+      "path": "/assets/brand/ridaos-logo-main-optimized.png",
+      "status": "RIGHTS_PENDING",
+      "provenance": "brand",
+      "bytes": 59374,
+      "dimensions": [
+        684,
+        317
+      ],
+      "sha256": "1b3b1542e04e2cdb9569612365eb7b798b17ab059a7dc617389f1302702e00ea"
+    },
+    {
+      "path": "/assets/brand/ridaos-logo-main.png",
+      "status": "RIGHTS_PENDING",
+      "provenance": "brand",
+      "bytes": 264114,
+      "dimensions": [
+        3426,
+        1589
+      ],
+      "sha256": "ae8901916fc86eb488796716ad528ebd149bf3c2d324fe303e4dbac56255406e"
+    },
+    {
+      "path": "/assets/brand/ridaos-logo-white.svg",
+      "status": "RIGHTS_PENDING",
+      "provenance": "brand",
+      "bytes": 13116,
+      "dimensions": [
+        21677.84,
+        3689.53
+      ],
+      "sha256": "d6e0828cd47696301fc7f47ce4a94b0c599e420852dd7f95d463a211b6cb51c4"
+    },
+    {
+      "path": "/assets/brand/ridaos-mark-square-512.png",
+      "status": "RIGHTS_PENDING",
+      "provenance": "brand",
+      "bytes": 41035,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "afc5fa28a78a786965e9f7313448808de06530efc2c3d6ec4f94fcb04ef8d9c7"
+    },
+    {
+      "path": "/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 219772,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "f1a47ace95dcef34060cc4ec46cf9d1fa2850b357186494e0ed9df9133144c44"
+    },
+    {
+      "path": "/assets/editorial/dti/dti-transfer-film-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 103137,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "cb380b26e8f86ee4cc2c20c31d55a6548eeab5b3df9c78ff05d644d809fb6b7c"
+    },
+    {
+      "path": "/assets/editorial/graphic-design/graphic-design-studio-concept-r01.svg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "authored-concept",
+      "bytes": 2533,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "sha256": "478e5311cfca81a9a9e880cb78cc3a804c4c736afc7eed7f706b7892eba16265"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01-1024.webp",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 43064,
+      "dimensions": [
+        1024,
+        576
+      ],
+      "sha256": "81117df96b0bd44a2b86371757c2e9fd8dcf9c55f4bca3bc4186b48dfb81da12"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01-1672.webp",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 85028,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "7945144dcef7b0c777e9c46bfce3fecd46fe1648867091a917b99e8afec0d676"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01-640.webp",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 22452,
+      "dimensions": [
+        640,
+        360
+      ],
+      "sha256": "8be28684cb3fb9875b454e64da810784c8c90ab6b33b3233ef88ab6606ce332a"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01-portrait-480.webp",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 31530,
+      "dimensions": [
+        480,
+        600
+      ],
+      "sha256": "1527878a9d62707ed870621fdc7953b301ed52c4fb937ddf34b7814365ac4952"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01-portrait-753.webp",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 57776,
+      "dimensions": [
+        753,
+        941
+      ],
+      "sha256": "1fb3cfe0691c4de803fa8292505308003a4b3528eec105bcf9858f5f6ed26574"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 136653,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "1103b838b098f57e2635179c421df922a76a54ec5b1f32753cd73aea5ca95352"
+    },
+    {
+      "path": "/assets/editorial/large-format/large-format-banner-concept-r01.svg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "authored-concept",
+      "bytes": 2560,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "sha256": "03f78f158dfbbe0aa8c8f19af641810e700856b84ee365831760ff12f8247722"
+    },
+    {
+      "path": "/assets/editorial/neons/neon-light-form-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 186008,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "0f187ddeb1075ab612797d3e3202b249c49a588c72efe020b8c1e5d874a294f8"
+    },
+    {
+      "path": "/assets/editorial/ppf/ppf-panel-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 157739,
+      "dimensions": [
+        1752,
+        897
+      ],
+      "sha256": "202db8fdb19a7febe1af0c85e37e26078afebf84178aadeb38835800da1cac4c"
+    },
+    {
+      "path": "/assets/editorial/print/paper-goods-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 134549,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "3aed331b4e50802c9901b3ea8abc99e19c84a0fbf99039903b6511cb2eec64ac"
+    },
+    {
+      "path": "/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 166649,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "3125de153fbb8b49a8a38840356055bd601d72ed18517a8301a7731c3fd7eed5"
+    },
+    {
+      "path": "/assets/editorial/storefronts/storefront-glass-concept-r01.svg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "authored-concept",
+      "bytes": 2483,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "sha256": "dddd379d474d73399a131091145ab99aac047b0013e74655fc397ff6cd2d7daf"
+    },
+    {
+      "path": "/assets/editorial/storefronts/storefront-glass-neutral-r01.svg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "authored-concept",
+      "bytes": 2135,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "sha256": "d0e6c5571eb436cb80c444b53498c9691562eac75a8e74817e2a7f6c8348bf24"
+    },
+    {
+      "path": "/assets/editorial/textile/textile-editorial-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 250724,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "3474233b306f0ac14ed9af4cc43e2f48a763cc0a211a2a18fe0f69bd388fa635"
+    },
+    {
+      "path": "/assets/editorial/vehicles/van-showcase-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 133726,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "18d563bff1c872f076e6a90f0cb3fbaba90b6138de0d59e67e4cf836edf75cdc"
+    },
+    {
+      "path": "/assets/editorial/wrapping/wrapping-vehicle-concept-r01.jpg",
+      "status": "CONCEPT_PENDING_APPROVAL",
+      "provenance": "provisional-concept",
+      "bytes": 106883,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "710e900558e118469ba024cbd4b0ed32ec1c14eb9c059f510e3bcf9a56e1f9ec"
+    },
+    {
+      "path": "/assets/fonts/Anybody-Italic-Latin.woff2",
+      "status": "RIGHTS_PENDING",
+      "provenance": "font",
+      "bytes": 62084,
+      "dimensions": null,
+      "sha256": "8d531b48d924efa64562a3d8c0674d1cf0de97b63bc1ea00faa3b3e8291ecfc9"
+    }
+  ],
+  "planned": [
+    {
+      "path": "/assets/cinematic/dtf-roll-transparent.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/cinematic/final-brand-object.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/cinematic/home/dti-roll-transparent-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/cinematic/print-detail-transparent.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/cinematic/textile-hoodie-transparent.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/cinematic/wrap-car-transparent.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/overlays/prepress/dti-spacing-guide-v1.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/overlays/prepress/measurement-grid-v1.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/overlays/prepress/sticker-cutline-overlay.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/overlays/prepress/sticker-kisscut-overlay.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/overlays/prepress/textile-placement-guide-v1.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/overlays/prepress/vehicle-safe-area-overlay-v1.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-3d-varnish-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-gold-foil-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-rounded-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-silver-foil-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-soft-touch-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-square-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-stack-premium.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/cards/business-card-standard-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/dti/dti-meter-preview-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/dti/dti-transfer-texture-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/paper/flyer-a4-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/paper/flyer-a5-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/paper/flyer-a6-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/paper/flyer-double-sided-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/paper/flyer-soft-touch-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/paper/flyer-stack-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/signage/signage-board-preview-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/stickers/sticker-circle-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/stickers/sticker-custom-shape-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/stickers/sticker-sheet-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/stickers/sticker-square-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/textile/hoodie-front-transparent-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/textile/tshirt-front-transparent-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/vehicles/vehicle-before-after-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/vehicles/vinyl-installation-detail-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/vehicles/wrap-car-side-transparent-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/vehicles/wrap-van-front-transparent-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/vehicles/wrap-van-side-transparent-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/previews/vinyl/vinyl-panel-preview-v1.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/business-cards/business-card-front-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/business-cards/business-card-front-template.ai",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/business-cards/business-card-front-template.pdf",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/business-cards/business-card-front-template.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/dtf-meter/dtf-meter-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/dtf-meter/dtf-meter-template-guide.ai",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/dtf-meter/dtf-meter-template-guide.pdf",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/dtf-meter/dtf-meter-template-guide.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/paper/paper-editorial-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/paper/paper-editorial-template.ai",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/paper/paper-editorial-template.cdr",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/paper/paper-editorial-template.pdf",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/printed-vinyl/printed-vinyl-visible-area-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/printed-vinyl/printed-vinyl-visible-area-template.ai",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/printed-vinyl/printed-vinyl-visible-area-template.pdf",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/signage/signage-safe-zone-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/signage/signage-safe-zone-template.pdf",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/signage/signage-safe-zone-template.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/stickers/stickers-cutline-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/stickers/stickers-cutline-template.ai",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/stickers/stickers-cutline-template.cdr",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/stickers/stickers-cutline-template.pdf",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/stickers/stickers-cutline-template.svg",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/textile/textile-print-area-preview.webp",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/textile/textile-print-area-template.ai",
+      "status": "MISSING"
+    },
+    {
+      "path": "/assets/templates/textile/textile-print-area-template.pdf",
+      "status": "MISSING"
+    }
+  ],
+  "exactDuplicates": []
+}

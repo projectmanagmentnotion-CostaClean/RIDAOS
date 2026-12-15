@@ -70,7 +70,7 @@ export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarPro
             aria-controls="ridaos-command-panel"
             aria-expanded={desktopOpen}
             aria-haspopup="dialog"
-            aria-label="Abrir exploracion"
+            aria-label="Explorar"
             className={`ridaos-nav__trigger ridaos-nav__trigger--desktop${desktopOpen ? ' is-open' : ''}`}
             data-cursor="interactive"
             onClick={toggleDesktop}

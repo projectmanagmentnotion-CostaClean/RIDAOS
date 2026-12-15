@@ -1,0 +1,649 @@
+{
+  "method": "Solid backgrounds only; images, gradients and opacity skipped. Review complex backgrounds manually.",
+  "results": [
+    {
+      "route": "home",
+      "width": 390,
+      "measured": 9,
+      "skipped": 66,
+      "findings": []
+    },
+    {
+      "route": "catalog",
+      "width": 390,
+      "measured": 0,
+      "skipped": 618,
+      "findings": []
+    },
+    {
+      "route": "dti",
+      "width": 390,
+      "measured": 36,
+      "skipped": 75,
+      "findings": []
+    },
+    {
+      "route": "stickers",
+      "width": 390,
+      "measured": 2,
+      "skipped": 427,
+      "findings": []
+    },
+    {
+      "route": "textile",
+      "width": 390,
+      "measured": 2,
+      "skipped": 262,
+      "findings": []
+    },
+    {
+      "route": "vans",
+      "width": 390,
+      "measured": 43,
+      "skipped": 212,
+      "findings": []
+    },
+    {
+      "route": "wrapping",
+      "width": 390,
+      "measured": 10,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "ppf",
+      "width": 390,
+      "measured": 8,
+      "skipped": 23,
+      "findings": []
+    },
+    {
+      "route": "commercial-lettering",
+      "width": 390,
+      "measured": 8,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "neon",
+      "width": 390,
+      "measured": 2,
+      "skipped": 327,
+      "findings": []
+    },
+    {
+      "route": "banners",
+      "width": 390,
+      "measured": 8,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "storefronts",
+      "width": 390,
+      "measured": 10,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "graphic-design",
+      "width": 390,
+      "measured": 8,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "file-guide",
+      "width": 390,
+      "measured": 0,
+      "skipped": 125,
+      "findings": []
+    },
+    {
+      "route": "quote",
+      "width": 390,
+      "measured": 0,
+      "skipped": 94,
+      "findings": []
+    },
+    {
+      "route": "cart",
+      "width": 390,
+      "measured": 0,
+      "skipped": 53,
+      "findings": []
+    },
+    {
+      "route": "checkout",
+      "width": 390,
+      "measured": 0,
+      "skipped": 18,
+      "findings": []
+    },
+    {
+      "route": "order-demo",
+      "width": 390,
+      "measured": 0,
+      "skipped": 4,
+      "findings": []
+    },
+    {
+      "route": "account",
+      "width": 390,
+      "measured": 0,
+      "skipped": 9,
+      "findings": []
+    },
+    {
+      "route": "orders",
+      "width": 390,
+      "measured": 0,
+      "skipped": 7,
+      "findings": []
+    },
+    {
+      "route": "contact",
+      "width": 390,
+      "measured": 0,
+      "skipped": 37,
+      "findings": []
+    },
+    {
+      "route": "help",
+      "width": 390,
+      "measured": 0,
+      "skipped": 17,
+      "findings": []
+    },
+    {
+      "route": "portfolio",
+      "width": 390,
+      "measured": 0,
+      "skipped": 16,
+      "findings": []
+    },
+    {
+      "route": "legal",
+      "width": 390,
+      "measured": 0,
+      "skipped": 60,
+      "findings": []
+    },
+    {
+      "route": "files",
+      "width": 390,
+      "measured": 0,
+      "skipped": 6,
+      "findings": []
+    },
+    {
+      "route": "category-dti",
+      "width": 390,
+      "measured": 0,
+      "skipped": 96,
+      "findings": []
+    },
+    {
+      "route": "category-textile",
+      "width": 390,
+      "measured": 0,
+      "skipped": 99,
+      "findings": []
+    },
+    {
+      "route": "category-stickers",
+      "width": 390,
+      "measured": 0,
+      "skipped": 100,
+      "findings": []
+    },
+    {
+      "route": "category-cards",
+      "width": 390,
+      "measured": 0,
+      "skipped": 94,
+      "findings": []
+    },
+    {
+      "route": "category-flyers",
+      "width": 390,
+      "measured": 0,
+      "skipped": 99,
+      "findings": []
+    },
+    {
+      "route": "category-vinyl",
+      "width": 390,
+      "measured": 0,
+      "skipped": 101,
+      "findings": []
+    },
+    {
+      "route": "category-vehicles",
+      "width": 390,
+      "measured": 0,
+      "skipped": 104,
+      "findings": []
+    },
+    {
+      "route": "product-cards",
+      "width": 390,
+      "measured": 0,
+      "skipped": 453,
+      "findings": []
+    },
+    {
+      "route": "product-flyers",
+      "width": 390,
+      "measured": 0,
+      "skipped": 435,
+      "findings": []
+    },
+    {
+      "route": "product-vinyl",
+      "width": 390,
+      "measured": 0,
+      "skipped": 352,
+      "findings": []
+    },
+    {
+      "route": "signage",
+      "width": 390,
+      "measured": 0,
+      "skipped": 315,
+      "findings": []
+    },
+    {
+      "route": "admin",
+      "width": 390,
+      "measured": 0,
+      "skipped": 164,
+      "findings": []
+    },
+    {
+      "route": "admin-content",
+      "width": 390,
+      "measured": 7,
+      "skipped": 1485,
+      "findings": []
+    },
+    {
+      "route": "admin-service",
+      "width": 390,
+      "measured": 0,
+      "skipped": 142,
+      "findings": []
+    },
+    {
+      "route": "admin-accounts",
+      "width": 390,
+      "measured": 0,
+      "skipped": 140,
+      "findings": []
+    },
+    {
+      "route": "admin-reporting",
+      "width": 390,
+      "measured": 0,
+      "skipped": 108,
+      "findings": []
+    },
+    {
+      "route": "admin-orders",
+      "width": 390,
+      "measured": 0,
+      "skipped": 80,
+      "findings": []
+    },
+    {
+      "route": "admin-order-detail",
+      "width": 390,
+      "measured": 0,
+      "skipped": 10,
+      "findings": []
+    },
+    {
+      "route": "admin-uploads",
+      "width": 390,
+      "measured": 0,
+      "skipped": 215,
+      "findings": []
+    },
+    {
+      "route": "admin-customers",
+      "width": 390,
+      "measured": 0,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "admin-production",
+      "width": 390,
+      "measured": 0,
+      "skipped": 532,
+      "findings": []
+    },
+    {
+      "route": "home",
+      "width": 1440,
+      "measured": 9,
+      "skipped": 66,
+      "findings": []
+    },
+    {
+      "route": "catalog",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 618,
+      "findings": []
+    },
+    {
+      "route": "dti",
+      "width": 1440,
+      "measured": 38,
+      "skipped": 83,
+      "findings": []
+    },
+    {
+      "route": "stickers",
+      "width": 1440,
+      "measured": 2,
+      "skipped": 427,
+      "findings": []
+    },
+    {
+      "route": "textile",
+      "width": 1440,
+      "measured": 2,
+      "skipped": 262,
+      "findings": []
+    },
+    {
+      "route": "vans",
+      "width": 1440,
+      "measured": 43,
+      "skipped": 212,
+      "findings": []
+    },
+    {
+      "route": "wrapping",
+      "width": 1440,
+      "measured": 10,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "ppf",
+      "width": 1440,
+      "measured": 8,
+      "skipped": 23,
+      "findings": []
+    },
+    {
+      "route": "commercial-lettering",
+      "width": 1440,
+      "measured": 8,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "neon",
+      "width": 1440,
+      "measured": 2,
+      "skipped": 327,
+      "findings": []
+    },
+    {
+      "route": "banners",
+      "width": 1440,
+      "measured": 8,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "storefronts",
+      "width": 1440,
+      "measured": 10,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "graphic-design",
+      "width": 1440,
+      "measured": 8,
+      "skipped": 22,
+      "findings": []
+    },
+    {
+      "route": "file-guide",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 125,
+      "findings": []
+    },
+    {
+      "route": "quote",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 94,
+      "findings": []
+    },
+    {
+      "route": "cart",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 53,
+      "findings": []
+    },
+    {
+      "route": "checkout",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 18,
+      "findings": []
+    },
+    {
+      "route": "order-demo",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 4,
+      "findings": []
+    },
+    {
+      "route": "account",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 9,
+      "findings": []
+    },
+    {
+      "route": "orders",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 7,
+      "findings": []
+    },
+    {
+      "route": "contact",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 37,
+      "findings": []
+    },
+    {
+      "route": "help",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 17,
+      "findings": []
+    },
+    {
+      "route": "portfolio",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 16,
+      "findings": []
+    },
+    {
+      "route": "legal",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 60,
+      "findings": []
+    },
+    {
+      "route": "files",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 6,
+      "findings": []
+    },
+    {
+      "route": "category-dti",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 96,
+      "findings": []
+    },
+    {
+      "route": "category-textile",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 99,
+      "findings": []
+    },
+    {
+      "route": "category-stickers",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 100,
+      "findings": []
+    },
+    {
+      "route": "category-cards",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 94,
+      "findings": []
+    },
+    {
+      "route": "category-flyers",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 99,
+      "findings": []
+    },
+    {
+      "route": "category-vinyl",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 101,
+      "findings": []
+    },
+    {
+      "route": "category-vehicles",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 104,
+      "findings": []
+    },
+    {
+      "route": "product-cards",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 453,
+      "findings": []
+    },
+    {
+      "route": "product-flyers",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 435,
+      "findings": []
+    },
+    {
+      "route": "product-vinyl",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 352,
+      "findings": []
+    },
+    {
+      "route": "signage",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 315,
+      "findings": []
+    },
+    {
+      "route": "admin",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 177,
+      "findings": []
+    },
+    {
+      "route": "admin-content",
+      "width": 1440,
+      "measured": 7,
+      "skipped": 1498,
+      "findings": []
+    },
+    {
+      "route": "admin-service",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 155,
+      "findings": []
+    },
+    {
+      "route": "admin-accounts",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 153,
+      "findings": []
+    },
+    {
+      "route": "admin-reporting",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 121,
+      "findings": []
+    },
+    {
+      "route": "admin-orders",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 100,
+      "findings": []
+    },
+    {
+      "route": "admin-order-detail",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 23,
+      "findings": []
+    },
+    {
+      "route": "admin-uploads",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 228,
+      "findings": []
+    },
+    {
+      "route": "admin-customers",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 35,
+      "findings": []
+    },
+    {
+      "route": "admin-production",
+      "width": 1440,
+      "measured": 0,
+      "skipped": 545,
+      "findings": []
+    }
+  ]
+}

@@ -104,7 +104,7 @@ function GuiaArchivos() {
               <span>Maximo recomendado: estructura limpia por proyecto</span>
             </div>
           </div>
-          <a aria-label="Ir al producto DTI por metro" className="action-button action-link-button" href={getPublicCtaHref('dtf')}>
+          <a className="action-button action-link-button" href={getPublicCtaHref('dtf')}>
             Ir a DTI por metro
           </a>
         </article>

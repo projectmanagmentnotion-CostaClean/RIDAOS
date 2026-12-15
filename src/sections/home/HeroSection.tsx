@@ -6,14 +6,19 @@ import './homeEditorialHero.css'
 function HeroSection() {
   return (
     <section aria-labelledby="home-hero-title" className="home-editorial-hero" data-zone="HOME_HERO">
+      <picture className="home-editorial-hero__picture">
+        <source media="(max-width: 640px)" sizes="100vw" srcSet="/assets/editorial/home/home-hero-industrial-concept-r01-portrait-480.webp 480w, /assets/editorial/home/home-hero-industrial-concept-r01-portrait-753.webp 753w" type="image/webp" />
       <img
         alt=""
         className="home-editorial-hero__image"
         fetchPriority="high"
-        height={1080}
+        height={941}
         src="/assets/editorial/home/home-hero-industrial-concept-r01.jpg"
-        width={1920}
+        srcSet="/assets/editorial/home/home-hero-industrial-concept-r01-640.webp 640w, /assets/editorial/home/home-hero-industrial-concept-r01-1024.webp 1024w, /assets/editorial/home/home-hero-industrial-concept-r01-1672.webp 1672w"
+        sizes="100vw"
+        width={1672}
       />
+      </picture>
       <div aria-hidden="true" className="home-editorial-hero__shade" />
       <div className="home-editorial-hero__content">
         <p className="home-editorial-hero__eyebrow">Impresión · rotulación · diseño</p>
@@ -23,10 +28,11 @@ function HeroSection() {
           <a className="cinema-button cinema-button--primary" href={getPublicCtaHref('catalogo')}>Ver catálogo <span aria-hidden="true">↗</span></a>
           <a className="cinema-button cinema-button--quiet" href={getPublicCtaHref('presupuesto')}>Solicitar presupuesto</a>
         </div>
+        <a className="home-editorial-hero__dti-link" href="#/producto/dti-por-metro">Comprar DTI Innuro por metro <span aria-hidden="true">↗</span></a>
         <span className="home-editorial-hero__caption">Concepto visual provisional · no representa un trabajo realizado por Ridaos</span>
       </div>
       <a
-        aria-label="Explorar los servicios"
+        aria-label="Explorar servicios"
         className="home-editorial-hero__scroll"
         href="#home-services-title"
         onClick={(event) => handleSectionAnchor(

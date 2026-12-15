@@ -28,11 +28,11 @@ const services: Array<{
   {
     number: '02',
     name: 'Pegatinas',
-    description: 'Formatos y acabados personalizables para tu idea.',
+    description: 'Explora formatos y acabados para preparar tu propuesta.',
     action: 'Ver pegatinas',
     href: getProductPageHref('productoPegatinas'),
     accent: 'teal',
-    mode: 'Configura opciones',
+    mode: 'Presupuesto',
     visual: 'stickers',
     image: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
   },
@@ -98,7 +98,7 @@ const services: Array<{
     action: 'Explorar textil',
     href: getProductPageHref('productoTextil'),
     accent: 'acid',
-    mode: 'Configura opciones',
+    mode: 'Presupuesto',
     visual: 'textile',
     image: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
   },
@@ -137,18 +137,29 @@ const services: Array<{
   },
 ] as const
 
+const serviceCollections = [
+  { title: 'Productos y vehículos', description: 'Explora el producto o define el alcance de tu vehículo.', items: services.slice(0, 3), featured: true },
+  { title: 'Vehículos y espacios', description: 'Acabados para transformar superficies y comunicar en el espacio.', items: services.slice(3, 7), featured: false },
+  { title: 'Impresión y diseño', description: 'Da forma a prendas, piezas impresas y propuestas gráficas.', items: services.slice(7), featured: false },
+]
+
 function HomeServicesSection() {
   return (
     <section aria-labelledby="home-services-title" className="home-services content-section" data-zone="HOME_SERVICES">
       <header className="home-services__heading">
         <p className="home-services__eyebrow">Impresión · rotulación · diseño</p>
         <h2 id="home-services-title">Tu idea, lista para hacerse visible.</h2>
-        <p>Configura los productos disponibles o cuéntanos el alcance del proyecto para preparar una propuesta.</p>
+        <p>Compra DTI por metro o explora las opciones para preparar una propuesta a medida.</p>
         <p className="home-services__concept-note">Las imágenes de esta selección son conceptos visuales provisionales; no representan trabajos de clientes.</p>
       </header>
 
-      <div className="home-services__grid">
-        {services.map((service) => (
+      {serviceCollections.map((collection) => <section className={`home-services__collection${collection.featured ? ' home-services__collection--featured' : ''}`} key={collection.title}>
+        <header className="home-services__collection-heading">
+          <h3>{collection.title}</h3>
+          <p>{collection.description}</p>
+        </header>
+        <div className="home-services__grid">
+        {collection.items.map((service) => (
           <a
             className="home-service-card cinema-card"
             data-accent={service.accent}
@@ -175,13 +186,14 @@ function HomeServicesSection() {
               <span className="home-service-card__visual-line" />
             </div>
             <div className="home-service-card__copy">
-              <h3>{service.name}</h3>
+              <h4>{service.name}</h4>
               <p>{service.description}</p>
               <span className="home-service-card__action">{service.action}<span aria-hidden="true"> ↗</span></span>
             </div>
           </a>
         ))}
-      </div>
+        </div>
+      </section>)}
     </section>
   )
 }

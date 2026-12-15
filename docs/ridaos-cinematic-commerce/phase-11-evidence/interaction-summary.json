@@ -1,0 +1,251 @@
+{
+  "keyboard": {
+    "route": "#/",
+    "viewport": 390,
+    "skipLinkFocus": {
+      "text": "Saltar al contenido",
+      "focusVisible": true,
+      "outline": "solid",
+      "outlineWidth": "2px"
+    },
+    "tabSequence": [
+      {
+        "tag": "A",
+        "text": "RIDAOSPRINT",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "2px"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Menu",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "2px"
+      },
+      {
+        "tag": "A",
+        "text": "Ver catÃ¡logo\nâ†—",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "2px"
+      },
+      {
+        "tag": "A",
+        "text": "Solicitar presupuesto",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "2px"
+      },
+      {
+        "tag": "A",
+        "text": "Comprar DTI Innuro por metro\nâ†—",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "3px"
+      },
+      {
+        "tag": "A",
+        "text": "EXPLORAR SERVICIOS\nâ†“",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "3px"
+      },
+      {
+        "tag": "A",
+        "text": "Compra directa\nDTI Innuro\n\nTransfer textil por metro, con configurador y precio ",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "2px"
+      },
+      {
+        "tag": "A",
+        "text": "Presupuesto\nPegatinas\n\nExplora formatos y acabados para preparar tu propuesta.\n\n",
+        "focusVisible": true,
+        "outline": "solid",
+        "outlineWidth": "2px"
+      }
+    ],
+    "menu": {
+      "available": true,
+      "opened": true,
+      "closeButtonFocused": true,
+      "escapeClosed": true,
+      "focusRestored": true
+    }
+  },
+  "vehicleCombinations": {
+    "route": "#/producto/rotulacion-furgonetas",
+    "viewport": 1440,
+    "total": 16,
+    "selected": 16,
+    "combinations": [
+      {
+        "index": 0,
+        "label": "Seleccionar tamaÃ±o S, cobertura BÃ¡sica",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=S&coverage=basica"
+      },
+      {
+        "index": 1,
+        "label": "Seleccionar tamaÃ±o S, cobertura Parcial",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=S&coverage=parcial"
+      },
+      {
+        "index": 2,
+        "label": "Seleccionar tamaÃ±o S, cobertura Semi-integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=S&coverage=semi-integral"
+      },
+      {
+        "index": 3,
+        "label": "Seleccionar tamaÃ±o S, cobertura Integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=S&coverage=integral"
+      },
+      {
+        "index": 4,
+        "label": "Seleccionar tamaÃ±o M, cobertura BÃ¡sica",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=M&coverage=basica"
+      },
+      {
+        "index": 5,
+        "label": "Seleccionar tamaÃ±o M, cobertura Parcial",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=M&coverage=parcial"
+      },
+      {
+        "index": 6,
+        "label": "Seleccionar tamaÃ±o M, cobertura Semi-integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=M&coverage=semi-integral"
+      },
+      {
+        "index": 7,
+        "label": "Seleccionar tamaÃ±o M, cobertura Integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=M&coverage=integral"
+      },
+      {
+        "index": 8,
+        "label": "Seleccionar tamaÃ±o L, cobertura BÃ¡sica",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=L&coverage=basica"
+      },
+      {
+        "index": 9,
+        "label": "Seleccionar tamaÃ±o L, cobertura Parcial",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=L&coverage=parcial"
+      },
+      {
+        "index": 10,
+        "label": "Seleccionar tamaÃ±o L, cobertura Semi-integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=L&coverage=semi-integral"
+      },
+      {
+        "index": 11,
+        "label": "Seleccionar tamaÃ±o L, cobertura Integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=L&coverage=integral"
+      },
+      {
+        "index": 12,
+        "label": "Seleccionar tamaÃ±o XL, cobertura BÃ¡sica",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=XL&coverage=basica"
+      },
+      {
+        "index": 13,
+        "label": "Seleccionar tamaÃ±o XL, cobertura Parcial",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=XL&coverage=parcial"
+      },
+      {
+        "index": 14,
+        "label": "Seleccionar tamaÃ±o XL, cobertura Semi-integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=XL&coverage=semi-integral"
+      },
+      {
+        "index": 15,
+        "label": "Seleccionar tamaÃ±o XL, cobertura Integral",
+        "selected": true,
+        "quotePrefillMatchesHash": true,
+        "hash": "#/producto/rotulacion-furgonetas?vehicleSize=XL&coverage=integral"
+      }
+    ],
+    "persistenceAcrossReload": true,
+    "reloadState": {
+      "hash": "#/producto/rotulacion-furgonetas?vehicleSize=XL&coverage=integral",
+      "selectedCount": 1,
+      "selectedLabel": "RotulaciÃ³n de furgoneta Â· tamaÃ±o XL Â· cobertura Integral"
+    }
+  },
+  "quote": {
+    "route": "#/presupuesto",
+    "viewport": 390,
+    "invalidDraft": {
+      "errorShown": true,
+      "ariaInvalid": true,
+      "noSuccessState": true
+    },
+    "syntheticSuccessDraft": {
+      "shown": true,
+      "status": "Borrador validado Â· no enviado",
+      "textIsSynthetic": true,
+      "noFileSelected": true
+    },
+    "transmitted": false,
+    "persistenceClaimed": false,
+    "externalApiRequestsDuringDraft": 0,
+    "noRemoteApiRequestMade": true,
+    "localRequestsMade": 0,
+    "note": "Solo se usa texto sintÃ©tico en memoria; no se adjunta archivo, no se envÃ­a, y no se afirma persistencia."
+  },
+  "reflow": {
+    "overflowCases": [],
+    "h1BoundsFailures": [],
+    "consoleErrors": [],
+    "exceptions": [],
+    "failedLocalRequests": [],
+    "localHttpErrors": []
+  },
+  "aggregate": {
+    "overflowCases": [],
+    "h1BoundsFailures": [],
+    "missingH1": [],
+    "imageMissingAltCases": [],
+    "brokenImageCases": [],
+    "clippedControlCases": [],
+    "unnamedControlCases": [],
+    "consoleErrorCount": 0,
+    "exceptionCount": 0,
+    "failedLocalRequestCount": 0,
+    "localHttpErrorCount": 0,
+    "blockedExternalRequestCount": 0,
+    "blockedExternalApiRequestCount": 0
+  },
+  "reducedMotion": {
+    "cdpEmulated": true,
+    "mediaQueryMatchedInAllMatrixCases": true
+  }
+}

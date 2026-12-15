@@ -60,7 +60,7 @@ function resetVisibleState(scope: HTMLElement, selectors: Array<string | undefin
   }
 
   gsap.set(targets, {
-    clearProps: 'all',
+    clearProps: 'opacity,visibility,transform',
     autoAlpha: 1,
     x: 0,
     y: 0,

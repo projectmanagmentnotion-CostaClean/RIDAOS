@@ -9,6 +9,7 @@ import { useProductDetailState } from './hooks/useProductDetailState'
 import { useProductExperienceMotion } from './motion/useProductExperienceMotion'
 import { ProductConfiguratorSection } from './sections/ProductConfiguratorSection'
 import { NeonLightingStudySection } from './sections/NeonLightingStudySection'
+import { MaterialDetailStudy } from './sections/MaterialDetailStudy'
 import { ProductFaqSection } from './sections/ProductFaqSection'
 import { ProductFinalCtaSection } from './sections/ProductFinalCtaSection'
 import { ProductGallerySection } from './sections/ProductGallerySection'
@@ -221,7 +222,7 @@ export function ProductExperiencePage({
           </>
         ) : category === 'rotulacion' ? <VehicleConfigurator /> : null
       }
-      motionStudy={category === 'neones' ? <NeonLightingStudySection /> : null}
+      motionStudy={category === 'neones' ? <NeonLightingStudySection /> : optionDefinition?.familyKey === 'dti' || optionDefinition?.familyKey === 'textile' || optionDefinition?.familyKey === 'stickers' ? <MaterialDetailStudy family={optionDefinition.familyKey} /> : null}
       hero={
         enabled.has('hero') ? (
           <ProductHeroSection

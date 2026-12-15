@@ -63,7 +63,6 @@
     radial-gradient(ellipse at 68% 48%, rgba(20, 171, 182, 0.12), transparent 44%),
     #0b0d0e;
   background-size: 2rem 2rem, 2rem 2rem, auto, auto;
-  animation: vehicle-concept-in var(--cinema-motion-editorial) var(--cinema-ease-out) both;
 }
 
 .vehicle-concept__light {
@@ -83,10 +82,12 @@
   justify-self: center;
   padding-inline: 0.5rem;
   filter: drop-shadow(0 1.4rem 1.2rem rgba(0, 0, 0, 0.4));
-  animation: vehicle-concept-state 380ms cubic-bezier(0.2, 0.72, 0.22, 1) both;
 }
 
-.vehicle-concept__coverage { fill: #d9ff00; opacity: .3; transition: opacity 320ms ease, fill 320ms ease; }
+.vehicle-concept__coverage { fill: #d9ff00; opacity: .3; }
+@media (prefers-reduced-motion: no-preference) {
+  .vehicle-concept__coverage { animation: vehicle-coverage-reveal 320ms var(--cinema-ease-out) both; }
+}
 .vehicle-concept[data-coverage='basica'] .vehicle-concept__coverage { opacity: .48; }
 .vehicle-concept[data-coverage='parcial'] .vehicle-concept__coverage { opacity: .3; }
 .vehicle-concept[data-coverage='semi-integral'] .vehicle-concept__coverage { opacity: .34; }
@@ -267,14 +268,9 @@
   font-size: 0.72rem;
 }
 
-@keyframes vehicle-concept-in {
-  from { opacity: 0.55; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes vehicle-concept-state {
-  from { opacity: 0.35; transform: translate3d(0.65rem, 0, 0) scale(0.985); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+@keyframes vehicle-coverage-reveal {
+  from { fill-opacity: .3; }
+  to { fill-opacity: 1; }
 }
 
 @media (max-width: 860px) {
@@ -295,7 +291,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vehicle-concept { animation: none; }
   .vehicle-concept__van,
   .vehicle-concept__coverage { animation: none; transition: none; }
   .vehicle-choice,

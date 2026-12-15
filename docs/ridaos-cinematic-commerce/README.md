@@ -92,3 +92,6 @@ Use the [Phase 06B + 07A acceptance matrix](phase-06b-07a-acceptance-matrix.md) 
 - A local retrospective was recorded in [Phase 02B retrospective](../lessons/2026-12-05-phase-02b-retrospective.md).
 - Phase 03 delivery and current limitations are recorded in the [Figma handoff](phase-03-figma-handoff.md) and [Phase 03 retrospective](../lessons/2026-12-05-phase-03-retrospective.md).
 - Phase 04 motion, architecture and performance preparation is documented in the deliverables above; visual acceptance remains explicitly pending.
+# Phase 11 — Experiencia cinematográfica
+
+El [checkpoint de Phase 11](phase-11-checkpoint.md) reúne la dirección artística, la matriz de servicios y la evidencia de validación. Los conceptos provisionales conservan su identificación hasta obtener originales y derechos de publicación.\n

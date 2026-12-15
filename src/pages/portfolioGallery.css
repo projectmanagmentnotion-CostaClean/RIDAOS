@@ -1,0 +1,8 @@
+.portfolio-gallery { display: grid; gap: 1.5rem; }
+.portfolio-filters { display: flex; flex-wrap: wrap; gap: .65rem; }
+.portfolio-filters button { min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--cinema-line-strong); border-radius: var(--cinema-radius-control); background: var(--cinema-surface); color: var(--cinema-text); font: inherit; cursor: pointer; }
+.portfolio-filters button[aria-pressed='true'] { border-color: var(--cinema-accent); }
+.portfolio-filters button:focus-visible { outline: 2px solid var(--cinema-accent); outline-offset: 3px; }
+.portfolio-project { display: grid; gap: .75rem; margin: 0; min-width: 0; }
+.portfolio-project img { width: 100%; max-height: 38rem; object-fit: cover; border-radius: var(--cinema-radius-panel); }
+.portfolio-project h2, .portfolio-project p { margin: 0; }

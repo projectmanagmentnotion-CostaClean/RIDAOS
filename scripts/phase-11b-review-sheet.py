@@ -3,6 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 import argparse
 import json
+from hashlib import sha256
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--decisions', type=Path, help='JSON exported from the local showroom')
@@ -15,7 +16,11 @@ inventory = json.loads((root / 'docs/ridaos-cinematic-commerce/phase-11b-automot
 designs = {item['id']: item['design'] for item in inventory['recovered']}
 if args.decisions:
     data = json.loads(args.decisions.read_text(encoding='utf-8'))
-    if data.get('version') != 1 or data.get('scope') != 'local-visual-review':
+    local = data.get('version') == 1 and data.get('scope') == 'local-visual-review'
+    preview = data.get('version') == 2 and data.get('scope') == 'protected-preview-privacy-review'
+    revision = sha256(json.dumps([[item['id'], item['variants']['desktop']['sha256'], item['variants']['mobile']['sha256']]
+                                  for item in inventory['recovered']], separators=(',', ':')).encode()).hexdigest()
+    if not local and not (preview and data.get('revision') == revision):
         raise ValueError('Unsupported review export')
     entries = data.get('entries', {})
 
@@ -38,7 +43,7 @@ for index in range(1, 13):
             decision = 'pending'
         y = (index-1) * 365 + 320
         draw.text((15, y), f"{key} | {designs.get(key, key)} | Original privado", fill='white')
-        draw.text((615, y), f'Vista alineada | Visual: {decision} | Derechos pendientes', fill='white')
+        draw.text((615, y), f"Vista alineada | Visual: {decision} | {item['rights']}", fill='white')
         continue
     x, y = ((index - 1) % 2) * 600, ((index - 1) // 2) * 375
     with Image.open(folder / f'{key}-desktop.webp') as image:
@@ -49,7 +54,8 @@ for index in range(1, 13):
         decision = 'pending'
     title = designs.get(key, key)
     draw.text((x + 12, y + 330), f'{key} | {title}', fill='white')
-    draw.text((x + 12, y + 348), f'Visual: {decision} | Derechos: pendientes | Concepto privado', fill='#d2d7d9')
+    rights = next(item['rights'] for item in inventory['recovered'] if item['id'] == key)
+    draw.text((x + 12, y + 348), f'Visual: {decision} | {rights} | Concepto privado', fill='#d2d7d9')
 output = folder / ('original-vs-aligned-private.jpg' if args.compare else 'visual-review-sheet.jpg')
 sheet.save(output, quality=88)
 print(f'REVIEW_SHEET={output}')

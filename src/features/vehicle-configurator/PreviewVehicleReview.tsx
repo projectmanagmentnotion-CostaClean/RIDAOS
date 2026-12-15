@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { parseReviewEntries, reviewExport, type ReviewEntries, type VisualDecision } from './vehicleReviewState'
+import { parseReviewEntries, previewReviewExport, previewReviewStorageKey, type ReviewEntries, type VisualDecision } from './vehicleReviewState'
 
 const candidates = [
   'Fourclima', 'Klimakvi', 'Siangas', 'Tecnifrio', 'Reparacions i Serveis', 'Fills Rocha López',
@@ -12,7 +12,7 @@ export function PreviewVehicleReview() {
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [reviews, setReviews] = useState<ReviewEntries>(() => {
-    try { return parseReviewEntries(localStorage.getItem('ridaos-phase11b-preview-review-v1')) } catch { return {} }
+    try { return parseReviewEntries(localStorage.getItem(previewReviewStorageKey)) } catch { return {} }
   })
   const [storageAvailable, setStorageAvailable] = useState(true)
   const id = `vehicle-${String(selected + 1).padStart(2, '0')}`
@@ -20,11 +20,11 @@ export function PreviewVehicleReview() {
   const updateReview = (change: Partial<typeof review>) => {
     const next = { ...reviews, [id]: { ...review, ...change } }
     setReviews(next)
-    try { localStorage.setItem('ridaos-phase11b-preview-review-v1', JSON.stringify(next)); setStorageAvailable(true) }
+    try { localStorage.setItem(previewReviewStorageKey, JSON.stringify(next)); setStorageAvailable(true) }
     catch { setStorageAvailable(false) }
   }
   const exportReviews = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(reviewExport(reviews), null, 2)], { type: 'application/json' }))
+    const url = URL.createObjectURL(new Blob([JSON.stringify(previewReviewExport(reviews), null, 2)], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
     link.download = 'ridaos-phase11b-preview-review.json'

@@ -16,3 +16,5 @@
 La biblioteca de furgonetas conserva las tallas S, M, L y XL y las coberturas básica, parcial, semi-integral e integral. Cada combinación dispone de un SVG conceptual estático. La vista interactiva mantiene la geometría y el movimiento existentes. Una fotografía solo sustituye al concepto cuando el registro exige origen admitido, derechos `CLEARED`, aprobación `APPROVED`, evidencia y ruta local válida. La lista de fotografías aprobadas está vacía. Si falla una fotografía, se recupera la ilustración y su aviso.
 
 Las vistas compacta y grande del piloto son referencias independientes. Carecen de cámara y geometría coincidentes y no se usan como pares de cobertura. Ninguna representa una instalación realizada.
+
+El configurador usa ahora estudios conceptuales con máscaras sobre una misma imagen por talla S, M y L. Cada talla conserva su cámara al cambiar las cuatro coberturas. Las bases son aproximaciones visuales, sin correspondencia certificada con modelos reales. XL conserva la ilustración SVG. Los estudios se identifican como conceptos y no sustituyen los maestros fotográficos autorizados.

@@ -14,6 +14,8 @@ import {
 } from './vehicleOptions.mjs'
 import { getVehicleConceptGeometry } from './vehicleConcept.mjs'
 import { getVehicleVisualAsset } from './vehicleVisualAssets.mjs'
+import { getVehicleStudy } from './vehicleStudy.mjs'
+import { responsivePilot } from '../../lib/responsivePilot'
 import './vehicleConfigurator.css'
 
 const motionQuery = '(prefers-reduced-motion: reduce)'
@@ -88,6 +90,22 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
 
 function VehicleVisual({ combinationId, size, coverage, failedPath, onPhotoError }: { combinationId: string | null; size: VehicleSize | null; coverage: VehicleCoverage | null; failedPath: string | null; onPhotoError: (path: string) => void }) {
   const visual = getVehicleVisualAsset(combinationId)
+  const study = getVehicleStudy(size, coverage)
+  if (visual?.kind !== 'approved' && study && failedPath !== study.image) return (
+    <figure className="vehicle-concept vehicle-concept--study">
+      <div className="vehicle-concept__study-frame">
+      <img alt="" aria-hidden="true" width="1600" height="900" decoding="async" src={study.image}
+        srcSet={responsivePilot(study.image)} sizes="(max-width: 800px) 100vw, 48vw" onError={() => onPhotoError(study.image)} />
+      <svg aria-hidden="true" className="vehicle-concept__study-mask" viewBox="0 0 1600 900">
+        {study.paths.map(path => <path key={path} d={path} />)}
+      </svg>
+      </div>
+      <figcaption className="vehicle-concept__caption">
+        <span>ESTUDIO CONCEPTUAL</span>
+        <strong>Talla {size} · {coverage}</strong>
+      </figcaption>
+    </figure>
+  )
   if (visual?.kind !== 'approved' || failedPath === visual.path) return <VanConcept combinationId={combinationId} coverage={coverage} size={size} />
   return (
     <figure className="vehicle-concept vehicle-concept--photo">
@@ -129,7 +147,7 @@ export function VehicleConfigurator() {
           <p aria-live="polite" className="vehicle-experience__selection">
             {summary ?? 'Aún no has seleccionado una combinación.'}
           </p>
-          <p className="vehicle-experience__asset-note">{showingPhoto ? 'Referencia visual sujeta a la confirmación del modelo y alcance.' : 'Ilustración conceptual: no es una fotografía ni representa un trabajo de RIDAOS. El resaltado solo identifica la selección y no especifica la cobertura final.'}</p>
+          <p className="vehicle-experience__asset-note">{showingPhoto ? 'Referencia visual sujeta a la confirmación del modelo y alcance.' : 'Estudio conceptual: no representa un trabajo de RIDAOS. El resaltado solo identifica la selección y no especifica la cobertura final.'}</p>
         </div>
 
         <div className="vehicle-experience__controls">

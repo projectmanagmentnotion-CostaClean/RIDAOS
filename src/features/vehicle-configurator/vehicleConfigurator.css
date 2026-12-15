@@ -86,6 +86,15 @@
 
 .vehicle-concept--photo { margin: 0; }
 .vehicle-concept--photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.vehicle-concept--study { margin: 0; min-height: 0; display: block; }
+.vehicle-concept--study img { display: block; width: 100%; height: auto; }
+.vehicle-concept__study-frame { position: relative; }
+.vehicle-concept__study-mask { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: color; }
+.vehicle-concept__study-mask path { fill: #b6d84b; opacity: .68; }
+.vehicle-concept--study .vehicle-concept__caption { position: relative; inset: auto; padding: .55rem .8rem; background: #101515; }
+@media (prefers-reduced-motion: no-preference) {
+  .vehicle-concept__study-mask path { animation: vehicle-coverage-reveal 320ms var(--cinema-ease-out) both; }
+}
 
 .vehicle-concept__coverage { fill: #d9ff00; opacity: .3; }
 @media (prefers-reduced-motion: no-preference) {

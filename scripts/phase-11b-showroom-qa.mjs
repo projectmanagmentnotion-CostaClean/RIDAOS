@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, mkdir, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -71,6 +71,22 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true)
   assert.ok(await evaluate(`document.querySelector('.private-vehicle-showroom__stage picture img').decode().then(()=>true).catch(()=>false)`))
+  await send('Page.navigate', { url: `${origin}/#/producto/rotulacion-furgonetas?vehicleSize=S&coverage=integral` })
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.vehicle-concept__study-mask')`)); i++) await sleep(150)
+  assert.equal(await evaluate(`document.querySelectorAll('.vehicle-concept__study-mask path').length`), 4)
+  assert.ok(await evaluate(`document.querySelector('.vehicle-concept--study img').decode().then(()=>true).catch(()=>false)`))
+  const studySource = await evaluate(`document.querySelector('.vehicle-concept--study img').currentSrc`)
+  await evaluate(`document.querySelector('input[name="vehicle-coverage"][value="parcial"]').click()`)
+  assert.equal(await evaluate(`document.querySelectorAll('.vehicle-concept__study-mask path').length`), 1)
+  assert.equal(await evaluate(`document.querySelector('.vehicle-concept--study img').currentSrc`), studySource)
+  await evaluate(`document.querySelector('.vehicle-concept--study').scrollIntoView({block:'center'})`)
+  await sleep(250)
+  const screenshot = await send('Page.captureScreenshot', { format: 'png' })
+  await mkdir('review-assets/automotive', { recursive: true })
+  await writeFile('review-assets/automotive/vehicle-study-mobile.png', Buffer.from(screenshot.data, 'base64'))
+  await evaluate(`document.querySelector('input[name="vehicle-size"][value="XL"]').click()`)
+  assert.equal(await evaluate(`!!document.querySelector('.vehicle-concept__study-mask')`), false)
+  assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true)
   await send('Page.navigate', { url: `${origin}/#/producto/dti-por-metro` })
   for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.dti-hero__photo')`)); i++) await sleep(100)
   assert.ok(await evaluate(`document.querySelector('.dti-hero__photo').decode().then(()=>true).catch(()=>false)`))
@@ -103,8 +119,8 @@ try {
   await evaluate(`(() => { const el=document.querySelector('.private-vehicle-showroom__review select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(el,'revise'); el.dispatchEvent(new Event('change', {bubbles:true})); })()`)
   for (let i = 0; i < 50 && !(await evaluate(`JSON.parse(localStorage.getItem('ridaos-phase11b-local-visual-review-v1') || '{}')['vehicle-01']?.visual === 'revise'`)); i++) await sleep(100)
   assert.equal(await evaluate(`JSON.parse(localStorage.getItem('ridaos-phase11b-local-visual-review-v1') || '{}')['vehicle-01']?.visual`), 'revise')
-  await send('Page.reload')
-  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__review select')`)); i++) await sleep(100)
+  await send('Page.navigate', { url: `${origin}/?review=reload#/portafolio` })
+  for (let i = 0; i < 100 && !(await evaluate(`location.search === '?review=reload' && document.querySelector('.private-vehicle-showroom__review select')?.value === 'revise'`)); i++) await sleep(100)
   assert.equal(await evaluate(`document.querySelector('.private-vehicle-showroom__review select').value`), 'revise')
   console.log('SHOWROOM_QA=PASS 12/12; references=PASS; retry=PASS; mobile=PASS; reduced-motion=PASS; wrapping keyboard=PASS; PPF=PASS; local review persistence=PASS')
 } finally {

@@ -18,3 +18,5 @@ Los identificadores anteriores son etiquetas de producción propuestas. Vincular
 ## Salidas
 
 Guardar maestro autorizado fuera del bundle, fondo sólido y transparencia solo si el contorno de espejos, ruedas y cristales resulta limpio. Sombra independiente cuando aporte utilidad. Preparar recorte móvil según encuadre. Maestro hasta 3840 px si la fuente lo permite, variantes web según renderizado y densidad. Revisar a tamaño normal y ampliado. Conservar relación entre maestro, máscara, variante y aprobación.
+
+Los estudios genéricos S, M y L usan una base distinta por talla y máscaras SVG locales sobre sus paneles. Mantienen la cámara durante la selección de cobertura. XL utiliza la ilustración existente hasta disponer de una base adecuada. Las máscaras no representan especificaciones de instalación ni sustituyen las fotografías aprobadas.

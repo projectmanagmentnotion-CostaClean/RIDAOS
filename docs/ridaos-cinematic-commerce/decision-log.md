@@ -2,7 +2,7 @@
 
 ## Phase 11B — originales autorizados
 
-El propietario eligió los diseños originales sin parches para la Preview privada. Se mantienen locales las piezas con contactos de cobertura no confirmada. La biblioteca conceptual queda separada de las combinaciones del configurador. Véase el [checkpoint](phase-11b-checkpoint.md).
+El propietario autorizó los doce diseños originales sin parches y sus datos comerciales visibles para la Preview privada. La biblioteca conceptual queda separada de las combinaciones del configurador. La autorización no abarca el lanzamiento público. Véase el [checkpoint](phase-11b-checkpoint.md).
 
 La [Preview de Phase 11B](https://ridaos-lh2gq91mo-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY con protección de autenticación en Vercel. Incluye conceptos genéricos y excluye las doce referencias privadas. La revisión automotriz permanece local hasta aprobar derechos y privacidad.
 

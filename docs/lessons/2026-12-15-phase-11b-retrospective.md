@@ -1,5 +1,9 @@
 # Retrospectiva · Phase 11B
 
+## Cierre con autorización ampliada
+
+El propietario confirmó el uso de los doce diseños y sus contactos comerciales visibles exclusivamente en Preview privada. Se reutilizaron los WebP sin máscaras. Los 24 archivos servidos por Vercel coincidieron con los hashes locales. El QA renderizado verificó los doce diseños en tres rutas y dos anchos. No se modificaron los originales ni se consumieron créditos. La integración con Phase 12 requiere resolver conflictos de ambas ramas en un árbol separado. No se propone modificar el framework maestro.
+
 ## Originales sin parches
 
 La decisión artística posterior conserva los PNG y permite derivados WebP sin máscaras. La autorización del diseño y la cobertura de datos de contacto se registran por separado. Tres piezas sin contactos visibles entraron en la Preview; nueve permanecen locales. El QA renderizado verificó tres rutas y dos anchos. La lección sobre separar derechos y privacidad ya figura en esta retrospectiva. No se propone un cambio al framework maestro.

@@ -142,11 +142,6 @@
 .service-concept--precision .service-concept__object::before { display: none; }
 .service-concept--precision .service-concept__object::before { inset: 12% 14%; border-radius: inherit; }
 .service-concept--precision .service-concept__object::after { opacity: 0; }
-.service-concept--precision .service-concept__zone { position: absolute; display: block; border: 1px solid color-mix(in srgb, var(--service-accent) 55%, transparent); background: color-mix(in srgb, var(--service-accent) 7%, transparent); opacity: .48; transition: background-color 280ms var(--cinema-ease-out), border-color 280ms var(--cinema-ease-out), box-shadow 280ms var(--cinema-ease-out), opacity 280ms var(--cinema-ease-out); }
-.service-concept--precision .service-concept__zone--front { top: 23%; left: 8%; width: 68%; height: 39%; border-radius: 0; clip-path: polygon(0 20%, 76% 0, 100% 10%, 65% 80%, 0 100%); }
-.service-concept--precision .service-concept__zone--lateral { right: 5%; bottom: 13%; width: 55%; height: 52%; border-radius: 0; clip-path: polygon(30% 0, 100% 0, 100% 75%, 0 100%); }
-.service-concept--precision[data-zone='Zona frontal'] .service-concept__zone--front,
-.service-concept--precision[data-zone='Zona lateral'] .service-concept__zone--lateral { border-color: var(--service-accent); background: color-mix(in srgb, var(--service-accent) 26%, transparent); box-shadow: 0 0 1.6rem color-mix(in srgb, var(--service-accent) 32%, transparent); opacity: 1; }
 .service-concept--architecture .service-concept__frame { background: linear-gradient(90deg, rgba(0,0,0,.3), transparent), radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.09), transparent 55%), #111416; }
 .service-concept--architecture .service-concept__object,
 .service-concept--glass .service-concept__object { width: min(76%, 29rem); aspect-ratio: 1.35; border-radius: .35rem; transform: perspective(48rem) rotateY(-5deg); }

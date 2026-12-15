@@ -1,5 +1,5 @@
 {
-  "scope": "Local measurements; private originals and review images are excluded from Git and deployment.",
+  "scope": "Measurements only. Originals and references remain local; corrected derivatives may be staged for protected Preview review only.",
   "recovered": [
     {
       "id": "vehicle-01",
@@ -7,10 +7,11 @@
       "source": "BhAQet8oQR",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 2,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -49,8 +50,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 155268,
-          "sha256": "e926d5663c539f49a77e1f0c6fd22569ac50e7c348479fd31034a301de163607"
+          "bytes": 155440,
+          "sha256": "c8f6569d824f8bfa526cc9d8802ee3f954ab3cad1e6921d7249c5d0c714b8450"
         },
         "mobile": {
           "format": "WEBP",
@@ -69,8 +70,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 75734,
-          "sha256": "a88159474a086399c90088904c6d1fede7c9e6d5d8a174e35ff2120b5396cf49"
+          "bytes": 75784,
+          "sha256": "43b7d2508b2e9df660916ae0f9127d3d42bfdca321ecae7bed581e8857012d82"
         },
         "thumb": {
           "format": "WEBP",
@@ -89,8 +90,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 27342,
-          "sha256": "63fa90fab8d55f2ef815ae9ad242a5774f71c8c255273b5603205434c8f7d7a4"
+          "bytes": 27276,
+          "sha256": "100ed1525972501f2f615bbe2e7d0c7ba4ae6a4e7501b853ae54c1a332eba109"
         }
       },
       "reference_previews": [
@@ -126,10 +127,11 @@
       "source": "4R1YJ7q9Aa",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
       "privacy": "NO_CONTACT_VISIBLE_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 0,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -245,10 +247,11 @@
       "source": "EbDjvc2uuO",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 1,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -287,8 +290,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 155130,
-          "sha256": "7b86c57c4db528d0d9b46b100e74dd93843a81fc01b8137694d8cae1d7ffc6e9"
+          "bytes": 155134,
+          "sha256": "c911be4941e6ee739db75349a078800a689b1f45c9f7d72c5b664ff18995d629"
         },
         "mobile": {
           "format": "WEBP",
@@ -307,8 +310,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 76272,
-          "sha256": "6ffe6b062f6e10351cc58e3a4f30158f6ffaa4886bc770244867273e5c712f09"
+          "bytes": 76208,
+          "sha256": "00bfa6e15e9205632a612b1b9403275955849bf8ca9599334d0749af6211741d"
         },
         "thumb": {
           "format": "WEBP",
@@ -327,8 +330,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 27900,
-          "sha256": "c748e29beff909951fb5c876afed0c805d0d1683ff0f992b953ae363a688d30a"
+          "bytes": 27874,
+          "sha256": "3088e4d1396aa20ab4346faf80e58152f95abaabb1d5e23423da823463e3d4a1"
         }
       },
       "reference_previews": [
@@ -364,10 +367,11 @@
       "source": "9ZrWVB4NYZ",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
       "privacy": "NO_CONTACT_VISIBLE_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 0,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -483,10 +487,11 @@
       "source": "BhAQbKeoQR",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 1,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -525,8 +530,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 130158,
-          "sha256": "d7e443639c53f764740f6a60bba263a4a87ec5513beeaad3b1c170f94069d56e"
+          "bytes": 130210,
+          "sha256": "8ed19b8e4ca4c3ad47502a9e64b3241813396b817b13582ddbf10739e6ab93ec"
         },
         "mobile": {
           "format": "WEBP",
@@ -545,8 +550,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 59748,
-          "sha256": "d416615b1eb8cb7e43b7506623ea17523b37e78d3919a5b5724b4f4f793bfeba"
+          "bytes": 59712,
+          "sha256": "ef5173c65284615802f8be63e6e07d2e12f76c9b0ba032328db1945129421b20"
         },
         "thumb": {
           "format": "WEBP",
@@ -565,8 +570,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 21440,
-          "sha256": "9922cd52d2c4ba00c2d8b377c7692563ead45f49ba92b1d34d15dde0037ac23e"
+          "bytes": 21474,
+          "sha256": "c513cfe62986eecfdf2d572db430384885618136542cbac2e1b36e78e81c89dc"
         }
       },
       "reference_previews": [
@@ -602,10 +607,11 @@
       "source": "dtZEHQQXSL",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
       "privacy": "NO_CONTACT_VISIBLE_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 0,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -721,10 +727,11 @@
       "source": "lJE6x5Hgv9",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 2,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -763,8 +770,8 @@
             811
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 145502,
-          "sha256": "5c82039748ca3b63e96e166f0ec7eda2850b88e6ce09e77a70c44d9b4b63d20e"
+          "bytes": 145460,
+          "sha256": "bc34036010fe7bcf21f1edd22975f9ea8c248b4d0cf1901fe666618a911189fe"
         },
         "mobile": {
           "format": "WEBP",
@@ -783,8 +790,8 @@
             487
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 71498,
-          "sha256": "93d760fe2bc15b9c77670ecca063d03c1f17e160f684d1cefa997d91e7133e0a"
+          "bytes": 71452,
+          "sha256": "8451839c35a9b7103cf3cff5e27188bda5226ef68ca5102c92ee6bc23ae16f3e"
         },
         "thumb": {
           "format": "WEBP",
@@ -803,8 +810,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 26872,
-          "sha256": "4129bb9abdbc0b3fe654d45ee204a58795a07efbc23afc9c775598b6d55bb469"
+          "bytes": 26792,
+          "sha256": "a4d9e4f61981bf6eedb3a2832853e1f6d8fc98d24f21a4b90c393269e7ea7c0b"
         }
       },
       "reference_previews": [
@@ -840,10 +847,11 @@
       "source": "gOuiLPvSXO",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 2,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -882,8 +890,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 162876,
-          "sha256": "574803a14e1e26ca1c534cf1592e055c090a2fe30499485a7d5370e22ad00986"
+          "bytes": 162768,
+          "sha256": "fa8668af9ab842a49697692272987d7466f279ca15a598e7e88cbe3345f53166"
         },
         "mobile": {
           "format": "WEBP",
@@ -902,8 +910,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 78320,
-          "sha256": "dc3fa8a74f41af7af4f5bc0c6ecb95927abccf1e29297318e3a94faa89dc7cbd"
+          "bytes": 78288,
+          "sha256": "e35b767c555a33cc488b83b09b03ee73588574f2b1f3040cfba0603c31a947db"
         },
         "thumb": {
           "format": "WEBP",
@@ -922,8 +930,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 28054,
-          "sha256": "fc6292c24ad47a7f5b35f94c08b985ed0a971092e93e2ed7018cbe41baa79735"
+          "bytes": 28142,
+          "sha256": "84e587bdfc6eadef4685a26011b65b45cdf977fe240e01be03caa7704e76a25c"
         }
       },
       "reference_previews": [
@@ -947,10 +955,11 @@
       "source": "eIRCMCgdqL",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 1,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -989,8 +998,8 @@
             809
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 115482,
-          "sha256": "fbdc9ba722cda1b16955a194e7624ee95fd066e147ac88956b53db139041fdbb"
+          "bytes": 115418,
+          "sha256": "cf7920b4facb58de8d13a2b5aabd9ec05419cdb50707380a334cb1f8bd2aeff1"
         },
         "mobile": {
           "format": "WEBP",
@@ -1009,8 +1018,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 57700,
-          "sha256": "f2a3f75318fe21039d6a6838cc8596408582684e9cf7fa1125366558ed18409b"
+          "bytes": 57788,
+          "sha256": "43c837fc40b5a3d9b7b4026c6e95489c884d5c8fe3648e89fce36a86d11cd248"
         },
         "thumb": {
           "format": "WEBP",
@@ -1029,8 +1038,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 21352,
-          "sha256": "4c4bc5303307d6b30e835002aedb4ee99b41033d2f4f456b1f26375b5264d002"
+          "bytes": 21442,
+          "sha256": "3bdfdce8bc327cb192e01fadf8f14c84aa857a33bfa78e43e733003b9c589ca3"
         }
       },
       "reference_previews": [
@@ -1066,10 +1075,11 @@
       "source": "u5pLaXaQLD",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 1,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -1108,8 +1118,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 156126,
-          "sha256": "c77d19b703334b5f38c112600b0127b9f80377c4fbc811bcd79fe97f1a4e68a7"
+          "bytes": 156198,
+          "sha256": "e98db5e0bf19a5998a018d2a89c06e358e0199009d667dbeaf454f83628a0cc8"
         },
         "mobile": {
           "format": "WEBP",
@@ -1128,8 +1138,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 76426,
-          "sha256": "33824bc88cd7d0bce4c8599e0590f2f0995d2c30519d7bbe2d7a65f07f411855"
+          "bytes": 76474,
+          "sha256": "e3aff755b5f5aba4dfa85b73662ffeb469487557831aaeabc4bcb2d47666f833"
         },
         "thumb": {
           "format": "WEBP",
@@ -1148,8 +1158,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 27864,
-          "sha256": "27d8d99adf66d827d021f93ce348b7aa569100a400388b1b1c0e4edc2f89aa5c"
+          "bytes": 27768,
+          "sha256": "22e71caf9f94963ecdaecc3c576d843eed154a541ab65c2346704902e35fe963"
         }
       },
       "reference_previews": [
@@ -1173,10 +1183,11 @@
       "source": "kstJqKR16B",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 3,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -1215,8 +1226,8 @@
             809
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 124990,
-          "sha256": "94f1977b75ad7f3d0546e6537a013ecd0d0d118ddafd241898a1f64f292cb6a0"
+          "bytes": 125002,
+          "sha256": "225eaea85558cb235180c8e37da6b4a22c73a87bf1059747a3c44c540ec81c3b"
         },
         "mobile": {
           "format": "WEBP",
@@ -1235,8 +1246,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 61206,
-          "sha256": "76d80b51860f5e66325705bae3b3e7bec19a86ef16ce3e579f7283f2ef45d9a4"
+          "bytes": 61434,
+          "sha256": "4ab8f80f48891531c92ffae3d7302a2895759b3fffb40b731e270cd532dc4f97"
         },
         "thumb": {
           "format": "WEBP",
@@ -1255,8 +1266,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 22934,
-          "sha256": "014b9b2ebc8662c5e6aa243ef81fa740de8dce14762f27b0a08cae9e99bf7e41"
+          "bytes": 22992,
+          "sha256": "05e2e7ab96f051444c17ab727f610294ba5ee83358483028d0fa9010b85e1e8c"
         }
       },
       "reference_previews": [
@@ -1292,10 +1303,11 @@
       "source": "jUa4kvPLD0",
       "provenance": "Magnific existing output, GPT 2.6",
       "classification": "AI_CONCEPT",
-      "rights": "RIGHTS_PENDING",
+      "rights": "OWNER_CONFIRMED",
       "approval": "OWNER_APPROVAL_PENDING",
-      "privacy": "MASKED_REVIEW_REQUIRED",
-      "usage": "local private showroom only",
+      "privacy": "CORRECTION_REVIEW_REQUIRED",
+      "usage": "protected Preview privacy review only",
+      "privacyRegions": 1,
       "original": {
         "format": "PNG",
         "dimensions": [
@@ -1334,8 +1346,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 144824,
-          "sha256": "ff491f39f5b8a52dab0828b99765e661dbf136f19205f0752c5058440d33735a"
+          "bytes": 144694,
+          "sha256": "0a265686959d893a27789a40a56a3974b7cb4ff1344e12f592206675af0f84c3"
         },
         "mobile": {
           "format": "WEBP",
@@ -1354,8 +1366,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 69488,
-          "sha256": "21bf560a2cfc5a5ec398f56c55926fe8a87639e611506d21e0ccf19bdca15a22"
+          "bytes": 69456,
+          "sha256": "35a5074e9f5b2b63b53de578b0bad238967cb1a4e440663a324110d66b97ef68"
         },
         "thumb": {
           "format": "WEBP",
@@ -1374,8 +1386,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 25546,
-          "sha256": "efc40b633ab1cb970142927de54990880784931aba246d5aea14df8badd3e72b"
+          "bytes": 25408,
+          "sha256": "f56a778e052fa5d960d2b814b7d9ec67526dc9e2efbf74da36287fa33057631c"
         }
       },
       "reference_previews": [

@@ -34,9 +34,9 @@ for record in records:
     recovered.append({
         'id': record['id'], 'design': record['title'], 'source': record['source'],
         'provenance': 'Magnific existing output, GPT 2.6',
-        'classification': 'AI_CONCEPT', 'rights': 'RIGHTS_PENDING',
+        'classification': 'AI_CONCEPT', 'rights': record['rights'],
         'approval': 'OWNER_APPROVAL_PENDING', 'privacy': record['privacy'],
-        'usage': 'local private showroom only', 'original': measure(source), 'variants': variants,
+        'usage': 'protected Preview privacy review only', 'privacyRegions': record.get('privacyRegions'), 'original': measure(source), 'variants': variants,
         'reference_previews': references,
     })
 
@@ -44,7 +44,7 @@ history = [{key: item[key] for key in ('id', 'source_index', 'sha256', 'dimensio
                                      'view', 'pair_candidate', 'rights', 'quality', 'publication')}
            for item in historical['assets']]
 report = {
-    'scope': 'Local measurements; private originals and review images are excluded from Git and deployment.',
+    'scope': 'Measurements only. Originals and references remain local; corrected derivatives may be staged for protected Preview review only.',
     'recovered': recovered, 'historical_references': history,
     'configurator': {'combinations': 16, 'approved_photographs': 0, 'fallback': 'SVG concepts'},
 }

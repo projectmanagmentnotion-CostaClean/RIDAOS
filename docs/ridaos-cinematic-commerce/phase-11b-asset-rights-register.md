@@ -11,6 +11,6 @@
 
 La autorización de generación cubrió ocho imágenes genéricas y 520 créditos. No autoriza enviar diseños de clientes a proveedores. Registrar por cada futuro original titular, permiso de tratamiento, permiso de publicación, alcance y evidencia de aprobación. Evitar matrículas, teléfonos y nombres personales. Una imagen de diseño no demuestra una instalación.
 
-Los doce diseños recuperados de Magnific tienen `RIGHTS_PENDING`. Se permite su revisión local solicitada. Quedan fuera del bundle y de Vercel mientras falten derechos y aprobación de privacidad. Las máscaras de revisión no certifican anonimización irreversible ni derechos de publicación.
+El propietario confirmó el 15 de diciembre de 2026 la autorización de uso de los doce diseños para una Preview privada protegida. El alcance queda limitado a esa revisión. La aprobación visual y de privacidad de cada corrección permanece pendiente. Los originales y referencias sin corregir siguen fuera de Git y Vercel. Las correcciones son composiciones locales de revisión, sin certificación de anonimización irreversible. No existe autorización de publicación en Production.
 
 La [Preview protegida de conceptos](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) excluye los doce diseños y sus derivados. Su protección SSO fue comprobada sin sesión.

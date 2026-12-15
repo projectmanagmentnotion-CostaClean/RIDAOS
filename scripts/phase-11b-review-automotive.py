@@ -76,18 +76,24 @@ masks = {
 }
 target = root / 'review-assets/automotive'
 target.mkdir(parents=True, exist_ok=True)
+
+def redact_region(image, box):
+    """Fully obscure marked pixels for review without reconstructing artwork."""
+    left, top, right, bottom = (int(value * 2) for value in box)
+    fill = Image.new('RGBA', image.size)
+    ImageDraw.Draw(fill).rectangle((left, top, right-1, bottom-1), fill=(36, 41, 44, 255))
+    return fill
+
 import json
 records = []
 for index, (name, output, _) in enumerate(groups, 1):
     with Image.open(source / f'{output}.png') as original:
         image = original.convert('RGBA')
         image = image.resize((1536, 864), Image.Resampling.LANCZOS)
-        overlay = Image.new('RGBA', image.size)
-        draw = ImageDraw.Draw(overlay)
         for box in masks[output]:
-            draw.rounded_rectangle(tuple(v * 2 for v in box), radius=5, fill=(36, 41, 44, 255))
-        overlay.putalpha(ImageChops.multiply(overlay.getchannel('A'), image.getchannel('A')))
-        image = Image.alpha_composite(image, overlay)
+            overlay = redact_region(image, box)
+            overlay.putalpha(ImageChops.multiply(overlay.getchannel('A'), image.getchannel('A')))
+            image = Image.alpha_composite(image, overlay)
         # Preserve the full canvas and aspect ratio. Add equal visual breathing room.
         canvas = Image.new('RGBA', (1600, 900))
         image = ImageOps.contain(image, (1450, 820), Image.Resampling.LANCZOS)
@@ -112,7 +118,7 @@ for index, (name, output, _) in enumerate(groups, 1):
         for label, width in [('desktop', 1600), ('mobile', 960), ('thumb', 480)]:
             resized = canvas.resize((width, round(width * 9 / 16)), Image.Resampling.LANCZOS)
             resized.save(target / f'{stem}-{label}.webp', 'WEBP', quality=84, method=4)
-        records.append({'id': stem, 'title': name, 'source': output, 'privacy': 'MASKED_REVIEW_REQUIRED' if masks[output] else 'NO_CONTACT_VISIBLE_REVIEW_REQUIRED', 'rights': 'PENDING'})
+        records.append({'id': stem, 'title': name, 'source': output, 'privacy': 'CORRECTION_REVIEW_REQUIRED' if masks[output] else 'NO_CONTACT_VISIBLE_REVIEW_REQUIRED', 'rights': 'OWNER_CONFIRMED', 'privacyRegions': len(masks[output])})
     for ref_index, ref in enumerate(groups[index - 1][2], 1):
         # Reference previews remain local and may contain private contact details.
         with Image.open(refs / f'{ref}.png') as reference:

@@ -48,7 +48,7 @@ test('sandbox probe requests only the approved M2M scope and uses fixed non-deli
   assert.equal(BREVO_SANDBOX_PROBE_SCOPE, 'transactional.email:write')
   assert.equal(BREVO_SANDBOX_PROBE_RECIPIENT.endsWith('.invalid'), true)
   assert.deepEqual(body.sender, { email: 'pedidos@tx.ridaosprint.com', name: 'RIDAOS PRINT' })
-  assert.deepEqual(body.replyTo, { email: 'tiendaridaosprint@gmail.com', name: 'RIDAOS PRINT' })
+  assert.equal('replyTo' in body, false)
   assert.equal('tags' in body, false)
   assert.doesNotMatch(emailRequest.options.body, /order|customer|artwork|token/i)
   assert.doesNotMatch(JSON.stringify(result), /messageId|short-lived-test-token/)

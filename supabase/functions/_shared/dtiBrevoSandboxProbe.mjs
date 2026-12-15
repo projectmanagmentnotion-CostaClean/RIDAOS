@@ -1,4 +1,4 @@
-import { DTI_BREVO_REPLY_TO, DTI_BREVO_SENDER } from './dtiBrevoIdentity.mjs'
+import { DTI_BREVO_SENDER } from './dtiBrevoIdentity.mjs'
 
 const BREVO_SEND_EMAIL_URL = 'https://api.brevo.com/v3/smtp/email'
 const BREVO_OAUTH_TOKEN_URL = 'https://api.brevo.com/realms/partner/oauth/token'
@@ -66,7 +66,6 @@ export async function probeBrevoSandbox({ clientId, clientSecret, fetchImpl = fe
     },
     body: JSON.stringify({
       sender: DTI_BREVO_SENDER,
-      replyTo: DTI_BREVO_REPLY_TO,
       to: [{ email: QA_RECIPIENT }],
       subject: 'Ridaos DTI QA sandbox probe',
       textContent: 'Sandbox format validation only. No email delivery is requested.',

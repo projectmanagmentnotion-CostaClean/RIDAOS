@@ -51,3 +51,11 @@ El consumo histórico de 5.280 créditos de las doce imágenes precede a esta re
 | PREVIEW_STATUS / PREVIEW_URL | READY, protegida, [abrir](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) |
 | OWNER_ACTIONS_REQUIRED | Confirmar derechos y privacidad por diseño, aprobar candidatos y entregar originales autorizados |
 | PRODUCTION_UNCHANGED | YES |
+
+## Continuación de comparación visual
+
+La [Preview actualizada](https://ridaos-dyhpyyv2a-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a `e020ea2`, estado `READY`. Vercel confirmó el proyecto y el entorno Preview. Se comprobó HTTP 302 sin sesión, HTTP 200 para el estudio de wrapping autenticado y HTTP 404 para las referencias privadas.
+
+El showroom local permite desplegar las 22 referencias del proyecto junto a los 12 resultados. Las transiciones esperan la carga y ofrecen reintento. El comparador de wrapping utiliza el mismo piloto con un estudio de color local, identificado como conceptual. Edge verificó las referencias, la recuperación de carga, el modo móvil, movimiento reducido y el control por teclado. La suite completa pasó 178/178, junto con lint y build.
+
+La búsqueda de imágenes por nombre en Drive no localizó originales de Fourclima ni Muntan Plac. Tampoco apareció Muntan en Magnific. Siguen pendientes derechos, originales autorizados y aprobación visual del propietario.

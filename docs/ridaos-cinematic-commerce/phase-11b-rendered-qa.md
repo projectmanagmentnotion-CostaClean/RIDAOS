@@ -19,3 +19,5 @@ Tres muestras por ruta a 390 y 1440 px, caché desactivada, sin limitación de C
 Son mediciones locales previas al showroom de desarrollo. El exceso de tareas largas es un indicador del ejecutor, sin equivalencia certificada con Lighthouse TBT o INP de campo. Las imágenes finales y las conexiones reales pueden cambiar los resultados. El showroom privado no forma parte del build normal.
 
 La prueba diferencial posterior del showroom comprobó 12/12 selecciones, carga de imágenes, móvil y movimiento reducido. La Preview protegida del checkpoint `c852930` respondió con la aplicación autenticada y HTTP 200 para los conceptos DTI y pegatinas y el SVG de furgonetas. El endpoint de revisión privada respondió 404. La comprobación no certifica visualmente los diseños de terceros.
+
+La continuación añade referencias desplegables y reintento tras bloqueo de una imagen. El QA del showroom pasó también el comparador de wrapping con teclado y la decodificación de ambas vistas. Edge capturó siete tamaños de wrapping entre 320 y 1920 px sobre dist. La Preview e020ea2 respondió 200 para el estudio y 404 para referencias privadas.

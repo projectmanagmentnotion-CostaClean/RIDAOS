@@ -139,3 +139,5 @@ Se refinaron las máscaras de Tres Llunes y TecniLlaves para reducir la cobertur
 ## Entrega de revisión privada
 
 El código `8a8e713` vincula las decisiones exportadas al SHA-256 del inventario de derivados de escritorio y móvil. Las 184 pruebas, lint y build pasaron. Los 24 archivos del despliegue coincidieron con el inventario. La [Preview protegida](https://ridaos-crnu3wh7a-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) figura READY en Preview con autenticación Vercel. La página y un recurso devolvieron HTTP 302 sin sesión. La revisión autenticada individual queda pendiente. Los originales y referencias permanecen locales. No se consumieron créditos ni se modificaron Production o main.
+
+El QA diferencial `node scripts/phase-11b-preview-review-qa.mjs`, tras compilar con `VITE_PHASE11B_REVIEW=1`, verificó en Chromium local las 12 selecciones a 1440 y 390 px, la carga de imágenes, persistencia y exportación JSON. Se usó HTTPS de loopback con certificado temporal. La prueba reproduce la interfaz compilada y no acredita una sesión autenticada remota ni la aprobación del propietario.

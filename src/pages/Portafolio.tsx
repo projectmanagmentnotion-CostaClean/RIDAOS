@@ -5,7 +5,7 @@ import { portfolioCategories, portfolioProjects } from '../features/portfolio/po
 import { publicRoutes } from '../lib/navigation'
 import './portfolioGallery.css'
 import { AutomotiveConceptGallery } from '../features/vehicle-configurator/AutomotiveConceptGallery'
-import { automotivePreviewEnabled, localOriginalsReviewEnabled } from '../features/vehicle-configurator/automotivePreview'
+import { localOriginalsReviewEnabled } from '../features/vehicle-configurator/automotivePreview'
 
 /** Projects are published only after the owner has cleared their images and copy. */
 function Portafolio() {
@@ -22,7 +22,7 @@ function Portafolio() {
         hero
         title="Proyectos Ridaos."
       />
-      {localReview || localOriginalsReviewEnabled() ? <AutomotiveConceptGallery local /> : automotivePreviewEnabled() ? <AutomotiveConceptGallery /> : approved.length > 0 ? (
+      {localReview || localOriginalsReviewEnabled() ? <AutomotiveConceptGallery local /> : approved.length > 0 ? (
         <section className="portfolio-gallery" aria-label="Proyectos publicados">
           <div className="portfolio-filters" aria-label="Filtrar proyectos">
             {['Todas', ...portfolioCategories].map(item => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}

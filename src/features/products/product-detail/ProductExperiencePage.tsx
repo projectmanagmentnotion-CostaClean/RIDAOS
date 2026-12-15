@@ -31,7 +31,7 @@ import {
   useDiscoverability,
 } from '../../discoverability'
 import { VehicleConfigurator } from '../../vehicle-configurator/VehicleConfigurator'
-import { AutomotiveConceptGallery } from '../../vehicle-configurator/AutomotiveConceptGallery'
+import { AutomotiveCinematicHero } from '../../vehicle-configurator/AutomotiveCinematicHero'
 import { automotivePreviewEnabled, localOriginalsReviewEnabled } from '../../vehicle-configurator/automotivePreview'
 
 type ProductExperiencePageProps = {
@@ -219,16 +219,16 @@ export function ProductExperiencePage({
       gallery={
         enabled.has('gallery') ? (
           <>
-            {category === 'rotulacion' && localOriginalsReviewEnabled() ? <AutomotiveConceptGallery local /> :
-              category === 'rotulacion' && automotivePreviewEnabled() ? <AutomotiveConceptGallery /> : null}
             {category === 'rotulacion' ? <VehicleConfigurator /> : null}
             <ProductGallerySection frames={galleryFrames} />
           </>
-        ) : category === 'rotulacion' ? <>{localOriginalsReviewEnabled() ? <AutomotiveConceptGallery local /> : automotivePreviewEnabled() && <AutomotiveConceptGallery />}<VehicleConfigurator /></> : null
+        ) : category === 'rotulacion' ? <VehicleConfigurator /> : null
       }
       motionStudy={category === 'neones' ? <NeonLightingStudySection /> : optionDefinition?.familyKey === 'dti' || optionDefinition?.familyKey === 'textile' || optionDefinition?.familyKey === 'stickers' ? <MaterialDetailStudy family={optionDefinition.familyKey} /> : null}
       hero={
-        enabled.has('hero') ? (
+        enabled.has('hero') && category === 'rotulacion' && (automotivePreviewEnabled() || localOriginalsReviewEnabled()) ? (
+          <AutomotiveCinematicHero title={contentTitle} description={contentDescription} eyebrow={contentEyebrow} />
+        ) : enabled.has('hero') ? (
           <ProductHeroSection
             description={contentDescription}
             eyebrow={contentEyebrow}

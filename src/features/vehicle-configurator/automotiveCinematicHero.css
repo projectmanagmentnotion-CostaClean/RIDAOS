@@ -1,0 +1,69 @@
+.automotive-hero {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  border: 1px solid #303741;
+  border-radius: 20px;
+  background: #101318;
+  overflow: clip;
+  color: #f5f6f7;
+}
+.automotive-hero__intro { padding: clamp(20px, 3.5vw, 48px) clamp(20px, 4vw, 60px) 20px; }
+.automotive-hero__intro h1 { margin: 8px 0 10px; font-size: clamp(2rem, 4.5vw, 4.7rem); line-height: 1.04; letter-spacing: -.055em; max-width: 19ch; }
+.automotive-hero__intro > p:last-child, .automotive-hero__bar p:last-child { color: #c4cbd2; margin: 0; max-width: 65ch; line-height: 1.55; }
+.automotive-hero__stage {
+  --car-light: 18, 123, 221;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(320px, 43vw, 590px);
+  background: #151a20;
+  touch-action: pan-y;
+}
+.automotive-scene, .automotive-hero__ambient { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.automotive-scene { z-index: -3; }
+.automotive-hero__ambient {
+  z-index: -2;
+  background: radial-gradient(ellipse at 50% 70%, rgba(var(--car-light), .36), transparent 58%),
+    linear-gradient(90deg, rgba(8, 11, 16, .45), transparent 24%, transparent 76%, rgba(8, 11, 16, .45));
+}
+.automotive-hero__word {
+  position: absolute; z-index: -1; top: 14%; left: 0; width: 100%; text-align: center;
+  font-size: clamp(2.7rem, 9.5vw, 11rem); line-height: 1; font-weight: 850; letter-spacing: -.075em;
+  color: rgba(233, 239, 246, .13); white-space: nowrap; overflow: hidden; pointer-events: none;
+}
+.automotive-hero__vehicle {
+  position: absolute; left: 50%; bottom: 4%; width: min(72%, 940px); aspect-ratio: 16 / 9;
+  transform-origin: 50% 83%; visibility: hidden; pointer-events: none; will-change: transform, opacity;
+}
+.automotive-hero__vehicle img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.automotive-hero__shadow {
+  position: absolute; left: 13%; right: 12%; height: 5%; top: 81%; border-radius: 50%;
+  background: rgba(0, 0, 0, .85); filter: blur(7px); transform: scaleY(.8);
+}
+.automotive-hero__index { position: absolute; bottom: 18px; left: 22px; color: #e2e8ee; font-variant-numeric: tabular-nums; font-size: .82rem; letter-spacing: .12em; z-index: 20; }
+.automotive-hero__controls { position: absolute; bottom: 12px; right: 18px; display: flex; gap: 8px; z-index: 20; }
+.automotive-hero__controls button {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid #65717e; color: #fff;
+  background: #161c24; font-size: 1.4rem; cursor: pointer; display: grid; place-items: center;
+}
+.automotive-hero__controls button:hover { background: #303a46; }
+.automotive-hero :is(button, a):focus-visible { outline: 3px solid #e0ff35; outline-offset: 3px; }
+.automotive-hero__bar {
+  padding: clamp(18px, 2.5vw, 34px) clamp(20px, 4vw, 60px); display: flex; flex-wrap: wrap;
+  gap: 20px 36px; align-items: center; justify-content: space-between; border-top: 1px solid #303741;
+}
+.automotive-hero__bar h2 { margin: 4px 0; font-size: clamp(1.45rem, 2.6vw, 2.5rem); line-height: 1.15; }
+.automotive-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+@media (max-width: 700px) {
+  .automotive-hero { border-radius: 14px; }
+  .automotive-hero__stage { height: clamp(250px, 68vw, 390px); }
+  .automotive-hero__vehicle { width: 90%; bottom: 10%; }
+  .automotive-hero__word { top: 20%; font-size: clamp(2rem, 10vw, 4.5rem); }
+  .automotive-hero__index { left: 12px; bottom: 15px; }
+  .automotive-hero__controls { right: 10px; bottom: 8px; }
+  .automotive-hero__actions { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .automotive-hero__vehicle { will-change: auto; }
+}

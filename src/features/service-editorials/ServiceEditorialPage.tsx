@@ -4,7 +4,7 @@ import { businessContact } from '../../config/businessContact.mjs'
 import { getQuoteHref, publicRoutes } from '../../lib/navigation'
 import { responsivePilot } from '../../lib/responsivePilot'
 import { ppfConceptImage, ppfConceptSources } from '../../lib/responsivePpf'
-import { WrappingComparison } from './WrappingComparison'
+import { StorefrontComparison, WrappingComparison } from './WrappingComparison'
 import { PpfCoverageOverlay } from './PpfCoverageOverlay'
 import './serviceEditorial.css'
 
@@ -159,7 +159,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           </div>
         </div>
 
-        {service === 'wrapping' ? <div className="service-concept"><WrappingComparison /></div> : <figure
+        {service === 'wrapping' || service === 'escaparates' ? <div className="service-concept">{service === 'wrapping' ? <WrappingComparison /> : <StorefrontComparison />}</div> : <figure
           className={`service-concept service-concept--${content.composition}`}
           data-view={conceptView}
           data-zone={content.composition === 'precision' ? selected ?? 'none' : undefined}

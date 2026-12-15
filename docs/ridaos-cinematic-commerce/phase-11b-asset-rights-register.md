@@ -13,4 +13,4 @@ La autorización de generación cubrió ocho imágenes genéricas y 520 crédito
 
 El propietario confirmó el 15 de diciembre de 2026 la autorización de uso de los doce diseños para una Preview privada protegida. El alcance queda limitado a esa revisión. La aprobación visual y de privacidad de cada corrección permanece pendiente. Los originales y referencias sin corregir siguen fuera de Git y Vercel. Las correcciones son composiciones locales de revisión, sin certificación de anonimización irreversible. No existe autorización de publicación en Production.
 
-La [Preview protegida de conceptos](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) excluye los doce diseños y sus derivados. Su protección SSO fue comprobada sin sesión.
+La [Preview privada de revisión](https://ridaos-92acihai8-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) incluye únicamente derivados corregidos. La protección SSO se comprobó sin sesión. Las decisiones visuales y de privacidad individuales se exportan desde la galería. Los originales y referencias permanecen excluidos.

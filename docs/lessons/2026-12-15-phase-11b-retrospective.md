@@ -19,3 +19,7 @@ Las imágenes recuperadas tienen cámaras y geometrías distintas, y algunas con
 En proyectos con imágenes de vehículos, conviene separar procedencia, aprobación visual y autorización de publicación, y medir contornos antes de comparar variantes. Las máscaras opacas pueden ocultar parte del arte. La alineación por contorno no garantiza la posición de las ruedas ni equivalencia de cámara.
 
 No se propone una modificación del framework maestro. La evidencia es específica del proyecto y la regla de revisión independiente ya cubre la autorización. No se modificó la versión adoptada ni se sincronizaron datos privados.
+
+## Continuación con autorización
+
+El propietario confirmó el uso de los doce diseños en la Preview privada. Se prepararon derivados corregidos y una galería protegida con decisiones individuales exportables. Las máscaras opacas requieren aprobación de privacidad y fidelidad. La protección SSO respondió 302 sin sesión. No se autorizaron Production ni nuevos gastos. No se propone cambiar el framework maestro.

@@ -127,3 +127,9 @@ El código `bcc9607` incorpora un comparador accesible entre las dos ilustracion
 ## Encuadre de Home
 
 El código `77675b6` ajusta la selección adaptable a la superficie cubierta por el hero y conserva las composiciones existentes. Chromium verificó la fuente móvil y la de escritorio, junto con el showroom. Lint y build pasaron. La [Preview protegida](https://ridaos-ie34bvren-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY, entorno Preview, autenticación Vercel. No se generaron imágenes adicionales.
+
+## Continuación con derechos confirmados
+
+El propietario confirmó el uso de los doce diseños para una Preview privada. Se prepararon correcciones locales y se desplegaron únicamente 24 derivados WebP de revisión, con vistas de escritorio y móvil. Los PNG y las referencias originales se conservan localmente. La [galería privada](https://ridaos-92acihai8-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) permite registrar decisiones individuales y exportarlas como JSON. La aprobación visual y de privacidad sigue pendiente por diseño.
+
+Vercel informó READY, entorno Preview y `vercel_authentication`. Las peticiones sin sesión a la página y a los derivados devolvieron 302. La suite 183/183, lint y build pasaron. La comprobación autenticada de la galería remota queda pendiente. Los bloques opacos pueden cubrir parte del diseño y requieren revisión. Los derechos confirmados no autorizan Production. No se consumieron créditos adicionales.

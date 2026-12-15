@@ -52,6 +52,10 @@ La [Preview de estudios](https://ridaos-ghf5zixdr-projectmanagmentnotion-costacl
 Dos vistas WebP derivadas del mismo concepto permiten alternar día y noche sin cambiar la geometría. El navegador verifica ambas cargas y controles. La suite pasa 182/182 con lint y build. El tratamiento diurno es conceptual y requiere aprobación del propietario. No se consumieron créditos.
 
 La [Preview de luminosos](https://ridaos-6t6o5s4ye-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a `30ad6d3`. Vercel confirma READY en Preview con protección de autenticación. La solicitud sin sesión devolvió HTTP 302. El despliegue procede del archivo Git sin fuentes privadas.
+
+## Optimización PPF
+
+Las tarjetas y la cabecera PPF sirven tres variantes WebP mediante `srcset`. Las capas de zonas conservan el encuadre. Se verificaron 183/183 pruebas, lint, build y diff check. El QA de navegador comprueba la carga y la selección de zonas. La [Preview PPF](https://ridaos-pu1ngbehf-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a `2fbc547`, READY y protegida. HTTP sin sesión devuelve 302.
 | CREDITS_USED | 520 del piloto autorizado; 0 adicionales en la recuperación de las doce imágenes |
 
 El consumo histórico de 5.280 créditos de las doce imágenes precede a esta recuperación. El estado de derechos de las referencias y las diferencias de tipografía y cámara constan en la [revisión individual](phase-11b-automotive-reuse.md). La validación local de rendimiento no representa datos de usuarios reales.

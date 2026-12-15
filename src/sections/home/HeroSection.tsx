@@ -7,17 +7,17 @@ function HeroSection() {
   return (
     <section aria-labelledby="home-hero-title" className="home-editorial-hero" data-zone="HOME_HERO">
       <picture className="home-editorial-hero__picture">
-        <source media="(max-width: 640px)" sizes="100vw" srcSet="/assets/editorial/home/home-hero-industrial-concept-r01-portrait-480.webp 480w, /assets/editorial/home/home-hero-industrial-concept-r01-portrait-753.webp 753w" type="image/webp" />
-      <img
-        alt=""
-        className="home-editorial-hero__image"
-        fetchPriority="high"
-        height={941}
-        src="/assets/editorial/home/home-hero-industrial-concept-r01.jpg"
-        srcSet="/assets/editorial/home/home-hero-industrial-concept-r01-640.webp 640w, /assets/editorial/home/home-hero-industrial-concept-r01-1024.webp 1024w, /assets/editorial/home/home-hero-industrial-concept-r01-1672.webp 1672w"
-        sizes="100vw"
-        width={1672}
-      />
+        <source media="(max-width: 640px)" sizes="max(100vw, 35rem, 76svh)" srcSet="/assets/editorial/home/home-hero-industrial-concept-r01-portrait-480.webp 480w, /assets/editorial/home/home-hero-industrial-concept-r01-portrait-753.webp 753w" type="image/webp" />
+        <img
+          alt=""
+          className="home-editorial-hero__image"
+          fetchPriority="high"
+          height={941}
+          src="/assets/editorial/home/home-hero-industrial-concept-r01.jpg"
+          srcSet="/assets/editorial/home/home-hero-industrial-concept-r01-640.webp 640w, /assets/editorial/home/home-hero-industrial-concept-r01-1024.webp 1024w, /assets/editorial/home/home-hero-industrial-concept-r01-1672.webp 1672w"
+          sizes="max(100vw, min(104rem, max(68rem, 157svh)))"
+          width={1672}
+        />
       </picture>
       <div aria-hidden="true" className="home-editorial-hero__shade" />
       <div className="home-editorial-hero__content">

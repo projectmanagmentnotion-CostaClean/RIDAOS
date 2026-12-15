@@ -123,3 +123,7 @@ Se alinearon uniformemente los doce derivados privados y se midieron sus límite
 ## Comparador de escaparates
 
 El código `bcc9607` incorpora un comparador accesible entre las dos ilustraciones existentes del mismo escaparate. Chromium verificó la carga de ambas imágenes, el control por teclado y el ancho móvil. Las 183 pruebas, lint y build pasaron. La [Preview de este código](https://ridaos-d177yg6q9-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY en el entorno Preview con autenticación Vercel. Se desplegó desde un archivo Git que excluye las fuentes privadas. Production permanece sin cambios.
+
+## Encuadre de Home
+
+El código `77675b6` ajusta la selección adaptable a la superficie cubierta por el hero y conserva las composiciones existentes. Chromium verificó la fuente móvil y la de escritorio, junto con el showroom. Lint y build pasaron. La [Preview protegida](https://ridaos-ie34bvren-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY, entorno Preview, autenticación Vercel. No se generaron imágenes adicionales.

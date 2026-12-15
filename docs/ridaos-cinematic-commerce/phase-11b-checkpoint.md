@@ -59,3 +59,9 @@ La [Preview actualizada](https://ridaos-dyhpyyv2a-projectmanagmentnotion-costacl
 El showroom local permite desplegar las 22 referencias del proyecto junto a los 12 resultados. Las transiciones esperan la carga y ofrecen reintento. El comparador de wrapping utiliza el mismo piloto con un estudio de color local, identificado como conceptual. Edge verificó las referencias, la recuperación de carga, el modo móvil, movimiento reducido y el control por teclado. La suite completa pasó 178/178, junto con lint y build.
 
 La búsqueda de imágenes por nombre en Drive no localizó originales de Fourclima ni Muntan Plac. Tampoco apareció Muntan en Magnific. Siguen pendientes derechos, originales autorizados y aprobación visual del propietario.
+
+## PPF y cierre de la continuación
+
+La [Preview PPF](https://ridaos-eu9q11gat-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a 7b21266, READY y protegida. Se verificaron HTTP 200 autenticado y 302 sin sesión. Las capas SVG se alinean con el encuadre del concepto PPF y responden a la selección de zona. Edge capturó siete tamaños sobre dist y verificó ambas selecciones en el showroom. La limpieza posterior a11d746 elimina estilos obsoletos sin cambiar la experiencia.
+
+La producción fotográfica definitiva, los derechos y la aprobación visual continúan pendientes. No se generaron imágenes adicionales ni se modificó Production.

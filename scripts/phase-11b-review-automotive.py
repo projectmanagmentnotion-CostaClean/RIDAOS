@@ -97,4 +97,9 @@ for index, (name, output, _) in enumerate(groups, 1):
             resized = canvas.resize((width, round(width * 9 / 16)), Image.Resampling.LANCZOS)
             resized.save(target / f'{stem}-{label}.webp', 'WEBP', quality=84, method=4)
         records.append({'id': stem, 'title': name, 'source': output, 'privacy': 'MASKED_REVIEW_REQUIRED' if masks[output] else 'NO_CONTACT_VISIBLE_REVIEW_REQUIRED', 'rights': 'PENDING'})
+    for ref_index, ref in enumerate(groups[index - 1][2], 1):
+        # Reference previews remain local and may contain private contact details.
+        with Image.open(refs / f'{ref}.png') as reference:
+            preview = ImageOps.contain(reference.convert('RGBA'), (1200, 675), Image.Resampling.LANCZOS)
+            preview.save(target / f'{stem}-reference-{ref_index}.webp', 'WEBP', quality=82, method=4)
 (source / 'review-records.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf-8')

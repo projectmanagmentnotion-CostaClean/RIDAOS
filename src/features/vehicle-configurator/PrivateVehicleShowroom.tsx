@@ -4,23 +4,36 @@ import './privateVehicleShowroom.css'
 
 const titles = ['Fourclima', 'Klimakvi', 'Siangas', 'Tecnifrio', 'Reparacions i Serveis', 'Fills Rocha López', 'Granados', 'Tres Llunes', 'Instal·lacions Manel', 'Fast Gas', 'TecniLlaves', 'Satinox']
 const asset = (index: number, size: 'desktop' | 'mobile' | 'thumb') => `/__private-review/vehicle-${String(index + 1).padStart(2, '0')}-${size}.webp`
+const referenceCount = (index: number) => [7, 9].includes(index) ? 1 : 2
+const reference = (index: number, number: number) => `/__private-review/vehicle-${String(index + 1).padStart(2, '0')}-reference-${number}.webp`
 
 export function PrivateVehicleShowroom() {
   const [selected, setSelected] = useState(0)
   const [previous, setPrevious] = useState<number | null>(null)
   const [page, setPage] = useState(0)
+  const [readyIndex, setReadyIndex] = useState<number | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const image = useRef<HTMLImageElement>(null)
   const outgoing = useRef<HTMLImageElement>(null)
   useLayoutEffect(() => {
+    if (readyIndex !== selected) return
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       if (image.current) gsap.fromTo(image.current, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' })
-      if (outgoing.current) gsap.to(outgoing.current, { opacity: 0, duration: 0.35, ease: 'power2.out' })
+      if (outgoing.current) gsap.to(outgoing.current, {
+        opacity: 0, duration: 0.35, ease: 'power2.out', onComplete: () => setPrevious(null),
+      })
     })
-    return () => media.revert()
-  }, [selected])
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const clearOutgoing = () => { if (reduced.matches) setPrevious(null) }
+    reduced.addEventListener('change', clearOutgoing)
+    return () => { reduced.removeEventListener('change', clearOutgoing); media.revert() }
+  }, [selected, readyIndex])
   const select = (index: number) => {
     if (index === selected) return
+    setFailed(false)
+    setReadyIndex(null)
     setPrevious(selected)
     setSelected(index)
     setPage(Math.floor(index / 4))
@@ -36,12 +49,29 @@ export function PrivateVehicleShowroom() {
       <p>Referencias generadas. Verifica los datos ocultos y la fidelidad del diseño antes de aprobar cualquier publicación.</p>
       <figure className="private-vehicle-showroom__stage">
         {previous !== null && <img alt="" aria-hidden="true" className="private-vehicle-showroom__outgoing" ref={outgoing} src={asset(previous, 'mobile')} width="960" height="540" />}
-        <picture key={selected}>
+        <picture key={`${selected}-${attempt}`} style={{ visibility: readyIndex === selected ? 'visible' : 'hidden' }}>
           <source media="(max-width: 700px)" srcSet={asset(selected, 'mobile')} />
-          <img ref={image} alt={`Referencia visual de ${titles[selected]}`} src={asset(selected, 'desktop')} width="1600" height="900" decoding="async" />
+          <img ref={image} alt={`Referencia visual de ${titles[selected]}`} src={asset(selected, 'desktop')} width="1600" height="900" decoding="async"
+            onLoad={() => {
+              setFailed(false)
+              setReadyIndex(selected)
+              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPrevious(null)
+            }}
+            onError={() => { setFailed(true); setPrevious(null) }} />
         </picture>
+        {failed && <p role="status">No se pudo cargar la referencia. <button type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1) }}>Reintentar</button></p>}
         <figcaption aria-live="polite">{titles[selected]} · {selected + 1} de {titles.length}</figcaption>
       </figure>
+      <details className="private-vehicle-showroom__references">
+        <summary>Comparar con las referencias del diseño</summary>
+        <p>Estas referencias pueden contener datos de terceros. Úsalas solo para revisión local.</p>
+        <div className="private-vehicle-showroom__choices">
+          {Array.from({ length: referenceCount(selected) }, (_, index) => <figure key={index}>
+            <img src={reference(selected, index + 1)} alt={`Referencia ${index + 1} de ${titles[selected]}`} loading="lazy" decoding="async" />
+            <figcaption>Referencia {index + 1}</figcaption>
+          </figure>)}
+        </div>
+      </details>
       <div className="private-vehicle-showroom__choices" aria-label="Elegir referencia automotriz">
         {titles.slice(page * 4, page * 4 + 4).map((title, offset) => { const index = page * 4 + offset; return <button key={title} type="button" aria-pressed={selected === index} onClick={() => select(index)}>
           <img src={asset(index, 'thumb')} width="480" height="270" alt="" loading="lazy" />{title}

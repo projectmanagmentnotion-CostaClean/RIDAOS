@@ -14,8 +14,9 @@ function privateReviewAssets(): Plugin {
       }
       if (!url.startsWith('/__private-review/')) return next()
       const host = (request.headers.host ?? '').split(':')[0]
-      const match = /^\/__private-review\/(vehicle-(?:0[1-9]|1[0-2])-(?:desktop|mobile|thumb)\.webp)$/.exec(url)
-      if (process.env.RIDAOS_PRIVATE_ASSET_REVIEW !== '1' || !['localhost', '127.0.0.1'].includes(host) || !match || !['GET', 'HEAD'].includes(request.method ?? '')) {
+      const match = /^\/__private-review\/(vehicle-(?:0[1-9]|1[0-2])-(?:desktop|mobile|thumb|reference-[12])\.webp)$/.exec(url)
+      const secondReference = /^\/__private-review\/vehicle-(08|10)-reference-2\.webp$/.test(url)
+      if (process.env.RIDAOS_PRIVATE_ASSET_REVIEW !== '1' || !['localhost', '127.0.0.1'].includes(host) || !match || secondReference || !['GET', 'HEAD'].includes(request.method ?? '')) {
         response.writeHead(404).end(); return
       }
       const file = path.resolve('review-assets/automotive', match[1])

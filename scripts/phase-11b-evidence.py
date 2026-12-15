@@ -26,12 +26,14 @@ for record in records:
     source = originals / (record['source'] + '.png')
     variants = {size: measure(review / (record['id'] + '-' + size + '.webp'))
                 for size in ('desktop', 'mobile', 'thumb')}
+    references = [measure(path) for path in sorted(review.glob(record['id'] + '-reference-*.webp'))]
     recovered.append({
         'id': record['id'], 'design': record['title'], 'source': record['source'],
         'provenance': 'Magnific existing output, GPT 2.6',
         'classification': 'AI_CONCEPT', 'rights': 'RIGHTS_PENDING',
         'approval': 'OWNER_APPROVAL_PENDING', 'privacy': record['privacy'],
         'usage': 'local private showroom only', 'original': measure(source), 'variants': variants,
+        'reference_previews': references,
     })
 
 history = [{key: item[key] for key in ('id', 'source_index', 'sha256', 'dimensions', 'bytes',

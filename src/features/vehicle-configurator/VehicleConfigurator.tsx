@@ -27,7 +27,7 @@ const readReducedMotion = () => window.matchMedia(motionQuery).matches
 function VanConcept({ combinationId, size, coverage }: { combinationId: string | null; size: VehicleSize | null; coverage: VehicleCoverage | null }) {
   const { rear, wheel, bodyPath, coveragePath } = getVehicleConceptGeometry(size, coverage)
   const svgRef = useRef<SVGSVGElement>(null)
-  const previousGeometry = useRef({ bodyPath, wheel })
+  const previousGeometry = useRef(bodyPath)
   const id = useId()
   const bodyGradient = `${id}-body`
   const windowGradient = `${id}-window`
@@ -36,18 +36,15 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
 
   useLayoutEffect(() => {
     const previous = previousGeometry.current
-    previousGeometry.current = { bodyPath, wheel }
-    if (!svgRef.current || previous.bodyPath === bodyPath) return
+    previousGeometry.current = bodyPath
+    if (!svgRef.current || previous === bodyPath) return
 
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const body = svgRef.current?.querySelector('[data-vehicle-body]')
-      const rearWheel = svgRef.current?.querySelector('[data-rear-wheel]')
-      if (body) gsap.fromTo(body, { attr: { d: previous.bodyPath } }, { attr: { d: bodyPath }, duration: 0.38, ease: 'power2.out' })
-      if (rearWheel) gsap.fromTo(rearWheel, { x: previous.wheel - wheel }, { x: 0, duration: 0.38, ease: 'power2.out' })
+      if (svgRef.current) gsap.fromTo(svgRef.current, { opacity: 0.55 }, { opacity: 1, duration: 0.3, ease: 'power2.out' })
     })
     return () => media.revert()
-  }, [bodyPath, wheel])
+  }, [bodyPath])
 
   return (
     <div className="vehicle-concept" data-coverage={coverage ?? 'none'} data-size={size ?? 'none'}>

@@ -1,5 +1,5 @@
 {
-  "scope": "Originales sin máscaras. Los datos de contacto requieren confirmar su cobertura antes del despliegue.",
+  "scope": "Originales sin máscaras. El propietario autorizó los doce diseños y sus datos comerciales visibles exclusivamente para Preview privada.",
   "assets": [
     {
       "id": "vehicle-01",
@@ -7,7 +7,7 @@
       "sourceSha256": "d9a941b754ec38e855ad0658dda9c2896e58ee74a1a1491d7c368e02bf9b2fda",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "web, teléfono, redes y dirección",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "da5b702f5650e429988e50c17755fd66632cbf5d3998152b717941084f7dfd77",
@@ -33,7 +33,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-02",
@@ -67,7 +68,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-03",
@@ -75,7 +77,7 @@
       "sourceSha256": "e6b4d34b2583a8d82f9d03012948a164339bbf70b86c8d4aa4404eb470edf9da",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfono y redes",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "e450866abfaef66dcc487e2a876634503a2084d86eac83ad02bbe952b467d17a",
@@ -101,7 +103,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-04",
@@ -135,7 +138,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-05",
@@ -143,7 +147,7 @@
       "sourceSha256": "adb40b4a73e699d76fe9e293c538f5c18886125045fd7b9441654a6d3aa24e60",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfono y QR",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "fe780f2d279668c2f60c98c10b12cc048ebd7662f35449563239d2c997c50427",
@@ -169,7 +173,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-06",
@@ -203,7 +208,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-07",
@@ -211,7 +217,7 @@
       "sourceSha256": "f95b2af3f8a480511b29062779fcd52e51086df27c4027f31879e3ce8b03ff87",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfono y correo",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "cf42c2c36117833644d5e1ef9922205b0a8b9f33391605bd458f01d5073a2a9c",
@@ -237,7 +243,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-08",
@@ -245,7 +252,7 @@
       "sourceSha256": "d1475faa4753d3a641e62a7295818db024b8cad314b74ade0790c353b44e6927",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "web y QR",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "ec8847e99be626155391d013573a5dff4e139c48c1729ace484d541724c8fde0",
@@ -271,7 +278,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-09",
@@ -279,7 +287,7 @@
       "sourceSha256": "2d5f3b427ddf7f41075b5eef0f9fbd19bd0e9f3652487e0548151c8940fe8e4a",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfono",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "3e84dd52080e4149afcea6bcbb4f03818e516f5cb00325f67121d1712ab89594",
@@ -305,7 +313,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-10",
@@ -313,7 +322,7 @@
       "sourceSha256": "2ce6c1620bec9c72fa622bc2c94384684ef554661c2cb5501c444856c02bd633",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfono",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "b9f22bc7a950a39fac07ae0bb9b8e4ec88a4da28e12a5e57f2c95c41f50093d6",
@@ -339,7 +348,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-11",
@@ -347,7 +357,7 @@
       "sourceSha256": "c9e78ca0259c1b08425af50a18c2156776f33715e156cd7ff9d85bf076dd91cb",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfonos, correo y web",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "59459c2859120da20d0a9c112508078d3921868b60cf1e555eb7b9c2dc0cb1e1",
@@ -373,7 +383,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     },
     {
       "id": "vehicle-12",
@@ -381,7 +392,7 @@
       "sourceSha256": "3a0905c9e9f79c1f614905781b90cbbaffa1a52329cdae93990f531736d72c49",
       "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
       "contactReview": "teléfonos",
-      "previewEligible": false,
+      "previewEligible": true,
       "variants": {
         "desktop": {
           "sha256": "abc1a2e91b06e0651f45b06a9831785ec20eb55e7f3f923e27074ca5c645f151",
@@ -407,7 +418,8 @@
             270
           ]
         }
-      }
+      },
+      "contactAuthorization": "OWNER_CONFIRMED_PRIVATE_PREVIEW"
     }
   ]
 }

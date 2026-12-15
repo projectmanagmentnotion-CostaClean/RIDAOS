@@ -55,7 +55,7 @@ try {
       await send('Page.navigate', { url: `${origin}/?width=${width}&route=${encodeURIComponent(route)}#${route}` })
       await wait(`!!document.querySelector('.automotive-concepts__stage img')`)
       const buttons = '.automotive-concepts__choices button'
-      const count = localReview ? 12 : 3
+      const count = 12
       assert.equal(await evaluate(`document.querySelectorAll('${buttons}').length`), count)
       for (let i = 0; i < count; i++) {
         await evaluate(`document.querySelectorAll('${buttons}')[${i}].click()`)
@@ -68,7 +68,7 @@ try {
   await send('Page.navigate', { url: `${origin}/?matrix=1#/producto/rotulacion-furgonetas` })
   await wait(`!!document.querySelector('.vehicle-matrix')`)
   assert.equal(await evaluate(`document.querySelectorAll('.vehicle-matrix__cell').length`), 16)
-  console.log(`ORIGINALS_RENDER_QA=PASS routes=3 designs-per-route=${localReview ? 12 : 3} widths=1440,390 reduced-motion=PASS`)
+  console.log(`ORIGINALS_RENDER_QA=PASS routes=3 designs-per-route=12 local=${localReview} widths=1440,390 reduced-motion=PASS`)
 } finally {
   socket?.close(); browser?.kill(); server.kill(); await sleep(300)
   await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })

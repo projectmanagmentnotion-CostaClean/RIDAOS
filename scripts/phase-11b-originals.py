@@ -9,8 +9,7 @@ inventory = json.loads((root / 'docs/ridaos-cinematic-commerce/phase-11b-automot
 target = root / 'review-assets/originals'
 target.mkdir(parents=True, exist_ok=True)
 
-# Visual inspection of the original contact sheet. Contact ownership is not
-# established by the design-use authorization. Keep these out of Preview.
+# Visible contact categories, explicitly covered by the owner's private Preview authorization.
 contacts = {
     'vehicle-01': 'web, teléfono, redes y dirección',
     'vehicle-03': 'teléfono y redes',
@@ -52,8 +51,8 @@ for item in inventory['recovered']:
     records.append({'id': item['id'], 'design': names.get(item['id'], item['design']), 'sourceSha256': digest,
                     'rights': 'OWNER_CONFIRMED_PRIVATE_PREVIEW',
                     'contactReview': contacts.get(item['id'], 'no se observan datos de contacto'),
-                    'previewEligible': item['id'] not in contacts, 'variants': variants})
-report = {'scope': 'Originales sin máscaras. Los datos de contacto requieren confirmar su cobertura antes del despliegue.', 'assets': records}
+                    'previewEligible': True, 'contactAuthorization': 'OWNER_CONFIRMED_PRIVATE_PREVIEW', 'variants': variants})
+report = {'scope': 'Originales sin máscaras. El propietario autorizó los doce diseños y sus datos comerciales visibles exclusivamente para Preview privada.', 'assets': records}
 (root / 'docs/ridaos-cinematic-commerce/phase-11b-originals-evidence.json').write_text(
     json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 catalog = [{'id': r['id'], 'name': r['design'], 'previewEligible': r['previewEligible']} for r in records]

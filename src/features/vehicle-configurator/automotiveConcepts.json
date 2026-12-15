@@ -2,7 +2,7 @@
   {
     "id": "vehicle-01",
     "name": "Fourclima",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-02",
@@ -12,7 +12,7 @@
   {
     "id": "vehicle-03",
     "name": "Siangas",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-04",
@@ -22,7 +22,7 @@
   {
     "id": "vehicle-05",
     "name": "Reparacions i Serveis",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-06",
@@ -32,31 +32,31 @@
   {
     "id": "vehicle-07",
     "name": "Granados",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-08",
     "name": "Tres Llunes",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-09",
     "name": "Instal·lacions Manel",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-10",
     "name": "Fast Gas",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-11",
     "name": "TecniLlaves",
-    "previewEligible": false
+    "previewEligible": true
   },
   {
     "id": "vehicle-12",
     "name": "Satinox",
-    "previewEligible": false
+    "previewEligible": true
   }
 ]

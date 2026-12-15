@@ -13,41 +13,6 @@ const lights = [
 const wrap = (value: number, length: number) => ((value % length) + length) % length
 const motionQuery = '(prefers-reduced-motion: reduce)'
 
-function IndustrialStage() {
-  return <svg className="automotive-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="auto-wall" x2="0" y2="1"><stop stopColor="#10151b"/><stop offset="1" stopColor="#252b30"/></linearGradient>
-      <linearGradient id="auto-floor" x2="0" y2="1"><stop stopColor="#30353a"/><stop offset="1" stopColor="#0b0e12"/></linearGradient>
-      <radialGradient id="auto-light"><stop stopColor="#dce7f1" stopOpacity=".21"/><stop offset="1" stopColor="#b7c8db" stopOpacity="0"/></radialGradient>
-      <linearGradient id="auto-roof" x2="0" y2="1"><stop stopColor="#0d1116"/><stop offset="1" stopColor="#252b30"/></linearGradient>
-      <radialGradient id="auto-vignette"><stop offset="0.35" stopColor="#080b10" stopOpacity="0"/><stop offset="1" stopColor="#080b10" stopOpacity=".72"/></radialGradient>
-    </defs>
-    <path d="M0 0H1200V347H0Z" fill="url(#auto-wall)"/>
-    <path d="M0 0H1200L1000 185H200Z" fill="url(#auto-roof)"/>
-    <ellipse cx="600" cy="250" rx="490" ry="200" fill="url(#auto-light)"/>
-    <g fill="none" stroke="#606971" strokeOpacity=".22" strokeWidth="1">
-      {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${i * 150} 0 L${360 + i * 60} 342`}/>)}
-      {[70, 120, 166, 207, 246, 281, 312, 339].map(y => <path key={y} d={`M0 ${y}H1200`}/>)}
-    </g>
-    <g fill="none" stroke="#d5e0e9" strokeWidth="2.5" strokeLinejoin="round" opacity=".29">
-      {[0, 1, 2].map(row => Array.from({ length: 7 }, (_, col) => {
-        const x = col * (204 - row * 30) - 25 + row * 65
-        const y = 8 + row * 49
-        const w = 150 - row * 22
-        return <path key={`${row}-${col}`} d={`M${x} ${y} l${w * .2} -14 h${w * .6} l${w * .2} 14 l${-w * .2} 14 h${-w * .6}Z`}/>
-      }))}
-    </g>
-    <path d="M0 342H1200V520H0Z" fill="url(#auto-floor)"/>
-    <ellipse cx="600" cy="386" rx="420" ry="48" fill="url(#auto-light)"/>
-    <g stroke="#77818a" strokeOpacity=".2" fill="none">
-      {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${420 + i * 30} 342 L${-300 + i * 150} 520`}/>)}
-      {[354, 370, 395, 430, 480].map(y => <path key={y} d={`M0 ${y}H1200`}/>)}
-    </g>
-    <path d="M0 342H1200" stroke="#a1abb5" strokeOpacity=".26"/>
-    <path d="M0 0H1200V520H0Z" fill="url(#auto-vignette)"/>
-  </svg>
-}
-
 /** A continuous position drives the five recycled slots. Only three are prominent at rest. */
 export function AutomotiveCinematicHero({ title, description, eyebrow }: { title: string; description: string; eyebrow: string }) {
   const stage = useRef<HTMLDivElement>(null)
@@ -85,7 +50,7 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
       slot.dataset.active = String(distance < .5)
       gsap.set(slot, {
         xPercent: -50, x: delta * width * (small ? .57 : .49),
-        scale: .72 + .28 * prominence, opacity: fade * (.68 + .32 * prominence),
+        scale: .72 + .28 * prominence, opacity: fade * (.92 + .08 * prominence),
         filter: small ? 'none' : `blur(${(1 - prominence) * 2.4}px)`,
         zIndex: Math.round(10 - distance * 3), visibility: distance < 1.85 ? 'visible' : 'hidden',
       })
@@ -153,9 +118,11 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
         const dx = event.clientX - start.x
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(event.clientY - start.y)) move(dx < 0 ? 1 : -1)
       }} onPointerCancel={() => { pointer.current = null }}>
-      <IndustrialStage />
+      <picture className="automotive-scene" aria-hidden="true">
+        <source media="(max-width: 700px)" srcSet="/assets/editorial/vehicles/automotive-studio-depth-portrait-720.webp" />
+        <img src="/assets/editorial/vehicles/automotive-studio-depth-1024.webp" srcSet="/assets/editorial/vehicles/automotive-studio-depth-1024.webp 1024w, /assets/editorial/vehicles/automotive-studio-depth-1920.webp 1920w" sizes="100vw" alt="" decoding="async" />
+      </picture>
       <div className="automotive-hero__ambient" aria-hidden="true" />
-      <div className="automotive-hero__word" aria-hidden="true">{concepts[selected].name}</div>
       {Array.from({ length: 5 }, (_, i) => <div key={i} ref={node => { slots.current[i] = node }} className="automotive-hero__vehicle" data-carousel-vehicle aria-hidden="true">
         <span className="automotive-hero__shadow" /><img alt="" decoding="async" draggable={false} width="1600" height="900" />
       </div>)}

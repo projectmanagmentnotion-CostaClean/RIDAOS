@@ -2,7 +2,7 @@
 
 ## Implementación
 
-`AutomotiveCinematicHero` sustituye la cabecera de rotulación únicamente en la Preview habilitada. Cinco nodos reutilizables sostienen las tres posiciones visibles y las entradas y salidas. GSAP anima la posición continua, la escala, la opacidad, el desenfoque y la luz ambiental. Una nueva orden interrumpe la animación desde su posición actual. Las preferencias de movimiento reducido aplican el cambio inmediatamente.
+`AutomotiveCinematicHero` sustituye la cabecera de rotulación únicamente en la Preview habilitada. Cinco nodos reutilizables sostienen las tres posiciones visibles y las entradas y salidas. GSAP anima la posición continua, la escala, la opacidad, el desenfoque y la luz ambiental. Una nueva orden interrumpe la animación desde su posición actual. Las preferencias de movimiento reducido aplican el cambio inmediatamente. El escenario utiliza WebP de las referencias de taller proporcionadas y no contiene texto superpuesto.
 
 Se mantienen controles nativos, teclado sobre las flechas, gestos táctiles y enlaces de presupuesto y configurador. La Preview utiliza exclusivamente las variantes autorizadas registradas en `phase-11b-originals-evidence.json`. La configuración de publicación sigue deshabilitada por defecto.
 

@@ -1,6 +1,6 @@
 # Decision and open-question log
 
-La [Preview protegida de Phase 11B](https://ridaos-faxord77y-projectmanagmentnotion-costacleans-projects.vercel.app/) incluye conceptos genéricos y excluye las doce referencias privadas. Se verificó la autenticación y se conserva la revisión automotriz local hasta aprobar derechos y privacidad.
+La [Preview de Phase 11B](https://ridaos-lh2gq91mo-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY con protección de autenticación en Vercel. Incluye conceptos genéricos y excluye las doce referencias privadas. La revisión automotriz permanece local hasta aprobar derechos y privacidad.
 
 ## Phase 11B · Reutilización automotriz
 

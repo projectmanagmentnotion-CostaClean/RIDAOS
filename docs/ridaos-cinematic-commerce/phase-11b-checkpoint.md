@@ -38,6 +38,8 @@ Las máscaras son una ayuda para la revisión y requieren validación humana. Lo
 ## Imágenes adaptables
 
 Se añadieron 18 variantes WebP locales de los nueve conceptos genéricos existentes. El manifiesto y el inventario registran las variantes. El navegador selecciona el tamaño mediante `srcset` y `sizes` en tarjetas, DTI y servicios. Las pruebas verifican dimensiones, selección móvil y escritorio. Suite 180/180, lint, build y diff check aprobados. No se generaron imágenes adicionales.
+
+La [Preview adaptable](https://ridaos-lh2gq91mo-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde al commit `03f318d`. Vercel confirma READY, entorno Preview y protección `vercel_authentication`. Se desplegó desde un archivo Git del commit, excluyendo fuentes y derivados privados. La comprobación autenticada mediante enlace temporal compartible fue rechazada por la revisión automática y no se ejecutó. No se modificó Production.
 | CREDITS_USED | 520 del piloto autorizado; 0 adicionales en la recuperación de las doce imágenes |
 
 El consumo histórico de 5.280 créditos de las doce imágenes precede a esta recuperación. El estado de derechos de las referencias y las diferencias de tipografía y cámara constan en la [revisión individual](phase-11b-automotive-reuse.md). La validación local de rendimiento no representa datos de usuarios reales.

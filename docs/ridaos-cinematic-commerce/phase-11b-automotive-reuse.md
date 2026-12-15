@@ -1,5 +1,7 @@
 # Reutilización automotriz · revisión privada
 
+La decisión posterior del propietario permite usar los originales sin parches en Preview privada. La [evidencia actual](phase-11b-originals-evidence.json) identifica los nueve diseños con contactos visibles pendientes y los tres integrados. Los derivados enmascarados anteriores se conservan solo como historial local y ya no se muestran en la Preview de integración.
+
 La galería local utiliza doce resultados existentes de GPT 2.6. Todos figuran como completados en Magnific y los PNG descargados miden 3840 × 2160 con canal alfa. Se registraron las 12 descargas de resultados y 22 referencias mediante Magnific. Se conservaron los originales en `phase11b-automotive.local` y las referencias en `phase11b-references.local`, ambos excluidos de Git y Vercel.
 
 | Revisión | Resultado visual | Corrección antes de publicar |

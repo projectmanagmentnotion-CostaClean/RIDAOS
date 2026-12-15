@@ -1,5 +1,9 @@
 # Retrospectiva · Phase 11B
 
+## Originales sin parches
+
+La decisión artística posterior conserva los PNG y permite derivados WebP sin máscaras. La autorización del diseño y la cobertura de datos de contacto se registran por separado. Tres piezas sin contactos visibles entraron en la Preview; nueve permanecen locales. El QA renderizado verificó tres rutas y dos anchos. La lección sobre separar derechos y privacidad ya figura en esta retrospectiva. No se propone un cambio al framework maestro.
+
 ## Contexto y resultado
 
 Se recuperaron doce resultados automotrices existentes y se mantuvieron separados del configurador de 16 combinaciones. El showroom privado permite comparar referencias y resultados. Los conceptos genéricos se integraron en la Preview protegida. Los originales autorizados y la aprobación visual final siguen pendientes.

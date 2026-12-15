@@ -1,5 +1,17 @@
 # Checkpoint · Phase 11B
 
+## Integración de originales sin parches
+
+El propietario autorizó los doce diseños para Preview privada y decidió conservar su rotulación íntegra. Se verificaron los doce PNG de 3840 × 2160 por SHA-256. Los WebP se obtienen directamente de esos originales mediante recorte de margen totalmente transparente y escalado uniforme, sin máscaras ni edición de texto. Los PNG no se modificaron.
+
+La [evidencia individual](phase-11b-originals-evidence.json) registra procedencia, hashes y revisión de contactos. Klimakvi, Tecnifrio y Fills Rocha López se integraron como renders conceptuales en la [Preview protegida](https://ridaos-izwjnms0p-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio). Los otros nueve contienen datos de contacto visibles cuyo alcance de uso no está confirmado individualmente. Sus versiones sin parches quedan solo en el showroom local. Fourclima, Siangas y Reparacions i Serveis tienen prioridad para resolver esa cobertura.
+
+Vercel informó READY en Preview con autenticación. El QA Chromium local sobre build comprobó las tres piezas en portfolio, producto de furgonetas y rotulación comercial a 1440 y 390 px, con movimiento reducido y matriz 16/16. La sesión autenticada remota no se ha verificado. Suite 185/185, lint y build PASS. Los diseños no se asignaron a tamaños ni coberturas del configurador. Se conservaron los estudios conceptuales de las 16 combinaciones.
+
+Phase 12 se mantiene separada. No se modificaron Production, main, DNS ni servicios comerciales. No se generaron imágenes ni se consumieron créditos adicionales.
+
+Para integrar Phase 12, conservar su rama y sus cambios pendientes. La biblioteca conceptual es independiente del configurador y está habilitada por una variable exclusiva de Preview. Al integrar, mantener esa separación y ejecutar el QA de rutas, el flujo DTI y las pruebas de publicación en el árbol combinado. El worktree de Phase 12 tiene cambios propios en `src/pages/Legal.tsx`; no se tocaron.
+
 Base `97912a4`, rama `feat/ridaos-phase-11b-visual-assets`. Se conserva Phase 12 en su worktree independiente. La política DTI-only de Production permanece intacta.
 
 El [inventario](phase-11b-asset-audit.md), la [reutilización automotriz](phase-11b-automotive-reuse.md), la [matriz](phase-11b-production-matrix.md), la [hoja visual](phase-11b-visual-approval-sheet.md), el [registro de derechos](phase-11b-asset-rights-register.md) y el [QA](phase-11b-rendered-qa.md) describen las decisiones y límites. El piloto genérico autorizado consumió 520 créditos antes de la instrucción posterior de reutilización. No se generaron recursos adicionales después de esa instrucción. Las doce imágenes históricas se recuperaron sin generación.

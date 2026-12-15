@@ -1,5 +1,9 @@
 # Derechos y procedencia · Phase 11B
 
+## Autorización de originales automotrices
+
+El propietario confirmó el uso de los doce diseños originales en Preview privada sin parches. La autorización del diseño queda registrada para ese alcance. La [evidencia individual](phase-11b-originals-evidence.json) separa los contactos visibles pendientes de cobertura. Nueve diseños permanecen locales hasta confirmar el uso de esos datos. Los otros tres se integran como renders conceptuales en la Preview. No existe autorización de Production.
+
 | Grupo | Procedencia | Estado de uso |
 | --- | --- | --- |
 | 40 PNG históricos | Biblioteca local de referencias del propietario | Derechos y permisos de terceros pendientes; solo inspección interna |

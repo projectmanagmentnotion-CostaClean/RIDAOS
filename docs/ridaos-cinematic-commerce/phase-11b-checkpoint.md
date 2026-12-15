@@ -109,3 +109,9 @@ El showroom guarda decisiones visuales y notas en el navegador y permite exporta
 ## Configurador sin deformación
 
 La [Preview verificada](https://ridaos-81iy67374-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a 82b8fd2, estado READY. HTTP 200 autenticado y 302 sin sesión. La transición de tamaño usa opacidad sobre la silueta estable. Se verificaron 179/179 pruebas, lint, build y showroom. Las decisiones locales pueden exportarse a JSON; no acreditan derechos. Los originales autorizados, derechos y aprobación final siguen pendientes.
+
+## Estudios de material y QA diferencial
+
+El código `3a129f4` reutiliza los pilotos genéricos en DTI, pegatinas y textil, con variantes adaptativas y estudios de material. La [Preview protegida](https://ridaos-gltvp482j-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a ese código. Las pruebas unitarias 183/183, lint, TypeScript y build pasaron. Edge capturó 56 vistas del build en siete anchos sin errores automáticos de geometría, imágenes, consola o red local. Véase [QA diferencial](phase-11b-rendered-qa.md). Los informes de capturas quedan en local.
+
+El pipeline está operativo. La producción fotográfica definitiva, la integración de originales aprobados y la aprobación visual final siguen pendientes del propietario. No se consumieron créditos adicionales ni se modificó Production.

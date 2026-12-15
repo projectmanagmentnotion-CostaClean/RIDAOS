@@ -63,3 +63,8 @@ Los estudios S, M y L reutilizan una base por talla con máscaras de cobertura. 
 - Mantener ilustraciones y fotografías conceptuales identificadas hasta recibir aprobación de publicación.
 - Limitar la limpieza de GSAP a las propiedades animadas y mantener el catálogo completo en Preview.
 - Conservar DTI-only en Production. Véase el [checkpoint](phase-11-checkpoint.md).\n
+
+
+## Phase 11B — alcance confirmado
+
+El propietario confirmó el uso de los doce diseños en Preview privada protegida. Las correcciones de privacidad requieren revisión individual. La exportación identifica la revisión mediante SHA-256. Véase el [checkpoint](phase-11b-checkpoint.md).

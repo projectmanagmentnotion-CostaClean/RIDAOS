@@ -95,3 +95,8 @@ Use the [Phase 06B + 07A acceptance matrix](phase-06b-07a-acceptance-matrix.md) 
 # Phase 11 — Experiencia cinematográfica
 
 El [checkpoint de Phase 11](phase-11-checkpoint.md) reúne la dirección artística, la matriz de servicios y la evidencia de validación. Los conceptos provisionales conservan su identificación hasta obtener originales y derechos de publicación.\n
+
+
+## Phase 11B — revisión privada
+
+El [checkpoint](phase-11b-checkpoint.md) enlaza la Preview protegida, la evidencia y las aprobaciones individuales pendientes. Los originales permanecen locales.

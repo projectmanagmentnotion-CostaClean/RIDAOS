@@ -119,3 +119,7 @@ El pipeline está operativo. La producción fotográfica definitiva, la integrac
 ## Revisión privada actualizada
 
 Se alinearon uniformemente los doce derivados privados y se midieron sus límites alfa. La hoja comparativa original/derivado se genera con `python scripts/phase-11b-review-sheet.py --compare` y permanece fuera de Git y Vercel. El QA del showroom pasó 12/12. La [retrospectiva](../lessons/2026-12-15-phase-11b-retrospective.md) registra los límites de la alineación y el aprendizaje local. Estos cambios privados no alteran la Preview de conceptos.
+
+## Comparador de escaparates
+
+El código `bcc9607` incorpora un comparador accesible entre las dos ilustraciones existentes del mismo escaparate. Chromium verificó la carga de ambas imágenes, el control por teclado y el ancho móvil. Las 183 pruebas, lint y build pasaron. La [Preview de este código](https://ridaos-d177yg6q9-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY en el entorno Preview con autenticación Vercel. Se desplegó desde un archivo Git que excluye las fuentes privadas. Production permanece sin cambios.

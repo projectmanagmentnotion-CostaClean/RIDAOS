@@ -1,0 +1,62 @@
+[
+  {
+    "id": "vehicle-01",
+    "name": "Fourclima",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-02",
+    "name": "Klimakvi",
+    "previewEligible": true
+  },
+  {
+    "id": "vehicle-03",
+    "name": "Siangas",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-04",
+    "name": "Tecnifrio",
+    "previewEligible": true
+  },
+  {
+    "id": "vehicle-05",
+    "name": "Reparacions i Serveis",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-06",
+    "name": "Fills Rocha López",
+    "previewEligible": true
+  },
+  {
+    "id": "vehicle-07",
+    "name": "Granados",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-08",
+    "name": "Tres Llunes",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-09",
+    "name": "Instal·lacions Manel",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-10",
+    "name": "Fast Gas",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-11",
+    "name": "TecniLlaves",
+    "previewEligible": false
+  },
+  {
+    "id": "vehicle-12",
+    "name": "Satinox",
+    "previewEligible": false
+  }
+]

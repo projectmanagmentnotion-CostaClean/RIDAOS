@@ -1,4 +1,11 @@
 {
+  "automotiveConceptLibrary": {
+    "scope": "protected-preview-only",
+    "classification": "AI_CONCEPT",
+    "evidence": "docs/ridaos-cinematic-commerce/phase-11b-originals-evidence.json",
+    "catalog": "src/features/vehicle-configurator/automotiveConcepts.json",
+    "configuratorMapping": "none"
+  },
   "available": [
     {
       "path": "/assets/brand/ridaos-logo-black.svg",

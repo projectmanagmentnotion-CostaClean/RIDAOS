@@ -1,0 +1,7 @@
+.automotive-concepts__stage { margin: 1.5rem 0; max-width: 900px; background: radial-gradient(ellipse at 50% 80%, #293330, #101515 70%); border: 1px solid #39423f; border-radius: 1rem; overflow: hidden; }
+.automotive-concepts__stage img { display: block; width: 100%; height: auto; }
+.automotive-concepts__stage figcaption, .automotive-concepts__stage [role='status'] { padding: .8rem 1rem; }
+.automotive-concepts__choices { display: flex; flex-wrap: wrap; gap: .6rem; }
+.automotive-concepts__choices button { color: inherit; background: #18201e; border: 1px solid #59665f; padding: .65rem 1rem; border-radius: .5rem; cursor: pointer; }
+.automotive-concepts__choices button[aria-pressed='true'] { border-color: var(--cinema-teal, #64d8bc); }
+.automotive-concepts__choices button:focus-visible { outline: 2px solid #a9e9d7; outline-offset: 3px; }

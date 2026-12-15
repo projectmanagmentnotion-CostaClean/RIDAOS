@@ -1,0 +1,413 @@
+{
+  "scope": "Originales sin máscaras. Los datos de contacto requieren confirmar su cobertura antes del despliegue.",
+  "assets": [
+    {
+      "id": "vehicle-01",
+      "design": "Fourclima",
+      "sourceSha256": "d9a941b754ec38e855ad0658dda9c2896e58ee74a1a1491d7c368e02bf9b2fda",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "web, teléfono, redes y dirección",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "da5b702f5650e429988e50c17755fd66632cbf5d3998152b717941084f7dfd77",
+          "bytes": 627350,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "0625a65b68a26b6575e711427cc44bc933baf81abad8c38d0e3233b04f4fd8b0",
+          "bytes": 258466,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "a2b80ccf7886b78e2f9c4299c4a88c47f64a7c7ca7ddf6f760873b109f42b9c6",
+          "bytes": 75660,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-02",
+      "design": "Klimakvi",
+      "sourceSha256": "9a7cc97f75957ae51ff5f4c4254fc143b3e308885fcea7db7f72b99526e99352",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "no se observan datos de contacto",
+      "previewEligible": true,
+      "variants": {
+        "desktop": {
+          "sha256": "f55efba614431ab13e1fcd5f2d3c9152a9957466d05fbb3529be75376d90b250",
+          "bytes": 483946,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "580079336e911ffed0b21647feffe1ee837d2ac0804cb2d0b5c8c8308ffd31dc",
+          "bytes": 198454,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "798c0768aa80c2598da810c04c785d28d80f873b3601bdb447eec712c586cf40",
+          "bytes": 57372,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-03",
+      "design": "Siangas",
+      "sourceSha256": "e6b4d34b2583a8d82f9d03012948a164339bbf70b86c8d4aa4404eb470edf9da",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfono y redes",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "e450866abfaef66dcc487e2a876634503a2084d86eac83ad02bbe952b467d17a",
+          "bytes": 552412,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "f276579e50ee2c934893e41b7efd6be53e7f1557fb2c3f67fe47941233f49737",
+          "bytes": 227492,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "6c1d2d1e806ef14aa194f91d8d07b63a8597ad49d930b66fcf4a49c862705842",
+          "bytes": 66796,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-04",
+      "design": "Tecnifrio",
+      "sourceSha256": "8b37a3594834df1f56619a33fd7a3ca30cc8962ce7fe65c7d3192af084f29deb",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "no se observan datos de contacto",
+      "previewEligible": true,
+      "variants": {
+        "desktop": {
+          "sha256": "86ef7a9365fb4cd0da9d35f3e595b152d28cbb3fc47b265fa5bfdfcc439350a9",
+          "bytes": 552840,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "7d33d12df08c998385287a5c25829778d3c79ca62790f6bda8c6d6edcd797964",
+          "bytes": 224766,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "83845677178ac74c8a9d2f6ed8e6362f49be25dce08dfa2512d73a235d65ba23",
+          "bytes": 66712,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-05",
+      "design": "Reparacions i Serveis",
+      "sourceSha256": "adb40b4a73e699d76fe9e293c538f5c18886125045fd7b9441654a6d3aa24e60",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfono y QR",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "fe780f2d279668c2f60c98c10b12cc048ebd7662f35449563239d2c997c50427",
+          "bytes": 545036,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "2db555053a2e48f314329f1b101fb0c6e3631cda9803a34aa29300c175e1cd4e",
+          "bytes": 204490,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "130b8a0450b61e933a71f470a71649d27dd044ea7ed18fcf1c2dce43f1fee015",
+          "bytes": 56510,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-06",
+      "design": "Fills Rocha López",
+      "sourceSha256": "701c34e2a69e332fd8c1dd991b57c9413694cf22d7ad2f144446c60dabffbebc",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "no se observan datos de contacto",
+      "previewEligible": true,
+      "variants": {
+        "desktop": {
+          "sha256": "ed62eb62e8755c963d94d5c5621f60ea3c89d086de8056dbd3c29da4922a52d2",
+          "bytes": 524790,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "cb16eb6fe9b713e560891db3a5a703bfae4fe7e144f544b34c22d5c329c295c3",
+          "bytes": 211220,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "676f2e15dce8ea0a2f418ba9f30187082ee70986b7fba1ad993d194a6aaaea97",
+          "bytes": 59824,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-07",
+      "design": "Granados",
+      "sourceSha256": "f95b2af3f8a480511b29062779fcd52e51086df27c4027f31879e3ce8b03ff87",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfono y correo",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "cf42c2c36117833644d5e1ef9922205b0a8b9f33391605bd458f01d5073a2a9c",
+          "bytes": 506836,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "387bcc7e75bd9a5cbf4a0dcf3f104df5b1cc78783b19e44eea77ec6cee25adcc",
+          "bytes": 208558,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "6b591cead330a4fbc64609682b681490bd06ef8dd0bbbeedbf133a310bc219a4",
+          "bytes": 60308,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-08",
+      "design": "Tres Llunes",
+      "sourceSha256": "d1475faa4753d3a641e62a7295818db024b8cad314b74ade0790c353b44e6927",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "web y QR",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "ec8847e99be626155391d013573a5dff4e139c48c1729ace484d541724c8fde0",
+          "bytes": 625936,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "83c35152f6e1c4b432ebd6b171d518ccb0b436c7759e0b83bb23433cb1460c2b",
+          "bytes": 252532,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "3fcb9643d5c966896c59f0add5ad6c1f016f4a6c0a1ca64dcebce679b00c6bf8",
+          "bytes": 73880,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-09",
+      "design": "Instal·lacions Manel",
+      "sourceSha256": "2d5f3b427ddf7f41075b5eef0f9fbd19bd0e9f3652487e0548151c8940fe8e4a",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfono",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "3e84dd52080e4149afcea6bcbb4f03818e516f5cb00325f67121d1712ab89594",
+          "bytes": 447820,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "d0b14039a37db79d92f3cf61216575a98c8289ef5e5ab0c47b372af1d2846417",
+          "bytes": 184826,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "91c7837af9bdbe7e587f80565b1aaaf571cf977e29f34c3ae93262d103f98a84",
+          "bytes": 51880,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-10",
+      "design": "Fast Gas",
+      "sourceSha256": "2ce6c1620bec9c72fa622bc2c94384684ef554661c2cb5501c444856c02bd633",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfono",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "b9f22bc7a950a39fac07ae0bb9b8e4ec88a4da28e12a5e57f2c95c41f50093d6",
+          "bytes": 469222,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "92c505254e5dce46e39347157728dfa2f3f07fc0f3df5c2dea20b777eba77e5d",
+          "bytes": 193142,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "edfb6dbb77663dbc242e61724694767491e80b9866fa2de1ce08acd1407dad87",
+          "bytes": 55542,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-11",
+      "design": "TecniLlaves",
+      "sourceSha256": "c9e78ca0259c1b08425af50a18c2156776f33715e156cd7ff9d85bf076dd91cb",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfonos, correo y web",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "59459c2859120da20d0a9c112508078d3921868b60cf1e555eb7b9c2dc0cb1e1",
+          "bytes": 505414,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "555bb5a71ea1c2d3c9f45ac18f0cfe429a87d2987aa3fce4f0c7836316db8603",
+          "bytes": 205792,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "db20e55d3d4afb27e82f03ec7ce40722f68b8b48d9491e9c160ddb8f21d5d74c",
+          "bytes": 59474,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "id": "vehicle-12",
+      "design": "Satinox",
+      "sourceSha256": "3a0905c9e9f79c1f614905781b90cbbaffa1a52329cdae93990f531736d72c49",
+      "rights": "OWNER_CONFIRMED_PRIVATE_PREVIEW",
+      "contactReview": "teléfonos",
+      "previewEligible": false,
+      "variants": {
+        "desktop": {
+          "sha256": "abc1a2e91b06e0651f45b06a9831785ec20eb55e7f3f923e27074ca5c645f151",
+          "bytes": 511236,
+          "dimensions": [
+            1600,
+            900
+          ]
+        },
+        "mobile": {
+          "sha256": "a30593d6c1d9a9513b79edeac506cc9f787f3c1cc9c3f4c59220608d70814900",
+          "bytes": 207318,
+          "dimensions": [
+            960,
+            540
+          ]
+        },
+        "thumb": {
+          "sha256": "4d747546388557d45fdeeb9b76175e57ca1558290f233cea6da12fe5ba1569d5",
+          "bytes": 58892,
+          "dimensions": [
+            480,
+            270
+          ]
+        }
+      }
+    }
+  ]
+}

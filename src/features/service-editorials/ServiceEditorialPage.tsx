@@ -6,6 +6,8 @@ import { responsivePilot } from '../../lib/responsivePilot'
 import { ppfConceptImage, ppfConceptSources } from '../../lib/responsivePpf'
 import { StorefrontComparison, WrappingComparison } from './WrappingComparison'
 import { PpfCoverageOverlay } from './PpfCoverageOverlay'
+import { AutomotiveConceptGallery } from '../vehicle-configurator/AutomotiveConceptGallery'
+import { automotivePreviewEnabled } from '../vehicle-configurator/automotivePreview'
 import './serviceEditorial.css'
 
 export type EditorialServiceKey = 'wrapping' | 'ppf' | 'rotulacion-comercial' | 'escaparates' | 'lonas-carteleria' | 'diseno-grafico'
@@ -185,6 +187,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
         </figure>}
       </header>
 
+      {service === 'rotulacion-comercial' && automotivePreviewEnabled() && <AutomotiveConceptGallery />}
       <section aria-labelledby={`${service}-detail-title`} className="service-editorial-detail">
         <div className="service-editorial-detail__lead">
           <p className="home-services__eyebrow">El proyecto, en contexto</p>

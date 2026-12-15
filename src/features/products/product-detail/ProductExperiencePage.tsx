@@ -31,6 +31,8 @@ import {
   useDiscoverability,
 } from '../../discoverability'
 import { VehicleConfigurator } from '../../vehicle-configurator/VehicleConfigurator'
+import { AutomotiveConceptGallery } from '../../vehicle-configurator/AutomotiveConceptGallery'
+import { automotivePreviewEnabled } from '../../vehicle-configurator/automotivePreview'
 
 type ProductExperiencePageProps = {
   category: CatalogCategoryKey
@@ -217,10 +219,11 @@ export function ProductExperiencePage({
       gallery={
         enabled.has('gallery') ? (
           <>
+            {category === 'rotulacion' && automotivePreviewEnabled() ? <AutomotiveConceptGallery /> : null}
             {category === 'rotulacion' ? <VehicleConfigurator /> : null}
             <ProductGallerySection frames={galleryFrames} />
           </>
-        ) : category === 'rotulacion' ? <VehicleConfigurator /> : null
+        ) : category === 'rotulacion' ? <>{automotivePreviewEnabled() && <AutomotiveConceptGallery />}<VehicleConfigurator /></> : null
       }
       motionStudy={category === 'neones' ? <NeonLightingStudySection /> : optionDefinition?.familyKey === 'dti' || optionDefinition?.familyKey === 'textile' || optionDefinition?.familyKey === 'stickers' ? <MaterialDetailStudy family={optionDefinition.familyKey} /> : null}
       hero={

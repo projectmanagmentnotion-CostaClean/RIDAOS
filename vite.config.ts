@@ -12,6 +12,21 @@ function privateReviewAssets(): Plugin {
       if (url.includes('/review-assets/') || url.includes('/phase11b-automotive.local/') || url.includes('/phase11b-references.local/')) {
         response.writeHead(404).end(); return
       }
+      if (url.startsWith('/__private-review-original/')) {
+        const host = (request.headers.host ?? '').split(':')[0]
+        const peer = request.socket.remoteAddress ?? ''
+        const match = /^\/__private-review-original\/(vehicle-(?:0[1-9]|1[0-2])-(?:desktop|mobile)\.webp)$/.exec(url)
+        if (process.env.RIDAOS_PRIVATE_ASSET_REVIEW !== '1' || !['localhost', '127.0.0.1'].includes(host) ||
+          !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(peer) || !match || !['GET', 'HEAD'].includes(request.method ?? '')) {
+          response.writeHead(404).end(); return
+        }
+        const file = path.resolve('review-assets/originals', match[1])
+        if (!existsSync(file)) { response.writeHead(404).end(); return }
+        response.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
+        if (request.method === 'HEAD') response.end()
+        else createReadStream(file).pipe(response)
+        return
+      }
       if (!url.startsWith('/__private-review/')) return next()
       const host = (request.headers.host ?? '').split(':')[0]
       const peer = request.socket.remoteAddress ?? ''

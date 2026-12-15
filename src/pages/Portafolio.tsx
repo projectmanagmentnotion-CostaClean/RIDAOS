@@ -4,8 +4,8 @@ import SectionHeader from '../components/SectionHeader'
 import { portfolioCategories, portfolioProjects } from '../features/portfolio/portfolioProjects'
 import { publicRoutes } from '../lib/navigation'
 import './portfolioGallery.css'
-import { PrivateVehicleShowroom } from '../features/vehicle-configurator/PrivateVehicleShowroom'
-import { PreviewVehicleReview } from '../features/vehicle-configurator/PreviewVehicleReview'
+import { AutomotiveConceptGallery } from '../features/vehicle-configurator/AutomotiveConceptGallery'
+import { automotivePreviewEnabled } from '../features/vehicle-configurator/automotivePreview'
 
 /** Projects are published only after the owner has cleared their images and copy. */
 function Portafolio() {
@@ -13,7 +13,6 @@ function Portafolio() {
   const approved = portfolioProjects.filter(project => project.publicationApproved)
   const visible = approved.filter(project => category === 'Todas' || project.category === category)
   const localReview = import.meta.env.DEV && import.meta.env.VITE_PRIVATE_ASSET_REVIEW === '1' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
-  const previewReview = import.meta.env.VITE_PHASE11B_REVIEW === '1' && window.location.hostname.endsWith('.vercel.app')
   return (
     <PageShell className="premium-page portfolio-page">
       <SectionHeader
@@ -23,7 +22,7 @@ function Portafolio() {
         hero
         title="Proyectos Ridaos."
       />
-      {previewReview ? <PreviewVehicleReview /> : localReview ? <PrivateVehicleShowroom /> : approved.length > 0 ? (
+      {localReview ? <AutomotiveConceptGallery local /> : automotivePreviewEnabled() ? <AutomotiveConceptGallery /> : approved.length > 0 ? (
         <section className="portfolio-gallery" aria-label="Proyectos publicados">
           <div className="portfolio-filters" aria-label="Filtrar proyectos">
             {['Todas', ...portfolioCategories].map(item => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}

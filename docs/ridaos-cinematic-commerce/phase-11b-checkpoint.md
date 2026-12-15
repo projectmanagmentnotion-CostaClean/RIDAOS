@@ -1,5 +1,7 @@
 # Checkpoint · Phase 11B
 
+La [Preview vigente](https://ridaos-l9583awqk-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) corresponde a `df9a705`, READY con autenticación. Añade el fundido GSAP entre los diseños elegibles tras cargar la imagen y elimina la transición con movimiento reducido. QA local sobre build aprobado en las tres rutas a 1440 y 390 px.
+
 ## Integración de originales sin parches
 
 El propietario autorizó los doce diseños para Preview privada y decidió conservar su rotulación íntegra. Se verificaron los doce PNG de 3840 × 2160 por SHA-256. Los WebP se obtienen directamente de esos originales mediante recorte de margen totalmente transparente y escalado uniforme, sin máscaras ni edición de texto. Los PNG no se modificaron.

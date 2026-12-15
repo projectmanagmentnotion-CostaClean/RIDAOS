@@ -46,6 +46,10 @@ La [Preview adaptable](https://ridaos-lh2gq91mo-projectmanagmentnotion-costaclea
 Se reutilizan tres pilotos genéricos para S, M y L. Las cuatro coberturas de cada talla aplican máscaras locales sobre la misma base, con selección adaptable. XL conserva el SVG. La prueba de navegador comprueba cambio de cobertura sin cambiar de imagen, alternativa XL y movimiento reducido. Son estudios conceptuales pendientes de validación fotográfica y comercial.
 
 La [Preview de estudios](https://ridaos-ghf5zixdr-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a `de32ddd`, estado READY en Preview con protección de autenticación. HTTP sin sesión devuelve 302. Se verificaron 181/181 pruebas, lint, build y showroom local. Un primer intento de QA agotó el tiempo de CDP y el reintento pasó. La copia desplegada procede de Git y excluye las fuentes privadas. El acceso autenticado remoto mediante enlace compartible sigue sin verificarse.
+
+## Estudio de luminosos
+
+Dos vistas WebP derivadas del mismo concepto permiten alternar día y noche sin cambiar la geometría. El navegador verifica ambas cargas y controles. La suite pasa 182/182 con lint y build. El tratamiento diurno es conceptual y requiere aprobación del propietario. No se consumieron créditos.
 | CREDITS_USED | 520 del piloto autorizado; 0 adicionales en la recuperación de las doce imágenes |
 
 El consumo histórico de 5.280 créditos de las doce imágenes precede a esta recuperación. El estado de derechos de las referencias y las diferencias de tipografía y cámara constan en la [revisión individual](phase-11b-automotive-reuse.md). La validación local de rendimiento no representa datos de usuarios reales.

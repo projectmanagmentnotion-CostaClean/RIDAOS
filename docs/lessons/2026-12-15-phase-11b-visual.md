@@ -11,3 +11,5 @@ La comparación integrada con referencias y la carga comprobada antes del crossf
 Las variantes adaptables reducen el peso solicitado en pantallas pequeñas. La verificación en navegador debe esperar a la navegación y a la selección de imagen antes de comprobar `currentSrc`.
 
 Las máscaras sobre una misma base permiten comparar coberturas sin saltos de cámara. Se mantiene una ilustración alternativa cuando falta una base adecuada. La revisión de los límites de cada panel sigue pendiente.
+
+Las comparaciones de iluminación conservan el encuadre cuando las variantes derivan de una misma base. La simulación diurna requiere revisión visual y no acredita una instalación real.

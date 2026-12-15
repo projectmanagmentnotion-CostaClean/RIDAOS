@@ -468,8 +468,7 @@
       "classification": "OWNER_APPROVAL_PENDING",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
-        "src/features/home/HomeServicesSection.tsx",
-        "src/features/products/product-detail/sections/NeonLightingStudySection.tsx"
+        "src/features/home/HomeServicesSection.tsx"
       ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
@@ -488,6 +487,118 @@
       "motion": "review alignment and reduced motion",
       "responsive": "verify crop in rendered QA",
       "matchesPhase11": true
+    },
+    {
+      "assetId": "assets-editorial-neons-neon-study-day-r01-1600.webp",
+      "family": "neons",
+      "page": "#/servicios/neones",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/neons/neon-study-day-r01-1600.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "bytes": 78434,
+      "sha256": "3176c489a15010c379e9b5bc9a1890ca6477cddbfadaaac6b4dafec56d779b48",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P2",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
+      "assetId": "assets-editorial-neons-neon-study-day-r01-768.webp",
+      "family": "neons",
+      "page": "#/servicios/neones",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/neons/neon-study-day-r01-768.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        768,
+        432
+      ],
+      "bytes": 12256,
+      "sha256": "0224b258dcaea4b59cb9f78dfa7d62aadd33a09b9e2839457a43c19c320a410e",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P2",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
+      "assetId": "assets-editorial-neons-neon-study-night-r01-1600.webp",
+      "family": "neons",
+      "page": "#/servicios/neones",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/neons/neon-study-night-r01-1600.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "bytes": 79806,
+      "sha256": "3dd2d067e60eb8c641f3d1b0ec157180c5d01d4aad6e1a5a8b4d0d21b5f62260",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P2",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
+      "assetId": "assets-editorial-neons-neon-study-night-r01-768.webp",
+      "family": "neons",
+      "page": "#/servicios/neones",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/neons/neon-study-night-r01-768.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        768,
+        432
+      ],
+      "bytes": 16508,
+      "sha256": "2ff5740a7c7610e507fb971fb94696d5a46d6152292076ca85094493d09a394a",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P2",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
     },
     {
       "assetId": "assets-editorial-pilot-concepts-dti-concept-r01-480.webp",
@@ -864,7 +975,9 @@
       "provenance": "ai-generated-concept",
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [],
+      "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs"
+      ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "webp",
@@ -892,7 +1005,9 @@
       "provenance": "ai-generated-concept",
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [],
+      "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs"
+      ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "webp",
@@ -920,7 +1035,9 @@
       "provenance": "ai-generated-concept",
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [],
+      "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs"
+      ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "webp",
@@ -948,7 +1065,9 @@
       "provenance": "ai-generated-concept",
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [],
+      "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs"
+      ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "webp",
@@ -976,7 +1095,9 @@
       "provenance": "ai-generated-concept",
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [],
+      "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs"
+      ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "webp",
@@ -1004,7 +1125,9 @@
       "provenance": "ai-generated-concept",
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [],
+      "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs"
+      ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "webp",
@@ -1033,6 +1156,7 @@
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs",
         "src/lib/pilotConcepts.ts"
       ],
       "rights": "RIGHTS_PENDING",
@@ -1063,6 +1187,7 @@
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs",
         "src/lib/pilotConcepts.ts"
       ],
       "rights": "RIGHTS_PENDING",
@@ -1093,6 +1218,7 @@
       "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
+        "src/features/vehicle-configurator/vehicleStudy.mjs",
         "src/lib/pilotConcepts.ts"
       ],
       "rights": "RIGHTS_PENDING",

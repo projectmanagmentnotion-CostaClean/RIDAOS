@@ -18,3 +18,5 @@ La biblioteca de furgonetas conserva las tallas S, M, L y XL y las coberturas b�
 Las vistas compacta y grande del piloto son referencias independientes. Carecen de cámara y geometría coincidentes y no se usan como pares de cobertura. Ninguna representa una instalación realizada.
 
 El configurador usa ahora estudios conceptuales con máscaras sobre una misma imagen por talla S, M y L. Cada talla conserva su cámara al cambiar las cuatro coberturas. Las bases son aproximaciones visuales, sin correspondencia certificada con modelos reales. XL conserva la ilustración SVG. Los estudios se identifican como conceptos y no sustituyen los maestros fotográficos autorizados.
+
+El estudio de luminosos utiliza dos versiones alineadas de la misma imagen conceptual. La versión diurna deriva de un tratamiento local de color y luminosidad. Sigue pendiente un par fotográfico autorizado de la misma instalación.

@@ -35,7 +35,7 @@ try {
   socket.addEventListener('message', event => { const msg = JSON.parse(event.data); const task = pending.get(msg.id); if (task) { pending.delete(msg.id); msg.error ? task.reject(msg.error) : task.resolve(msg.result) } })
   const send = (method, params = {}) => new Promise((resolve, reject) => {
     const key = ++id
-    const timeout = setTimeout(() => { pending.delete(key); reject(new Error(`CDP timeout: ${method}`)) }, 10000)
+    const timeout = setTimeout(() => { pending.delete(key); reject(new Error(`CDP timeout: ${method}`)) }, 30000)
     pending.set(key, { resolve: value => { clearTimeout(timeout); resolve(value) }, reject: error => { clearTimeout(timeout); reject(error) } })
     socket.send(JSON.stringify({ id: key, method, params }))
   })
@@ -122,6 +122,15 @@ try {
   await send('Page.navigate', { url: `${origin}/?review=reload#/portafolio` })
   for (let i = 0; i < 100 && !(await evaluate(`location.search === '?review=reload' && document.querySelector('.private-vehicle-showroom__review select')?.value === 'revise'`)); i++) await sleep(100)
   assert.equal(await evaluate(`document.querySelector('.private-vehicle-showroom__review select').value`), 'revise')
+  await send('Page.navigate', { url: `${origin}/#/servicios/neones` })
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.neon-light-study')`)); i++) await sleep(100)
+  assert.ok(await evaluate(`!!document.querySelector('.neon-light-study')`))
+  await evaluate(`document.querySelector('.neon-light-study').scrollIntoView()`)
+  assert.ok(await evaluate(`Promise.all(Array.from(document.querySelectorAll('.neon-light-study__photo')).map(img=>img.decode())).then(()=>true).catch(()=>false)`))
+  await evaluate(`document.querySelector('.neon-light-study__controls button').click()`)
+  assert.equal(await evaluate(`document.querySelector('.neon-light-study__visual').dataset.scene`), 'day')
+  await evaluate(`document.querySelector('.neon-light-study__controls button:last-child').click()`)
+  assert.equal(await evaluate(`document.querySelector('.neon-light-study__visual').dataset.scene`), 'night')
   console.log('SHOWROOM_QA=PASS 12/12; references=PASS; retry=PASS; mobile=PASS; reduced-motion=PASS; wrapping keyboard=PASS; PPF=PASS; local review persistence=PASS')
 } finally {
   socket?.close(); browser?.kill(); server.kill()

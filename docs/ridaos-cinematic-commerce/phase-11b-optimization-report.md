@@ -18,3 +18,5 @@ Los seis conceptos integrados en tarjetas se cargan de forma diferida. DTI conse
 ## Variantes adaptables
 
 Se prepararon 18 WebP de 480 y 768 px a partir de los nueve conceptos genéricos existentes, sin generación externa. Las tarjetas, el hero DTI, las cabeceras de servicio y el comparador de wrapping utilizan `srcset` y `sizes`. Por ejemplo, DTI pesa 12.804 bytes a 480 px y 31.750 a 768 px, frente a 142.080 a 1600 px. La prueba de navegador verifica la selección a 390 y 1024 px. El navegador puede elegir otra variante según densidad y caché. Los originales de 1600 px se mantienen como alternativa.
+
+El estudio de luminosos añade cuatro WebP locales de 768 y 1600 px. Las dos vistas mantienen el encuadre y pesan 18.150 y 16.508 bytes a 768 px. La transición de opacidad respeta el movimiento reducido. Regenerar con `python scripts/phase-11b-neon-study.py`.

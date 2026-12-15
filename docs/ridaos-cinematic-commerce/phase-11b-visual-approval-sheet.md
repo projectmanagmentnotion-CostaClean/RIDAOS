@@ -22,3 +22,5 @@ Wrapping incorpora un estudio local de color sobre el mismo piloto, con comparad
 Para cada candidato definitivo, comprobar fidelidad del arte, ausencia de datos personales, recorte móvil, sombras y permisos. Registrar aceptación o motivo de rechazo antes de incorporar fotografías al registro aprobado.
 
 El configurador incorpora estudios de cobertura S, M y L sobre los pilotos genéricos. Revisar los límites de las máscaras en cada panel antes de aprobarlos visualmente. XL continúa con la ilustración SVG. Las doce vistas de estudio son conceptos sin derechos fotográficos ni aprobación final.
+
+El estudio día/noche de luminosos conserva el encuadre del concepto original. La versión de día es una simulación local. Requiere aprobación visual antes de tratarla como recurso definitivo.

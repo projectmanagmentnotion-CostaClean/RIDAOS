@@ -25,3 +25,9 @@ dist-ssr
 
 .vercel
 /supabase/.temp/
+
+# Private source files and local visual QA evidence
+*.local/
+/review-assets/
+/dist-review/
+/qa-artifacts/phase11b-automotive-*-private.*

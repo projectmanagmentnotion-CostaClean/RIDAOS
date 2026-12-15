@@ -1,5 +1,9 @@
 # Decision and open-question log
 
+## Phase 11B · Reutilización automotriz
+
+Se decidió conservar los doce PNG existentes fuera del bundle y habilitar un showroom de revisión local con máscaras. Los diseños conservan derechos pendientes. Las 16 combinaciones del configurador siguen independientes porque las imágenes de marcas distintas carecen de cámara y geometría equivalentes.
+
 ## Recorded decisions
 
 | ID | Decision | Evidence/rationale | Status |

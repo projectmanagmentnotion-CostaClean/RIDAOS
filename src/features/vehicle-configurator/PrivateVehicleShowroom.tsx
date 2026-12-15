@@ -1,0 +1,57 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import './privateVehicleShowroom.css'
+
+const titles = ['Fourclima', 'Klimakvi', 'Siangas', 'Tecnifrio', 'Reparacions i Serveis', 'Fills Rocha López', 'Granados', 'Tres Llunes', 'Instal·lacions Manel', 'Fast Gas', 'TecniLlaves', 'Satinox']
+const asset = (index: number, size: 'desktop' | 'mobile' | 'thumb') => `/__private-review/vehicle-${String(index + 1).padStart(2, '0')}-${size}.webp`
+
+export function PrivateVehicleShowroom() {
+  const [selected, setSelected] = useState(0)
+  const [previous, setPrevious] = useState<number | null>(null)
+  const [page, setPage] = useState(0)
+  const image = useRef<HTMLImageElement>(null)
+  const outgoing = useRef<HTMLImageElement>(null)
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      if (image.current) gsap.fromTo(image.current, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' })
+      if (outgoing.current) gsap.to(outgoing.current, { opacity: 0, duration: 0.35, ease: 'power2.out' })
+    })
+    return () => media.revert()
+  }, [selected])
+  const select = (index: number) => {
+    if (index === selected) return
+    setPrevious(selected)
+    setSelected(index)
+    setPage(Math.floor(index / 4))
+    for (const adjacent of [(index + 1) % titles.length, (index + titles.length - 1) % titles.length]) {
+      const preload = new Image()
+      preload.src = asset(adjacent, 'mobile')
+    }
+  }
+  return (
+    <section className="private-vehicle-showroom content-section" aria-labelledby="private-showroom-title">
+      <p className="home-services__eyebrow">Revisión local · derechos pendientes</p>
+      <h2 id="private-showroom-title">Showroom automotriz</h2>
+      <p>Referencias generadas. Verifica los datos ocultos y la fidelidad del diseño antes de aprobar cualquier publicación.</p>
+      <figure className="private-vehicle-showroom__stage">
+        {previous !== null && <img alt="" aria-hidden="true" className="private-vehicle-showroom__outgoing" ref={outgoing} src={asset(previous, 'mobile')} width="960" height="540" />}
+        <picture key={selected}>
+          <source media="(max-width: 700px)" srcSet={asset(selected, 'mobile')} />
+          <img ref={image} alt={`Referencia visual de ${titles[selected]}`} src={asset(selected, 'desktop')} width="1600" height="900" decoding="async" />
+        </picture>
+        <figcaption aria-live="polite">{titles[selected]} · {selected + 1} de {titles.length}</figcaption>
+      </figure>
+      <div className="private-vehicle-showroom__choices" aria-label="Elegir referencia automotriz">
+        {titles.slice(page * 4, page * 4 + 4).map((title, offset) => { const index = page * 4 + offset; return <button key={title} type="button" aria-pressed={selected === index} onClick={() => select(index)}>
+          <img src={asset(index, 'thumb')} width="480" height="270" alt="" loading="lazy" />{title}
+        </button> })}
+      </div>
+      <nav aria-label="Páginas del showroom" className="private-vehicle-showroom__pages">
+        <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Anterior</button>
+        <span aria-live="polite">Página {page + 1} de 3</span>
+        <button type="button" disabled={page === 2} onClick={() => setPage(page + 1)}>Siguiente</button>
+      </nav>
+    </section>
+  )
+}

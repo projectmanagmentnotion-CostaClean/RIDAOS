@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Phase 11B · Reutilización visual
+
+La [revisión automotriz](phase-11b-automotive-reuse.md) recupera doce resultados y mantiene el showroom local separado del configurador. La aprobación de derechos, privacidad y fidelidad sigue pendiente antes de publicar.
+
 | Step | Owner | Deliverable | Gate |
 | --- | --- | --- | --- |
 | 0. Audit/governance | Coordinator + all role reviewers | This phase-one baseline, branch, roles, risks, decisions | Scope and base verified |

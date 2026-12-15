@@ -1,0 +1,7 @@
+# Retrospectiva Phase 11B
+
+La recuperación de imágenes existentes permitió reutilizar doce resultados sin repetir su generación. La transparencia declarada se comprobó en los píxeles descargados. La comparación de referencias reveló diferencias de perspectiva y textos, además de datos de contacto incrustados. Las máscaras locales requieren revisión humana antes de cualquier publicación.
+
+El showroom privado quedó separado del catálogo comercial y del configurador 4 × 4. La revisión de 12 selecciones, movimiento reducido y móvil pasó en Chromium. La política de publicación se mantuvo intacta.
+
+Aprendizaje reutilizable. Antes de presupuestar generaciones, comprobar el inventario existente, sus derechos y la correspondencia visual. Se revisó el framework maestro 1.1.0. Cualquier propuesta transferible requiere anonimización, revisión independiente y pruebas antes de una PR. No se sincronizaron datos de cliente ni se modificó el framework maestro.

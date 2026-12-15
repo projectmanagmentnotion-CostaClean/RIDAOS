@@ -25,7 +25,7 @@ const planned = [...new Set(declarations.flatMap((source) =>
 ))].filter((file) => !files.includes(file)).sort()
 
 const provenance = (file) => file.startsWith('/assets/editorial/')
-  ? (file.endsWith('.svg') ? 'authored-concept' : 'provisional-concept')
+  ? (file.startsWith('/assets/editorial/pilot-concepts/') ? 'ai-generated-concept' : file.endsWith('.svg') ? 'authored-concept' : 'provisional-concept')
   : file.startsWith('/assets/brand/') ? 'brand' : file.startsWith('/assets/fonts/') ? 'font' : 'project-asset'
 const manifest = { available: files.map((file) => ({ path: file, provenance: provenance(file) })), planned }
 await writeFile(path.join(root, 'src/lib/visualAssetManifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)

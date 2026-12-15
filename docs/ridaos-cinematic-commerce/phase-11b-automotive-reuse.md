@@ -1,0 +1,26 @@
+# Reutilización automotriz · revisión privada
+
+La galería local utiliza doce resultados existentes de GPT 2.6. Todos figuran como completados en Magnific y los PNG descargados miden 3840 × 2160 con canal alfa. Se registraron las 12 descargas de resultados y 22 referencias mediante Magnific. Se conservaron los originales en `phase11b-automotive.local` y las referencias en `phase11b-references.local`, ambos excluidos de Git y Vercel.
+
+| Revisión | Resultado visual | Corrección antes de publicar |
+| --- | --- | --- |
+| Fourclima | Color y marca reconocibles; orientación distinta a la vista lateral de referencia | Ocultar contactos y web, contrastar logos secundarios y derechos |
+| Klimakvi | Marca y trazado principales próximos | Verificar texto pequeño y autorización |
+| Siangas | Diseño general reconocible | Ocultar contacto y redes, revisar detalles de iconos |
+| Tecnifrio | Marca principal reconocible, perspectiva diferente | Contrastar texto fino y proporciones |
+| Reparacions i Serveis | Amarillo y negro reconocibles | Ocultar teléfono y QR, comprobar texto |
+| Fills Rocha López | Composición general próxima | Verificar tipografía y arte con el original |
+| Granados | Composición similar | Ocultar teléfono y correo, revisar detalle |
+| Tres Llunes | Animales y marca reconocibles | Ocultar web y QR, revisar rotulación inferior |
+| Instal·lacions Manel | Marca reconocible, orientación diferente | Ocultar teléfono, validar texto y paneles |
+| Fast Gas | Identidad general reconocible | Ocultar teléfono, contrastar referencia compuesta |
+| TecniLlaves | Composición similar | Ocultar contactos, redes y web, revisar paneles |
+| Satinox | Marca principal reconocible | Ocultar teléfonos, revisar logos pequeños |
+
+La comparación es visual y preliminar. Ninguna pieza tiene aprobación de publicación. Las máscaras opacas permiten revisión local y pueden ocultar elementos del diseño. Revisar a resolución completa y sustituir por arte autorizado antes de publicar. Las diferencias de cámara, geometría y textos impiden usar estos vehículos como variantes del mismo maestro.
+
+## Revisión local
+
+Con las fuentes privadas presentes, ejecutar `python scripts/phase-11b-review-automotive.py`. Produce WebP de escritorio, móvil y miniatura en `review-assets/automotive`. Para abrir el showroom ejecutar Vite en loopback con `RIDAOS_PRIVATE_ASSET_REVIEW=1` y `VITE_PRIVATE_ASSET_REVIEW=1`, y visitar `#/portafolio`. El servidor limita el acceso a rutas concretas. El build normal y Vercel excluyen los archivos. `node scripts/phase-11b-showroom-qa.mjs` comprueba las doce selecciones, móvil y movimiento reducido.
+
+El configurador de tamaños y coberturas conserva sus 16 combinaciones independientes. Faltan cuatro maestros coherentes y doce variantes de cobertura con cámara fija y arte autorizado. No se asignaron las doce marcas a combinaciones comerciales sin correspondencia.

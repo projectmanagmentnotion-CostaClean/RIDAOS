@@ -1,4 +1,5 @@
 import { getProductPageHref, getPublicHref } from '../../lib/navigation'
+import { pilotConcepts } from '../../lib/pilotConcepts'
 import './homeServices.css'
 
 const parallaxVisuals = new Set<string>(['transfer', 'stickers', 'van', 'wrapping', 'ppf', 'commercial', 'lighted', 'textile'])
@@ -23,7 +24,7 @@ const services: Array<{
     accent: 'acid',
     mode: 'Compra directa',
     visual: 'transfer',
-    image: '/assets/editorial/dti/dti-transfer-film-concept-r01.jpg',
+    image: pilotConcepts.dti,
   },
   {
     number: '02',
@@ -34,7 +35,7 @@ const services: Array<{
     accent: 'teal',
     mode: 'Presupuesto',
     visual: 'stickers',
-    image: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
+    image: pilotConcepts.stickers,
   },
   {
     number: '03',
@@ -45,7 +46,7 @@ const services: Array<{
     accent: 'plum',
     mode: 'Presupuesto',
     visual: 'van',
-    image: '/assets/editorial/vehicles/van-showcase-concept-r01.jpg',
+    image: pilotConcepts.van,
   },
   {
     number: '04',
@@ -56,7 +57,7 @@ const services: Array<{
     accent: 'teal',
     mode: 'Presupuesto',
     visual: 'wrapping',
-    image: '/assets/editorial/wrapping/wrapping-vehicle-concept-r01.jpg',
+    image: pilotConcepts.wrapping,
   },
   {
     number: '05',
@@ -78,7 +79,7 @@ const services: Array<{
     accent: 'plum',
     mode: 'Presupuesto',
     visual: 'commercial',
-    image: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
+    image: pilotConcepts.signage,
   },
   {
     number: '07',
@@ -100,7 +101,7 @@ const services: Array<{
     accent: 'acid',
     mode: 'Presupuesto',
     visual: 'textile',
-    image: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
+    image: pilotConcepts.textile,
   },
   {
     number: '09',

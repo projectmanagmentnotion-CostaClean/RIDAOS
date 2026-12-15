@@ -84,6 +84,9 @@
   filter: drop-shadow(0 1.4rem 1.2rem rgba(0, 0, 0, 0.4));
 }
 
+.vehicle-concept--photo { margin: 0; }
+.vehicle-concept--photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
 .vehicle-concept__coverage { fill: #d9ff00; opacity: .3; }
 @media (prefers-reduced-motion: no-preference) {
   .vehicle-concept__coverage { animation: vehicle-coverage-reveal 320ms var(--cinema-ease-out) both; }

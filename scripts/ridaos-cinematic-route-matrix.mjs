@@ -68,7 +68,10 @@ const shardArg = process.argv.find(arg => arg.startsWith('--phase-10-shard='))
 const shardIndex = shardArg ? Number(shardArg.split('=')[1]) : null
 const shardSize = 5
 if (shardIndex !== null && (!Number.isInteger(shardIndex) || shardIndex < 0 || shardIndex * shardSize >= allRoutes.length)) throw new Error('Índice de lote inválido')
-const routes = shardIndex === null ? allRoutes : allRoutes.slice(shardIndex * shardSize, (shardIndex + 1) * shardSize)
+const routeFilter = process.argv.find(arg => arg.startsWith('--route-filter='))?.split('=')[1].split(',')
+if (routeFilter?.some(id => !allRoutes.some(route => route.id === id))) throw new Error('Ruta de QA desconocida')
+const selectedRoutes = routeFilter ? allRoutes.filter(route => routeFilter.includes(route.id)) : allRoutes
+const routes = shardIndex === null ? selectedRoutes : selectedRoutes.slice(shardIndex * shardSize, (shardIndex + 1) * shardSize)
 
 const now = new Date()
 const timestamp = now.toISOString().replaceAll(':', '-').replaceAll('.', '-')

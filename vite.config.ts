@@ -1,7 +1,32 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execSync } from 'node:child_process'
+import { createReadStream, existsSync } from 'node:fs'
+import path from 'node:path'
 import { getRobotsTxtForHost, getSitemapXmlForHost } from './src/lib/seoAssets.mjs'
+
+function privateReviewAssets(): Plugin {
+  const attach = (server: { middlewares: { use: (handler: (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, next: () => void) => void) => void } }) => {
+    server.middlewares.use((request, response, next) => {
+      const url = request.url?.split('?')[0] ?? ''
+      if (url.startsWith('/review-assets/') || url.includes('/phase11b-automotive.local/') || url.includes('/phase11b-references.local/')) {
+        response.writeHead(404).end(); return
+      }
+      if (!url.startsWith('/__private-review/')) return next()
+      const host = (request.headers.host ?? '').split(':')[0]
+      const match = /^\/__private-review\/(vehicle-(?:0[1-9]|1[0-2])-(?:desktop|mobile|thumb)\.webp)$/.exec(url)
+      if (process.env.RIDAOS_PRIVATE_ASSET_REVIEW !== '1' || !['localhost', '127.0.0.1'].includes(host) || !match || !['GET', 'HEAD'].includes(request.method ?? '')) {
+        response.writeHead(404).end(); return
+      }
+      const file = path.resolve('review-assets/automotive', match[1])
+      if (!existsSync(file)) { response.writeHead(404).end(); return }
+      response.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
+      if (request.method === 'HEAD') response.end()
+      else createReadStream(file).pipe(response)
+    })
+  }
+  return { name: 'local-private-asset-review', configureServer: attach, configurePreviewServer: attach }
+}
 
 function seoAssetsPlugin(): Plugin {
   return {
@@ -35,7 +60,8 @@ function getBuildHash() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), seoAssetsPlugin()],
+  plugins: [react(), seoAssetsPlugin(), privateReviewAssets()],
+  server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/review-assets/**', '**/*.local/**'] } },
   define: {
     __RIDAOS_BUILD_HASH__: JSON.stringify(getBuildHash()),
   },

@@ -1,6 +1,6 @@
 # RIDAOS Cinematic Commerce
 
-La entrega visual de Phase 11 se documenta en el [checkpoint](docs/ridaos-cinematic-commerce/phase-11-checkpoint.md). La Preview de la rama mantiene el catálogo completo. Production conserva la política DTI-only.
+La entrega visual de Phase 11B se documenta en el [checkpoint](docs/ridaos-cinematic-commerce/phase-11b-checkpoint.md). El showroom de revisi�n local se explica en la [gu�a automotriz](docs/ridaos-cinematic-commerce/phase-11b-automotive-reuse.md). La Preview de la rama mantiene el catálogo completo. Production conserva la política DTI-only.
 
 ## Desarrollo local
 

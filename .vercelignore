@@ -1,0 +1,5 @@
+*.local/**
+review-assets/**
+qa-artifacts/**
+qa-backups/**
+dist-review/**

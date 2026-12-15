@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+
+const profile = await mkdtemp(path.join(os.tmpdir(), 'ridaos-11b-'))
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const port = 5193
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], {
+  env: { ...process.env, RIDAOS_PRIVATE_ASSET_REVIEW: '1', VITE_PRIVATE_ASSET_REVIEW: '1' }, stdio: 'ignore', windowsHide: true,
+})
+let browser, socket
+try {
+  const origin = `http://127.0.0.1:${port}`
+  for (let i = 0; i < 100; i++) { try { if ((await fetch(origin)).ok) break } catch { /* starting */ } await sleep(100) }
+  assert.equal((await fetch(`${origin}/__private-review/vehicle-01-desktop.webp`)).status, 200)
+  assert.equal((await fetch(`${origin}/__private-review/vehicle-99-desktop.webp`)).status, 404)
+  browser = spawn(process.env.CHROME_PATH || String.raw`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, [
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
+  ], { stdio: 'ignore', windowsHide: true })
+  let debugPort
+  for (let i = 0; i < 150; i++) { try { debugPort = Number((await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]); break } catch { await sleep(100) } }
+  assert.ok(debugPort)
+  const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()
+  socket = new WebSocket(targets.find(target => target.type === 'page').webSocketDebuggerUrl)
+  await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }) })
+  let id = 0
+  const pending = new Map()
+  socket.addEventListener('message', event => { const msg = JSON.parse(event.data); const task = pending.get(msg.id); if (task) { pending.delete(msg.id); msg.error ? task.reject(msg.error) : task.resolve(msg.result) } })
+  const send = (method, params = {}) => new Promise((resolve, reject) => { const key = ++id; pending.set(key, { resolve, reject }); socket.send(JSON.stringify({ id: key, method, params })) })
+  const evaluate = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
+  await send('Page.enable')
+  await send('Page.navigate', { url: `${origin}/#/portafolio` })
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__choices')`)); i++) await sleep(150)
+  assert.equal(await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button').length`), 4)
+  for (let i = 0; i < 12; i++) {
+    if (i > 0 && i % 4 === 0) { await evaluate(`document.querySelector('.private-vehicle-showroom__pages button:last-child').click()`); await sleep(100) }
+    await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button')[${i % 4}].click()`)
+    await sleep(90)
+    assert.equal(await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button')[${i % 4}].getAttribute('aria-pressed')`), 'true')
+    const loaded = await evaluate(`document.querySelector('.private-vehicle-showroom__stage picture img').decode().then(()=>true).catch(()=>false)`)
+    assert.ok(loaded, `Imagen ${i + 1} sin cargar`)
+  }
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+  assert.equal(await evaluate(`matchMedia('(prefers-reduced-motion: reduce)').matches`), true)
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true)
+  assert.ok(await evaluate(`document.querySelector('.private-vehicle-showroom__stage picture img').decode().then(()=>true).catch(()=>false)`))
+  console.log('SHOWROOM_QA=PASS 12/12; mobile=PASS; reduced-motion=PASS; private endpoint=PASS')
+} finally {
+  socket?.close(); browser?.kill(); server.kill()
+  await sleep(500)
+  await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {})
+}

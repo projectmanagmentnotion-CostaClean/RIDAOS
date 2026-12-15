@@ -200,7 +200,7 @@ function DTFPage() {
           <div className="dti-hero__meta"><span>01 / 04</span><span>IMPRESIÓN TRANSFER · BARCELONA</span></div>
         </div>
         <div className="dti-hero__visual" aria-label="Concepto visual provisional de DTI Innuro; no es una fotografía del producto real" role="img">
-          <img alt="" className="dti-hero__photo" decoding="async" fetchPriority="high" src="/assets/editorial/dti/dti-transfer-film-concept-r01.jpg" />
+          <img alt="" className="dti-hero__photo" decoding="async" fetchPriority="high" src="/assets/editorial/pilot-concepts/dti-concept-r01.webp" />
           <div aria-hidden="true" className="dti-hero__photo-shade" />
           <div className="dti-visual__glow" />
           <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>

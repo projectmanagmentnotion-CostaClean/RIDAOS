@@ -1,0 +1,12 @@
+.private-vehicle-showroom { display: grid; gap: 1rem; }
+.private-vehicle-showroom h2, .private-vehicle-showroom p { margin: 0; }
+.private-vehicle-showroom__stage { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--cinema-line); border-radius: var(--cinema-radius-card); background: radial-gradient(ellipse at 50% 70%, #303638, #111516 70%); }
+.private-vehicle-showroom__outgoing { position: absolute; inset: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .private-vehicle-showroom__outgoing { display: none; } }
+.private-vehicle-showroom__stage img, .private-vehicle-showroom__choices img { display: block; width: 100%; height: auto; }
+.private-vehicle-showroom__stage figcaption { padding: .8rem 1rem; }
+.private-vehicle-showroom__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: .65rem; }
+.private-vehicle-showroom__choices button { min-width: 0; padding: .5rem; border: 1px solid var(--cinema-line-strong); border-radius: var(--cinema-radius-control); color: var(--cinema-text); background: var(--cinema-surface); font: inherit; cursor: pointer; }
+.private-vehicle-showroom__choices button[aria-pressed='true'], .private-vehicle-showroom__choices button:focus-visible { border-color: var(--cinema-accent); outline: 2px solid var(--cinema-accent); outline-offset: 2px; }
+.private-vehicle-showroom__pages { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.private-vehicle-showroom__pages button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--cinema-line-strong); border-radius: var(--cinema-radius-control); color: var(--cinema-text); background: var(--cinema-surface); font: inherit; }

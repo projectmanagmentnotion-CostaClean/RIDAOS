@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import gsap from 'gsap'
 import {
   getVehicleQuoteHref,
@@ -13,7 +13,16 @@ import {
   type VehicleSize,
 } from './vehicleOptions.mjs'
 import { getVehicleConceptGeometry } from './vehicleConcept.mjs'
+import { getVehicleVisualAsset } from './vehicleVisualAssets.mjs'
 import './vehicleConfigurator.css'
+
+const motionQuery = '(prefers-reduced-motion: reduce)'
+const subscribeToMotion = (notify: () => void) => {
+  const media = window.matchMedia(motionQuery)
+  media.addEventListener('change', notify)
+  return () => media.removeEventListener('change', notify)
+}
+const readReducedMotion = () => window.matchMedia(motionQuery).matches
 
 function VanConcept({ combinationId, size, coverage }: { combinationId: string | null; size: VehicleSize | null; coverage: VehicleCoverage | null }) {
   const { rear, wheel, bodyPath, coveragePath } = getVehicleConceptGeometry(size, coverage)
@@ -22,6 +31,8 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
   const id = useId()
   const bodyGradient = `${id}-body`
   const windowGradient = `${id}-window`
+  const reducedMotion = useSyncExternalStore(subscribeToMotion, readReducedMotion, () => true)
+  const visual = getVehicleVisualAsset(combinationId)
 
   useLayoutEffect(() => {
     const previous = previousGeometry.current
@@ -41,7 +52,9 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
   return (
     <div className="vehicle-concept" data-coverage={coverage ?? 'none'} data-size={size ?? 'none'}>
       <div aria-hidden="true" className="vehicle-concept__light" />
-      <svg aria-hidden="true" className="vehicle-concept__van" ref={svgRef} viewBox="0 0 640 290">
+      {reducedMotion && visual?.kind === 'concept' ? (
+        <img alt="" aria-hidden="true" className="vehicle-concept__van" height="290" src={visual.path} width="640" />
+      ) : <svg aria-hidden="true" className="vehicle-concept__van" ref={svgRef} viewBox="0 0 640 290">
         <defs>
           <linearGradient id={bodyGradient} x1="0" x2="1" y1="0" y2="1">
             <stop offset="0" stopColor="#2c3231" />
@@ -67,7 +80,7 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
         <circle cx="463" cy="231" r="34" fill="#090b0b" stroke="#8c9995" strokeWidth="3" />
         <circle cx="463" cy="231" r="15" fill="#252b29" stroke="#c4d2cc" strokeOpacity=".48" strokeWidth="2" />
         <path d={`M${rear - 8} 248h${492 - rear}M${rear + 11} 80h${315 - rear}`} fill="none" stroke="#e2ff41" strokeOpacity=".2" strokeWidth="1" />
-      </svg>
+      </svg>}
       <div className="vehicle-concept__caption">
         <span>ILUSTRACIÓN CONCEPTUAL</span>
         <strong>{combinationId ? `Talla ${size} · vista conceptual` : 'Elige una combinación'}</strong>
@@ -76,12 +89,25 @@ function VanConcept({ combinationId, size, coverage }: { combinationId: string |
   )
 }
 
+function VehicleVisual({ combinationId, size, coverage, failedPath, onPhotoError }: { combinationId: string | null; size: VehicleSize | null; coverage: VehicleCoverage | null; failedPath: string | null; onPhotoError: (path: string) => void }) {
+  const visual = getVehicleVisualAsset(combinationId)
+  if (visual?.kind !== 'approved' || failedPath === visual.path) return <VanConcept combinationId={combinationId} coverage={coverage} size={size} />
+  return (
+    <figure className="vehicle-concept vehicle-concept--photo">
+      <img alt={`Referencia visual aprobada de furgoneta, talla ${size}, cobertura ${coverage}`} decoding="async" onError={() => onPhotoError(visual.path)} src={visual.path} />
+    </figure>
+  )
+}
+
 export function VehicleConfigurator() {
   const initialSelection = getVehicleSelectionFromHash(window.location.hash)
   const [size, setSize] = useState<VehicleSize | null>(initialSelection.size)
   const [coverage, setCoverage] = useState<VehicleCoverage | null>(initialSelection.coverage)
+  const [failedPhotoPath, setFailedPhotoPath] = useState<string | null>(null)
   const summary = useMemo(() => getVehicleSelectionSummary(size, coverage), [size, coverage])
   const combinationId = size && coverage ? `${size}-${coverage}` : null
+  const visual = getVehicleVisualAsset(combinationId)
+  const showingPhoto = visual?.kind === 'approved' && visual.path !== failedPhotoPath
   const quoteHref = getVehicleQuoteHref(size, coverage)
   const whatsAppHref = getVehicleWhatsAppHref(size, coverage)
 
@@ -102,11 +128,11 @@ export function VehicleConfigurator() {
 
       <div className="vehicle-experience__layout">
         <div className="vehicle-experience__visual-panel cinema-card">
-          <VanConcept combinationId={combinationId} coverage={coverage} size={size} />
+          <VehicleVisual combinationId={combinationId} coverage={coverage} failedPath={failedPhotoPath} onPhotoError={setFailedPhotoPath} size={size} />
           <p aria-live="polite" className="vehicle-experience__selection">
             {summary ?? 'Aún no has seleccionado una combinación.'}
           </p>
-          <p className="vehicle-experience__asset-note">Ilustración conceptual: no es una fotografía ni representa un trabajo de RIDAOS. El resaltado solo identifica la selección y no especifica la cobertura final.</p>
+          <p className="vehicle-experience__asset-note">{showingPhoto ? 'Referencia visual sujeta a la confirmación del modelo y alcance.' : 'Ilustración conceptual: no es una fotografía ni representa un trabajo de RIDAOS. El resaltado solo identifica la selección y no especifica la cobertura final.'}</p>
         </div>
 
         <div className="vehicle-experience__controls">

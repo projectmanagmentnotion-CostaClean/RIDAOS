@@ -65,6 +65,38 @@
       "provenance": "provisional-concept"
     },
     {
+      "path": "/assets/editorial/pilot-concepts/dti-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/signage-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/stickers-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/textile-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-compact-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-large-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-master-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/wrapping-concept-r01.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
       "path": "/assets/editorial/ppf/ppf-panel-concept-r01.jpg",
       "provenance": "provisional-concept"
     },
@@ -87,6 +119,70 @@
     {
       "path": "/assets/editorial/textile/textile-editorial-concept-r01.jpg",
       "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/l-basica.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/l-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/l-parcial.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/l-semi-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/m-basica.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/m-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/m-parcial.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/m-semi-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/s-basica.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/s-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/s-parcial.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/s-semi-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/xl-basica.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/xl-integral.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/xl-parcial.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/configurator-concepts/xl-semi-integral.svg",
+      "provenance": "authored-concept"
     },
     {
       "path": "/assets/editorial/vehicles/van-showcase-concept-r01.jpg",

@@ -1,0 +1,20 @@
+# Hoja de aprobación visual · Phase 11B
+
+Para las doce furgonetas recuperadas, consultar la [revisión individual](phase-11b-automotive-reuse.md). Las versiones locales con máscaras siguen pendientes de aprobación de privacidad y derechos.
+
+[Piloto de ocho candidatos](phase-11b-evidence/pilot-concepts-contact.jpg) · [Comparación de conceptos anteriores y nuevos](phase-11b-evidence/before-after-concepts.jpg)
+
+| Candidato | Revisión técnica | Destino |
+| --- | --- | --- |
+| DTI | Lámina y textura plausibles; validar contra producto real | Hero y tarjeta conceptual |
+| Pegatinas | Corte y soporte legibles | Tarjeta conceptual |
+| Furgoneta maestra | Silueta completa y sombra coherente | Tarjeta conceptual |
+| Furgoneta compacta | Vista independiente, orientación distinta | Reserva, sin integrar en matriz |
+| Furgoneta grande | Geometría independiente de la maestra | Reserva, sin integrar en matriz |
+| Wrapping | Reflejos plausibles; sin comparación antes/después equivalente | Servicio y tarjeta conceptual |
+| Rotulación | Fachada y luz plausibles; geometría genérica | Servicio y tarjeta conceptual |
+| Textil | Tejido y volumen legibles | Tarjeta conceptual |
+
+La revisión es técnica y provisional. El propietario conserva la aprobación final. Se rechazó el uso de las tres vistas de furgoneta como variantes equivalentes. Las referencias históricas con fondos o perspectivas distintos quedan fuera de la integración hasta revisar originales y derechos. No se publican como portfolio.
+
+Para cada candidato definitivo, comprobar fidelidad del arte, ausencia de datos personales, recorte móvil, sombras y permisos. Registrar aceptación o motivo de rechazo antes de incorporar fotografías al registro aprobado.

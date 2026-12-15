@@ -15,3 +15,5 @@ Las máscaras sobre una misma base permiten comparar coberturas sin saltos de c�
 Las comparaciones de iluminación conservan el encuadre cuando las variantes derivan de una misma base. La simulación diurna requiere revisión visual y no acredita una instalación real.
 
 Los derivados adaptables de una imagen con capas SVG deben preservar su proporción para mantener la alineación.
+
+Los estudios de material pueden reutilizar la misma imagen conceptual del hero y conservar el punto de interés al ampliar el detalle.

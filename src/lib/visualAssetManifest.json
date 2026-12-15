@@ -199,6 +199,78 @@
     {
       "path": "/assets/fonts/Anybody-Italic-Latin.woff2",
       "provenance": "font"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/dti-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/dti-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/signage-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/signage-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/stickers-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/stickers-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/textile-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/textile-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-compact-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-compact-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-large-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-large-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-master-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/van-master-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/wrapping-concept-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/wrapping-concept-r01-768.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/wrapping-colour-study-r01-480.webp",
+      "provenance": "ai-generated-concept"
+    },
+    {
+      "path": "/assets/editorial/pilot-concepts/wrapping-colour-study-r01-768.webp",
+      "provenance": "ai-generated-concept"
     }
   ],
   "planned": [

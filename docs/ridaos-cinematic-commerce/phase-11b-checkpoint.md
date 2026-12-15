@@ -34,6 +34,10 @@ Se clasificaron las 20 parejas nominales de 40 referencias históricas. Las pare
 La prueba del showroom comprobó las seis rutas permitidas, el rechazo de rutas no autorizadas, la carga, el reintento, el modo móvil, el movimiento reducido y la persistencia de decisiones. El servidor exige una conexión loopback y la activación explícita de revisión privada. Los derivados siguen fuera de Git y Vercel. La Preview protegida conserva el despliegue de `82b8fd2` y los recursos privados siguen excluidos.
 
 Las máscaras son una ayuda para la revisión y requieren validación humana. Los derechos, originales autorizados y aprobación visual permanecen pendientes. No se consumieron créditos adicionales ni se modificó Production.
+
+## Imágenes adaptables
+
+Se añadieron 18 variantes WebP locales de los nueve conceptos genéricos existentes. El manifiesto y el inventario registran las variantes. El navegador selecciona el tamaño mediante `srcset` y `sizes` en tarjetas, DTI y servicios. Las pruebas verifican dimensiones, selección móvil y escritorio. Suite 180/180, lint, build y diff check aprobados. No se generaron imágenes adicionales.
 | CREDITS_USED | 520 del piloto autorizado; 0 adicionales en la recuperación de las doce imágenes |
 
 El consumo histórico de 5.280 créditos de las doce imágenes precede a esta recuperación. El estado de derechos de las referencias y las diferencias de tipografía y cámara constan en la [revisión individual](phase-11b-automotive-reuse.md). La validación local de rendimiento no representa datos de usuarios reales.

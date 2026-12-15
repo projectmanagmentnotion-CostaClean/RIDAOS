@@ -1,5 +1,6 @@
 import { getProductPageHref, getPublicHref } from '../../lib/navigation'
 import { pilotConcepts } from '../../lib/pilotConcepts'
+import { responsivePilot } from '../../lib/responsivePilot'
 import './homeServices.css'
 
 const parallaxVisuals = new Set<string>(['transfer', 'stickers', 'van', 'wrapping', 'ppf', 'commercial', 'lighted', 'textile'])
@@ -180,7 +181,8 @@ function HomeServicesSection() {
                   data-parallax={parallaxVisuals.has(service.visual) ? '' : undefined}
                   data-parallax-strength="3"
                 >
-                  <img alt="" className="home-service-card__image" loading="lazy" src={service.image} />
+                  <img alt="" className="home-service-card__image" loading="lazy" decoding="async" src={service.image}
+                    srcSet={responsivePilot(service.image)} sizes="(max-width: 700px) 40vw, (max-width: 1100px) 35vw, 25vw" />
                 </div>
               ) : null}
               <span className="home-service-card__visual-mark" />

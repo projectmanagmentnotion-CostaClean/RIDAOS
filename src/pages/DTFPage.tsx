@@ -3,6 +3,7 @@ import PageShell from '../components/PageShell'
 import { ArtworkUploadFlow, type ArtworkPreviewSummary, type ArtworkUploadFlowState } from '../features/artwork-upload'
 import { useLiveToast } from '../features/live-feedback'
 import { publicRoutes } from '../lib/navigation'
+import { responsivePilot } from '../lib/responsivePilot'
 import { addToCart } from '../lib/cart'
 import { rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { dtiArtworkCanEnterCart } from '../features/dtf/dtiArtworkGate.mjs'
@@ -200,7 +201,8 @@ function DTFPage() {
           <div className="dti-hero__meta"><span>01 / 04</span><span>IMPRESIÓN TRANSFER · BARCELONA</span></div>
         </div>
         <div className="dti-hero__visual" aria-label="Concepto visual provisional de DTI Innuro; no es una fotografía del producto real" role="img">
-          <img alt="" className="dti-hero__photo" decoding="async" fetchPriority="high" src="/assets/editorial/pilot-concepts/dti-concept-r01.webp" />
+          <img alt="" className="dti-hero__photo" decoding="async" fetchPriority="high" src="/assets/editorial/pilot-concepts/dti-concept-r01.webp"
+            srcSet={responsivePilot('/assets/editorial/pilot-concepts/dti-concept-r01.webp')} sizes="(max-width: 800px) 100vw, 55vw" width="1600" height="900" />
           <div aria-hidden="true" className="dti-hero__photo-shade" />
           <div className="dti-visual__glow" />
           <div className="dti-visual__frame"><span>INNURO / TRANSFER FILM</span><span>55 CM</span></div>

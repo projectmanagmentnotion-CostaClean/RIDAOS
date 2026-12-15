@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import PageShell from '../../components/PageShell'
 import { businessContact } from '../../config/businessContact.mjs'
 import { getQuoteHref, publicRoutes } from '../../lib/navigation'
+import { responsivePilot } from '../../lib/responsivePilot'
 import { WrappingComparison } from './WrappingComparison'
 import { PpfCoverageOverlay } from './PpfCoverageOverlay'
 import './serviceEditorial.css'
@@ -163,7 +164,8 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           data-zone={content.composition === 'precision' ? selected ?? 'none' : undefined}
         >
           <div aria-hidden="true" className="service-concept__frame" data-has-photo={content.visualSrc ? 'true' : undefined}>
-            {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" key={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} loading="lazy" src={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} /> : null}
+            {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" key={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} loading="lazy" src={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc}
+              srcSet={responsivePilot(conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc)} sizes="(max-width: 800px) 100vw, 55vw" /> : null}
             <div className="service-concept__grid" />
             {content.composition === 'precision' ? <PpfCoverageOverlay selection={selected} /> : <div className="service-concept__object">
               <span /><span /><span />

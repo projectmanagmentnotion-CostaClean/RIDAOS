@@ -80,6 +80,9 @@ const records = await Promise.all(files.map(async file => {
   const folder = url.split('/')[3]
   const [family, page] = families[folder] ?? [folder, null]
   const source = listed.get(url)?.provenance ?? 'unclassified'
+  const responsiveParent = url.includes('/pilot-concepts/') && /-(480|768)\.webp$/.test(url)
+    ? url.replace(/-(480|768)\.webp$/, '.webp') : null
+  const referenceUrl = responsiveParent ?? url
   const isImage = ['.jpg', '.jpeg', '.png', '.webp', '.svg', '.avif'].includes(ext)
   const classification = source === 'ai-generated-concept' ? 'AI_CONCEPT'
     : source === 'authored-concept' ? 'ORIGINAL_DESIGN_RENDER'
@@ -90,13 +93,13 @@ const records = await Promise.all(files.map(async file => {
     family, page, usage: isImage ? (folder === 'home' ? 'hero and service references' : 'hero, card or study; verify individual references') : 'supporting file',
     original: url, provenance: source, classification,
     sourceEvidence: source === 'unclassified' ? 'Not listed in visual manifest' : 'src/lib/visualAssetManifest.json',
-    references: [...sourceText.filter(entry => entry.text.includes(url)).map(entry => entry.file),
+    references: [...sourceText.filter(entry => entry.text.includes(referenceUrl)).map(entry => entry.file),
       ...(url.includes('/configurator-concepts/') ? ['src/features/vehicle-configurator/vehicleVisualAssets.mjs'] : [])],
     rights: 'RIGHTS_PENDING', approval: 'OWNER_APPROVAL_PENDING',
     format: ext.slice(1), dimensions: dimensions(bytes, ext), bytes: bytes.length,
     sha256: createHash('sha256').update(bytes).digest('hex'),
     quality: isImage ? 'concept or brand reference; visual review required' : 'supporting file',
-    replaces: null, priority: ['home', 'dti', 'vans', 'wrapping', 'ppf'].includes(family) ? 'P1' : 'P2',
+    replaces: null, derivedFrom: responsiveParent, priority: ['home', 'dti', 'vans', 'wrapping', 'ppf'].includes(family) ? 'P1' : 'P2',
     improvement: isImage ? 'verify source rights and visual fidelity before final use' : 'verify license',
     motion: ['vans', 'wrapping', 'ppf', 'neons', 'home'].includes(family) ? 'review alignment and reduced motion' : 'none identified',
     responsive: folder === 'home' ? 'WebP desktop and portrait derivatives' : 'verify crop in rendered QA',

@@ -7,3 +7,5 @@ El showroom privado quedó separado del catálogo comercial y del configurador 4
 Aprendizaje reutilizable. Antes de presupuestar generaciones, comprobar el inventario existente, sus derechos y la correspondencia visual. Se revisó el framework maestro 1.1.0. Cualquier propuesta transferible requiere anonimización, revisión independiente y pruebas antes de una PR. No se sincronizaron datos de cliente ni se modificó el framework maestro.
 
 La comparación integrada con referencias y la carga comprobada antes del crossfade evitan aceptar como fiel un resultado solo por su apariencia. Los estudios locales de color y las capas PPF conservan el encuadre y se identifican como conceptos. La revisión de derechos y la aprobación final siguen siendo necesarias.
+
+Las variantes adaptables reducen el peso solicitado en pantallas pequeñas. La verificación en navegador debe esperar a la navegación y a la selección de imagen antes de comprobar `currentSrc`.

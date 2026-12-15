@@ -14,3 +14,7 @@ El piloto se convirtió localmente a WebP de 1600 × 900, calidad 82, método 6,
 | Wrapping | 2304748 | 78682 |
 
 Los seis conceptos integrados en tarjetas se cargan de forma diferida. DTI conserva prioridad alta en su hero. Las variantes de vehículo no se precargan juntas. Los 16 SVG son pequeños y se solicitan solo al seleccionar una combinación con movimiento reducido. La animación GSAP existente sigue disponible para el resto. El rendimiento definitivo depende de fotografías autorizadas y de mediciones de campo.
+
+## Variantes adaptables
+
+Se prepararon 18 WebP de 480 y 768 px a partir de los nueve conceptos genéricos existentes, sin generación externa. Las tarjetas, el hero DTI, las cabeceras de servicio y el comparador de wrapping utilizan `srcset` y `sizes`. Por ejemplo, DTI pesa 12.804 bytes a 480 px y 31.750 a 768 px, frente a 142.080 a 1600 px. La prueba de navegador verifica la selección a 390 y 1024 px. El navegador puede elegir otra variante según densidad y caché. Los originales de 1600 px se mantienen como alternativa.

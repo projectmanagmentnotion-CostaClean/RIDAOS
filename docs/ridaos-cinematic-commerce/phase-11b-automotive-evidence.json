@@ -21,6 +21,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          51,
+          380,
+          3776,
+          1960
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8743497,
         "sha256": "d9a941b754ec38e855ad0658dda9c2896e58ee74a1a1491d7c368e02bf9b2fda"
       },
@@ -35,6 +42,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            233,
+            1480,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 155268,
           "sha256": "e926d5663c539f49a77e1f0c6fd22569ac50e7c348479fd31034a301de163607"
         },
@@ -48,6 +62,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            140,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 75734,
           "sha256": "a88159474a086399c90088904c6d1fede7c9e6d5d8a174e35ff2120b5396cf49"
         },
@@ -61,6 +82,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            70,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 27342,
           "sha256": "63fa90fab8d55f2ef815ae9ad242a5774f71c8c255273b5603205434c8f7d7a4"
         }
@@ -73,6 +101,8 @@
             559
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 111692,
           "sha256": "c1f70fb60ae78a9e6ebc99a0806bdaa8f0844c8f84356f4b7bf1faba877433d5"
         },
@@ -83,6 +113,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 63126,
           "sha256": "9e3a17cb393b9ee5b0c760cbf494d361ad20ffd75b717dc9e4c8333bb0e237fe"
         }
@@ -108,6 +140,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          57,
+          358,
+          3788,
+          1989
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8042558,
         "sha256": "9a7cc97f75957ae51ff5f4c4254fc143b3e308885fcea7db7f72b99526e99352"
       },
@@ -122,6 +161,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            121,
+            214,
+            1480,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 138068,
           "sha256": "4fbdf1e419895dd8a91f8c408c17b2c8e386d5e94e976bbcb22ae9be839a84d0"
         },
@@ -135,6 +181,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            128,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 67904,
           "sha256": "c11d8b50d747d064526792396b839bb0509e05a08854ec876cfd54b930eef046"
         },
@@ -148,6 +201,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            64,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 25032,
           "sha256": "7fed12b3722685c56a467ba4db1744997ee679fb71be8deacfbe023caba1aaf4"
         }
@@ -160,6 +220,8 @@
             594
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 33466,
           "sha256": "1ed6a39a8da45bba7aea071147a9e2c6e103cef086021ae4bb756d518eff6195"
         },
@@ -170,6 +232,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 24398,
           "sha256": "16b6d54777136ff8ac08f20dce2073a8dfa54021b1553b180709eec444180205"
         }
@@ -195,6 +259,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          74,
+          343,
+          3776,
+          1916
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8436340,
         "sha256": "e6b4d34b2583a8d82f9d03012948a164339bbf70b86c8d4aa4404eb470edf9da"
       },
@@ -209,6 +280,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            232,
+            1481,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 155130,
           "sha256": "7b86c57c4db528d0d9b46b100e74dd93843a81fc01b8137694d8cae1d7ffc6e9"
         },
@@ -222,6 +300,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            139,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 76272,
           "sha256": "6ffe6b062f6e10351cc58e3a4f30158f6ffaa4886bc770244867273e5c712f09"
         },
@@ -235,6 +320,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            69,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 27900,
           "sha256": "c748e29beff909951fb5c876afed0c805d0d1683ff0f992b953ae363a688d30a"
         }
@@ -247,6 +339,8 @@
             532
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 98594,
           "sha256": "8046964aebe5b3e5933f81117665308876cf87af506c1dbf02d34e7e7ee60f3d"
         },
@@ -257,6 +351,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 59694,
           "sha256": "ba330acee0e563773a16d762f5fcc0c5adbd95f0c3079916fa7d7e4c6e6b049f"
         }
@@ -282,6 +378,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          65,
+          347,
+          3776,
+          2030
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8302335,
         "sha256": "8b37a3594834df1f56619a33fd7a3ca30cc8962ce7fe65c7d3192af084f29deb"
       },
@@ -296,6 +399,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            121,
+            193,
+            1481,
+            811
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 157772,
           "sha256": "7bf0073bf4c4d92d361549ac34e06cc645c07787b95a9f205a91a03044a560b6"
         },
@@ -309,6 +419,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            116,
+            889,
+            487
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 78120,
           "sha256": "f7433ba3898bbf468d41677710fd337136fe0d18e5fcbdf43d7bf035963c7ed7"
         },
@@ -322,6 +439,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            58,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 28598,
           "sha256": "d55a07a4d66f49efaf7a4cac36fe29194785e0d38ce15e09bbdb7657d56fd739"
         }
@@ -334,6 +458,8 @@
             508
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 91564,
           "sha256": "1f286ea17366aad53debbe11bb9947378fd49b83613a448198c49dbf551ad5dd"
         },
@@ -344,6 +470,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 77770,
           "sha256": "b0e3e6e6f600a4fa79ff57e6a0ed2e92af9efe3b64e29ffa5e4a4c4f259c5f77"
         }
@@ -369,6 +497,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          65,
+          288,
+          3775,
+          1945
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 10290401,
         "sha256": "adb40b4a73e699d76fe9e293c538f5c18886125045fd7b9441654a6d3aa24e60"
       },
@@ -383,6 +518,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            202,
+            1480,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 130158,
           "sha256": "d7e443639c53f764740f6a60bba263a4a87ec5513beeaad3b1c170f94069d56e"
         },
@@ -396,6 +538,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            121,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 59748,
           "sha256": "d416615b1eb8cb7e43b7506623ea17523b37e78d3919a5b5724b4f4f793bfeba"
         },
@@ -409,6 +558,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            61,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 21440,
           "sha256": "9922cd52d2c4ba00c2d8b377c7692563ead45f49ba92b1d34d15dde0037ac23e"
         }
@@ -421,6 +577,8 @@
             526
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 78896,
           "sha256": "9c74d04cfb15c2549e7e2a5e739f2e6c069b8e78c41dd81b3f12c86bf82e5a64"
         },
@@ -431,6 +589,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 103442,
           "sha256": "9a4b5ffa98aa92cd70785a115c8002a66481bc4b2201ec48fd9d970a8ff8c111"
         }
@@ -456,6 +616,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          133,
+          294,
+          3732,
+          1981
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 9084755,
         "sha256": "701c34e2a69e332fd8c1dd991b57c9413694cf22d7ad2f144446c60dabffbebc"
       },
@@ -470,6 +637,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            173,
+            1480,
+            811
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 157500,
           "sha256": "9299d1b8e18ef2cd4bac7070e5383797d816ae06b7ea033a70189db9c013dc84"
         },
@@ -483,6 +657,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            104,
+            888,
+            487
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 77204,
           "sha256": "0e0674b109ecfff087bb8e5931c20518bdbe900924bb973121a63eb983cdd848"
         },
@@ -496,6 +677,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            52,
+            444,
+            244
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 27796,
           "sha256": "70527990543d96c5174e4b740e21300fde4c80f1628f9584ccab275a95769ec7"
         }
@@ -508,6 +696,8 @@
             673
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 39846,
           "sha256": "f5f7f9387b75144952e949edf14b374220c106df76cff0b6315584196cd5783e"
         },
@@ -518,6 +708,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 49366,
           "sha256": "2d6384d34d714826bc3f8b76f35f7f180f81ccaa4fe62816287ebc0a5912c5b4"
         }
@@ -543,6 +735,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          75,
+          320,
+          3759,
+          1951
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8957885,
         "sha256": "f95b2af3f8a480511b29062779fcd52e51086df27c4027f31879e3ce8b03ff87"
       },
@@ -557,6 +756,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            121,
+            208,
+            1480,
+            811
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 145502,
           "sha256": "5c82039748ca3b63e96e166f0ec7eda2850b88e6ce09e77a70c44d9b4b63d20e"
         },
@@ -570,6 +776,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            125,
+            888,
+            487
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 71498,
           "sha256": "93d760fe2bc15b9c77670ecca063d03c1f17e160f684d1cefa997d91e7133e0a"
         },
@@ -583,6 +796,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            62,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 26872,
           "sha256": "4129bb9abdbc0b3fe654d45ee204a58795a07efbc23afc9c775598b6d55bb469"
         }
@@ -595,6 +815,8 @@
             341
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 66168,
           "sha256": "4aaf0038f8f432995447895b453967761debcc614bb3f1f4b9ce4bd909cc2524"
         },
@@ -605,6 +827,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 70384,
           "sha256": "dfc563881c93d31b5b26f98186d8cf70c7cfd864575726e04e17d525d5dc7e87"
         }
@@ -630,6 +854,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          65,
+          346,
+          3774,
+          1984
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 9343196,
         "sha256": "d1475faa4753d3a641e62a7295818db024b8cad314b74ade0790c353b44e6927"
       },
@@ -644,6 +875,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            209,
+            1481,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 162876,
           "sha256": "574803a14e1e26ca1c534cf1592e055c090a2fe30499485a7d5370e22ad00986"
         },
@@ -657,6 +895,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            125,
+            889,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 78320,
           "sha256": "dc3fa8a74f41af7af4f5bc0c6ecb95927abccf1e29297318e3a94faa89dc7cbd"
         },
@@ -670,6 +915,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            62,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 28054,
           "sha256": "fc6292c24ad47a7f5b35f94c08b985ed0a971092e93e2ed7018cbe41baa79735"
         }
@@ -682,6 +934,8 @@
             510
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 85254,
           "sha256": "8e5160ae05971b37da7b7a6e16c0b15df202e6712ac8500d993b73502f751b43"
         }
@@ -707,6 +961,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          16,
+          337,
+          3824,
+          1897
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8097018,
         "sha256": "2d5f3b427ddf7f41075b5eef0f9fbd19bd0e9f3652487e0548151c8940fe8e4a"
       },
@@ -721,6 +982,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            252,
+            1480,
+            809
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 115482,
           "sha256": "fbdc9ba722cda1b16955a194e7624ee95fd066e147ac88956b53db139041fdbb"
         },
@@ -734,6 +1002,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            151,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 57700,
           "sha256": "f2a3f75318fe21039d6a6838cc8596408582684e9cf7fa1125366558ed18409b"
         },
@@ -747,6 +1022,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            76,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 21352,
           "sha256": "4c4bc5303307d6b30e835002aedb4ee99b41033d2f4f456b1f26375b5264d002"
         }
@@ -759,6 +1041,8 @@
             556
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 101718,
           "sha256": "fd125f314a9807d6182772b2521e417b6d7b6cc5f8694541f7b9dabcaa49d419"
         },
@@ -769,6 +1053,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 44292,
           "sha256": "1ee9a051f00ada50d30ccf628075c7c8d246842b118409ad01c522ec9b127d13"
         }
@@ -794,6 +1080,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          115,
+          254,
+          3737,
+          1958
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8319975,
         "sha256": "2ce6c1620bec9c72fa622bc2c94384684ef554661c2cb5501c444856c02bd633"
       },
@@ -808,6 +1101,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            170,
+            1481,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 156126,
           "sha256": "c77d19b703334b5f38c112600b0127b9f80377c4fbc811bcd79fe97f1a4e68a7"
         },
@@ -821,6 +1121,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            102,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 76426,
           "sha256": "33824bc88cd7d0bce4c8599e0590f2f0995d2c30519d7bbe2d7a65f07f411855"
         },
@@ -834,6 +1141,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            51,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 27864,
           "sha256": "27d8d99adf66d827d021f93ce348b7aa569100a400388b1b1c0e4edc2f89aa5c"
         }
@@ -846,6 +1160,8 @@
             283
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 19794,
           "sha256": "6d88a52ae32c2efb45489eb7a794ca945285aaf0ca1c690309b2c5fe1a73a112"
         }
@@ -871,6 +1187,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          75,
+          276,
+          3755,
+          1955
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 8569627,
         "sha256": "c9e78ca0259c1b08425af50a18c2156776f33715e156cd7ff9d85bf076dd91cb"
       },
@@ -885,6 +1208,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            189,
+            1481,
+            809
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 124990,
           "sha256": "94f1977b75ad7f3d0546e6537a013ecd0d0d118ddafd241898a1f64f292cb6a0"
         },
@@ -898,6 +1228,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            113,
+            889,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 61206,
           "sha256": "76d80b51860f5e66325705bae3b3e7bec19a86ef16ce3e579f7283f2ef45d9a4"
         },
@@ -911,6 +1248,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            56,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 22934,
           "sha256": "014b9b2ebc8662c5e6aa243ef81fa740de8dce14762f27b0a08cae9e99bf7e41"
         }
@@ -923,6 +1267,8 @@
             595
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 122212,
           "sha256": "847b4ba1f61bfc51b2cf68e376e46f3dead6b38b894d4ee6632fa14de8d896ab"
         },
@@ -933,6 +1279,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 84212,
           "sha256": "3416b533517c0d7232dd09dc60c93bb25685a06e9255ccb9e158b44808dde8d5"
         }
@@ -958,6 +1306,13 @@
           0,
           254
         ],
+        "visible_bounds_alpha_gt_64": [
+          28,
+          236,
+          3812,
+          1993
+        ],
+        "visible_touches_canvas_edge": false,
         "bytes": 9469908,
         "sha256": "3a0905c9e9f79c1f614905781b90cbbaffa1a52329cdae93990f531736d72c49"
       },
@@ -972,6 +1327,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            120,
+            179,
+            1480,
+            810
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 144824,
           "sha256": "ff491f39f5b8a52dab0828b99765e661dbf136f19205f0752c5058440d33735a"
         },
@@ -985,6 +1347,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            72,
+            107,
+            888,
+            486
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 69488,
           "sha256": "21bf560a2cfc5a5ec398f56c55926fe8a87639e611506d21e0ccf19bdca15a22"
         },
@@ -998,6 +1367,13 @@
             0,
             255
           ],
+          "visible_bounds_alpha_gt_64": [
+            36,
+            54,
+            444,
+            243
+          ],
+          "visible_touches_canvas_edge": false,
           "bytes": 25546,
           "sha256": "efc40b633ab1cb970142927de54990880784931aba246d5aea14df8badd3e72b"
         }
@@ -1010,6 +1386,8 @@
             508
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 89454,
           "sha256": "e28e624ba2e93d97fb93574eeff81829b78f750b1a42154b07ec0dab91f5a4a5"
         },
@@ -1020,6 +1398,8 @@
             675
           ],
           "alpha_extrema": null,
+          "visible_bounds_alpha_gt_64": null,
+          "visible_touches_canvas_edge": null,
           "bytes": 69684,
           "sha256": "b9b8fd0d6887d3f50e007aa14fb9d52b7491a33dad0a0c1436eafa918e2e9f6c"
         }

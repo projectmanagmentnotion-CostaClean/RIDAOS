@@ -15,9 +15,13 @@ def digest(path):
 
 def measure(path):
     with Image.open(path) as image:
+        alpha = image.getchannel('A') if 'A' in image.getbands() else None
+        visible = alpha.point(lambda value: 255 if value > 64 else 0).getbbox() if alpha else None
         return {
             'format': image.format, 'dimensions': list(image.size),
-            'alpha_extrema': list(image.getchannel('A').getextrema()) if 'A' in image.getbands() else None,
+            'alpha_extrema': list(alpha.getextrema()) if alpha else None,
+            'visible_bounds_alpha_gt_64': list(visible) if visible else None,
+            'visible_touches_canvas_edge': bool(visible and (visible[0] == 0 or visible[1] == 0 or visible[2] == image.width or visible[3] == image.height)) if alpha else None,
             'bytes': path.stat().st_size, 'sha256': digest(path),
         }
 

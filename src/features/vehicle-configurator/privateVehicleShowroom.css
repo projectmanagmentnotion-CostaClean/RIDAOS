@@ -11,6 +11,7 @@
 .private-vehicle-showroom__references figure { min-width: 0; margin: 0; }
 .private-vehicle-showroom__references img { width: 100%; height: auto; display: block; }
 .private-vehicle-showroom__references figcaption { padding: .5rem; }
+.private-vehicle-showroom__historical { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .75rem; }
 .private-vehicle-showroom__review { display: grid; gap: .75rem; min-width: 0; border: 1px solid var(--cinema-line); padding: 1rem; border-radius: var(--cinema-radius-card); }
 .private-vehicle-showroom__review label { display: grid; gap: .4rem; color: var(--cinema-text); }
 .private-vehicle-showroom__review select, .private-vehicle-showroom__review textarea { width: 100%; padding: .6rem; color: var(--cinema-text); background: var(--cinema-surface); border: 1px solid var(--cinema-line-strong); font: inherit; }

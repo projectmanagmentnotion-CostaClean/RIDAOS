@@ -30,3 +30,9 @@ El [registro de evidencia](phase-11b-automotive-evidence.json) incluye dimension
 El showroom permite desplegar las referencias de cada diseño para compararlas con el resultado. Son 22 vistas locales adicionales con datos potencialmente privados. La prueba comprueba su disponibilidad y el rechazo de combinaciones de ruta inexistentes. La transición espera a que cargue la imagen y ofrece reintento si falla.
 
 La búsqueda por nombre en Drive no encontró imágenes de Fourclima ni Muntan Plac. Tampoco aparecieron resultados de Muntan en la biblioteca de Magnific. Se necesitan originales autorizados para validar esas piezas.
+
+## Referencias históricas
+
+El [registro de parejas](phase-11b-historical-pairs.json) clasifica las 20 parejas nominales de la hoja de contacto. Las parejas 04, 06 y 17 tienen vistas lateral y trasera útiles para comparación. La pareja 14 contiene dos vistas laterales y se descarta como pareja. Las demás requieren revisión del contexto o de la fuente. Ninguna acredita derechos ni constituye un conjunto de cámara fija para el configurador.
+
+`python scripts/phase-11b-historical-masks.py` busca las fuentes por SHA-256 y prepara seis derivados locales con recorte y máscaras opacas. La hoja de contacto y los hashes de derivados quedan en `review-assets/historical`, excluido de Git y Vercel. El showroom local muestra estas vistas por separado. Las máscaras eliminan también partes del diseño y requieren inspección humana a resolución completa antes de cualquier uso externo. Los originales permanecen intactos.

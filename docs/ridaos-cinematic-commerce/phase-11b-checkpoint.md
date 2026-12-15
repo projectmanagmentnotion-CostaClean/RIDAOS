@@ -26,6 +26,14 @@ La Preview contiene el catálogo y conceptos genéricos aprobados para el piloto
 | FINAL_VISUAL_APPROVAL | PENDING_OWNER |
 | VAN_CONFIGURATOR_16_STATUS | 16/16 conceptos funcionales; fotografías aprobadas 0/16 |
 | NEW_GENERATIONS | 8 históricas del piloto autorizado, 0 adicionales durante la recuperación |
+
+## Revisión histórica y aislamiento local
+
+Se clasificaron las 20 parejas nominales de 40 referencias históricas. Las parejas 04, 06 y 17 tienen seis vistas recortadas y enmascaradas para comparación local. La pareja 14 se descartó por contener dos laterales. El registro y el procedimiento figuran en la [revisión automotriz](phase-11b-automotive-reuse.md).
+
+La prueba del showroom comprobó las seis rutas permitidas, el rechazo de rutas no autorizadas, la carga, el reintento, el modo móvil, el movimiento reducido y la persistencia de decisiones. El servidor exige una conexión loopback y la activación explícita de revisión privada. Los derivados siguen fuera de Git y Vercel. La Preview protegida conserva el despliegue de `82b8fd2` y los recursos privados siguen excluidos.
+
+Las máscaras son una ayuda para la revisión y requieren validación humana. Los derechos, originales autorizados y aprobación visual permanecen pendientes. No se consumieron créditos adicionales ni se modificó Production.
 | CREDITS_USED | 520 del piloto autorizado; 0 adicionales en la recuperación de las doce imágenes |
 
 El consumo histórico de 5.280 créditos de las doce imágenes precede a esta recuperación. El estado de derechos de las referencias y las diferencias de tipografía y cámara constan en la [revisión individual](phase-11b-automotive-reuse.md). La validación local de rendimiento no representa datos de usuarios reales.

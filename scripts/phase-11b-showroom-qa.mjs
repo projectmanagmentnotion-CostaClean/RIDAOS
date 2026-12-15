@@ -16,6 +16,11 @@ try {
   for (let i = 0; i < 100; i++) { try { if ((await fetch(origin)).ok) break } catch { /* starting */ } await sleep(100) }
   assert.equal((await fetch(`${origin}/__private-review/vehicle-01-desktop.webp`)).status, 200)
   assert.equal((await fetch(`${origin}/__private-review/vehicle-99-desktop.webp`)).status, 404)
+  for (const pair of ['04', '06', '17']) for (const view of ['lateral', 'trasera']) {
+    assert.equal((await fetch(`${origin}/__private-review/pair-${pair}-${view}.webp`)).status, 200)
+  }
+  assert.equal((await fetch(`${origin}/__private-review/pair-14-trasera.webp`)).status, 404)
+  assert.equal((await fetch(`${origin}/review-assets/historical/pair-04-lateral.webp`)).status, 404)
   browser = spawn(process.env.CHROME_PATH || String.raw`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
   ], { stdio: 'ignore', windowsHide: true })
@@ -39,6 +44,7 @@ try {
   await send('Page.navigate', { url: `${origin}/#/portafolio` })
   for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__choices')`)); i++) await sleep(150)
   assert.equal(await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button').length`), 4)
+  assert.equal(await evaluate(`document.querySelectorAll('img[src^="/__private-review/pair-"]').length`), 6)
   for (let i = 0; i < 12; i++) {
     if (i > 0 && i % 4 === 0) { await evaluate(`document.querySelector('.private-vehicle-showroom__pages button:last-child').click()`); await sleep(100) }
     await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button')[${i % 4}].click()`)
@@ -46,7 +52,7 @@ try {
     assert.equal(await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button')[${i % 4}].getAttribute('aria-pressed')`), 'true')
     const loaded = await evaluate(`document.querySelector('.private-vehicle-showroom__stage picture img').decode().then(()=>true).catch(()=>false)`)
     assert.ok(loaded, `Imagen ${i + 1} sin cargar`)
-    const references = await evaluate(`Array.from(document.querySelectorAll('.private-vehicle-showroom__references img')).map(img=>img.getAttribute('src'))`)
+    const references = await evaluate(`Array.from(document.querySelectorAll('.private-vehicle-showroom__references img[src*="vehicle-"]')).map(img=>img.getAttribute('src'))`)
     assert.equal(references.length, [7, 9].includes(i) ? 1 : 2)
     for (const reference of references) assert.equal((await fetch(origin + reference)).status, 200)
   }

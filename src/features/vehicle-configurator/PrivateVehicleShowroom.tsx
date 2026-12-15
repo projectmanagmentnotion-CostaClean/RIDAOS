@@ -120,6 +120,20 @@ export function PrivateVehicleShowroom() {
         <span aria-live="polite">Página {page + 1} de 3</span>
         <button type="button" disabled={page === 2} onClick={() => setPage(page + 1)}>Siguiente</button>
       </nav>
+      <details className="private-vehicle-showroom__references">
+        <summary>Referencias históricas · revisión privada</summary>
+        <p>Recortes con máscaras locales para comparar diseños. Revisa privacidad y derechos antes de cualquier uso externo.</p>
+        {[['04', 'Tecnifrio'], ['06', 'TecnicAR'], ['17', 'Klimakvi']].map(([pair, title]) =>
+          <section key={pair} aria-label={title}>
+            <h3>{title}</h3>
+            <div className="private-vehicle-showroom__historical">
+              {['lateral', 'trasera'].map(view => <figure key={view}>
+                <img src={`/__private-review/pair-${pair}-${view}.webp`} alt={`${title}, vista ${view} con máscaras`} loading="lazy" decoding="async" />
+                <figcaption>{view}</figcaption>
+              </figure>)}
+            </div>
+          </section>)}
+      </details>
     </section>
   )
 }

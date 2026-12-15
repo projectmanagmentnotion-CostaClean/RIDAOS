@@ -9,17 +9,20 @@ function privateReviewAssets(): Plugin {
   const attach = (server: { middlewares: { use: (handler: (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, next: () => void) => void) => void } }) => {
     server.middlewares.use((request, response, next) => {
       const url = request.url?.split('?')[0] ?? ''
-      if (url.startsWith('/review-assets/') || url.includes('/phase11b-automotive.local/') || url.includes('/phase11b-references.local/')) {
+      if (url.includes('/review-assets/') || url.includes('/phase11b-automotive.local/') || url.includes('/phase11b-references.local/')) {
         response.writeHead(404).end(); return
       }
       if (!url.startsWith('/__private-review/')) return next()
       const host = (request.headers.host ?? '').split(':')[0]
+      const peer = request.socket.remoteAddress ?? ''
+      const loopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(peer)
       const match = /^\/__private-review\/(vehicle-(?:0[1-9]|1[0-2])-(?:desktop|mobile|thumb|reference-[12])\.webp)$/.exec(url)
+      const historical = /^\/__private-review\/(pair-(?:04|06|17)-(?:lateral|trasera)\.webp)$/.exec(url)
       const secondReference = /^\/__private-review\/vehicle-(08|10)-reference-2\.webp$/.test(url)
-      if (process.env.RIDAOS_PRIVATE_ASSET_REVIEW !== '1' || !['localhost', '127.0.0.1'].includes(host) || !match || secondReference || !['GET', 'HEAD'].includes(request.method ?? '')) {
+      if (process.env.RIDAOS_PRIVATE_ASSET_REVIEW !== '1' || !loopback || !['localhost', '127.0.0.1'].includes(host) || (!match && !historical) || secondReference || !['GET', 'HEAD'].includes(request.method ?? '')) {
         response.writeHead(404).end(); return
       }
-      const file = path.resolve('review-assets/automotive', match[1])
+      const file = historical ? path.resolve('review-assets/historical', historical[1]) : path.resolve('review-assets/automotive', match![1])
       if (!existsSync(file)) { response.writeHead(404).end(); return }
       response.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
       if (request.method === 'HEAD') response.end()

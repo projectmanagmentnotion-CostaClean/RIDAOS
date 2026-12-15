@@ -890,8 +890,8 @@
             810
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 162768,
-          "sha256": "fa8668af9ab842a49697692272987d7466f279ca15a598e7e88cbe3345f53166"
+          "bytes": 176676,
+          "sha256": "68c500fedc0e87528c5ab1ca53fc0b6f06bdb9bf1428d4504eb6b323b019bfa8"
         },
         "mobile": {
           "format": "WEBP",
@@ -910,8 +910,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 78288,
-          "sha256": "e35b767c555a33cc488b83b09b03ee73588574f2b1f3040cfba0603c31a947db"
+          "bytes": 84570,
+          "sha256": "c3f817cd15bde1586c431e97d975a1d8b4fc0be6ffdf4dc9ff5888a49f112618"
         },
         "thumb": {
           "format": "WEBP",
@@ -930,8 +930,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 28142,
-          "sha256": "84e587bdfc6eadef4685a26011b65b45cdf977fe240e01be03caa7704e76a25c"
+          "bytes": 30076,
+          "sha256": "0c59532a2889969312d8a3b2e405fbc61517b03cc97fe91a42824d9634714d1b"
         }
       },
       "reference_previews": [
@@ -1220,14 +1220,14 @@
             255
           ],
           "visible_bounds_alpha_gt_64": [
-            120,
+            121,
             189,
             1481,
             809
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 125002,
-          "sha256": "225eaea85558cb235180c8e37da6b4a22c73a87bf1059747a3c44c540ec81c3b"
+          "bytes": 128498,
+          "sha256": "539774baff0ad734f6d6014088bb115aa45047a5b06508cba1a593b2809ea113"
         },
         "mobile": {
           "format": "WEBP",
@@ -1246,8 +1246,8 @@
             486
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 61434,
-          "sha256": "4ab8f80f48891531c92ffae3d7302a2895759b3fffb40b731e270cd532dc4f97"
+          "bytes": 63784,
+          "sha256": "05a803bed298762fe3c3ef6c2162b3b33dbbb9a6118345e6653d510f2619314a"
         },
         "thumb": {
           "format": "WEBP",
@@ -1266,8 +1266,8 @@
             243
           ],
           "visible_touches_canvas_edge": false,
-          "bytes": 22992,
-          "sha256": "05e2e7ab96f051444c17ab727f610294ba5ee83358483028d0fa9010b85e1e8c"
+          "bytes": 23640,
+          "sha256": "0c0c4a1960c05b4485d4c53d2716a58fc14b18cc2deb89983e8f96f06b9c9ab7"
         }
       },
       "reference_previews": [

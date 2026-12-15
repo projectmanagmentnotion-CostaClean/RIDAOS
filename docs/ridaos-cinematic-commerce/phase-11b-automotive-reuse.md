@@ -26,3 +26,7 @@ Con las fuentes privadas presentes, ejecutar `python scripts/phase-11b-review-au
 El configurador de tamaños y coberturas conserva sus 16 combinaciones independientes. Faltan cuatro maestros coherentes y doce variantes de cobertura con cámara fija y arte autorizado. No se asignaron las doce marcas a combinaciones comerciales sin correspondencia.
 
 El [registro de evidencia](phase-11b-automotive-evidence.json) incluye dimensiones, bytes, alfa y SHA-256 de los doce originales y sus 36 derivados, además de los 40 registros históricos. Regenerar con `python scripts/phase-11b-evidence.py` en la estación con las fuentes locales. Las máscaras opacas se ampliaron después de detectar texto web residual en dos vehículos. Ocultan parte del diseño y requieren aprobación humana. Las imágenes conservan bordes de alfa irregulares en algunos contornos; quedan excluidas de la Preview remota y de Production.
+
+El showroom permite desplegar las referencias de cada diseño para compararlas con el resultado. Son 22 vistas locales adicionales con datos potencialmente privados. La prueba comprueba su disponibilidad y el rechazo de combinaciones de ruta inexistentes. La transición espera a que cargue la imagen y ofrece reintento si falla.
+
+La búsqueda por nombre en Drive no encontró imágenes de Fourclima ni Muntan Plac. Tampoco aparecieron resultados de Muntan en la biblioteca de Magnific. Se necesitan originales autorizados para validar esas piezas.

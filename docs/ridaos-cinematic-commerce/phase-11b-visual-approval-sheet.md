@@ -17,4 +17,6 @@ Para las doce furgonetas recuperadas, consultar la [revisión individual](phase-
 
 La revisión es técnica y provisional. El propietario conserva la aprobación final. Se rechazó el uso de las tres vistas de furgoneta como variantes equivalentes. Las referencias históricas con fondos o perspectivas distintos quedan fuera de la integración hasta revisar originales y derechos. No se publican como portfolio.
 
+Wrapping incorpora un estudio local de color sobre el mismo piloto, con comparador alineado y control por teclado. La máscara es ilustrativa y requiere revisión de los límites de los paneles. No acredita una instalación real. El script reproducible es `scripts/phase-11b-wrapping-study.py`.
+
 Para cada candidato definitivo, comprobar fidelidad del arte, ausencia de datos personales, recorte móvil, sombras y permisos. Registrar aceptación o motivo de rechazo antes de incorporar fotografías al registro aprobado.

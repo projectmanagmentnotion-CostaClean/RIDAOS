@@ -675,6 +675,35 @@
       "matchesPhase11": false
     },
     {
+      "assetId": "assets-editorial-pilot-concepts-wrapping-colour-study-r01.webp",
+      "family": "pilot",
+      "page": "editorial service cards and selected heroes",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/pilot-concepts/wrapping-colour-study-r01.webp",
+      "provenance": "ai-generated-concept",
+      "classification": "AI_CONCEPT",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [
+        "src/features/service-editorials/WrappingComparison.tsx"
+      ],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "bytes": 79908,
+      "sha256": "4f8f321363a1044af3d2c231e4f96e3f88d5c7228991fd5c1eec2f79a46e0ab4",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "priority": "P2",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "none identified",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
       "assetId": "assets-editorial-pilot-concepts-wrapping-concept-r01.webp",
       "family": "pilot",
       "page": "editorial service cards and selected heroes",
@@ -685,6 +714,7 @@
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/features/service-editorials/ServiceEditorialPage.tsx",
+        "src/features/service-editorials/WrappingComparison.tsx",
         "src/lib/pilotConcepts.ts"
       ],
       "rights": "RIGHTS_PENDING",

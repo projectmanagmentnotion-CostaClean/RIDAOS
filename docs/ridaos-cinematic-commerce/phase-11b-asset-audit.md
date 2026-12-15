@@ -1,6 +1,6 @@
 # Auditoría diferencial de recursos · Phase 11B
 
-La base es Phase 11, `97912a4`. El [inventario reproducible](phase-11b-asset-inventory.json) contiene 50 archivos físicos y 67 referencias previstas después de incorporar el piloto. Regenerar con `node scripts/phase-11b-asset-inventory.mjs`. Los 16 SVG nuevos son ilustraciones derivadas de la geometría existente. Los ocho WebP proceden del piloto Magnific autorizado, sin referencias privadas.
+La base es Phase 11, `97912a4`. El [inventario reproducible](phase-11b-asset-inventory.json) contiene 51 archivos físicos y 67 referencias previstas después de incorporar el piloto y el estudio local de color. Regenerar con `node scripts/phase-11b-asset-inventory.mjs`. Los 16 SVG nuevos son ilustraciones derivadas de la geometría existente. Los ocho WebP proceden del piloto Magnific autorizado, sin referencias privadas. El estudio de color deriva del piloto de wrapping.
 
 Se localizaron 40 PNG históricos de furgonetas, 40 hashes distintos, aproximadamente 40,7 MB. La agrupación nominal contiene 20 parejas. La inspección visual permite preseleccionar parejas 07/08, 11/12 y 33/34 para revisión interna. Las parejas 05/06 y 23/24 requieren comprobar el origen y la composición; 27/28 se parecen a una vista ya existente. Los PNG son referencias recuperadas, no maestros originales demostrados. La hoja privada y el inventario local permanecen fuera del repositorio.
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import PageShell from '../../components/PageShell'
 import { businessContact } from '../../config/businessContact.mjs'
 import { getQuoteHref, publicRoutes } from '../../lib/navigation'
+import { WrappingComparison } from './WrappingComparison'
 import './serviceEditorial.css'
 
 export type EditorialServiceKey = 'wrapping' | 'ppf' | 'rotulacion-comercial' | 'escaparates' | 'lonas-carteleria' | 'diseno-grafico'
@@ -155,7 +156,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           </div>
         </div>
 
-        <figure
+        {service === 'wrapping' ? <div className="service-concept"><WrappingComparison /></div> : <figure
           className={`service-concept service-concept--${content.composition}`}
           data-view={conceptView}
           data-zone={content.composition === 'precision' ? selected ?? 'none' : undefined}
@@ -182,7 +183,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
               <button aria-pressed={conceptView === 'proposal'} onClick={() => setConceptView('proposal')} type="button">Idea conceptual</button>
             </div>
           ) : null}
-        </figure>
+        </figure>}
       </header>
 
       <section aria-labelledby={`${service}-detail-title`} className="service-editorial-detail">

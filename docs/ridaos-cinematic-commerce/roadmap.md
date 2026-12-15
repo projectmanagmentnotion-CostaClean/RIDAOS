@@ -1,6 +1,6 @@
 # Master roadmap
 
-La [Preview de conceptos de Phase 11B](https://ridaos-lh2gq91mo-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY con protección SSO. El [checkpoint](phase-11b-checkpoint.md) recoge los pendientes de fotografía y aprobación.
+La [Preview de conceptos de Phase 11B](https://ridaos-ghf5zixdr-projectmanagmentnotion-costacleans-projects.vercel.app/) figura READY con protección SSO. El [checkpoint](phase-11b-checkpoint.md) recoge los pendientes de fotografía y aprobación.
 
 ## Phase 11B · Reutilización visual
 

@@ -9,3 +9,5 @@ Aprendizaje reutilizable. Antes de presupuestar generaciones, comprobar el inven
 La comparación integrada con referencias y la carga comprobada antes del crossfade evitan aceptar como fiel un resultado solo por su apariencia. Los estudios locales de color y las capas PPF conservan el encuadre y se identifican como conceptos. La revisión de derechos y la aprobación final siguen siendo necesarias.
 
 Las variantes adaptables reducen el peso solicitado en pantallas pequeñas. La verificación en navegador debe esperar a la navegación y a la selección de imagen antes de comprobar `currentSrc`.
+
+Las máscaras sobre una misma base permiten comparar coberturas sin saltos de cámara. Se mantiene una ilustración alternativa cuando falta una base adecuada. La revisión de los límites de cada panel sigue pendiente.

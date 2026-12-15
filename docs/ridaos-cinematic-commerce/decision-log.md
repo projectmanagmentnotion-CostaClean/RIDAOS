@@ -8,6 +8,8 @@ Se decidió conservar los doce PNG existentes fuera del bundle y habilitar un sh
 
 Las variantes WebP de 480 y 768 px derivan de los conceptos genéricos existentes. Se seleccionan mediante `srcset` y conservan la versión de 1600 px como alternativa. Los recursos privados permanecen locales.
 
+Los estudios S, M y L reutilizan una base por talla con máscaras de cobertura. XL conserva el SVG por falta de una base fotográfica equivalente. Estas vistas son conceptuales y mantienen el aviso al usuario.
+
 ## Recorded decisions
 
 | ID | Decision | Evidence/rationale | Status |

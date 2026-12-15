@@ -1,5 +1,13 @@
 # Checkpoint · Phase 11B
 
+## Cierre de integración de originales
+
+El propietario autorizó explícitamente los 12 diseños y todos los datos comerciales visibles para la Preview privada. La [Preview protegida](https://ridaos-b7olqt0ie-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) corresponde a `2675344`, READY con autenticación Vercel. Los 24 WebP de escritorio y móvil coinciden con sus hashes locales y respondieron HTTP 200 mediante la sesión autenticada. Los PNG y las referencias se conservan locales. Los derivados no contienen parches, máscaras ni cambios de rotulación.
+
+Chromium sobre el build verificó las 12 selecciones en portfolio, producto de furgonetas y rotulación comercial a 1440 y 390 px, con movimiento reducido y matriz 16/16. La biblioteca se identifica como renders conceptuales. Las imágenes no se asignan a combinaciones de tamaño/cobertura. Se mantienen los controles comerciales y DTI-only. No se generaron imágenes ni se consumieron créditos.
+
+La simulación de integración con `feat/dti-performance-lab-v1-6` detectó conflictos en archivos compartidos, incluidos AGENTS.md, SEO, DTI y Supabase. Se preserva el cambio sin confirmar de `src/pages/Legal.tsx` en su worktree. No se ejecutó merge. Para integrar, conservar ambas ramas y resolver cada conflicto en un árbol separado, validar DTI y la política de publicación, y repetir el QA sobre el árbol combinado. Production, main, DNS y servicios comerciales permanecen intactos.
+
 El showroom local permite ahora revisar los doce originales sin parches en portfolio, producto de furgonetas y rotulación comercial. Chromium verificó 12 selecciones por ruta a 1440 y 390 px, incluida la preferencia de movimiento reducido. La activación local exige la variable de revisión y el servidor de recursos restringido a loopback. La Preview mantiene únicamente los tres diseños sin contactos visibles mientras se espera la confirmación solicitada para los otros nueve.
 
 La [Preview vigente](https://ridaos-l9583awqk-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) corresponde a `df9a705`, READY con autenticación. Añade el fundido GSAP entre los diseños elegibles tras cargar la imagen y elimina la transición con movimiento reducido. QA local sobre build aprobado en las tres rutas a 1440 y 390 px.

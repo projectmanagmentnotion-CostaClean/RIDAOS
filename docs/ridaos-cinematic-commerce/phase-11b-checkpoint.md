@@ -65,3 +65,7 @@ La búsqueda de imágenes por nombre en Drive no localizó originales de Fourcli
 La [Preview PPF](https://ridaos-eu9q11gat-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a 7b21266, READY y protegida. Se verificaron HTTP 200 autenticado y 302 sin sesión. Las capas SVG se alinean con el encuadre del concepto PPF y responden a la selección de zona. Edge capturó siete tamaños sobre dist y verificó ambas selecciones en el showroom. La limpieza posterior a11d746 elimina estilos obsoletos sin cambiar la experiencia.
 
 La producción fotográfica definitiva, los derechos y la aprobación visual continúan pendientes. No se generaron imágenes adicionales ni se modificó Production.
+
+## Revisión local por diseño
+
+El showroom guarda decisiones visuales y notas en el navegador y permite exportarlas a JSON. La exportación excluye cualquier aprobación de derechos. Edge comprobó persistencia tras recarga. El script scripts/phase-11b-review-sheet.py produce una hoja local de candidatos; admite --decisions con el JSON exportado. La hoja permanece en review-assets, fuera de Git y Vercel.

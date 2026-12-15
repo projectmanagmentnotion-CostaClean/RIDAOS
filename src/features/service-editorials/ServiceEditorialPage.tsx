@@ -3,6 +3,7 @@ import PageShell from '../../components/PageShell'
 import { businessContact } from '../../config/businessContact.mjs'
 import { getQuoteHref, publicRoutes } from '../../lib/navigation'
 import { WrappingComparison } from './WrappingComparison'
+import { PpfCoverageOverlay } from './PpfCoverageOverlay'
 import './serviceEditorial.css'
 
 export type EditorialServiceKey = 'wrapping' | 'ppf' | 'rotulacion-comercial' | 'escaparates' | 'lonas-carteleria' | 'diseno-grafico'
@@ -164,14 +165,9 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           <div aria-hidden="true" className="service-concept__frame" data-has-photo={content.visualSrc ? 'true' : undefined}>
             {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" key={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} loading="lazy" src={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} /> : null}
             <div className="service-concept__grid" />
-            <div className="service-concept__object">
-              {content.composition === 'precision' ? (
-                <>
-                  <span className="service-concept__zone service-concept__zone--front" />
-                  <span className="service-concept__zone service-concept__zone--lateral" />
-                </>
-              ) : <><span /><span /><span /></>}
-            </div>
+            {content.composition === 'precision' ? <PpfCoverageOverlay selection={selected} /> : <div className="service-concept__object">
+              <span /><span /><span />
+            </div>}
           </div>
           <figcaption>
             <strong>{content.visualTitle}</strong>

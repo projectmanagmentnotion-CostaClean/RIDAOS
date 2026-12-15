@@ -23,8 +23,8 @@ test('quote service selection exposes its selected state to assistive technology
 test('PPF visual zone follows the selected conceptual interest and keeps the disclosure', () => {
   assert.match(serviceSource, /data-zone=\{content\.composition === 'precision' \? selected \?\? 'none' : undefined\}/)
   assert.match(serviceSource, /Las zonas son referencias para la conversación/)
-  assert.match(serviceStyles, /data-zone='Zona frontal'.*service-concept__zone--front/)
-  assert.match(serviceStyles, /data-zone='Zona lateral'.*service-concept__zone--lateral/)
+  assert.match(serviceSource, /PpfCoverageOverlay selection=\{selected\}/)
+  assert.match(serviceStyles, /\.ppf-coverage-overlay path\.is-selected/)
 })
 
 test('neon ambient study is manual, labeled conceptual, and announces the active mode', () => {

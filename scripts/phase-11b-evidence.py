@@ -1,0 +1,47 @@
+"""Record local asset measurements without copying private images or contact data."""
+from pathlib import Path
+from hashlib import sha256
+import json
+from PIL import Image
+
+root = Path(__file__).resolve().parents[1]
+originals = root / 'phase11b-automotive.local'
+review = root / 'review-assets/automotive'
+records = json.loads((originals / 'review-records.json').read_text(encoding='utf-8'))
+historical = json.loads((root / 'qa-artifacts/phase11b-automotive-private-inventory.json').read_text(encoding='utf-8'))
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+def measure(path):
+    with Image.open(path) as image:
+        return {
+            'format': image.format, 'dimensions': list(image.size),
+            'alpha_extrema': list(image.getchannel('A').getextrema()) if 'A' in image.getbands() else None,
+            'bytes': path.stat().st_size, 'sha256': digest(path),
+        }
+
+recovered = []
+for record in records:
+    source = originals / (record['source'] + '.png')
+    variants = {size: measure(review / (record['id'] + '-' + size + '.webp'))
+                for size in ('desktop', 'mobile', 'thumb')}
+    recovered.append({
+        'id': record['id'], 'design': record['title'], 'source': record['source'],
+        'provenance': 'Magnific existing output, GPT 2.6',
+        'classification': 'AI_CONCEPT', 'rights': 'RIGHTS_PENDING',
+        'approval': 'OWNER_APPROVAL_PENDING', 'privacy': record['privacy'],
+        'usage': 'local private showroom only', 'original': measure(source), 'variants': variants,
+    })
+
+history = [{key: item[key] for key in ('id', 'source_index', 'sha256', 'dimensions', 'bytes',
+                                     'view', 'pair_candidate', 'rights', 'quality', 'publication')}
+           for item in historical['assets']]
+report = {
+    'scope': 'Local measurements; private originals and review images are excluded from Git and deployment.',
+    'recovered': recovered, 'historical_references': history,
+    'configurator': {'combinations': 16, 'approved_photographs': 0, 'fallback': 'SVG concepts'},
+}
+target = root / 'docs/ridaos-cinematic-commerce/phase-11b-automotive-evidence.json'
+target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(f'RECOVERED={len(recovered)} VARIANTS={len(recovered)*3} HISTORICAL={len(history)}')

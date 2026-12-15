@@ -81,7 +81,7 @@ const records = await Promise.all(files.map(async file => {
   const [family, page] = families[folder] ?? [folder, null]
   const source = listed.get(url)?.provenance ?? 'unclassified'
   const isImage = ['.jpg', '.jpeg', '.png', '.webp', '.svg', '.avif'].includes(ext)
-  const classification = source === 'ai-generated-concept' ? 'AI_GENERATED_CONCEPT'
+  const classification = source === 'ai-generated-concept' ? 'AI_CONCEPT'
     : source === 'authored-concept' ? 'ORIGINAL_DESIGN_RENDER'
     : source === 'provisional-concept' ? 'OWNER_APPROVAL_PENDING'
       : 'RIGHTS_PENDING'

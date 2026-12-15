@@ -480,7 +480,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/dti-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/lib/pilotConcepts.ts",
@@ -510,7 +510,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/signage-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/features/service-editorials/ServiceEditorialPage.tsx",
@@ -540,7 +540,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/stickers-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/lib/pilotConcepts.ts"
@@ -569,7 +569,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/textile-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/lib/pilotConcepts.ts"
@@ -598,7 +598,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/van-compact-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [],
       "rights": "RIGHTS_PENDING",
@@ -625,7 +625,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/van-large-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [],
       "rights": "RIGHTS_PENDING",
@@ -652,7 +652,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/van-master-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/lib/pilotConcepts.ts"
@@ -681,7 +681,7 @@
       "usage": "hero, card or study; verify individual references",
       "original": "/assets/editorial/pilot-concepts/wrapping-concept-r01.webp",
       "provenance": "ai-generated-concept",
-      "classification": "AI_GENERATED_CONCEPT",
+      "classification": "AI_CONCEPT",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
       "references": [
         "src/features/service-editorials/ServiceEditorialPage.tsx",

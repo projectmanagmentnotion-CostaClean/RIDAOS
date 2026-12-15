@@ -61,17 +61,17 @@ grid.save(source / 'grid.jpg', quality=90)
 # Coordinates are measured on the 768 × 432 review grid. Cover complete contact
 # blocks, URLs and QR codes with opaque local masks; never alter the source PNG.
 masks = {
-    'BhAQet8oQR': [(145, 145, 405, 168), (445, 185, 615, 270)],
+    'BhAQet8oQR': [(145, 130, 405, 170), (445, 185, 615, 270)],
     '4R1YJ7q9Aa': [],
     'EbDjvc2uuO': [(435, 185, 610, 265)],
     '9ZrWVB4NYZ': [],
     'BhAQbKeoQR': [(390, 195, 570, 300)],
     'dtZEHQQXSL': [],
-    'lJE6x5Hgv9': [(365, 185, 560, 270)],
-    'gOuiLPvSXO': [(120, 330, 660, 360), (295, 245, 380, 320)],
+    'lJE6x5Hgv9': [(365, 185, 560, 270), (285, 205, 340, 255)],
+    'gOuiLPvSXO': [(100, 300, 690, 355), (295, 240, 390, 330)],
     'eIRCMCgdqL': [(5, 192, 210, 258)],
     'u5pLaXaQLD': [(420, 257, 625, 325)],
-    'kstJqKR16B': [(15, 95, 205, 200), (95, 323, 555, 355)],
+    'kstJqKR16B': [(15, 95, 205, 200), (10, 285, 560, 335), (290, 205, 345, 260)],
     'jUa4kvPLD0': [(385, 180, 580, 265)],
 }
 target = root / 'review-assets/automotive'

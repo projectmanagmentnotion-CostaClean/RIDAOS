@@ -1,0 +1,1392 @@
+{
+  "scope": "Local measurements; private originals and review images are excluded from Git and deployment.",
+  "recovered": [
+    {
+      "id": "vehicle-01",
+      "design": "Fourclima",
+      "source": "BhAQet8oQR",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8743497,
+        "sha256": "d9a941b754ec38e855ad0658dda9c2896e58ee74a1a1491d7c368e02bf9b2fda"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 164274,
+          "sha256": "4fa697d49aed9d86c627ee0d144927de98c8d28837fadeb0889a96882debcc70"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 79830,
+          "sha256": "b6c6bf0d08e36c47c7477452d1de4a88172f5dec8037c6eb7eaf1d9d032ba101"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 29146,
+          "sha256": "238354e1bf62543997824ea5e505019884f179dbeca475f1fb2f6bdd34fdf555"
+        }
+      }
+    },
+    {
+      "id": "vehicle-02",
+      "design": "Klimakvi",
+      "source": "4R1YJ7q9Aa",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "NO_CONTACT_VISIBLE_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8042558,
+        "sha256": "9a7cc97f75957ae51ff5f4c4254fc143b3e308885fcea7db7f72b99526e99352"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 148032,
+          "sha256": "224196da35520404ab036fe392972b83345d27678014fcdd32eaebd9f4984077"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 72378,
+          "sha256": "3c6de77a1f4fd21f2379115d24f473e1b229bd60def00679d5b781e2fbf4d7e2"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 26660,
+          "sha256": "b3950019cfc0ce28c8ceaf6b0a28834f8d50f10b39927c9fbfb39adb67eeb613"
+        }
+      }
+    },
+    {
+      "id": "vehicle-03",
+      "design": "Siangas",
+      "source": "EbDjvc2uuO",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8436340,
+        "sha256": "e6b4d34b2583a8d82f9d03012948a164339bbf70b86c8d4aa4404eb470edf9da"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 161928,
+          "sha256": "a5b7e193ce2f5aff102737f71798af7ace81a9494a1e41256a30d50999b3c1b5"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 79970,
+          "sha256": "1c157a0ebfec7a80c7befea6ea03bd72eb4881786c693719a1ee1b7a483e31c5"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 29956,
+          "sha256": "ba40d5f823ad674e863e47eb5e12deed4df02a76da1899e757efb55b022ed289"
+        }
+      }
+    },
+    {
+      "id": "vehicle-04",
+      "design": "Tecnifrio",
+      "source": "9ZrWVB4NYZ",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "NO_CONTACT_VISIBLE_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8302335,
+        "sha256": "8b37a3594834df1f56619a33fd7a3ca30cc8962ce7fe65c7d3192af084f29deb"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 166238,
+          "sha256": "0b3a90c5175de959957c95b781a33e1cb4ef0e8301d1e8dd803ec5626e7e47a6"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 81996,
+          "sha256": "8f26c129f12dec6de8da507b6391060d65cd641ff5e8d05f9ef578a63d73d002"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 30010,
+          "sha256": "b595db123c5daed2933f8b5e44dbe3a27d18486c8c773046c61c99c82e5efda3"
+        }
+      }
+    },
+    {
+      "id": "vehicle-05",
+      "design": "Reparacions",
+      "source": "BhAQbKeoQR",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 10290401,
+        "sha256": "adb40b4a73e699d76fe9e293c538f5c18886125045fd7b9441654a6d3aa24e60"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 139618,
+          "sha256": "794d06bdfbfed6bd6de686d919346912bf79cb94d956836a39ce050e8dcdf2fb"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 62358,
+          "sha256": "ebfb07b825de58777731c9ec43ec9b4c26c843a062d003fe403d841207483646"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 22250,
+          "sha256": "474cb527f2eec6e0fb8b645311d7027c5bab3f4a886773ac22fc1c413c637d6c"
+        }
+      }
+    },
+    {
+      "id": "vehicle-06",
+      "design": "Fills Rocha",
+      "source": "dtZEHQQXSL",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "NO_CONTACT_VISIBLE_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 9084755,
+        "sha256": "701c34e2a69e332fd8c1dd991b57c9413694cf22d7ad2f144446c60dabffbebc"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 163194,
+          "sha256": "5f761b8e017fa825cc07fb0119bc17cddd16f777e9f12f0a77ee686e203f5779"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 78586,
+          "sha256": "7d0c2533d0361c02fead1cd36139ffae57dcf10df989e6ecfa3a25854104e99d"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 28426,
+          "sha256": "c7c4b6eb8c452d560708382817fd3d12addd67fecc1550720d6760c5f13393aa"
+        }
+      }
+    },
+    {
+      "id": "vehicle-07",
+      "design": "Granados",
+      "source": "lJE6x5Hgv9",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8957885,
+        "sha256": "f95b2af3f8a480511b29062779fcd52e51086df27c4027f31879e3ce8b03ff87"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 155418,
+          "sha256": "5b2672862055da148140e3be45f269bf2cc658ecc878024ca33162a1bc147603"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 76058,
+          "sha256": "7152fbb670f194be6c72157aab696eb75043b980b6af841d2544de2086cf1fcb"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 28424,
+          "sha256": "07aaebefb89b1f0c0a76b1e4896818131532641835713a92d14a24723c0dd183"
+        }
+      }
+    },
+    {
+      "id": "vehicle-08",
+      "design": "Tres Llunes",
+      "source": "gOuiLPvSXO",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 9343196,
+        "sha256": "d1475faa4753d3a641e62a7295818db024b8cad314b74ade0790c353b44e6927"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 174906,
+          "sha256": "828a93b1fd66f9db2a712d1f857c323765ed63894c65069c4e850e33c69c8aee"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 84150,
+          "sha256": "c2007bb576fc65e2718ad71fcc83707c1dfa533c9654b7fdea76bdd92f2518c1"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 30312,
+          "sha256": "cf248bf4a534e09aaf1483381da4edf1bfccce2288b056c1664c51b3fd27b868"
+        }
+      }
+    },
+    {
+      "id": "vehicle-09",
+      "design": "Manel",
+      "source": "eIRCMCgdqL",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8097018,
+        "sha256": "2d5f3b427ddf7f41075b5eef0f9fbd19bd0e9f3652487e0548151c8940fe8e4a"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 127256,
+          "sha256": "b7fd80fd5a220c9d6a9b8ba947a10901b57723c3599872d50ac480ef900d6491"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 63248,
+          "sha256": "33254190719847c3d4b8ccc0daa939db5d72e61be95506ffda0aecb46f6ab2bc"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 23694,
+          "sha256": "a330c175416d1f73aec272b65e8ea5c7ba7431095ba4eab17949cfe556ccf320"
+        }
+      }
+    },
+    {
+      "id": "vehicle-10",
+      "design": "Fast Gas",
+      "source": "u5pLaXaQLD",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8319975,
+        "sha256": "2ce6c1620bec9c72fa622bc2c94384684ef554661c2cb5501c444856c02bd633"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 158834,
+          "sha256": "2d9dd02ff6486dc69fe3958f59286ce95847d0608b4577bb64d5af843077d728"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 77310,
+          "sha256": "f7b0306b01f613990e799e2ffb305d7a3536b77980c8e7113ab843f5867e113e"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 28528,
+          "sha256": "187a35fa60d95d33c39464e9486cebc7299af34510ddb513fcba172298f4bbdc"
+        }
+      }
+    },
+    {
+      "id": "vehicle-11",
+      "design": "TecniLlaves",
+      "source": "kstJqKR16B",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 8569627,
+        "sha256": "c9e78ca0259c1b08425af50a18c2156776f33715e156cd7ff9d85bf076dd91cb"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 132250,
+          "sha256": "da6f9cdade8f35dc00309b06fef9479189193dfa793bad373426b5f554c4ca7b"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 65466,
+          "sha256": "5dbebb7bd4bf2deb1ca73d0ae0d85741cf5dee5d17b4641a2101bfea595da641"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 23976,
+          "sha256": "5ceb9dc3435ad9e65f4a0983924e0e5c1372680c188e324d67bcc459288604e8"
+        }
+      }
+    },
+    {
+      "id": "vehicle-12",
+      "design": "Satinox",
+      "source": "jUa4kvPLD0",
+      "provenance": "Magnific existing output, GPT 2.6",
+      "classification": "AI_CONCEPT",
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "privacy": "MASKED_REVIEW_REQUIRED",
+      "usage": "local private showroom only",
+      "original": {
+        "format": "PNG",
+        "dimensions": [
+          3840,
+          2160
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "bytes": 9469908,
+        "sha256": "3a0905c9e9f79c1f614905781b90cbbaffa1a52329cdae93990f531736d72c49"
+      },
+      "variants": {
+        "desktop": {
+          "format": "WEBP",
+          "dimensions": [
+            1600,
+            900
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 158050,
+          "sha256": "08bd80c97382f2e7077eb295bfba3f53dfbdbd6130c8fc4c3ca609397ca76747"
+        },
+        "mobile": {
+          "format": "WEBP",
+          "dimensions": [
+            960,
+            540
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 74974,
+          "sha256": "c0ee9c1578f880d7f80e7e57bef0970db9883ab8a8ad7548cbac4271e08a49bd"
+        },
+        "thumb": {
+          "format": "WEBP",
+          "dimensions": [
+            480,
+            270
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "bytes": 28066,
+          "sha256": "f704ae34214628dd7b4b9efa7709480619cb01ef9790f6e6aede975ddde49d1a"
+        }
+      }
+    }
+  ],
+  "historical_references": [
+    {
+      "id": "auto-01",
+      "source_index": 1,
+      "sha256": "40938ca10975cb410751663539b55aaf46bb3f552722ee026813dca2777912c7",
+      "dimensions": [
+        1745,
+        984
+      ],
+      "bytes": 2568900,
+      "view": "lateral",
+      "pair_candidate": "auto-01",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-02",
+      "source_index": 2,
+      "sha256": "87f551b89a1fb8ece25afd025cf54ffa8b5ac8caf70dbc78674c5beda6f04d1b",
+      "dimensions": [
+        1074,
+        980
+      ],
+      "bytes": 1972718,
+      "view": "trasera",
+      "pair_candidate": "auto-01",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-03",
+      "source_index": 3,
+      "sha256": "669bb4435d745f82e5b9d226625d9cf870bd8f4a819d9e125703b0c97bbd00ab",
+      "dimensions": [
+        1756,
+        897
+      ],
+      "bytes": 2321651,
+      "view": "lateral",
+      "pair_candidate": "auto-03",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-04",
+      "source_index": 4,
+      "sha256": "c6f6ba4aebf80fabc6a616c4ab1148e7c0c4e30e21f6889f4efe49817ad57aba",
+      "dimensions": [
+        940,
+        1079
+      ],
+      "bytes": 1362336,
+      "view": "trasera",
+      "pair_candidate": "auto-03",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-05",
+      "source_index": 5,
+      "sha256": "7e68294fc208fda2d9813d5b163d0f0145195e5dbc8523467c0d794c0b9d7a23",
+      "dimensions": [
+        1913,
+        1073
+      ],
+      "bytes": 895957,
+      "view": "lateral",
+      "pair_candidate": "auto-05",
+      "rights": "RIGHTS_PENDING",
+      "quality": "composition_requires_review",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-06",
+      "source_index": 6,
+      "sha256": "60089b97fa951842ae731c5e846c7a1378f72efdf2149e1eaea950aadd178745",
+      "dimensions": [
+        659,
+        560
+      ],
+      "bytes": 205292,
+      "view": "trasera",
+      "pair_candidate": "auto-05",
+      "rights": "RIGHTS_PENDING",
+      "quality": "composition_requires_review",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-07",
+      "source_index": 7,
+      "sha256": "20f3fc3be5787baa14393b999eea3497ebb5f03873a82bf6c1bfc1cffbe71518",
+      "dimensions": [
+        1703,
+        721
+      ],
+      "bytes": 1107082,
+      "view": "lateral",
+      "pair_candidate": "auto-07",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-08",
+      "source_index": 8,
+      "sha256": "18ceba4d4461be2ac9d0e718d39a51b2d6c21b6a0058e953328545deaf9a48fe",
+      "dimensions": [
+        892,
+        888
+      ],
+      "bytes": 768690,
+      "view": "trasera",
+      "pair_candidate": "auto-07",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-09",
+      "source_index": 9,
+      "sha256": "6ec69c37e4f1faa63e249a3c3989cafbe76d58096c6b59fab0bfe2b50733e6c9",
+      "dimensions": [
+        1290,
+        587
+      ],
+      "bytes": 1141674,
+      "view": "lateral",
+      "pair_candidate": "auto-09",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-10",
+      "source_index": 10,
+      "sha256": "8a17ed39e993c0c0f0105bde87eaf54544dd48f0c9ffc76e1f5f57b668064c39",
+      "dimensions": [
+        699,
+        624
+      ],
+      "bytes": 708289,
+      "view": "trasera",
+      "pair_candidate": "auto-09",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-11",
+      "source_index": 11,
+      "sha256": "5168cc60ee66248b2a35fa5646c60a19bb041921942a529db588913f56f6ad9a",
+      "dimensions": [
+        1480,
+        700
+      ],
+      "bytes": 1333523,
+      "view": "lateral",
+      "pair_candidate": "auto-11",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-12",
+      "source_index": 12,
+      "sha256": "fed059ba62e6d0685ad7e216b115261df12af556fe800aa525fdf1239021e714",
+      "dimensions": [
+        873,
+        839
+      ],
+      "bytes": 795140,
+      "view": "trasera",
+      "pair_candidate": "auto-11",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-13",
+      "source_index": 13,
+      "sha256": "638e453e91db2bc78e1760d7cb72426a6535231093c309230206b646ed9ec9e2",
+      "dimensions": [
+        1125,
+        467
+      ],
+      "bytes": 636299,
+      "view": "lateral",
+      "pair_candidate": "auto-13",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-14",
+      "source_index": 14,
+      "sha256": "cd223ff19f7815c97948291b5cbc3649274a83162c0a1dbe04ddcefd86600032",
+      "dimensions": [
+        1014,
+        961
+      ],
+      "bytes": 1148048,
+      "view": "trasera",
+      "pair_candidate": "auto-13",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-15",
+      "source_index": 15,
+      "sha256": "6bcdf292246f4e93c0e502da6fa6104b032ff32d490d4df71fadb418c762f9b9",
+      "dimensions": [
+        1460,
+        701
+      ],
+      "bytes": 1314513,
+      "view": "lateral",
+      "pair_candidate": "auto-15",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-16",
+      "source_index": 16,
+      "sha256": "897e22916c84b4acf4162525ee24db490a6d95b036ad22a67fa9ca0968ddde5d",
+      "dimensions": [
+        821,
+        746
+      ],
+      "bytes": 932789,
+      "view": "trasera",
+      "pair_candidate": "auto-15",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-17",
+      "source_index": 17,
+      "sha256": "6510d1e515122ef1521f0a05588c8ab35001914e5f14032c3f51dc380c091dd9",
+      "dimensions": [
+        1809,
+        864
+      ],
+      "bytes": 1283265,
+      "view": "lateral",
+      "pair_candidate": "auto-17",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-18",
+      "source_index": 18,
+      "sha256": "cb3d8dc85d29d86c60ec00cf8e5f7ac68b14595c540343e4f04f157443b2843d",
+      "dimensions": [
+        883,
+        779
+      ],
+      "bytes": 565806,
+      "view": "trasera",
+      "pair_candidate": "auto-17",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-19",
+      "source_index": 19,
+      "sha256": "e53704a990eb7ebfe0c1670693cce9f475e60d8e6dcb9887fa89fcbd473cffab",
+      "dimensions": [
+        1574,
+        760
+      ],
+      "bytes": 1530180,
+      "view": "lateral",
+      "pair_candidate": "auto-19",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-20",
+      "source_index": 20,
+      "sha256": "d4090a8d3559864070b04c625300c88c792ecc6a096e834cabf3bd4a964f8da1",
+      "dimensions": [
+        883,
+        769
+      ],
+      "bytes": 802571,
+      "view": "trasera",
+      "pair_candidate": "auto-19",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-21",
+      "source_index": 21,
+      "sha256": "c03576ff37a8c07349b85548c5d5851338865105d67e09a066785e5b9c884f9e",
+      "dimensions": [
+        1400,
+        751
+      ],
+      "bytes": 1300821,
+      "view": "lateral",
+      "pair_candidate": "auto-21",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-22",
+      "source_index": 22,
+      "sha256": "7451986fd94250daf95f2237d67c4f18670da276a066474f6bc05a80f3e8691f",
+      "dimensions": [
+        903,
+        752
+      ],
+      "bytes": 1046805,
+      "view": "trasera",
+      "pair_candidate": "auto-21",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-23",
+      "source_index": 23,
+      "sha256": "913d3512f13e055229402546440197823b1219977d994fac63debff5f115952e",
+      "dimensions": [
+        1591,
+        705
+      ],
+      "bytes": 440087,
+      "view": "lateral",
+      "pair_candidate": "auto-23",
+      "rights": "RIGHTS_PENDING",
+      "quality": "composition_requires_review",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-24",
+      "source_index": 24,
+      "sha256": "2193a0857cad488889cf809918957d613301aad123bd8460b7bb06c9afe527fc",
+      "dimensions": [
+        694,
+        740
+      ],
+      "bytes": 344461,
+      "view": "trasera",
+      "pair_candidate": "auto-23",
+      "rights": "RIGHTS_PENDING",
+      "quality": "composition_requires_review",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-25",
+      "source_index": 25,
+      "sha256": "188bb5060f497d21887adcde0f48d131e9ff7e0776bb381e41f67724fe01409d",
+      "dimensions": [
+        1551,
+        709
+      ],
+      "bytes": 1627078,
+      "view": "lateral",
+      "pair_candidate": "auto-25",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-26",
+      "source_index": 26,
+      "sha256": "76be540a180ba2bbfc009adb048a3033647bc42255385b3b95281860536f51a9",
+      "dimensions": [
+        715,
+        699
+      ],
+      "bytes": 772644,
+      "view": "trasera",
+      "pair_candidate": "auto-25",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-27",
+      "source_index": 27,
+      "sha256": "08c3c74b3b244828cc504a55bc55574a4336098140863d977a3332a99cd1c68b",
+      "dimensions": [
+        1160,
+        528
+      ],
+      "bytes": 786940,
+      "view": "lateral",
+      "pair_candidate": null,
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-28",
+      "source_index": 28,
+      "sha256": "416657962cf410693432724c59ffc069f489c0167d3c7dff9db72256aebe11ae",
+      "dimensions": [
+        1752,
+        704
+      ],
+      "bytes": 1043805,
+      "view": "lateral",
+      "pair_candidate": null,
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-29",
+      "source_index": 29,
+      "sha256": "e9b117be4825dc675134f2d5a2aa958733071dfbf101c27d71f611c0b1e6298f",
+      "dimensions": [
+        1359,
+        676
+      ],
+      "bytes": 1191956,
+      "view": "lateral",
+      "pair_candidate": "auto-29",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-30",
+      "source_index": 30,
+      "sha256": "3cff74fd0cd3aa1c0736f7ceb3e6c7e25ba2c2deda9d1fef723390378da3231e",
+      "dimensions": [
+        708,
+        694
+      ],
+      "bytes": 663667,
+      "view": "trasera",
+      "pair_candidate": "auto-29",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-31",
+      "source_index": 31,
+      "sha256": "75a389d16ba6b865839c649a8869264d787ca7f53c26996fd07ceb23c1b746da",
+      "dimensions": [
+        1431,
+        726
+      ],
+      "bytes": 1026365,
+      "view": "lateral",
+      "pair_candidate": "auto-31",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-32",
+      "source_index": 32,
+      "sha256": "42101ca2f4b43594246294db4d8cfc3d5f253a3825f0e57bfe031098fe5729e0",
+      "dimensions": [
+        525,
+        680
+      ],
+      "bytes": 497442,
+      "view": "trasera",
+      "pair_candidate": "auto-31",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-33",
+      "source_index": 33,
+      "sha256": "e7bea5972a976bcb63fc2fda90be39389d5d9632621d1c0df817af2aeb2a4cd7",
+      "dimensions": [
+        1397,
+        585
+      ],
+      "bytes": 1281256,
+      "view": "lateral",
+      "pair_candidate": "auto-33",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-34",
+      "source_index": 34,
+      "sha256": "b1699fbb9df004297b21355e058938a3968fbea9d931a5d3b2b4e33a8bd06df1",
+      "dimensions": [
+        726,
+        678
+      ],
+      "bytes": 688868,
+      "view": "trasera",
+      "pair_candidate": "auto-33",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-35",
+      "source_index": 35,
+      "sha256": "267a9daf9681ff0027630395187b3a33ae52830901da53753339f33fb53dd67e",
+      "dimensions": [
+        1015,
+        530
+      ],
+      "bytes": 922328,
+      "view": "lateral",
+      "pair_candidate": "auto-35",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-36",
+      "source_index": 36,
+      "sha256": "b7f56896475a1485560fc662e1bcc3fbfda6712a4f47d993d03aeb362c902e8e",
+      "dimensions": [
+        805,
+        708
+      ],
+      "bytes": 568700,
+      "view": "trasera",
+      "pair_candidate": "auto-35",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-37",
+      "source_index": 37,
+      "sha256": "85f5953f161b58634784ac64be53f05642439379a52acabe6196730dfcdfae50",
+      "dimensions": [
+        1482,
+        649
+      ],
+      "bytes": 1004772,
+      "view": "lateral",
+      "pair_candidate": "auto-37",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-38",
+      "source_index": 38,
+      "sha256": "6a3a941dd0f5ba99a299c789d2d1e7e7516c21c0fa672003c82f1f5ec908ee4e",
+      "dimensions": [
+        725,
+        670
+      ],
+      "bytes": 708922,
+      "view": "trasera",
+      "pair_candidate": "auto-37",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-39",
+      "source_index": 39,
+      "sha256": "7d6874c5055926199c20e3d8d2f7ec1bc2e0949ed1d232457eeb241c8ab9eb76",
+      "dimensions": [
+        1477,
+        695
+      ],
+      "bytes": 1032692,
+      "view": "lateral",
+      "pair_candidate": "auto-39",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    },
+    {
+      "id": "auto-40",
+      "source_index": 40,
+      "sha256": "b3fa3b9026e186c4605fc7d410e62708b4f0c28fff4d534dbb00d8ff503298f9",
+      "dimensions": [
+        736,
+        699
+      ],
+      "bytes": 359395,
+      "view": "trasera",
+      "pair_candidate": "auto-39",
+      "rights": "RIGHTS_PENDING",
+      "quality": "variable_context",
+      "publication": "not_approved"
+    }
+  ],
+  "configurator": {
+    "combinations": 16,
+    "approved_photographs": 0,
+    "fallback": "SVG concepts"
+  }
+}

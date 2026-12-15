@@ -1,7 +1,5 @@
-import CommercialNotice from '../components/CommercialNotice'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
-import TrustGrid from '../components/TrustGrid'
 import { DTI_INNURO_ADAPTATION_HOURLY_RATE, DTI_INNURO_PRICE_PER_METER, calculateDtiAdaptationRate } from '../config/pricing/dtiInnuroPricing.mjs'
 import './DtiLegalCandidate.css'
 
@@ -123,12 +121,6 @@ function DtiLegalCandidate() {
           <p>Este borrador usa como referencia la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758" rel="noreferrer" target="_blank">LSSI en el BOE</a>, el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555" rel="noreferrer" target="_blank">texto refundido de consumidores</a>, la <a href="https://www.aepd.es/guias/guia-cookies.pdf" rel="noreferrer" target="_blank">guía de cookies de la AEPD</a> y el <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noreferrer" target="_blank">RGPD</a>.</p>
           <p>La aprobación legal documentada, NIF, excepciones de desistimiento, periodos exactos de conservación, inventario runtime de cookies, DPA y condiciones de pagos reales requieren completar y aprobar el expediente antes de publicar.</p>
         </div>
-      </section>
-
-      <section className="legal-draft__section legal-draft__existing" aria-label="Información comercial adicional">
-        <SectionHeader eyebrow="Información de compra" title="Condiciones visibles antes de confirmar" />
-        <TrustGrid />
-        <CommercialNotice />
       </section>
     </PageShell>
   )

@@ -4,6 +4,12 @@ No component is complete without relevant functional and visual evidence. Mark e
 
 ## Geometry and content
 
+- [ ] Hero y contenido principal aprovechan el viewport sin márgenes involuntarios ni texto superpuesto al producto.
+- [ ] La densidad responde al propósito comercial. No hay tarjetas repetidas ni espacios verticales sin función.
+- [ ] Los paneles secundarios conservan títulos, contenido, navegación por teclado y acceso a la acción principal.
+- [ ] En móvil funcionan los gestos táctiles y no aparecen flechas innecesarias. El scroll sigue siendo natural.
+- [ ] A 200 % de zoom y en orientación horizontal el contenido puede crecer sin recortes.
+
 - [ ] No unintended horizontal/vertical overflow; inspect document and nested scroll containers.
 - [ ] Text remains inside controls/cards/containers; long product names and Spanish labels wrap without clipping.
 - [ ] No unintended overlap, alignment drift, inconsistent spacing, or button resizing between states.

@@ -1,5 +1,9 @@
 # Phase 12A — Automotive Cinematic Carousel
 
+## Corrección de diseño del propietario
+
+El hero ocupa el ancho y alto disponibles. Se muestra una sola furgoneta por plano, con desplazamiento lateral GSAP y sombra de contacto bajo las ruedas. El taller aportado conserva su profundidad de campo. No se superponen letras decorativas. En móvil se prioriza el gesto táctil y un selector accesible. La información comercial y el presupuesto siguen disponibles. La compactación posterior utiliza paneles de contenido secundario y desplazamiento natural.
+
 ## Dirección aprobada
 
 La cabecera de rotulación presenta un escenario industrial oscuro con tres posiciones principales. La furgoneta central conserva la nitidez y la escala dominante. Las laterales quedan recortadas por los extremos y comparten la línea de suelo. La luz ambiental acompaña al diseño seleccionado. Los nombres se muestran únicamente en la barra inferior.

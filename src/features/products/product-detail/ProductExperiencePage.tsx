@@ -190,8 +190,8 @@ export function ProductExperiencePage({
   return (
     <ProductExperienceLayout
       className={pageConfig.className}
-      configurator={
-        enabled.has('configurator') && !isVehicleQuoteFlow ? (
+      configurator={isVehicleQuoteFlow ? <VehicleConfigurator /> :
+        enabled.has('configurator') ? (
           <ProductConfiguratorSection
             artworkRuleKey={artworkRuleKey}
             config={config}
@@ -219,10 +219,9 @@ export function ProductExperiencePage({
       gallery={
         enabled.has('gallery') ? (
           <>
-            {category === 'rotulacion' ? <VehicleConfigurator /> : null}
             <ProductGallerySection frames={galleryFrames} />
           </>
-        ) : category === 'rotulacion' ? <VehicleConfigurator /> : null
+        ) : null
       }
       motionStudy={category === 'neones' ? <NeonLightingStudySection /> : optionDefinition?.familyKey === 'dti' || optionDefinition?.familyKey === 'textile' || optionDefinition?.familyKey === 'stickers' ? <MaterialDetailStudy family={optionDefinition.familyKey} /> : null}
       hero={

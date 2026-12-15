@@ -8,6 +8,18 @@
   },
   "available": [
     {
+      "path": "/assets/editorial/vehicles/automotive-studio-depth-1024.webp",
+      "provenance": "owner-supplied-studio-reference"
+    },
+    {
+      "path": "/assets/editorial/vehicles/automotive-studio-depth-1920.webp",
+      "provenance": "owner-supplied-studio-reference"
+    },
+    {
+      "path": "/assets/editorial/vehicles/automotive-studio-depth-portrait-720.webp",
+      "provenance": "owner-supplied-studio-reference"
+    },
+    {
       "path": "/assets/brand/ridaos-logo-black.svg",
       "provenance": "brand"
     },

@@ -1,5 +1,9 @@
 # Design system governance
 
+## Minimalismo funcional comercial
+
+El hero puede ocupar el viewport completo cuando la escena lo justifique. El contenido debe reordenarse según el espacio disponible, mantener una medida de lectura clara y crecer si el texto o el zoom lo requieren. Las referencias secundarias usan paneles nativos accesibles. Los formularios y las acciones principales permanecen visibles y operativos. En carruseles táctiles se evitan flechas innecesarias. Se conserva el desplazamiento natural en todas las páginas comerciales.
+
 ## Source of truth
 
 Phase A documents direction and page concepts. Phase B Figma variables/components become the approved design reference. Production code remains authoritative for current behavior until implementation is approved. Record divergence rather than silently treating either source as changed.

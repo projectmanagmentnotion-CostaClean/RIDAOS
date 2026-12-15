@@ -13,7 +13,7 @@ const lights = [
 const wrap = (value: number, length: number) => ((value % length) + length) % length
 const motionQuery = '(prefers-reduced-motion: reduce)'
 
-/** A continuous position drives the five recycled slots. Only three are prominent at rest. */
+/** A continuous position drives a single visible vehicle through the stage. */
 export function AutomotiveCinematicHero({ title, description, eyebrow }: { title: string; description: string; eyebrow: string }) {
   const stage = useRef<HTMLDivElement>(null)
   const slots = useRef<Array<HTMLDivElement | null>>([])
@@ -28,8 +28,8 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
     const root = stage.current
     if (!root) return
     const width = root.clientWidth
-    const small = width < 700
-    const first = Math.floor(position.current.value) - 2
+    const nearest = Math.round(position.current.value)
+    const first = nearest - 2
     for (let logical = first; logical < first + 5; logical++) {
       const slot = slots.current[wrap(logical, 5)]
       if (!slot) continue
@@ -45,14 +45,14 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
         img.sizes = '(max-width: 700px) 88vw, 70vw'
         img.srcset = `${stem}-mobile.webp 960w, ${stem}-desktop.webp 1600w`
       }
-      const prominence = Math.max(0, 1 - distance)
-      const fade = distance <= 1 ? 1 : Math.max(0, (1.85 - distance) / .85)
-      slot.dataset.active = String(distance < .5)
+      const active = logical === nearest
+      const vehicleWidth = slot.clientWidth
+      const travel = (width + vehicleWidth * .78) / 2 + 12
+      slot.dataset.active = String(active)
       gsap.set(slot, {
-        xPercent: -50, x: delta * width * (small ? .57 : .49),
-        scale: .72 + .28 * prominence, opacity: fade * (.92 + .08 * prominence),
-        filter: small ? 'none' : `blur(${(1 - prominence) * 2.4}px)`,
-        zIndex: Math.round(10 - distance * 3), visibility: distance < 1.85 ? 'visible' : 'hidden',
+        xPercent: -50, x: delta * travel * 2, yPercent: -50,
+        scale: 1, opacity: 1, filter: 'none',
+        zIndex: 10, visibility: active ? 'visible' : 'hidden',
       })
     }
   }, [])
@@ -77,7 +77,20 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
     })
   }, [draw])
 
+  const selectDesign = (index: number) => {
+    const current = wrap(destination.current, concepts.length)
+    const forward = wrap(index - current, concepts.length)
+    if (forward) move(forward <= concepts.length / 2 ? forward : forward - concepts.length)
+  }
+
   useLayoutEffect(() => {
+    const hero = stage.current?.parentElement
+    const syncViewport = () => {
+      hero?.style.setProperty('--auto-viewport-width', `${document.documentElement.clientWidth}px`)
+      draw()
+    }
+    syncViewport()
+    window.addEventListener('resize', syncViewport)
     draw()
     const root = stage.current
     const mountedSlots = [...slots.current]
@@ -93,6 +106,7 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
     }
     media.addEventListener('change', onMotionChange)
     return () => {
+      window.removeEventListener('resize', syncViewport)
       observer.disconnect(); media.removeEventListener('change', onMotionChange)
       tween.current?.kill(); lightTween.current?.kill()
       mountedSlots.forEach(slot => { if (slot) gsap.killTweensOf(slot) })
@@ -105,11 +119,6 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
         event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1)
       }
     }}>
-    <header className="automotive-hero__intro">
-      <p className="home-services__eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </header>
     <div className="automotive-hero__stage" ref={stage} data-carousel-stage
       onPointerDown={event => { if (event.pointerType === 'touch' || event.pointerType === 'pen') pointer.current = { x: event.clientX, y: event.clientY } }}
       onPointerUp={event => {
@@ -123,6 +132,11 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
         <img src="/assets/editorial/vehicles/automotive-studio-depth-1024.webp" srcSet="/assets/editorial/vehicles/automotive-studio-depth-1024.webp 1024w, /assets/editorial/vehicles/automotive-studio-depth-1920.webp 1920w" sizes="100vw" alt="" decoding="async" />
       </picture>
       <div className="automotive-hero__ambient" aria-hidden="true" />
+      <header className="automotive-hero__intro">
+        <p className="home-services__eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
       {Array.from({ length: 5 }, (_, i) => <div key={i} ref={node => { slots.current[i] = node }} className="automotive-hero__vehicle" data-carousel-vehicle aria-hidden="true">
         <span className="automotive-hero__shadow" /><img alt="" decoding="async" draggable={false} width="1600" height="900" />
       </div>)}
@@ -130,8 +144,10 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
       <div className="automotive-hero__controls">
         <button type="button" data-carousel-prev aria-label="Diseño anterior" onClick={() => move(-1)}>←</button>
         <button type="button" data-carousel-next aria-label="Diseño siguiente" onClick={() => move(1)}>→</button>
+        <select className="automotive-hero__mobile-select" aria-label="Elegir diseño" value={selected} onChange={event => selectDesign(Number(event.target.value))}>
+          {concepts.map((item, index) => <option key={item.id} value={index}>{item.name}</option>)}
+        </select>
       </div>
-    </div>
     <div className="automotive-hero__bar">
       <div><p className="home-services__eyebrow">Estudio de rotulación · renders conceptuales</p>
         <h2 data-carousel-title aria-live="polite" aria-atomic="true">{concepts[selected].name}</h2>
@@ -140,6 +156,7 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
         <a className="action-button action-link-button" href={getQuoteHref('rotulacion')}>Solicitar presupuesto</a>
         <a className="card-link" href="#vehicle-configurator-title" onClick={event => handleSectionAnchor(event, '#vehicle-configurator-title', document, window.matchMedia(motionQuery).matches)}>Abrir configurador</a>
       </div>
+    </div>
     </div>
   </section>
 }

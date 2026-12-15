@@ -89,12 +89,47 @@ try {
   await send('Page.enable')
   await send('Runtime.enable')
   await send('Network.enable')
+  if (process.argv.includes('--commercial')) {
+    const routes = [
+      '/producto/dti-por-metro', '/producto/rotulacion-furgonetas', '/producto/pegatinas-personalizadas',
+      '/producto/tarjetas-visita', '/producto/flyers-personalizados', '/producto/vinilo-impreso',
+      '/producto/textil-personalizado', '/catalogo/textil', '/catalogo/tarjetas', '/catalogo/flyers',
+      '/catalogo/vinilo-impreso', '/catalogo/pegatinas', '/catalogo/rotulacion', '/servicios/wrapping',
+      '/servicios/ppf', '/servicios/rotulacion-comercial', '/servicios/escaparates',
+      '/servicios/lonas-carteleria', '/servicios/diseno-grafico', '/servicios/neones',
+    ]
+    const audit = []
+    await send('Page.navigate', { url: origin })
+    await wait('!!document.querySelector("main")')
+    for (const width of [390, 1440]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 })
+      for (const route of routes) {
+        await evaluate(`location.hash = ${JSON.stringify('#' + route)}`)
+        await sleep(500)
+        await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1')`)
+        const result = await evaluate(`(()=>{const main=document.querySelector('main');const h=main.querySelector('h1');return {title:h.textContent.trim(),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,details:main.querySelectorAll('.commercial-disclosure').length,links:main.querySelectorAll('a[href*="presupuesto"]').length,height:Math.round(main.getBoundingClientRect().height)}})()`)
+        assert.ok(result.title && !result.overflow, `Invalid commercial layout ${route} at ${width}`)
+        if (result.details) {
+          const opened = await evaluate(`(()=>{const d=document.querySelector('.commercial-disclosure');d.querySelector('summary').click();return d.open})()`)
+          assert.ok(opened, `Disclosure failed ${route}`)
+        }
+        audit.push({ route, width, ...result })
+      }
+    }
+    await writeFile(path.join(out, 'commercial-audit.json'), JSON.stringify({ status: 'PASS', audit, errors, failedRequests }, null, 2))
+    assert.deepEqual(errors, [], 'Browser console errors')
+    assert.deepEqual(failedRequests, [], 'Failed browser requests')
+    console.log(JSON.stringify({ status: 'PASS', checks: audit.length }))
+  } else {
   const results = []
   let laboratory
+  await send('Page.navigate', { url: `${origin}/#/producto/rotulacion-furgonetas` })
+  await wait(`!!document.querySelector(${JSON.stringify(root)})`)
   for (const width of [320, 390, 768, 1440, 1920]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 })
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
-    await send('Page.navigate', { url: `${origin}/?width=${width}#/producto/rotulacion-furgonetas` })
+    await evaluate('window.scrollTo(0,0)')
+    await sleep(250)
     await wait(`!!document.querySelector(${JSON.stringify(root)})`)
     await wait(`Array.from(document.querySelectorAll(${JSON.stringify(stage + ' img')})).some(i=>i.complete && i.naturalWidth>0)`)
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'), `Horizontal overflow at ${width}`)
@@ -120,11 +155,18 @@ try {
     assert.equal(await selected(), names[0], 'Forward wrap failed')
     await click(prev)
     assert.equal(await selected(), names[11], 'Reverse wrap failed')
-    await evaluate(`document.querySelector(${JSON.stringify(next)}).focus()`)
-    await key('ArrowRight')
-    assert.equal(await selected(), names[0], 'Keyboard forward failed')
-    await key('ArrowLeft')
-    assert.equal(await selected(), names[11], 'Keyboard reverse failed')
+    if (width > 700) {
+      await evaluate(`document.querySelector(${JSON.stringify(next)}).focus()`)
+      await key('ArrowRight')
+      assert.equal(await selected(), names[0], 'Keyboard forward failed')
+      await key('ArrowLeft')
+      assert.equal(await selected(), names[11], 'Keyboard reverse failed')
+    } else {
+      assert.ok(await evaluate(`getComputedStyle(document.querySelector('.automotive-hero__mobile-select')).display !== 'none'`), 'Mobile selector missing')
+      assert.ok(await evaluate(`getComputedStyle(document.querySelector(${JSON.stringify(next)})).display === 'none'`), 'Mobile arrows should be hidden')
+    }
+    const geometry = await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(stage)}).getBoundingClientRect();const probe=document.createElement('div');probe.style.cssText='position:fixed;height:100dvh;pointer-events:none';document.body.append(probe);const viewportHeight=probe.getBoundingClientRect().height;probe.remove();return {width:r.width,height:r.height,viewportWidth:document.documentElement.clientWidth,viewportHeight}})()`)
+    assert.ok(Math.abs(geometry.width - geometry.viewportWidth) <= 1 && Math.abs(geometry.height - geometry.viewportHeight) <= 1, `Hero does not fill viewport: ${JSON.stringify(geometry)}`)
     await sleep(950)
     const decoded = await evaluate(`Promise.all(Array.from(document.querySelectorAll(${JSON.stringify(stage + ' img')})).map(i=>i.decode().then(()=>true).catch(()=>false)))`)
     assert.ok(decoded.length && decoded.every(Boolean), `Image decode failure at ${width}`)
@@ -137,8 +179,10 @@ try {
   const before = await activeTransform()
   await click(next)
   await sleep(220)
-  const mid = await evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(vehicle)})).map(el=>getComputedStyle(el).transform)`)
-  assert.ok(new Set(mid).size > 2 && mid.some(t => t !== before), 'No coordinated spatial movement during transition')
+  const mid = await activeTransform()
+  assert.notEqual(mid, before, 'Vehicle did not travel during transition')
+  const visible = await evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(vehicle)})).filter(el=>getComputedStyle(el).visibility==='visible').length`)
+  assert.equal(visible, 1, 'More than one vehicle is visible')
   await sleep(850)
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 })
   await evaluate(`document.querySelector(${JSON.stringify(stage)}).scrollIntoView({block:'center',behavior:'instant'})`)
@@ -207,6 +251,7 @@ try {
   const report = { status: 'PASS', results, reducedMotion: 'PASS', accessibility, errors, failedRequests, laboratory, recording }
   await writeFile(path.join(out, 'results.json'), JSON.stringify(report, null, 2))
   console.log(JSON.stringify(report))
+  }
 } finally {
   socket?.close()
   browser?.kill()

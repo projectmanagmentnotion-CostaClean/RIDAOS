@@ -8,6 +8,7 @@ import type { ArtworkPreviewSummary, ArtworkProductRuleKey, ArtworkUploadFlowSta
 import { useLiveToast } from '../../../live-feedback'
 import { ProductConfiguratorVisualFields } from '../components/ProductConfiguratorVisualFields'
 import type { ProductSupportSection } from '../types/productExperience.types'
+import { CommercialDetailDisclosure } from '../layouts/CommercialDetailDisclosure'
 
 type ProductConfiguratorSectionProps = {
   entry: CatalogEntry
@@ -220,9 +221,9 @@ export function ProductConfiguratorSection({
         <div className="form-actions">{ctaArea}</div>
       </div>
 
-      <div className="product-config-support section-fluid">
+      <CommercialDetailDisclosure title="Ayuda para configurar y preparar archivos">
         <ConfiguratorSupportBlock sections={supportSections} />
-      </div>
+      </CommercialDetailDisclosure>
     </article>
   )
 }

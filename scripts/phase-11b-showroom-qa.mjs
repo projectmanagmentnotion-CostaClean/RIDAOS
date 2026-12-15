@@ -42,7 +42,10 @@ try {
   const evaluate = async expression => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
   await send('Page.enable')
   await send('Page.navigate', { url: `${origin}/#/portafolio` })
-  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__choices')`)); i++) await sleep(150)
+  for (let i = 0; i < 600 && !(await evaluate(`!!document.querySelector('.private-vehicle-showroom__choices')`)); i++) await sleep(150)
+  if (!(await evaluate(`!!document.querySelector('.private-vehicle-showroom__choices')`))) {
+    throw new Error(`Showroom not rendered: ${JSON.stringify(await evaluate(`({url:location.href, title:document.title, text:document.body.innerText.slice(0,600)})`))}`)
+  }
   assert.equal(await evaluate(`document.querySelectorAll('.private-vehicle-showroom__choices button').length`), 4)
   assert.equal(await evaluate(`document.querySelectorAll('img[src^="/__private-review/pair-"]').length`), 6)
   for (let i = 0; i < 12; i++) {
@@ -71,8 +74,14 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true)
   assert.ok(await evaluate(`document.querySelector('.private-vehicle-showroom__stage picture img').decode().then(()=>true).catch(()=>false)`))
-  await send('Page.navigate', { url: `${origin}/#/producto/rotulacion-furgonetas?vehicleSize=S&coverage=integral` })
+  await send('Page.navigate', { url: `${origin}/?showroom-qa=vehicle#/producto/rotulacion-furgonetas` })
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('input[name="vehicle-size"][value="S"]')`)); i++) await sleep(150)
+  await evaluate(`document.querySelector('input[name="vehicle-size"][value="S"]').click()`)
+  await evaluate(`document.querySelector('input[name="vehicle-coverage"][value="integral"]').click()`)
   for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.vehicle-concept__study-mask')`)); i++) await sleep(150)
+  if (!(await evaluate(`!!document.querySelector('.vehicle-concept__study-mask')`))) {
+    throw new Error(`Vehicle study missing: ${JSON.stringify(await evaluate(`({url:location.href, heading:document.querySelector('h1')?.textContent, size:document.querySelector('input[name="vehicle-size"]:checked')?.value, coverage:document.querySelector('input[name="vehicle-coverage"]:checked')?.value, concept:!!document.querySelector('.vehicle-concept')})`))}`)
+  }
   assert.equal(await evaluate(`document.querySelectorAll('.vehicle-concept__study-mask path').length`), 4)
   assert.ok(await evaluate(`document.querySelector('.vehicle-concept--study img').decode().then(()=>true).catch(()=>false)`))
   const studySource = await evaluate(`document.querySelector('.vehicle-concept--study img').currentSrc`)

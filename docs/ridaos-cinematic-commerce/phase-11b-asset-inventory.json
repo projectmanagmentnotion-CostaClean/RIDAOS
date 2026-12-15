@@ -196,7 +196,7 @@
         "src/features/catalog/catalogFamilies.ts",
         "src/features/catalog/categoryContent.ts",
         "src/features/product-options/data/productOptionDefinitions.ts",
-        "src/features/products/product-detail/sections/MaterialDetailStudy.tsx"
+        "src/lib/productConceptImages.ts"
       ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
@@ -1590,7 +1590,7 @@
         "src/features/catalog/catalogFamilies.ts",
         "src/features/catalog/categoryContent.ts",
         "src/features/product-options/data/productOptionDefinitions.ts",
-        "src/features/products/product-detail/sections/MaterialDetailStudy.tsx"
+        "src/lib/productConceptImages.ts"
       ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
@@ -1684,7 +1684,7 @@
         "src/features/catalog/catalogFamilies.ts",
         "src/features/catalog/categoryContent.ts",
         "src/features/product-options/data/productOptionDefinitions.ts",
-        "src/features/products/product-detail/sections/MaterialDetailStudy.tsx"
+        "src/lib/productConceptImages.ts"
       ],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
@@ -2278,12 +2278,12 @@
       "page": null,
       "usage": "supporting file",
       "original": "/assets/fonts/OFL-Anybody.txt",
-      "provenance": "unclassified",
-      "classification": "RIGHTS_PENDING",
-      "sourceEvidence": "Not listed in visual manifest",
+      "provenance": "bundled-license",
+      "classification": "LICENSE_NOTICE",
+      "sourceEvidence": "SIL Open Font License 1.1 notice for Anybody",
       "references": [],
-      "rights": "RIGHTS_PENDING",
-      "approval": "OWNER_APPROVAL_PENDING",
+      "rights": "LICENSE_NOTICE_PRESENT",
+      "approval": "NOT_APPLICABLE",
       "format": "txt",
       "dimensions": null,
       "bytes": 4485,

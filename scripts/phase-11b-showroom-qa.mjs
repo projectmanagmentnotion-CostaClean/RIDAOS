@@ -109,6 +109,7 @@ try {
   await send('Page.navigate', { url: `${origin}/#/servicios/ppf` })
   for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.ppf-coverage-overlay')`)); i++) await sleep(100)
   assert.ok(await evaluate(`!!document.querySelector('.ppf-coverage-overlay')`))
+  assert.ok(await evaluate(`document.querySelector('.service-concept--precision img').decode().then(()=>true).catch(()=>false)`))
   await evaluate(`Array.from(document.querySelectorAll('.service-editorial-options button')).find(b=>b.textContent.includes('Zona frontal')).click()`)
   assert.equal(await evaluate(`document.querySelectorAll('.ppf-coverage-overlay .is-selected').length`), 1)
   await evaluate(`Array.from(document.querySelectorAll('.service-editorial-options button')).find(b=>b.textContent.includes('Zona lateral')).click()`)

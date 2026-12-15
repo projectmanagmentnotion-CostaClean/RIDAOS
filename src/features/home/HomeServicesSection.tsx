@@ -1,6 +1,7 @@
 import { getProductPageHref, getPublicHref } from '../../lib/navigation'
 import { pilotConcepts } from '../../lib/pilotConcepts'
 import { responsivePilot } from '../../lib/responsivePilot'
+import { ppfConceptImage, ppfConceptSources } from '../../lib/responsivePpf'
 import './homeServices.css'
 
 const parallaxVisuals = new Set<string>(['transfer', 'stickers', 'van', 'wrapping', 'ppf', 'commercial', 'lighted', 'textile'])
@@ -69,7 +70,7 @@ const services: Array<{
     accent: 'acid',
     mode: 'Presupuesto',
     visual: 'ppf',
-    image: '/assets/editorial/ppf/ppf-panel-concept-r01.jpg',
+    image: ppfConceptImage,
   },
   {
     number: '06',
@@ -182,7 +183,7 @@ function HomeServicesSection() {
                   data-parallax-strength="3"
                 >
                   <img alt="" className="home-service-card__image" loading="lazy" decoding="async" src={service.image}
-                    srcSet={responsivePilot(service.image)} sizes="(max-width: 700px) 40vw, (max-width: 1100px) 35vw, 25vw" />
+                    srcSet={service.image === ppfConceptImage ? ppfConceptSources : responsivePilot(service.image)} sizes="(max-width: 700px) 40vw, (max-width: 1100px) 35vw, 25vw" />
                 </div>
               ) : null}
               <span className="home-service-card__visual-mark" />

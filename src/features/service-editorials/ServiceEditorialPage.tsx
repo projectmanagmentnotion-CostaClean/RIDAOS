@@ -3,6 +3,7 @@ import PageShell from '../../components/PageShell'
 import { businessContact } from '../../config/businessContact.mjs'
 import { getQuoteHref, publicRoutes } from '../../lib/navigation'
 import { responsivePilot } from '../../lib/responsivePilot'
+import { ppfConceptImage, ppfConceptSources } from '../../lib/responsivePpf'
 import { WrappingComparison } from './WrappingComparison'
 import { PpfCoverageOverlay } from './PpfCoverageOverlay'
 import './serviceEditorial.css'
@@ -49,7 +50,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'ppf', service: 'ppf', composition: 'precision', eyebrow: 'PPF · alcance por valorar',
     title: 'Protección PPF, definida para tu proyecto.',
     description: 'Indica qué zonas quieres consultar o pide orientación si todavía no lo tienes claro. La compatibilidad y el alcance exactos se revisan con el instalador.',
-    visualTitle: 'Mapa conceptual de consulta', visualNote: 'Las zonas son referencias para la conversación; no constituyen una especificación técnica ni una promesa de cobertura. Fotografía conceptual provisional; no es un trabajo de Ridaos.', visualSrc: '/assets/editorial/ppf/ppf-panel-concept-r01.jpg',
+    visualTitle: 'Mapa conceptual de consulta', visualNote: 'Las zonas son referencias para la conversación; no constituyen una especificación técnica ni una promesa de cobertura. Imagen conceptual provisional; no es un trabajo de Ridaos.', visualSrc: ppfConceptImage,
     cta: 'Consultar PPF', detailTitle: 'Una consulta técnica antes de cerrar el alcance.',
     detailCopy: 'El vehículo, la superficie y las zonas de interés se revisan antes de proponer una solución. No se asignan materiales, prestaciones ni garantías desde esta página.',
     nextSteps: ['Modelo y año del vehículo', 'Zonas de interés', 'Fotos de referencia, si te resulta útil'],
@@ -165,7 +166,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
         >
           <div aria-hidden="true" className="service-concept__frame" data-has-photo={content.visualSrc ? 'true' : undefined}>
             {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" key={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} loading="lazy" src={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc}
-              srcSet={responsivePilot(conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc)} sizes="(max-width: 800px) 100vw, 55vw" /> : null}
+              srcSet={service === 'ppf' ? ppfConceptSources : responsivePilot(conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc)} sizes="(max-width: 800px) 100vw, 55vw" /> : null}
             <div className="service-concept__grid" />
             {content.composition === 'precision' ? <PpfCoverageOverlay selection={selected} /> : <div className="service-concept__object">
               <span /><span /><span />

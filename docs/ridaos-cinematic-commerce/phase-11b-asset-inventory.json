@@ -1429,6 +1429,96 @@
       "matchesPhase11": false
     },
     {
+      "assetId": "assets-editorial-ppf-ppf-panel-concept-r01-1600.webp",
+      "family": "ppf",
+      "page": "#/servicios/ppf",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/ppf/ppf-panel-concept-r01-1600.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [
+        "src/lib/responsivePpf.ts"
+      ],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        1600,
+        819
+      ],
+      "bytes": 86716,
+      "sha256": "506db4d3cbc71cf8e0ea57bf4f3336096294e99cef031289d5fe4545bf3c3cca",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P1",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
+      "assetId": "assets-editorial-ppf-ppf-panel-concept-r01-480.webp",
+      "family": "ppf",
+      "page": "#/servicios/ppf",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/ppf/ppf-panel-concept-r01-480.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [
+        "src/lib/responsivePpf.ts"
+      ],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        480,
+        246
+      ],
+      "bytes": 10438,
+      "sha256": "707c5a7c5acc5c4941c892d29237eff6a2fba74c2de10539578cb9604e58364d",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P1",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
+      "assetId": "assets-editorial-ppf-ppf-panel-concept-r01-768.webp",
+      "family": "ppf",
+      "page": "#/servicios/ppf",
+      "usage": "hero, card or study; verify individual references",
+      "original": "/assets/editorial/ppf/ppf-panel-concept-r01-768.webp",
+      "provenance": "provisional-concept",
+      "classification": "OWNER_APPROVAL_PENDING",
+      "sourceEvidence": "src/lib/visualAssetManifest.json",
+      "references": [
+        "src/lib/responsivePpf.ts"
+      ],
+      "rights": "RIGHTS_PENDING",
+      "approval": "OWNER_APPROVAL_PENDING",
+      "format": "webp",
+      "dimensions": [
+        768,
+        393
+      ],
+      "bytes": 21984,
+      "sha256": "2b9add1dc638a132ad96210f9100275d9ab725a7375d3c583620680ae2a78fe1",
+      "quality": "concept or brand reference; visual review required",
+      "replaces": null,
+      "derivedFrom": null,
+      "priority": "P1",
+      "improvement": "verify source rights and visual fidelity before final use",
+      "motion": "review alignment and reduced motion",
+      "responsive": "verify crop in rendered QA",
+      "matchesPhase11": false
+    },
+    {
       "assetId": "assets-editorial-ppf-ppf-panel-concept-r01.jpg",
       "family": "ppf",
       "page": "#/servicios/ppf",
@@ -1437,10 +1527,7 @@
       "provenance": "provisional-concept",
       "classification": "OWNER_APPROVAL_PENDING",
       "sourceEvidence": "src/lib/visualAssetManifest.json",
-      "references": [
-        "src/features/home/HomeServicesSection.tsx",
-        "src/features/service-editorials/ServiceEditorialPage.tsx"
-      ],
+      "references": [],
       "rights": "RIGHTS_PENDING",
       "approval": "OWNER_APPROVAL_PENDING",
       "format": "jpg",

@@ -132,6 +132,12 @@ try {
   assert.equal(await evaluate(`document.querySelector('.neon-light-study__visual').dataset.scene`), 'day')
   await evaluate(`document.querySelector('.neon-light-study__controls button:last-child').click()`)
   assert.equal(await evaluate(`document.querySelector('.neon-light-study__visual').dataset.scene`), 'night')
+  await send('Page.navigate', { url: `${origin}/#/producto/pegatinas-personalizadas` })
+  for (let i = 0; i < 100 && !(await evaluate(`!!document.querySelector('.material-study')`)); i++) await sleep(100)
+  assert.ok(await evaluate(`document.querySelector('.product-visual-hero__image img').decode().then(()=>true).catch(()=>false)`))
+  assert.ok(await evaluate(`document.querySelector('.material-study__frame img').decode().then(()=>true).catch(()=>false)`))
+  await evaluate(`document.querySelector('.material-study__controls button:last-child').click()`)
+  assert.equal(await evaluate(`document.querySelector('.material-study__figure').dataset.detail`), 'true')
   console.log('SHOWROOM_QA=PASS 12/12; references=PASS; retry=PASS; mobile=PASS; reduced-motion=PASS; wrapping keyboard=PASS; PPF=PASS; local review persistence=PASS')
 } finally {
   socket?.close(); browser?.kill(); server.kill()

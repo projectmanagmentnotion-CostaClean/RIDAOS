@@ -20,3 +20,5 @@ Las vistas compacta y grande del piloto son referencias independientes. Carecen 
 El configurador usa ahora estudios conceptuales con máscaras sobre una misma imagen por talla S, M y L. Cada talla conserva su cámara al cambiar las cuatro coberturas. Las bases son aproximaciones visuales, sin correspondencia certificada con modelos reales. XL conserva la ilustración SVG. Los estudios se identifican como conceptos y no sustituyen los maestros fotográficos autorizados.
 
 El estudio de luminosos utiliza dos versiones alineadas de la misma imagen conceptual. La versión diurna deriva de un tratamiento local de color y luminosidad. Sigue pendiente un par fotográfico autorizado de la misma instalación.
+
+Los heroes de producto y estudios de material de DTI, pegatinas y textil reutilizan los pilotos genéricos con tamaños adaptables. El detalle conserva el punto de interés de cada imagen. La aprobación fotográfica sigue pendiente.

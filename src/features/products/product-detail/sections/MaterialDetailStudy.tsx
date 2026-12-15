@@ -1,21 +1,26 @@
 import { useState } from 'react'
+import { pilotConcepts } from '../../../../lib/pilotConcepts'
+import { responsivePilot } from '../../../../lib/responsivePilot'
 import './materialDetailStudy.css'
 
 const studies = {
   dti: {
-    image: '/assets/editorial/dti/dti-transfer-film-concept-r01.jpg',
+    image: pilotConcepts.dti,
+    focus: '65% 58%',
     title: 'DTI, de la lámina al detalle.',
     overview: 'Observa la composición de la lámina antes de preparar tu archivo.',
     detail: 'En el detalle, revisa la legibilidad de líneas y textos de tu diseño.',
   },
   textile: {
-    image: '/assets/editorial/textile/textile-editorial-concept-r01.jpg',
+    image: pilotConcepts.textile,
+    focus: '51% 43%',
     title: 'El acabado empieza en la prenda.',
     overview: 'Valora la ubicación del diseño sobre la superficie de la prenda.',
     detail: 'Revisa la textura como referencia visual al elegir la técnica.',
   },
   stickers: {
-    image: '/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg',
+    image: pilotConcepts.stickers,
+    focus: '52% 56%',
     title: 'Contorno y superficie.',
     overview: 'Visualiza la forma general de la pegatina y su composición.',
     detail: 'Revisa los bordes de la referencia al definir el troquel.',
@@ -38,7 +43,8 @@ export function MaterialDetailStudy({ family }: { family: keyof typeof studies }
       </div>
       <figure className="material-study__figure" data-detail={detail}>
         <div className="material-study__frame">
-          <img src={study.image} alt="" loading="lazy" decoding="async" />
+          <img src={study.image} srcSet={responsivePilot(study.image)} sizes="(max-width: 760px) 100vw, 55vw"
+            alt="" width="1600" height="900" loading="lazy" decoding="async" style={{ transformOrigin: study.focus }} />
         </div>
         <figcaption>Imagen conceptual provisional. El recorte es ilustrativo y no acredita un trabajo realizado.</figcaption>
       </figure>

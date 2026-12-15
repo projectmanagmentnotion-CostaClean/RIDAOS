@@ -53,6 +53,10 @@ Dos vistas WebP derivadas del mismo concepto permiten alternar día y noche sin 
 
 La [Preview de luminosos](https://ridaos-6t6o5s4ye-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a `30ad6d3`. Vercel confirma READY en Preview con protección de autenticación. La solicitud sin sesión devolvió HTTP 302. El despliegue procede del archivo Git sin fuentes privadas.
 
+## Estudios de material
+
+Los heroes y estudios de DTI, pegatinas y textil reutilizan los pilotos genéricos adaptables. Se ajustaron los puntos de detalle y la proporción del encuadre. El navegador comprobó la carga y el control de detalle. La suite pasa 183/183. Un intento de navegación CDP agotó el tiempo de espera y el reintento pasó.
+
 ## Optimización PPF
 
 Las tarjetas y la cabecera PPF sirven tres variantes WebP mediante `srcset`. Las capas de zonas conservan el encuadre. Se verificaron 183/183 pruebas, lint, build y diff check. El QA de navegador comprueba la carga y la selección de zonas. La [Preview PPF](https://ridaos-pu1ngbehf-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a `2fbc547`, READY y protegida. HTTP sin sesión devuelve 302.

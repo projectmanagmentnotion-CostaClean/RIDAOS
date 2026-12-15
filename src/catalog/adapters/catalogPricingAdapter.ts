@@ -61,6 +61,10 @@ function finalizeResult(
 }
 
 export function getCatalogPricingResult(entry: CatalogEntry, config: ConfigState): CatalogPricingResult {
+  if (entry.purchaseMode === 'quote' || entry.pricingMode === 'quote') {
+    return toResult({ subtotal: 0, total: 0, pricingLabel: 'Precio a consultar', quoteRequired: true,
+      warnings: ['El precio y el alcance se confirmarán en la propuesta.'] })
+  }
   const enhancedPricing = getEnhancedProductPricing(entry, config)
   if (enhancedPricing) {
     return enhancedPricing

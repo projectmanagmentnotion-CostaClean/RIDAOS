@@ -1,7 +1,4 @@
 import { publicRoutes } from '../lib/navigation'
-import { getMockLifecycleLabel } from '../features/orders/utils/orderLifecycle'
-import { useMemo } from 'react'
-import { useOrderStore } from '../store/useOrderStore'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
 import { usePublicationPolicy } from '../config/publicationContext'
@@ -23,13 +20,7 @@ const formatDate = (value: string) =>
 function MisPedidos() {
   const publicationPolicy = usePublicationPolicy()
   const dtiOnly = publicationPolicy.dtiOnlyMode
-  const orders = useOrderStore((state) => state.orders)
-  const sortedOrders = useMemo(
-    () => [...orders].sort((left, right) => right.createdAt.localeCompare(left.createdAt)),
-    [orders],
-  )
   const dti = useDtiGuestOrder()
-  const visibleOrders = dtiOnly ? [] : sortedOrders
 
   return (
     <section className={`page account-page dti-orders-page${dtiOnly ? ' dti-only-orders' : ''}`}>
@@ -67,32 +58,7 @@ function MisPedidos() {
         </div>
       </article> : null}
 
-      {dtiOnly && !dti.access ? <div className="dti-orders-empty"><span aria-hidden="true">—</span><h2>No hay pedidos vinculados</h2><p>El seguimiento de invitado solo muestra pedidos asociados a esta sesión de navegador.</p><p>Si cambiaste de dispositivo o borraste los datos de sesión, usa el acceso original del pedido.</p><a className="action-button action-link-button" href={publicRoutes.dtf}>Ir a DTI Innuro</a></div> : null}
-      {!dtiOnly ? <p className="inline-notice" role="note">
-        Los pedidos locales que aparecen a continuación son solo demostraciones; no representan operaciones reales.
-      </p> : null}
-
-      {!dtiOnly && visibleOrders.length > 0 ? <h2 className="sr-only">Pedidos recientes</h2> : null}
-      <div className="account-dashboard-grid order-grid">
-        {visibleOrders.map((order) => (
-          <article className="content-card order-card" key={order.id}>
-            <div className="order-card-head">
-              <div>
-                <p className="section-label">{order.id}</p>
-                <h3>{order.items[0]?.productName ?? 'Pedido'}</h3>
-              </div>
-              <span className={`status-badge status-${order.status}`}>{getMockLifecycleLabel(order.status)}</span>
-            </div>
-            <div className="order-meta-grid">
-              <p>Fecha: {formatDate(order.createdAt)}</p>
-              <p>Total: {formatCurrency(order.total)}</p>
-            </div>
-            <a className="action-button action-link-button" href={publicRoutes.detallePedido}>
-              Ver pedido
-            </a>
-          </article>
-        ))}
-      </div>
+      {!dti.access ? <div className="dti-orders-empty"><span aria-hidden="true">—</span><h2>No hay pedidos vinculados</h2><p>El seguimiento de invitado solo muestra pedidos asociados a esta sesión de navegador.</p><p>Si cambiaste de dispositivo o borraste los datos de sesión, usa el acceso original del pedido.</p><a className="action-button action-link-button" href={publicRoutes.dtf}>Ir a DTI Innuro</a></div> : null}
     </section>
   )
 }

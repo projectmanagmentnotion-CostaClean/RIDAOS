@@ -12,7 +12,8 @@ const distRoot = path.resolve(root, 'dist')
 const chromePath = process.env.CHROME_PATH || String.raw`C:\Program Files\Google\Chrome\Application\chrome.exe`
 const widths = [320, 375, 390, 768, 1024, 1440, 1920]
 const height = 900
-const routes = [
+const phase10 = process.argv.includes('--phase-10')
+const allRoutes = [
   { id: 'home', label: 'Home', hash: '#/', expectedHeading: 'Ideas que toman forma.\nMarcas que se hacen ver.' },
   { id: 'catalog', label: 'Catalog', hash: '#/catalogo', expectedHeading: 'DTI\nPARAPRODUCIR\nROTULACION\nPARAHACERSEVER' },
   { id: 'dti', label: 'DTI Innuro', hash: '#/producto/dti-por-metro', expectedHeading: 'RIDAOS\nPRINT' },
@@ -35,7 +36,38 @@ const routes = [
   { id: 'orders', label: 'Pedidos y seguimiento (demo)', hash: '#/mi-cuenta/pedidos', expectedHeading: 'Seguimiento del trabajo en curso y del historico reciente.' },
   { id: 'contact', label: 'Contacto y recogida', hash: '#/contacto', expectedHeading: 'Información confirmada para continuar tu pedido.' },
   { id: 'help', label: 'Ayuda y FAQ', hash: '#/ayuda', expectedHeading: 'Respuestas claras antes de preparar tu pedido.' },
+  ...(phase10 ? [
+    { id: 'portfolio', label: 'Portfolio', hash: '#/portafolio' },
+    { id: 'legal', label: 'Legal', hash: '#/legal' },
+    { id: 'files', label: 'Historial de archivos', hash: '#/mi-cuenta/archivos' },
+    { id: 'category-dti', label: 'Categoría DTI', hash: '#/catalogo/dti' },
+    { id: 'category-textile', label: 'Categoría textil', hash: '#/catalogo/textil' },
+    { id: 'category-stickers', label: 'Categoría pegatinas', hash: '#/catalogo/pegatinas' },
+    { id: 'category-cards', label: 'Categoría tarjetas', hash: '#/catalogo/tarjetas' },
+    { id: 'category-flyers', label: 'Categoría flyers', hash: '#/catalogo/flyers' },
+    { id: 'category-vinyl', label: 'Categoría vinilo', hash: '#/catalogo/vinilo-impreso' },
+    { id: 'category-vehicles', label: 'Categoría rotulación', hash: '#/catalogo/rotulacion' },
+    { id: 'product-cards', label: 'Tarjetas', hash: '#/producto/tarjetas-visita' },
+    { id: 'product-flyers', label: 'Flyers', hash: '#/producto/flyers-personalizados' },
+    { id: 'product-vinyl', label: 'Vinilo', hash: '#/producto/vinilo-impreso' },
+    { id: 'signage', label: 'Cartelería', hash: '#/servicios/carteleria' },
+    { id: 'admin', label: 'Operaciones internas', hash: '#/admin' },
+    { id: 'admin-content', label: 'Contenido interno', hash: '#/admin/content' },
+    { id: 'admin-service', label: 'Atención interna', hash: '#/admin/service' },
+    { id: 'admin-accounts', label: 'Cuentas internas', hash: '#/admin/accounts' },
+    { id: 'admin-reporting', label: 'Informes internos', hash: '#/admin/reporting' },
+    { id: 'admin-orders', label: 'Pedidos internos', hash: '#/admin/orders' },
+    { id: 'admin-order-detail', label: 'Detalle interno', hash: '#/admin/orders/demo' },
+    { id: 'admin-uploads', label: 'Archivos internos', hash: '#/admin/uploads' },
+    { id: 'admin-customers', label: 'Clientes internos', hash: '#/admin/customers' },
+    { id: 'admin-production', label: 'Producción interna', hash: '#/admin/production' },
+  ] : []),
 ]
+const shardArg = process.argv.find(arg => arg.startsWith('--phase-10-shard='))
+const shardIndex = shardArg ? Number(shardArg.split('=')[1]) : null
+const shardSize = 5
+if (shardIndex !== null && (!Number.isInteger(shardIndex) || shardIndex < 0 || shardIndex * shardSize >= allRoutes.length)) throw new Error('Índice de lote inválido')
+const routes = shardIndex === null ? allRoutes : allRoutes.slice(shardIndex * shardSize, (shardIndex + 1) * shardSize)
 
 const now = new Date()
 const timestamp = now.toISOString().replaceAll(':', '-').replaceAll('.', '-')
@@ -43,7 +75,7 @@ const navigationLoopOnly = process.argv.includes('--navigation-loop-only')
 const skipLinkOnly = process.argv.includes('--skip-link-only')
 const narrowReflowOnly = process.argv.includes('--narrow-reflow-only')
 const artifactsRoot = path.join(root, 'qa-artifacts')
-const artifactDir = path.join(artifactsRoot, `phase-07a-${timestamp}`)
+const artifactDir = path.join(artifactsRoot, `${phase10 ? 'phase-10' : 'phase-07a'}-${timestamp}`)
 const profileRoot = await mkdtemp(path.join(os.tmpdir(), 'ridaos-phase-07a-chrome-'))
 const mimeTypes = new Map([
   ['.html', 'text/html; charset=utf-8'], ['.js', 'text/javascript; charset=utf-8'], ['.mjs', 'text/javascript; charset=utf-8'],
@@ -341,6 +373,13 @@ async function navigate(route, width, runId) {
   await send('Page.navigate', { url })
   const loaded = await waitForPageRoute(route)
   await evaluate('document.fonts?.ready ? document.fonts.ready.then(() => true) : Promise.resolve(true)', true).catch(() => false)
+  if (phase10) {
+    // Load lazy images before full-page capture, including those below the fold.
+    await evaluate(`Promise.all([...document.images].map(img => {
+      img.loading = 'eager';
+      return img.decode ? Promise.race([img.decode().catch(() => false), new Promise(resolve => setTimeout(resolve, 3000))]) : Promise.resolve();
+    }))`, true)
+  }
   await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))', true)
   await waitForLocalNetworkQuiet()
   return loaded
@@ -368,16 +407,18 @@ async function captureFullPageJpeg(filePath) {
   const content = layout.cssContentSize ?? layout.contentSize
   const width = Math.max(1, Math.ceil(content.width))
   const pageHeight = Math.max(1, Math.ceil(content.height))
+  // Chromium cannot encode arbitrarily tall full-page screenshots.
+  const scale = Math.min(1, 12000 / pageHeight, 12000 / width)
   const captured = await send('Page.captureScreenshot', {
     format: 'jpeg',
     quality: 50,
     fromSurface: true,
     captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width, height: pageHeight, scale: 1 },
+    clip: { x: 0, y: 0, width, height: pageHeight, scale },
   })
   const image = Buffer.from(captured.data, 'base64')
   await writeFile(filePath, image, { flag: 'wx' })
-  return { path: path.relative(root, filePath).replaceAll(path.sep, '/'), width, height: pageHeight, bytes: image.byteLength, format: 'jpeg', quality: 50 }
+  return { path: path.relative(root, filePath).replaceAll(path.sep, '/'), width, height: pageHeight, scale, bytes: image.byteLength, format: 'jpeg', quality: 50 }
 }
 
 async function inspectRenderedPage(viewportWidth) {
@@ -389,6 +430,11 @@ async function inspectRenderedPage(viewportWidth) {
     const accessibleName = el => (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.innerText || el.labels?.[0]?.innerText || el.value || el.getAttribute('title') || '').trim();
     const unnamedControls = interactive.filter(el => !accessibleName(el) && !el.closest('[aria-hidden="true"]')).slice(0, 30).map(el => ({ tag: el.tagName, type: el.getAttribute('type'), id: el.id || null }));
     const imagesMissingAlt = [...document.images].filter(img => !img.hasAttribute('alt')).length;
+    const brokenImages = [...document.images].filter(img => img.complete && img.naturalWidth === 0 && (img.currentSrc || img.getAttribute('src'))).map(img => img.getAttribute('src'));
+    const clippedControls = interactive.filter(el => {
+      const box = el.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && !el.closest('[aria-hidden="true"]') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === 'hidden';
+    }).slice(0, 20).map(el => ({ tag: el.tagName, text: (el.innerText || el.getAttribute('aria-label') || '').slice(0, 80) }));
     const rootWidth = document.documentElement.scrollWidth;
     const bodyWidth = document.body?.scrollWidth ?? 0;
     return {
@@ -417,6 +463,8 @@ async function inspectRenderedPage(viewportWidth) {
       reducedMotionMatches: matchMedia('(prefers-reduced-motion: reduce)').matches,
       imageCount: document.images.length,
       imagesMissingAlt,
+      brokenImages,
+      clippedControls,
       interactiveCount: interactive.length,
       unnamedControls,
     };
@@ -697,6 +745,18 @@ async function run() {
   await send('Page.addScriptToEvaluateOnNewDocument', { source: vitalsObserverSource })
   const browserVersion = await send('Browser.getVersion')
 
+  if (process.argv.includes('--interaction-only')) {
+    const keyboard = await exerciseKeyboard()
+    const vehicleCombinations = await exerciseVehicleMatrix()
+    const quote = await exerciseLocalQuoteDraft()
+    assert.equal(vehicleCombinations.selected, 16)
+    assert.ok(vehicleCombinations.persistenceAcrossReload)
+    assert.ok(quote.invalidDraft.errorShown && quote.syntheticSuccessDraft.shown && !quote.transmitted)
+    await writeFile(path.join(artifactDir, 'interactions.json'), JSON.stringify({ keyboard, vehicleCombinations, quote }, null, 2))
+    process.stdout.write('INTERACTIONS=PASS\n')
+    return
+  }
+
   if (navigationLoopOnly) {
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
     const navigationLoop = await exerciseRepeatedRouteNavigation()
@@ -796,19 +856,23 @@ async function run() {
     }
   }
 
-  const keyboard = await exerciseKeyboard()
+  const keyboard = shardIndex === null ? await exerciseKeyboard() : null
 
-  const matrix = await exerciseVehicleMatrix()
-  assert.equal(matrix.total, 16)
-  assert.equal(matrix.selected, 16, 'No se verificaron las 16 selecciones y prefills de presupuesto')
+  const matrix = shardIndex === null ? await exerciseVehicleMatrix() : { total: 16, selected: 0, persistenceAcrossReload: false, skipped: true }
+  if (shardIndex === null) {
+    assert.equal(matrix.total, 16)
+    assert.equal(matrix.selected, 16, 'No se verificaron las 16 selecciones y prefills de presupuesto')
+  }
 
-  const quote = await exerciseLocalQuoteDraft()
-  assert.ok(quote.invalidDraft.errorShown && quote.invalidDraft.ariaInvalid && quote.invalidDraft.noSuccessState, 'El formulario local no mostró error accesible para el borrador vacío')
-  assert.ok(quote.syntheticSuccessDraft.shown && quote.syntheticSuccessDraft.textIsSynthetic && quote.syntheticSuccessDraft.noFileSelected, 'El borrador sintético no llegó al estado local esperado')
-  assert.equal(quote.transmitted, false)
+  const quote = shardIndex === null ? await exerciseLocalQuoteDraft() : { skipped: true, syntheticSuccessDraft: { shown: false } }
+  if (shardIndex === null) {
+    assert.ok(quote.invalidDraft.errorShown && quote.invalidDraft.ariaInvalid && quote.invalidDraft.noSuccessState, 'El formulario local no mostró error accesible para el borrador vacío')
+    assert.ok(quote.syntheticSuccessDraft.shown && quote.syntheticSuccessDraft.textIsSynthetic && quote.syntheticSuccessDraft.noFileSelected, 'El borrador sintético no llegó al estado local esperado')
+    assert.equal(quote.transmitted, false)
+  }
 
   const halfWidthProxyRoutes = []
-  for (const routeId of ['home', 'dti', 'vans', 'quote']) {
+  for (const routeId of shardIndex === null ? ['home', 'dti', 'vans', 'quote'] : []) {
     const route = routes.find(item => item.id === routeId)
     const width = Math.floor(390 / 2)
     const loaded = await navigate(route, width, `zoom-proxy-${routeId}-${Date.now()}`)
@@ -817,14 +881,15 @@ async function run() {
   }
 
   const report = {
-    status: routeResults.length === routes.length * widths.length && routeResults.every(result => result.screenshot && !result.screenshotError) && matrix.selected === 16 && matrix.persistenceAcrossReload && quote.syntheticSuccessDraft.shown ? 'COMPLETE' : 'INCOMPLETE',
+    status: routeResults.length === routes.length * widths.length && routeResults.every(result => result.screenshot && !result.screenshotError) && (shardIndex !== null || (matrix.selected === 16 && matrix.persistenceAcrossReload && quote.syntheticSuccessDraft.shown)) ? (shardIndex === null ? 'COMPLETE' : 'SHARD_COMPLETE') : 'INCOMPLETE',
+    shardIndex,
     generatedAt: now.toISOString(),
     branchCommitHint: process.env.GIT_COMMIT ?? null,
     base: 'Compiled local dist served by a dependency-free Node HTTP static SPA server; no Vite dev transform.',
     origin: '127.0.0.1 only; Chrome Fetch interception continued same-origin requests and failed every non-local request.',
     chrome: { product: browserVersion.product, protocolVersion: browserVersion.protocolVersion, userAgent: browserVersion.userAgent },
     viewportWidths: widths,
-    routes: { expectedFamilies: 22, checkedFamilies: routes.length, routeViewportCases: routeResults.length, screenshotFormat: 'JPEG quality 50 full-page', results: routeResults },
+    routes: { expectedFamilies: phase10 ? routes.length : 22, checkedFamilies: routes.length, routeViewportCases: routeResults.length, screenshotFormat: 'JPEG quality 50 full-page', results: routeResults },
     keyboard,
     reducedMotion: { cdpEmulated: true, mediaQueryMatchedInAllMatrixCases: routeResults.every(result => result.rendering.reducedMotionMatches) },
     actualBrowserZoom200Percent: { status: 'NOT_TESTED', note: 'This CDP runner does not control Chrome browser UI zoom; no browser zoom result is claimed.' },
@@ -845,6 +910,8 @@ async function run() {
       h1BoundsFailures: routeResults.filter(item => item.rendering.h1OutsideViewport).map(item => ({ route: item.route, width: item.viewport.width, h1Box: item.rendering.h1Box })),
       missingH1: routeResults.filter(item => !item.rendering.h1).map(item => ({ route: item.route, width: item.viewport.width })),
       imageMissingAltCases: routeResults.filter(item => item.rendering.imagesMissingAlt > 0).map(item => ({ route: item.route, width: item.viewport.width, count: item.rendering.imagesMissingAlt })),
+      brokenImageCases: routeResults.filter(item => item.rendering.brokenImages.length).map(item => ({ route: item.route, width: item.viewport.width, images: item.rendering.brokenImages })),
+      clippedControlCases: routeResults.filter(item => item.rendering.clippedControls.length).map(item => ({ route: item.route, width: item.viewport.width, controls: item.rendering.clippedControls })),
       unnamedControlCases: routeResults.filter(item => item.rendering.unnamedControls.length > 0).map(item => ({ route: item.route, width: item.viewport.width, controls: item.rendering.unnamedControls })),
       consoleErrorCount: routeResults.reduce((sum, item) => sum + item.consoleErrors.length, 0),
       exceptionCount: routeResults.reduce((sum, item) => sum + item.exceptions.length, 0),
@@ -865,7 +932,7 @@ async function run() {
   const reportPath = path.join(artifactDir, 'report.json')
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, { flag: 'wx' })
   process.stdout.write(`\nQA_STATUS=${report.status}\nROUTE_VIEWPORT_CASES=${routeResults.length}\nSCREENSHOTS=${report.localArtifacts.screenshotCount}\nVAN_COMBINATIONS=${matrix.selected}/16\nVAN_PERSISTENCE=${matrix.persistenceAcrossReload ? 'PASS' : 'FAIL'}\nQUOTE_LOCAL_VALIDATION=${quote.syntheticSuccessDraft.shown ? 'PASS' : 'FAIL'}\nREPORT=${path.relative(root, reportPath).replaceAll(path.sep, '/')}\nREPORT_BYTES=${bytesOf(report)}\n`)
-  if (report.status !== 'COMPLETE') process.exitCode = 1
+  if (report.status === 'INCOMPLETE') process.exitCode = 1
   return report
 }
 

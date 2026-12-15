@@ -21,6 +21,11 @@ html {
     cursor: none !important;
   }
 
+  html.premium-cursor-enabled body :is(form, input, textarea, select, [contenteditable], [role="textbox"], [data-native-cursor], .dti-checkout-page, .checkout-layout--premium),
+  html.premium-cursor-enabled body :is(form, [data-native-cursor], .dti-checkout-page, .checkout-layout--premium) * {
+    cursor: revert !important;
+  }
+
   .premium-cursor {
     position: fixed;
     top: 0;
@@ -61,7 +66,7 @@ html {
   body.premium-cursor-enabled,
   html.premium-cursor-enabled body,
   html.premium-cursor-enabled body * {
-    cursor: auto !important;
+    cursor: revert !important;
   }
 }
 

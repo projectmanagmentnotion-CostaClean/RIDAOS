@@ -15,16 +15,16 @@ export function ProductGalleryFrame({ label, title, description, assetFileName, 
   } as CSSProperties
 
   return (
-    <article className="content-card product-gallery-frame" aria-hidden="true">
+    <article className="content-card product-gallery-frame">
       <p className="section-label">{label}</p>
-      <div className="product-gallery-frame__visual" data-status={assetStatus} style={style}>
+      <div aria-hidden="true" className="product-gallery-frame__visual" data-status={assetPath ? assetStatus : 'pending'} style={style}>
         <div className="product-gallery-frame__backdrop" data-overlay-reveal />
         <div className="product-gallery-frame__grid" data-overlay-reveal />
         <div className="product-gallery-frame__image" data-parallax data-parallax-strength="4" />
         {assetFileName || assetPath || assetStatus ? (
           <div className="product-gallery-frame__asset">
             <strong>{title}</strong>
-            <span>{assetStatus === 'required' ? 'Visual principal' : 'Detalle de referencia'}</span>
+            <span>{!assetPath ? 'Imagen pendiente' : assetStatus === 'required' ? 'Visual principal' : 'Detalle de referencia'}</span>
           </div>
         ) : null}
       </div>

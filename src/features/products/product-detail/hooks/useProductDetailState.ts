@@ -131,7 +131,7 @@ export function useProductDetailState(
     const nextErrors = getRequiredFieldErrors(displayEntry, config)
     setFieldErrors(nextErrors)
 
-    if (selectedProduct.purchaseMode === 'direct' || selectedProduct.purchaseMode === 'hybrid') {
+    if (selectedProduct.category === 'dtf' && selectedProduct.purchaseMode === 'direct') {
       if (!estimate || Object.keys(nextErrors).length > 0 || !estimate.canAddToCart) {
         return
       }
@@ -172,11 +172,13 @@ export function useProductDetailState(
     content,
     contentTitle: optionDefinition?.hero.title ?? content?.h1 ?? pageConfig.fallbackTitle,
     contentEyebrow: optionDefinition?.hero.eyebrow ?? content?.eyebrow ?? pageConfig.fallbackEyebrow,
-    contentDescription: optionDefinition?.hero.description ?? content?.intro ?? pageConfig.fallbackDescription,
+    contentDescription: selectedProduct?.category !== 'dtf'
+      ? content?.intro ?? pageConfig.fallbackDescription
+      : optionDefinition?.hero.description ?? content?.intro ?? pageConfig.fallbackDescription,
     handleConfigChange,
     handleFileChange,
     handlePrimaryAction,
-    isDirectFlow: selectedProduct?.purchaseMode === 'direct' || selectedProduct?.purchaseMode === 'hybrid',
+    isDirectFlow: selectedProduct?.category === 'dtf' && selectedProduct.purchaseMode === 'direct',
     purchaseMode: selectedProduct?.purchaseMode ?? 'quote',
     pricingMode: selectedProduct?.pricingMode ?? 'quote',
   }

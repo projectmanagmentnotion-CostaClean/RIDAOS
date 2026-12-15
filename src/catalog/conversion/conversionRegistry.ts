@@ -13,7 +13,7 @@ function createSharedBlock(
   entry: CatalogEntry,
   overrides: Partial<ConversionBlock> = {},
 ): ConversionBlock {
-  const quoteOnly = entry.purchaseMode === 'quote'
+  const quoteOnly = entry.category !== 'dtf'
 
   return {
     entryId: entry.id,
@@ -46,6 +46,12 @@ function createSharedBlock(
       ? 'No se muestran trabajos de clientes hasta contar con referencias y permisos autorizados.'
       : 'Casos reales y ejemplos visuales alineados con cada servicio.',
     ...overrides,
+    ...(quoteOnly ? {
+      trustBullets: ['El alcance se revisa antes de preparar la propuesta.', 'Precio y plazo se confirman en el presupuesto.'],
+      riskReducer: 'El borrador recoge las opciones para preparar una propuesta.',
+      productionPromise: 'El calendario se confirma al valorar el proyecto.',
+      reviewNotice: 'Se revisan medidas, soporte y archivo antes de cerrar la propuesta.',
+    } : {}),
   }
 }
 

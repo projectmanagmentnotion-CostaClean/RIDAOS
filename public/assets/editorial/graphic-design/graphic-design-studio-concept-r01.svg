@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Concepto editorial de mesa de diseño gráfico</title>
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1"><stop stop-color="#343936"/><stop offset=".48" stop-color="#181d1b"/><stop offset="1" stop-color="#090d0d"/></linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#f0ebdc"/><stop offset="1" stop-color="#aaa99d"/></linearGradient>
+    <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#d2e67d"/><stop offset="1" stop-color="#52794a"/></linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#424c44" stroke-width="1"/></pattern>
+  </defs>
+  <path fill="url(#desk)" d="M0 0h1200v800H0z"/>
+  <path fill="url(#grid)" opacity=".24" d="M0 0h1200v800H0z"/>
+  <g transform="translate(205 100) rotate(-8 370 280)">
+    <path d="M9 19h735v550H9z" fill="#030605" opacity=".8" filter="url(#shadow)"/>
+    <path d="M0 0h735v550H0z" fill="url(#paper)"/>
+    <path d="M25 25h685v500H25z" fill="#26322a"/>
+    <path d="M45 45h645v460H45z" fill="#151d18"/>
+    <path d="M45 385 370 45h165L91 505H45z" fill="url(#ink)"/>
+    <path d="M144 505 590 45h100v69L310 505z" fill="#8eaa65"/>
+    <path d="M334 505 690 133v114L442 505z" fill="#bd72a3"/>
+    <g fill="none" stroke="#e9e9d8" opacity=".8"><path d="M65 70h150M65 80h105M65 90h126"/><path d="M65 477h74M65 486h42"/><circle cx="602" cy="425" r="44"/><path d="M551 425h102M602 374v102"/></g>
+    <g stroke="#787e71" stroke-width="1"><path d="M12 12h14M19 5v14M709 12h14M716 5v14M12 538h14M19 531v14M709 538h14M716 531v14"/></g>
+  </g>
+  <g transform="translate(850 292) rotate(14)">
+    <path d="M4 13h190v302H4z" fill="#000" opacity=".7" filter="url(#shadow)"/>
+    <path d="M0 0h190v302H0z" fill="#d2cec0"/>
+    <path d="M14 15h162v61H14z" fill="#b4d979"/><path d="M14 86h162v61H14z" fill="#bc7aa9"/>
+    <path d="M14 157h162v61H14z" fill="#54a7a5"/><path d="M14 228h162v58H14z" fill="#26332d"/>
+  </g>
+  <path d="M88 693 169 426l12 4-81 268-10 15z" fill="#090d0b" stroke="#929589" stroke-width="2"/>
+  <path d="m88 693 2 20 10-15" fill="#d5c9a9"/>
+  <path d="M0 0h1200v800H0z" filter="url(#grain)" opacity=".06"/>
+</svg>

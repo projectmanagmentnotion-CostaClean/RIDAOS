@@ -3,6 +3,7 @@ import gsap from 'gsap'
 
 const CURSOR_DEBUG_KEY = 'ridaosCursorDebug'
 const CURSOR_ENABLED_CLASS = 'premium-cursor-enabled'
+const NATIVE_CURSOR_SELECTOR = 'form, input, textarea, select, [contenteditable], [role="textbox"], [data-native-cursor], .dti-checkout-page, .checkout-layout--premium'
 const INTERACTIVE_SELECTOR = [
   'a',
   'button',
@@ -214,10 +215,10 @@ function PremiumCursor() {
       })
 
       gsap.to(visual, {
-        width: nextInterest ? 68 : 11,
-        height: nextInterest ? 68 : 11,
-        backgroundColor: nextInterest ? '#39ff14' : '#ff00b8',
-        mixBlendMode: nextInterest ? 'difference' : 'normal',
+        width: nextInterest ? 20 : 11,
+        height: nextInterest ? 20 : 11,
+        backgroundColor: nextInterest ? '#bde777' : '#ff00b8',
+        mixBlendMode: 'normal',
         scale: 1,
         autoAlpha: visibleRef.current ? 1 : 0,
         duration: environment.reducedMotion ? 0.01 : nextInterest ? 0.24 : 0.18,
@@ -227,6 +228,10 @@ function PremiumCursor() {
     }
 
     const moveCursor = (x: number, y: number, target: EventTarget | null) => {
+      if (target instanceof Element && target.closest(NATIVE_CURSOR_SELECTOR)) {
+        hideCursor()
+        return
+      }
       if (!visibleRef.current) {
         debugLog('first-move', { x, y, route: window.location.hash || '#/' })
       }

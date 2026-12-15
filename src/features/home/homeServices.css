@@ -108,7 +108,9 @@
 .home-service-card:hover .home-service-card__image, .home-service-card:focus-visible .home-service-card__image { transform: scale(1.045); opacity: .92; }
 .home-service-card[data-has-image='true'] .home-service-card__visual::before { background: linear-gradient(90deg, rgba(4,6,6,.18), rgba(4,6,6,.08)), linear-gradient(0deg, rgba(4,6,6,.55), transparent 50%); mask-image: none; }
 .home-service-card[data-has-image='true'] .home-service-card__visual::after { opacity: .35; }
-.home-service-card[data-has-image='true'] .home-service-card__visual-mark, .home-service-card[data-has-image='true'] .home-service-card__visual-line { opacity: .35; }
+.home-service-card[data-has-image='true'] .home-service-card__visual-mark,
+.home-service-card[data-has-image='true'] .home-service-card__visual-line,
+.home-service-card[data-has-image='true'] .home-service-card__visual::after { display: none; }
 
 .home-service-card__visual::before {
   background: repeating-linear-gradient(0deg, transparent 0 1.65rem, rgba(255, 255, 255, 0.045) 1.67rem, transparent 1.72rem);

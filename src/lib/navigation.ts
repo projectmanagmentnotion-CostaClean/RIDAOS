@@ -162,6 +162,11 @@ export function getQuoteHref(service?: QuoteServiceKey | string) {
   return `${normalizeHashRoute(publicRoutes.presupuesto)}?service=${service}`
 }
 
+export function getConfiguredQuoteHref(service: QuoteServiceKey | string, brief: string) {
+  const query = new URLSearchParams({ service, brief })
+  return `${publicRoutes.presupuesto}?${query.toString()}`
+}
+
 export function getContinueShoppingHref() {
   return getPublicCtaHref('catalogo')
 }

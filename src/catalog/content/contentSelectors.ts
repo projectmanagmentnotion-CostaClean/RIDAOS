@@ -11,7 +11,24 @@ function normalizeHash(hash: string) {
 }
 
 export function getContentByEntryId(entryId: string) {
-  return catalogContentEntries.find((entry) => entry.entryId === entryId) ?? null
+  const content = catalogContentEntries.find((entry) => entry.entryId === entryId)
+  if (!content) return null
+  const entry = catalogEntries.find((item) => item.id === entryId)
+  if (!entry || entry.category === 'dtf') return content
+
+  // Non-DTI proposals are reviewed manually. Avoid legacy copy that promises
+  // checkout, fixed prices or unverified production conditions.
+  return {
+    ...content,
+    metaDescription: `${entry.name} para proyectos a medida. Consulta opciones y prepara una solicitud de presupuesto.`,
+    intro: `Explora las opciones de ${entry.name} y prepara los detalles de tu proyecto para solicitar una propuesta.`,
+    benefits: ['Configura las opciones que necesitas.', 'Describe el soporte, las medidas y el acabado.', 'El alcance, precio y plazo se confirman en la propuesta.'],
+    useCases: ['Proyectos personalizados para marcas, espacios y eventos.'],
+    uploadGuidance: ['Prepara una referencia de diseño si la tienes.', 'Los archivos del borrador no se envían automáticamente.'],
+    faq: [{ question: '¿Cuándo se confirma el precio?', answer: 'Ridaos confirmará el alcance y el precio en la propuesta.' }],
+    objectionHandlers: [],
+    primaryCta: { label: 'Solicitar presupuesto', href: entry.cta.type === 'request_quote' ? entry.cta.href : '#/presupuesto' },
+  }
 }
 
 export function getContentBySlug(slug: string) {

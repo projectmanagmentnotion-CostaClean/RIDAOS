@@ -20,20 +20,38 @@ const rawEntries: CatalogEntry[] = [
   ...neonesEntries,
 ]
 
-const catalogEntries = rawEntries.map((entry) => ({
-  ...entry,
-  configuratorFields: entry.configuratorFields.map((field) => {
-    if (field.type !== 'variant') {
-      return field
-    }
+const catalogEntries: CatalogEntry[] = rawEntries.map((source) => {
+  // Only DTI has an approved direct checkout. All other entries retain their
+  // configuration fields and route through the manual quote journey.
+  const entry: CatalogEntry = source.category === 'dtf' ? source : {
+    ...source,
+    purchaseMode: 'quote',
+    pricingMode: 'quote',
+    manualReviewRequired: true,
+    legalNotes: ['production_subject_to_review'],
+    cta: { type: 'request_quote', href: `#/presupuesto?service=${source.category}`, label: 'Solicitar presupuesto', serviceKey: source.category },
+    catalogGroups: Array.from(new Set([...(source.catalogGroups ?? []).filter((group) => group !== 'direct'), 'quote' as const])),
+    basePrice: undefined,
+    tiers: undefined,
+    range: undefined,
+    notes: undefined,
+    productionTime: undefined,
+  }
+  return {
+    ...entry,
+    configuratorFields: entry.configuratorFields.map((field) => {
+      if (field.type !== 'variant') {
+        return field
+      }
 
-    const options = rawEntries
-      .filter((candidate) => candidate.category === entry.category)
-      .map((candidate) => ({ value: candidate.id, label: candidate.name }))
+      const options = rawEntries
+        .filter((candidate) => candidate.category === entry.category)
+        .map((candidate) => ({ value: candidate.id, label: candidate.name }))
 
-    return { ...field, options }
-  }),
-}))
+      return { ...field, options }
+    }),
+  }
+})
 
 export { catalogEntries }
 export const productCatalog = catalogEntries

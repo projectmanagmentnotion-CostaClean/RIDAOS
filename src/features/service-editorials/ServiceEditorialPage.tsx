@@ -17,6 +17,7 @@ type ServiceEditorial = {
   visualTitle: string
   visualNote: string
   visualSrc?: string
+  baseVisualSrc?: string
   selectionLabels?: string[]
   cta: string
   detailTitle: string
@@ -58,7 +59,8 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'escaparates', service: 'escaparates', composition: 'glass', eyebrow: 'Escaparates · comunicación en cristal',
     title: 'Haz sitio a una nueva idea en tu escaparate.',
     description: 'Cuéntanos qué quieres comunicar, qué superficie tienes y si ya cuentas con diseño o necesitas prepararlo.',
-    visualTitle: 'Estudio de escaparate', visualNote: 'Concepto visual provisional; no representa un comercio ni un trabajo terminado.', visualSrc: '/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg',
+    visualTitle: 'Estudio de escaparate', visualNote: 'Ilustración conceptual provisional de vinilo sobre cristal; no representa un comercio ni un trabajo terminado.', visualSrc: '/assets/editorial/storefronts/storefront-glass-concept-r01.svg',
+    baseVisualSrc: '/assets/editorial/storefronts/storefront-glass-neutral-r01.svg',
     selectionLabels: ['Comunicar una campaña', 'Revisar el diseño', 'Explorar una propuesta'],
     cta: 'Plantear mi escaparate', detailTitle: 'Una propuesta pensada para el espacio real.',
     detailCopy: 'La lectura del cristal, las medidas y el mensaje determinan el planteamiento. Los materiales, la colocación y el alcance se confirman después de revisar la referencia.',
@@ -68,7 +70,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'lonas-carteleria', service: 'carteleria', composition: 'large-format', eyebrow: 'Lonas y cartelería · gran formato',
     title: 'Un mensaje claro, en el formato que necesita.',
     description: 'Lonas y cartelería se preparan como propuesta según medidas, uso y acabado. Comparte lo que ya tengas definido.',
-    visualTitle: 'Composición de gran formato', visualNote: 'Módulo gráfico conceptual; no muestra una pieza producida ni instalada por Ridaos.',
+    visualTitle: 'Composición de gran formato', visualNote: 'Ilustración conceptual de una lona; no muestra una pieza producida ni instalada por Ridaos.', visualSrc: '/assets/editorial/large-format/large-format-banner-concept-r01.svg',
     selectionLabels: ['Lona', 'Cartelería', 'Necesito asesoramiento'],
     cta: 'Pedir propuesta de gran formato', detailTitle: 'Medida, soporte y contexto.',
     detailCopy: 'La propuesta se ajusta a las dimensiones, el uso previsto y la confección necesaria. El precio y los plazos se confirman después de revisar esos datos.',
@@ -78,7 +80,7 @@ const serviceEditorials: Record<EditorialServiceKey, ServiceEditorial> = {
     key: 'diseno-grafico', service: 'diseno-grafico', composition: 'studio', eyebrow: 'Diseño gráfico · briefing creativo',
     title: 'Demos forma a la idea antes de producirla.',
     description: 'Comparte tu objetivo, el material que ya existe y dónde se aplicará. El alcance de diseño se define contigo en una propuesta.',
-    visualTitle: 'Mesa de trabajo conceptual', visualNote: 'Estudio gráfico abstracto; no es un portfolio de proyectos de clientes.',
+    visualTitle: 'Mesa de trabajo conceptual', visualNote: 'Ilustración conceptual de una composición gráfica; no es un portfolio de proyectos de clientes.', visualSrc: '/assets/editorial/graphic-design/graphic-design-studio-concept-r01.svg',
     cta: 'Consultar diseño gráfico', detailTitle: 'Una dirección clara para el siguiente paso.',
     detailCopy: 'La primera conversación ordena objetivo, formatos, piezas y material de partida. No mostramos casos de clientes hasta contar con trabajos y permisos autorizados.',
     nextSteps: ['Objetivo y público', 'Formatos o piezas que necesitas', 'Logo, boceto o referencias disponibles'],
@@ -115,7 +117,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           data-zone={content.composition === 'precision' ? selected ?? 'none' : undefined}
         >
           <div aria-hidden="true" className="service-concept__frame" data-has-photo={content.visualSrc ? 'true' : undefined}>
-            {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" loading="lazy" src={content.visualSrc} /> : null}
+            {content.visualSrc ? <img alt="" className="service-concept__photo" decoding="async" key={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} loading="lazy" src={conceptView === 'base' && content.baseVisualSrc ? content.baseVisualSrc : content.visualSrc} /> : null}
             <div className="service-concept__grid" />
             <div className="service-concept__object">
               {content.composition === 'precision' ? (
@@ -125,8 +127,6 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
                 </>
               ) : <><span /><span /><span /></>}
             </div>
-            <span className="service-concept__measure service-concept__measure--top">R / {content.key.toUpperCase()}</span>
-            <span className="service-concept__measure service-concept__measure--bottom">01 — 03</span>
           </div>
           <figcaption>
             <strong>{content.visualTitle}</strong>

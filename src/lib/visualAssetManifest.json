@@ -1,0 +1,153 @@
+{
+  "available": [
+    {
+      "path": "/assets/brand/ridaos-logo-black.svg",
+      "provenance": "brand"
+    },
+    {
+      "path": "/assets/brand/ridaos-logo-main-optimized.png",
+      "provenance": "brand"
+    },
+    {
+      "path": "/assets/brand/ridaos-logo-main.png",
+      "provenance": "brand"
+    },
+    {
+      "path": "/assets/brand/ridaos-logo-white.svg",
+      "provenance": "brand"
+    },
+    {
+      "path": "/assets/brand/ridaos-mark-square-512.png",
+      "provenance": "brand"
+    },
+    {
+      "path": "/assets/editorial/commercial-signage/storefront-lighting-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/dti/dti-transfer-film-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/graphic-design/graphic-design-studio-concept-r01.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/home/home-hero-industrial-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/large-format/large-format-banner-concept-r01.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/neons/neon-light-form-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/ppf/ppf-panel-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/print/paper-goods-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/stickers/stickers-cut-finish-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/storefronts/storefront-glass-concept-r01.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/storefronts/storefront-glass-neutral-r01.svg",
+      "provenance": "authored-concept"
+    },
+    {
+      "path": "/assets/editorial/textile/textile-editorial-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/vehicles/van-showcase-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/editorial/wrapping/wrapping-vehicle-concept-r01.jpg",
+      "provenance": "provisional-concept"
+    },
+    {
+      "path": "/assets/fonts/Anybody-Italic-Latin.woff2",
+      "provenance": "font"
+    }
+  ],
+  "planned": [
+    "/assets/cinematic/dtf-roll-transparent.webp",
+    "/assets/cinematic/final-brand-object.webp",
+    "/assets/cinematic/home/dti-roll-transparent-v1.webp",
+    "/assets/cinematic/print-detail-transparent.webp",
+    "/assets/cinematic/textile-hoodie-transparent.webp",
+    "/assets/cinematic/wrap-car-transparent.webp",
+    "/assets/overlays/prepress/dti-spacing-guide-v1.svg",
+    "/assets/overlays/prepress/measurement-grid-v1.svg",
+    "/assets/overlays/prepress/sticker-cutline-overlay.svg",
+    "/assets/overlays/prepress/sticker-kisscut-overlay.svg",
+    "/assets/overlays/prepress/textile-placement-guide-v1.svg",
+    "/assets/overlays/prepress/vehicle-safe-area-overlay-v1.svg",
+    "/assets/previews/cards/business-card-3d-varnish-preview.webp",
+    "/assets/previews/cards/business-card-gold-foil-preview.webp",
+    "/assets/previews/cards/business-card-rounded-preview.webp",
+    "/assets/previews/cards/business-card-silver-foil-preview.webp",
+    "/assets/previews/cards/business-card-soft-touch-preview.webp",
+    "/assets/previews/cards/business-card-square-preview.webp",
+    "/assets/previews/cards/business-card-stack-premium.webp",
+    "/assets/previews/cards/business-card-standard-preview.webp",
+    "/assets/previews/dti/dti-meter-preview-v1.webp",
+    "/assets/previews/dti/dti-transfer-texture-v1.webp",
+    "/assets/previews/paper/flyer-a4-preview.webp",
+    "/assets/previews/paper/flyer-a5-preview.webp",
+    "/assets/previews/paper/flyer-a6-preview.webp",
+    "/assets/previews/paper/flyer-double-sided-preview.webp",
+    "/assets/previews/paper/flyer-soft-touch-preview.webp",
+    "/assets/previews/paper/flyer-stack-preview.webp",
+    "/assets/previews/signage/signage-board-preview-v1.webp",
+    "/assets/previews/stickers/sticker-circle-preview.webp",
+    "/assets/previews/stickers/sticker-custom-shape-preview.webp",
+    "/assets/previews/stickers/sticker-sheet-preview.webp",
+    "/assets/previews/stickers/sticker-square-preview.webp",
+    "/assets/previews/textile/hoodie-front-transparent-v1.webp",
+    "/assets/previews/textile/tshirt-front-transparent-v1.webp",
+    "/assets/previews/vehicles/vehicle-before-after-v1.webp",
+    "/assets/previews/vehicles/vinyl-installation-detail-v1.webp",
+    "/assets/previews/vehicles/wrap-car-side-transparent-v1.webp",
+    "/assets/previews/vehicles/wrap-van-front-transparent-v1.webp",
+    "/assets/previews/vehicles/wrap-van-side-transparent-v1.webp",
+    "/assets/previews/vinyl/vinyl-panel-preview-v1.webp",
+    "/assets/templates/business-cards/business-card-front-preview.webp",
+    "/assets/templates/business-cards/business-card-front-template.ai",
+    "/assets/templates/business-cards/business-card-front-template.pdf",
+    "/assets/templates/business-cards/business-card-front-template.svg",
+    "/assets/templates/dtf-meter/dtf-meter-preview.webp",
+    "/assets/templates/dtf-meter/dtf-meter-template-guide.ai",
+    "/assets/templates/dtf-meter/dtf-meter-template-guide.pdf",
+    "/assets/templates/dtf-meter/dtf-meter-template-guide.svg",
+    "/assets/templates/paper/paper-editorial-preview.webp",
+    "/assets/templates/paper/paper-editorial-template.ai",
+    "/assets/templates/paper/paper-editorial-template.cdr",
+    "/assets/templates/paper/paper-editorial-template.pdf",
+    "/assets/templates/printed-vinyl/printed-vinyl-visible-area-preview.webp",
+    "/assets/templates/printed-vinyl/printed-vinyl-visible-area-template.ai",
+    "/assets/templates/printed-vinyl/printed-vinyl-visible-area-template.pdf",
+    "/assets/templates/signage/signage-safe-zone-preview.webp",
+    "/assets/templates/signage/signage-safe-zone-template.pdf",
+    "/assets/templates/signage/signage-safe-zone-template.svg",
+    "/assets/templates/stickers/stickers-cutline-preview.webp",
+    "/assets/templates/stickers/stickers-cutline-template.ai",
+    "/assets/templates/stickers/stickers-cutline-template.cdr",
+    "/assets/templates/stickers/stickers-cutline-template.pdf",
+    "/assets/templates/stickers/stickers-cutline-template.svg",
+    "/assets/templates/textile/textile-print-area-preview.webp",
+    "/assets/templates/textile/textile-print-area-template.ai",
+    "/assets/templates/textile/textile-print-area-template.pdf"
+  ]
+}

@@ -214,7 +214,7 @@ function ContentStudioPage() {
             <button className="action-button action-button-muted" onClick={handleResetAll} type="button">
               Reiniciar todo
             </button>
-            <input accept="application/json" className="sr-only" onChange={handleImportChange} ref={importRef} type="file" />
+            <input accept="application/json" aria-label="Importar contenido JSON" className="sr-only" onChange={handleImportChange} ref={importRef} type="file" />
           </div>
         }
         description="Filtra por tipo de zona, busca por ID y abre el documento asociado."

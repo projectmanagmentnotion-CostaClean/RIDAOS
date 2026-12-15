@@ -111,6 +111,7 @@ const services: Array<{
     accent: 'plum',
     mode: 'Presupuesto',
     visual: 'graphic',
+    image: '/assets/editorial/graphic-design/graphic-design-studio-concept-r01.svg',
   },
   {
     number: '10',
@@ -121,6 +122,7 @@ const services: Array<{
     accent: 'teal',
     mode: 'Presupuesto',
     visual: 'banners',
+    image: '/assets/editorial/large-format/large-format-banner-concept-r01.svg',
   },
   {
     number: '11',
@@ -131,6 +133,7 @@ const services: Array<{
     accent: 'acid',
     mode: 'Presupuesto',
     visual: 'storefront',
+    image: '/assets/editorial/storefronts/storefront-glass-concept-r01.svg',
   },
 ] as const
 
@@ -156,7 +159,6 @@ function HomeServicesSection() {
             key={service.number}
           >
             <div className="home-service-card__topline">
-              <span className="home-service-card__number">{service.number}</span>
               <span className="cinema-badge">{service.mode}</span>
             </div>
             <div aria-hidden="true" className="home-service-card__visual">
@@ -171,7 +173,6 @@ function HomeServicesSection() {
               ) : null}
               <span className="home-service-card__visual-mark" />
               <span className="home-service-card__visual-line" />
-              <span className="home-service-card__visual-code">RP / {service.number}</span>
             </div>
             <div className="home-service-card__copy">
               <h3>{service.name}</h3>

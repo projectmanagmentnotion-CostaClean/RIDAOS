@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import type { ArtworkPreviewSummary, ArtworkUploadFlowState } from '../../artwork-upload'
 import { resolveArtworkRuleForEntry } from '../../artwork-upload'
-import { getContinueShoppingHref, getQuoteHref, publicRoutes } from '../../../lib/navigation'
+import { getConfiguredQuoteHref, getContinueShoppingHref, getQuoteHref, publicRoutes } from '../../../lib/navigation'
+import { resolveVisualAsset } from '../../../lib/visualAssets.mjs'
 import type { CatalogCategoryKey, ConfiguratorField } from '../../../types/product'
 import { ProductExperienceLayout } from './layouts/ProductExperienceLayout'
 import { useProductDetailState } from './hooks/useProductDetailState'
@@ -113,7 +114,7 @@ export function ProductExperiencePage({
     }
 
     return optionDefinition.fields
-      .filter((field) => !['file', 'notes'].includes(field.type) && field.key !== 'product')
+      .filter((field) => !['file', 'textarea'].includes(field.type) && !['product', 'notes'].includes(field.key))
       .map((field) => {
         const displayValue = getFieldDisplayValue(field, config[field.key] ?? '')
 
@@ -128,6 +129,9 @@ export function ProductExperiencePage({
       })
       .filter(Boolean) as Array<{ label: string; value: string }>
   }, [config, optionDefinition])
+
+  const configuredQuoteHref = getConfiguredQuoteHref(category,
+    [selectedProduct?.name, ...summaryItems.map((item) => `${item.label}: ${item.value}`)].filter(Boolean).join(' · '))
 
   if (!selectedProduct || !displayEntry) {
     return null
@@ -148,7 +152,7 @@ export function ProductExperiencePage({
         return {
           ...frame,
           assetFileName: asset.fileName,
-          assetPath: asset.expectedPath,
+          assetPath: resolveVisualAsset(asset.expectedPath),
           assetStatus: asset.status,
         }
       })
@@ -167,12 +171,14 @@ export function ProductExperiencePage({
       <button
         className="action-button"
         disabled={primaryActionDisabled}
-        onClick={() => handlePrimaryAction(artworkState.summary, artworkState.acceptance)}
+        onClick={() => isDirectFlow
+          ? handlePrimaryAction(artworkState.summary, artworkState.acceptance)
+          : window.location.assign(configuredQuoteHref)}
         type="button"
       >
         {primaryActionLabel}
       </button>
-      <a className="action-button action-button-muted action-link-button" href={primaryHref}>
+      <a className="action-button action-button-muted action-link-button" href={isDirectFlow ? primaryHref : configuredQuoteHref}>
         {secondaryActionLabel}
       </a>
     </>
@@ -200,7 +206,13 @@ export function ProductExperiencePage({
         ) : null
       }
       faq={enabled.has('faq') ? <ProductFaqSection entryId={selectedProduct.id} faqTitle={pageConfig.faqTitle} /> : null}
-      finalCta={enabled.has('final-cta') ? <ProductFinalCtaSection content={pageConfig.finalCta} /> : null}
+      finalCta={enabled.has('final-cta') ? <ProductFinalCtaSection content={isDirectFlow ? pageConfig.finalCta : {
+        label: 'Siguiente paso',
+        title: 'Prepara tu solicitud de presupuesto.',
+        description: 'Comparte las opciones de tu proyecto para confirmar alcance, precio y plazo.',
+        primaryLabel: 'Solicitar presupuesto',
+        primaryHref: configuredQuoteHref,
+      }} /> : null}
       gallery={
         enabled.has('gallery') ? (
           <>
@@ -215,9 +227,14 @@ export function ProductExperiencePage({
           <ProductHeroSection
             description={contentDescription}
             eyebrow={contentEyebrow}
-            heroVisual={optionDefinition?.hero ?? pageConfig.heroVisual ?? null}
+            heroVisual={optionDefinition ? (isDirectFlow ? optionDefinition.hero : {
+              ...optionDefinition.hero,
+              description: contentDescription,
+              primaryCtaLabel: 'Configurar proyecto',
+              secondaryCtaLabel: 'Solicitar presupuesto',
+            }) : pageConfig.heroVisual ?? null}
             primaryHref={isVehicleQuoteFlow ? '#vehicle-configurator-title' : '#product-configurator'}
-            secondaryHref={secondaryHeroHref}
+            secondaryHref={isDirectFlow ? secondaryHeroHref : configuredQuoteHref}
             stickerWords={pageConfig.heroStickerWords}
             title={contentTitle}
           />
@@ -266,7 +283,7 @@ export function ProductExperiencePage({
                 </>
               ) : (
                 <>
-                  <a className="card-link" href={primaryHref}>
+                  <a className="card-link" href={configuredQuoteHref}>
                     Abrir formulario
                   </a>
                   <a className="card-link" href={publicRoutes.contacto}>

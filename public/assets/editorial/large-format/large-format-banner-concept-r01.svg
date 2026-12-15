@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Concepto editorial de lona de gran formato</title>
+  <defs>
+    <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#50554f"/><stop offset=".55" stop-color="#242b28"/><stop offset="1" stop-color="#101715"/></linearGradient>
+    <linearGradient id="fabric" x2=".8" y2="1"><stop stop-color="#e0e9c2"/><stop offset=".43" stop-color="#a8bf79"/><stop offset="1" stop-color="#68864e"/></linearGradient>
+    <linearGradient id="shade"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".08" stop-color="#fff" stop-opacity=".11"/><stop offset=".16" stop-color="#000" stop-opacity=".05"/><stop offset=".7" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+    <pattern id="brick" width="160" height="68" patternUnits="userSpaceOnUse"><path d="M0 0h160M0 34h160M80 0v34M0 34v34M160 34v34" fill="none" stroke="#090e0b" stroke-width="3"/><path d="M0 3h160M0 37h160" stroke="#777b6e" opacity=".22"/></pattern>
+    <filter id="shadow" x="-20%" y="-30%" width="150%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1200v800H0z"/><path fill="url(#brick)" opacity=".55" d="M0 0h1200v800H0z"/>
+  <path d="M0 70 1200 1v18L0 89z" fill="#101613"/><path d="M0 71 1200 2" stroke="#73796b" stroke-width="3"/>
+  <path d="M156 191 1053 143l14 479-902 48z" fill="#000" opacity=".75" filter="url(#shadow)"/>
+  <path d="M146 173 1040 124l13 476-895 49z" fill="url(#fabric)" stroke="#4b5840" stroke-width="4"/>
+  <path d="M167 617 438 157l164-9-288 462z" fill="#253b2d"/>
+  <path d="m349 608 291-463 140-8-285 463z" fill="#506c48"/>
+  <path d="m540 597 287-463 116-6-274 462z" fill="#a96c91"/>
+  <path d="m713 587 274-461 53-2 2 84-225 373z" fill="#304c3a"/>
+  <path d="M146 173 1040 124l13 476-895 49z" fill="url(#shade)"/>
+  <path d="M154 184 1032 136l12 453-879 49z" fill="none" stroke="#526348" stroke-width="2" stroke-dasharray="5 5"/>
+  <g fill="#aeb4a3" stroke="#293329" stroke-width="3">
+    <circle cx="163" cy="190" r="5"/><circle cx="1025" cy="141" r="5"/><circle cx="173" cy="630" r="5"/><circle cx="1035" cy="584" r="5"/>
+  </g>
+  <path d="m163 190-24-36m886-13 22-38m-874 527-25 34m887-80 29 34" stroke="#949b87" stroke-width="3"/>
+  <path d="M0 0h1200v800H0z" filter="url(#grain)" opacity=".055"/>
+</svg>

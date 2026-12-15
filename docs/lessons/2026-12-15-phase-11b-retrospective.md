@@ -1,0 +1,21 @@
+# Retrospectiva · Phase 11B
+
+## Contexto y resultado
+
+Se recuperaron doce resultados automotrices existentes y se mantuvieron separados del configurador de 16 combinaciones. El showroom privado permite comparar referencias y resultados. Los conceptos genéricos se integraron en la Preview protegida. Los originales autorizados y la aprobación visual final siguen pendientes.
+
+## Problema y causa
+
+Las imágenes recuperadas tienen cámaras y geometrías distintas, y algunas contienen datos de contacto o tipografía alterada. Un lienzo de igual tamaño no garantiza una escala visual comparable. La autorización de generación tampoco acredita derechos de publicación.
+
+## Resolución y evidencia
+
+- Se preservaron los PNG y se prepararon derivados locales con máscaras y escalado uniforme. Los doce derivados de escritorio tienen base visible entre 809 y 811 px sobre un lienzo de 1600 × 900. La medición incluye posibles sombras.
+- Se añadieron comparación privada, decisiones visuales exportables y medición alfa por archivo. El [registro](../ridaos-cinematic-commerce/phase-11b-automotive-evidence.json) conserva procedencia y estado pendiente de derechos.
+- El QA del showroom pasó 12/12 y el build de conceptos tuvo 56 capturas en siete anchos. Las pruebas automáticas no acreditan fidelidad tipográfica ni aprobación de privacidad.
+
+## Aprendizaje y límites
+
+En proyectos con imágenes de vehículos, conviene separar procedencia, aprobación visual y autorización de publicación, y medir contornos antes de comparar variantes. Las máscaras opacas pueden ocultar parte del arte. La alineación por contorno no garantiza la posición de las ruedas ni equivalencia de cámara.
+
+No se propone una modificación del framework maestro. La evidencia es específica del proyecto y la regla de revisión independiente ya cubre la autorización. No se modificó la versión adoptada ni se sincronizaron datos privados.

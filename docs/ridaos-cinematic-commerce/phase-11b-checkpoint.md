@@ -115,3 +115,7 @@ La [Preview verificada](https://ridaos-81iy67374-projectmanagmentnotion-costacle
 El código `3a129f4` reutiliza los pilotos genéricos en DTI, pegatinas y textil, con variantes adaptativas y estudios de material. La [Preview protegida](https://ridaos-gltvp482j-projectmanagmentnotion-costacleans-projects.vercel.app/) corresponde a ese código. Las pruebas unitarias 183/183, lint, TypeScript y build pasaron. Edge capturó 56 vistas del build en siete anchos sin errores automáticos de geometría, imágenes, consola o red local. Véase [QA diferencial](phase-11b-rendered-qa.md). Los informes de capturas quedan en local.
 
 El pipeline está operativo. La producción fotográfica definitiva, la integración de originales aprobados y la aprobación visual final siguen pendientes del propietario. No se consumieron créditos adicionales ni se modificó Production.
+
+## Revisión privada actualizada
+
+Se alinearon uniformemente los doce derivados privados y se midieron sus límites alfa. La hoja comparativa original/derivado se genera con `python scripts/phase-11b-review-sheet.py --compare` y permanece fuera de Git y Vercel. El QA del showroom pasó 12/12. La [retrospectiva](../lessons/2026-12-15-phase-11b-retrospective.md) registra los límites de la alineación y el aprendizaje local. Estos cambios privados no alteran la Preview de conceptos.

@@ -1,5 +1,9 @@
 # Hoja de aprobación visual · Phase 11B
 
+Para generar la hoja privada con los doce originales junto a sus derivados alineados, ejecutar `python scripts/phase-11b-review-sheet.py --compare`. La salida queda en `review-assets/automotive/original-vs-aligned-private.jpg`, excluida de Git y Vercel. Añadir `--decisions <archivo.json>` incorpora las decisiones visuales exportadas del showroom. Los derechos se mantienen pendientes de verificación independiente.
+
+El registro de evidencia incluye límites alfa por recurso con umbral 64/255. Los doce derivados de escritorio conservan margen respecto al borde del lienzo. Esta medida no acredita fidelidad de logos, privacidad ni permisos de publicación.
+
 Para las doce furgonetas recuperadas, consultar la [revisión individual](phase-11b-automotive-reuse.md). Las versiones locales con máscaras siguen pendientes de aprobación de privacidad y derechos.
 
 [Piloto de ocho candidatos](phase-11b-evidence/pilot-concepts-contact.jpg) · [Comparación de conceptos anteriores y nuevos](phase-11b-evidence/before-after-concepts.jpg)

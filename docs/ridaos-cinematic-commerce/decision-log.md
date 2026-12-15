@@ -4,6 +4,8 @@ La [Preview de Phase 11B](https://ridaos-lh2gq91mo-projectmanagmentnotion-costac
 
 ## Phase 11B · Reutilización automotriz
 
+La revisión privada normaliza escala y base mediante escalado uniforme del contorno alfa. La comparación con el original y las decisiones visuales se exportan localmente. Esta normalización no acredita derechos ni equivalencia de cámara.
+
 Se decidió conservar los doce PNG existentes fuera del bundle y habilitar un showroom de revisión local con máscaras. Los diseños conservan derechos pendientes. Las 16 combinaciones del configurador siguen independientes porque las imágenes de marcas distintas carecen de cámara y geometría equivalentes.
 
 Las variantes WebP de 480 y 768 px derivan de los conceptos genéricos existentes. Se seleccionan mediante `srcset` y conservan la versión de 1600 px como alternativa. Los recursos privados permanecen locales.

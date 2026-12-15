@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { parseReviewEntries, reviewExport, type ReviewEntries, type VisualDecision } from './vehicleReviewState'
 
 const candidates = [
   'Fourclima', 'Klimakvi', 'Siangas', 'Tecnifrio', 'Reparacions i Serveis', 'Fills Rocha López',
@@ -10,6 +11,26 @@ export function PreviewVehicleReview() {
   const [selected, setSelected] = useState(0)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [reviews, setReviews] = useState<ReviewEntries>(() => {
+    try { return parseReviewEntries(localStorage.getItem('ridaos-phase11b-preview-review-v1')) } catch { return {} }
+  })
+  const [storageAvailable, setStorageAvailable] = useState(true)
+  const id = `vehicle-${String(selected + 1).padStart(2, '0')}`
+  const review = reviews[id] ?? { visual: 'pending' as const, note: '' }
+  const updateReview = (change: Partial<typeof review>) => {
+    const next = { ...reviews, [id]: { ...review, ...change } }
+    setReviews(next)
+    try { localStorage.setItem('ridaos-phase11b-preview-review-v1', JSON.stringify(next)); setStorageAvailable(true) }
+    catch { setStorageAvailable(false) }
+  }
+  const exportReviews = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(reviewExport(reviews), null, 2)], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'ridaos-phase11b-preview-review.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
   const stem = `/phase11b-review/vehicle-${String(selected + 1).padStart(2, '0')}`
   return (
     <section className="portfolio-gallery" aria-labelledby="vehicle-review-title">
@@ -27,6 +48,22 @@ export function PreviewVehicleReview() {
         {candidates.map((name, index) => <button key={name} type="button" aria-pressed={selected === index}
           onClick={() => { setSelected(index); setFailed(false); setAttempt(0) }}>{name}</button>)}
       </div>
+      <fieldset className="private-vehicle-showroom__review">
+        <legend>Revisión de {candidates[selected]}</legend>
+        <label>Privacidad y fidelidad visual
+          <select value={review.visual} onChange={event => updateReview({ visual: event.target.value as VisualDecision })}>
+            <option value="pending">Pendiente</option>
+            <option value="accept">Aceptar corrección para Preview</option>
+            <option value="revise">Solicitar otra corrección</option>
+            <option value="reject">Rechazar</option>
+          </select>
+        </label>
+        <label>Observaciones
+          <textarea maxLength={1000} value={review.note} onChange={event => updateReview({ note: event.target.value })} />
+        </label>
+        <p>{storageAvailable ? 'La decisión se guarda en este navegador.' : 'No se pudo guardar en el navegador.'} Exporta la revisión para entregarla al equipo.</p>
+        <button type="button" onClick={exportReviews}>Exportar revisión JSON</button>
+      </fieldset>
     </section>
   )
 }

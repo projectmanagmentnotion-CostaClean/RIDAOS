@@ -21,3 +21,9 @@ Son mediciones locales previas al showroom de desarrollo. El exceso de tareas la
 La prueba diferencial posterior del showroom comprobó 12/12 selecciones, carga de imágenes, móvil y movimiento reducido. La Preview protegida del checkpoint `c852930` respondió con la aplicación autenticada y HTTP 200 para los conceptos DTI y pegatinas y el SVG de furgonetas. El endpoint de revisión privada respondió 404. La comprobación no certifica visualmente los diseños de terceros.
 
 La continuación añade referencias desplegables y reintento tras bloqueo de una imagen. El QA del showroom pasó también el comparador de wrapping con teclado y la decodificación de ambas vistas. Edge capturó siete tamaños de wrapping entre 320 y 1920 px sobre dist. La Preview e020ea2 respondió 200 para el estudio y 404 para referencias privadas.
+
+## Verificación diferencial del acabado actual
+
+Sobre el build del código `3a129f4`, Edge Chromium capturó 56 páginas completas de Home, DTI, pegatinas, textil, furgonetas, wrapping, PPF y neón a 320, 375, 390, 768, 1024, 1440 y 1920 px. Los informes locales son `qa-artifacts/phase-11-2026-12-15T15-47-55-533Z/report.json` y `qa-artifacts/phase-11-2026-12-15T15-48-55-421Z/report.json`. En estas capturas hubo cero desbordamientos, imágenes rotas o sin texto alternativo, controles recortados o sin nombre, errores de consola, excepciones y solicitudes locales fallidas. La emulación de movimiento reducido coincidió en los 56 casos.
+
+Se ejecutaron lotes de capturas con `--phase-10-shard=0`. Las pruebas de interacción de vehículos y presupuestos se omiten en ese modo y sus campos vacíos del informe no indican un fallo funcional. Su evidencia independiente figura arriba. No se comprobó zoom real mediante esta ejecución.

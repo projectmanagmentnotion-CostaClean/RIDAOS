@@ -4,7 +4,7 @@ import { ArtworkUploadFlow, type ArtworkPreviewSummary, type ArtworkUploadFlowSt
 import { useLiveToast } from '../features/live-feedback'
 import { publicRoutes } from '../lib/navigation'
 import { addToCart } from '../lib/cart'
-import { rememberDtiArtwork } from '../features/dtf/dtiCheckout'
+import { dtiBackendConfigured, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { dtiArtworkCanEnterCart } from '../features/dtf/dtiArtworkGate.mjs'
 import { useCartStore } from '../store/useCartStore'
 import type { CartItem } from '../types/ecommerce'
@@ -216,12 +216,12 @@ function DTFPage() {
               <div className="dti-meter-field">
                 <button aria-label="Disminuir metros" disabled={meters <= DTI_INNURO_MINIMUM_METERS} onClick={() => adjustMeters(-0.1)} type="button">−</button>
                 <label className="dti-visually-hidden" htmlFor="dti-meters">Metros lineales de DTI Innuro</label>
-                <input id="dti-meters" inputMode="decimal" min={DTI_INNURO_MINIMUM_METERS} onChange={(event) => setMetersInput(event.target.value)} step="0.1" type="number" value={metersInput} />
+                <input aria-describedby="dti-meter-help" aria-invalid={!price.valid} id="dti-meters" inputMode="decimal" min={DTI_INNURO_MINIMUM_METERS} onChange={(event) => setMetersInput(event.target.value)} step="0.1" type="number" value={metersInput} />
                 <span>m</span>
                 <button aria-label="Aumentar metros" onClick={() => adjustMeters(0.1)} type="button">+</button>
               </div>
-              {!price.valid ? <p className="dti-field-error" role="alert">El pedido mínimo es de 1 m.</p> : null}
-              <p className="dti-field-hint">Ancho útil fijo: <strong>55 cm</strong> · 15 €/m IVA incluido</p>
+              {!price.valid ? <p className="dti-field-error" role="alert">Introduce al menos 1 m, en pasos de 0,1 m.</p> : null}
+              <p className="dti-field-hint" id="dti-meter-help">Ancho útil fijo: <strong>55 cm</strong> · 15 €/m IVA incluido</p>
               <div className="dti-meter-subtotal" aria-live="polite"><span>Subtotal (IVA incluido)</span><strong>{currency.format(price.total)}</strong></div>
             </article>
 
@@ -278,7 +278,7 @@ function DTFPage() {
             ) : (
               <button className="dti-button dti-button--accent dti-order-card__submit" disabled={!price.valid || !selectedFile || !artworkCanContinue} onClick={handleAddToCart} type="button">Añadir al carrito <span aria-hidden="true">↗</span></button>
             )}
-            <p className="dti-order-card__disclaimer">Solicitud de prueba local. No se envía un pedido real ni se realiza ningún cobro.</p>
+            <p className="dti-order-card__disclaimer">{dtiBackendConfigured() ? 'Preview QA · El pedido se tramita como prueba y Stripe permanece en modo TEST.' : 'Vista local · El resumen se guarda en este dispositivo y no se realiza ningún cobro.'}</p>
           </aside>
         </div>
       </section>

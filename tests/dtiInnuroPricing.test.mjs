@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { calculateDtiOrder } from '../supabase/functions/_shared/dtiCommerce.mjs'
 import {
   calculateDtiAdaptationRate,
   calculateDtiInnuroPrice,
@@ -137,4 +138,12 @@ test('persisted pre-V1.6 DTI carts migrate to current gross price and shipping r
   assert.equal(migrated.shippingMethod, 'standard')
   assert.equal(shipping.price, 5)
   assert.deepEqual(totals, { subtotal: 30, taxes: 6.07, total: 35 })
+})
+
+test('DTI client and server agree on the minimum and tenth-meter increments', () => {
+  for (const meters of [0, 0.9, 1, 1.1, 1.15, 5, 5.1, 10, 10.1]) {
+    let serverValid = true
+    try { calculateDtiOrder({ meters, shippingMethod: 'pickup' }) } catch { serverValid = false }
+    assert.equal(calculateDtiInnuroPrice(meters).valid, serverValid, String(meters))
+  }
 })

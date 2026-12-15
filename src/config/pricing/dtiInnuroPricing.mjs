@@ -11,7 +11,7 @@ const roundCurrency = (amount) => Math.round((amount + Number.EPSILON) * 100) / 
 
 export function calculateDtiInnuroPrice(meters) {
   const safeMeters = Number.isFinite(meters) ? meters : 0
-  const valid = safeMeters >= DTI_INNURO_MINIMUM_METERS
+  const valid = safeMeters >= DTI_INNURO_MINIMUM_METERS && Math.round(safeMeters * 10) === safeMeters * 10
   const total = valid ? roundCurrency(safeMeters * DTI_INNURO_PRICE_PER_METER) : 0
   const net = roundCurrency(total / (1 + DTI_INNURO_VAT_RATE))
 

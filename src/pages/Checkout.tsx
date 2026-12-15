@@ -315,7 +315,7 @@ function Checkout() {
         <p>{pricingContent.checkout.heroDescription}</p>
       </div>
 
-      <p className="inline-notice" role="note">{dtiOnly ? 'Checkout DTI conectado al backend QA configurado. Stripe está limitado al modo TEST; no se procesan pagos reales.' : 'Entorno de prueba local: esta pantalla no envía pedidos reales ni realiza cobros. Los archivos no salen de este navegador.'}</p>
+      <p className="inline-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Checkout DTI QA. El archivo se envía al entorno de pruebas y Stripe está limitado al modo TEST. No se procesan cobros reales.' : 'Vista local de prueba. Los archivos y el resumen permanecen en este dispositivo y no se realizan cobros.'}</p>
       {dtiStatus ? <p className="inline-notice" role="status">{dtiStatus}</p> : null}
 
       <div data-animate="reveal">
@@ -628,7 +628,7 @@ function Checkout() {
             {cartItems.length > 0 ? <ul className="hint-list">
               <li>El total mantiene entrega, impuestos y descuentos visibles antes de confirmar.</li>
               <li>La comprobacion inicial del archivo sigue separada para proteger medidas, formato y acabados.</li>
-              <li>La prueba local conserva el resumen en este dispositivo; no se envía a Ridaos ni se cobra.</li>
+              {dtiOnly && dtiBackendConfigured() ? <li>El pedido de prueba se registra en QA. El pago permanece en Stripe TEST.</li> : <li>La prueba local conserva el resumen en este dispositivo; no se envía a Ridaos ni se cobra.</li>}
             </ul> : null}
           </article>
 

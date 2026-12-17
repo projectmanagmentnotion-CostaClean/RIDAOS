@@ -175,7 +175,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
           <SectionHeader eyebrow="Borrador local" title="Define el alcance del proyecto." />
           <p className="inline-notice" role="note">El borrador se queda en este navegador. Al continuar por correo o WhatsApp se abrirá un mensaje preparado; tú confirmarás el envío. Los archivos no se transfieren: si hace falta, adjúntalos manualmente en la aplicación que elijas.</p>
 
-          <div className="service-selector-grid">
+          <div aria-label="Selecciona el servicio para tu presupuesto" className="service-selector-grid" role="group">
             {serviceOptions.map((service) => (
               <button
                 aria-pressed={form.service === service.key}

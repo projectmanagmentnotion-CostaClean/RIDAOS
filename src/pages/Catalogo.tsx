@@ -59,7 +59,7 @@ function Catalogo() {
   const secondaryFamilies = useMemo(() => catalogFamilies.filter((family) => !family.featured), [])
   const catalogSections = useMemo(() => getCatalogSections(), [])
   const categorySections = useMemo(
-    () => catalogSections.filter((section) => section.key !== 'featured'),
+    () => catalogSections.filter((section) => section.key !== 'featured' && section.entries.length > 0),
     [catalogSections],
   )
   const featuredContent = useMemo(
@@ -134,7 +134,16 @@ function Catalogo() {
         />
       ) : null}
 
-      <section className="storefront-catalog-intro content-section content-grid-two">
+      <details className="catalog-wide-disclosure catalog-context-disclosure">
+        <summary>
+          <span className="catalog-category-disclosure__copy">
+            <span className="section-label">Contexto de catálogo</span>
+            <span>Cómo trabajamos, qué incluye DTI y qué revisar antes de producir.</span>
+          </span>
+          <span className="catalog-category-disclosure__count">Información comercial</span>
+        </summary>
+        <div className="catalog-wide-disclosure__content">
+          <section className="storefront-catalog-intro content-section content-grid-two">
         <article className="content-card motion-card storefront-copy-card" data-cursor="interactive">
           <SectionHeader
             eyebrow={previewCatalogContent.visualPanel.eyebrow}
@@ -159,10 +168,10 @@ function Catalogo() {
             ))}
           </ol>
         </article>
-      </section>
+          </section>
 
-      {featuredProduct ? (
-        <div className="featured-product-panel flagship-metrics">
+          {featuredProduct ? (
+            <div className="featured-product-panel flagship-metrics">
           <MetricCard
             className="featured-metric hover-lift"
             label="Modalidad"
@@ -181,18 +190,18 @@ function Catalogo() {
             note="Antes de fabricar"
             value={featuredProduct.manualReviewRequired ? 'Comprobacion tecnica' : 'Flujo directo'}
           />
-        </div>
-      ) : null}
+            </div>
+          ) : null}
 
-      {featuredProduct ? (
-        <section className="content-section content-grid-two">
+          {featuredProduct ? (
+            <section className="content-section content-grid-two">
           <SeoContentBlock entryId={featuredProduct.id} title="Que resuelves desde aqui" />
           <SeoContentBlock entryId={featuredProduct.id} mode="useCases" title="Donde suele encajar mejor" />
-        </section>
-      ) : null}
+            </section>
+          ) : null}
 
-      {featuredProduct ? (
-        <section className="content-section content-grid-two">
+          {featuredProduct ? (
+            <section className="content-section content-grid-two">
           <ConversionTrustBlock entryId={featuredProduct.id} title="Por que empezar por el catalogo" />
           <article className="content-card seo-content-block">
             <p className="section-label">Flujo comercial</p>
@@ -203,14 +212,25 @@ function Catalogo() {
               <li>Propuesta guiada cuando medidas, instalacion o cobertura cambian el proyecto.</li>
             </ul>
           </article>
-        </section>
-      ) : null}
+            </section>
+          ) : null}
+        </div>
+      </details>
 
       <section className="catalog-section storefront-family-section">
         <SectionHeader
           eyebrow={previewCatalogContent.categorySection.eyebrow}
           title={previewCatalogContent.categorySection.title}
         />
+        <details className="catalog-wide-disclosure catalog-families-disclosure">
+          <summary>
+            <span className="catalog-category-disclosure__copy">
+              <span className="section-label">Familias de producto</span>
+              <span>Impresión, rotulación, textil y formatos para cada proyecto.</span>
+            </span>
+            <span className="catalog-category-disclosure__count">{catalogFamilies.length} familias</span>
+          </summary>
+          <div className="catalog-wide-disclosure__content">
         <div className="storefront-family-grid storefront-family-grid--featured">
           {featuredFamilies.map((family) => (
             <article
@@ -290,55 +310,31 @@ function Catalogo() {
             </article>
           ))}
         </div>
+          </div>
+        </details>
       </section>
 
-      <section className="catalog-section storefront-spotlight-section">
-        <SectionHeader eyebrow="Entradas principales" title="Empieza por lo que mas mueve taller y calle." />
-        <div className="storefront-spotlight-grid">
-          {catalogFamilies
-            .filter((family) => ['dti', 'rotulacion', 'tarjetas'].includes(family.id))
-            .map((family) => (
-              <article
-                className="storefront-spotlight-card hover-lift"
-                data-animate="panel"
-                data-cursor="interactive"
-                key={family.id}
-                style={{ '--storefront-accent': family.accent } as CSSProperties}
-                tabIndex={0}
-              >
-                <StorefrontFamilyVisual accent={family.accent} image={family.image} tags={family.tags} title={family.title} visualDisclosure={family.visualDisclosure} />
-                <div className="storefront-spotlight-card__content">
-                  <StatusBadge status={family.id === 'rotulacion' ? 'quote' : 'direct'}>
-                    {family.id === 'rotulacion' ? 'Servicio guiado' : 'Compra directa'}
-                  </StatusBadge>
-                  <h3>{family.title}</h3>
-                  <p>{family.shortDescription}</p>
-                  <div className="catalog-card-actions">
-                    <a className="action-button action-link-button" href={family.primaryProductHref}>
-                      {family.id === 'rotulacion' ? 'Pedir propuesta' : 'Configurar producto'}
-                    </a>
-                    <a className="card-link" href={family.href}>
-                      Ver familia
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-        </div>
-      </section>
+      <details className="catalog-wide-disclosure catalog-discovery-disclosure">
+        <summary>
+          <span className="catalog-category-disclosure__copy">
+            <span className="section-label">Guías y exploración</span>
+            <span>Resuelve dudas y encuentra otras entradas del catálogo.</span>
+          </span>
+          <span className="catalog-category-disclosure__count">Recursos de apoyo</span>
+        </summary>
+        <div className="catalog-wide-disclosure__content">
+          <ExploreMoreSection
+            hubs={discoverabilityHubs.filter((hub) => ['rotulacion', 'dti', 'pegatinas', 'empresas'].includes(hub.id))}
+          />
 
-      <ExploreMoreSection
-        hubs={discoverabilityHubs.filter((hub) => ['rotulacion', 'dti', 'pegatinas', 'empresas'].includes(hub.id))}
-      />
+          <RelatedGuidesSection
+            items={relatedGuides.filter((guide) =>
+              ['guide-dti-vs-dtf', 'guide-wrap-price', 'guide-window-vinyl', 'guide-bleed-cutline'].includes(guide.id),
+            )}
+          />
 
-      <RelatedGuidesSection
-        items={relatedGuides.filter((guide) =>
-          ['guide-dti-vs-dtf', 'guide-wrap-price', 'guide-window-vinyl', 'guide-bleed-cutline'].includes(guide.id),
-        )}
-      />
-
-      <InternalLinkGrid
-        items={[
+          <InternalLinkGrid
+            items={[
           {
             id: 'cat-link-rot',
             title: 'Rotulacion comercial',
@@ -360,9 +356,11 @@ function Catalogo() {
             href: '#/guia',
             tag: 'Guide',
           },
-        ]}
-        title="Entradas principales para navegar mejor"
-      />
+            ]}
+            title="Entradas principales para navegar mejor"
+          />
+        </div>
+      </details>
 
       <section className="catalog-section">
         <SectionHeader
@@ -370,10 +368,17 @@ function Catalogo() {
           title={previewCatalogContent.productsSection.title}
         />
         {categorySections.map((section) => (
-          <div className="catalog-section-block" key={section.key}>
-            <SectionHeader eyebrow={section.title} title={section.description} />
-            <div className="catalog-product-grid">
-              {section.entries.map((entry) => {
+          <details className="catalog-category-disclosure" key={section.key}>
+            <summary>
+              <span className="catalog-category-disclosure__copy">
+                <span className="section-label">{section.title}</span>
+                <span>{section.description}</span>
+              </span>
+              <span className="catalog-category-disclosure__count">{section.entries.length} opciones</span>
+            </summary>
+            <div className="catalog-section-block">
+              <div className="catalog-product-grid">
+                {section.entries.map((entry) => {
                 const statusCopy = getStatusCopy(entry)
                 const cta = resolveCtaForEntry(entry)
                 const primaryAction =
@@ -429,9 +434,10 @@ function Catalogo() {
                     </div>
                   </article>
                 )
-              })}
+                })}
+              </div>
             </div>
-          </div>
+          </details>
         ))}
       </section>
 

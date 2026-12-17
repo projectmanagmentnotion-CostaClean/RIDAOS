@@ -30,10 +30,10 @@ export const catalogContent = {
   },
   categorySection: {
     eyebrow: 'Familias principales',
-    title: 'Una lectura visual de la oferta, con DTI y rotulacion en primera linea.',
+    title: 'Encuentra la familia ideal para tu proyecto.',
   },
   productsSection: {
     eyebrow: 'Servicios y productos',
-    title: 'Compra directa cuando todo esta claro. Propuesta guiada cuando el proyecto pide mas.',
+    title: 'Compra directa o propuesta guiada.',
   },
 }

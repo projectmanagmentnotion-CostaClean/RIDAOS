@@ -140,6 +140,41 @@ try {
     assert.deepEqual(errors, [], 'Browser console errors')
     assert.deepEqual(failedRequests, [], 'Failed browser requests')
     console.log(JSON.stringify({ status: 'PASS', nativeViewTransition, transitionCalls: callsAfterCommercial, browserBackForward: 'PASS', checkoutExcluded: 'PASS', reducedMotion: 'PASS' }))
+  } else if (process.argv.includes('--visual-captures')) {
+    const routes = [
+      '/', '/catalogo', '/producto/dti-por-metro', '/producto/rotulacion-furgonetas',
+      '/servicios/ppf', '/presupuesto', '/contacto', '/carrito', '/checkout',
+    ]
+    const widths = [390, 1440]
+    const audit = []
+    await send('Page.navigate', { url: `${origin}/#/ayuda` })
+    await wait('!!document.querySelector("main h1")')
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+    for (const width of widths) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 })
+      for (const route of routes) {
+        const previous = await evaluate('document.querySelector("main h1")?.textContent.trim() || ""')
+        await evaluate(`location.hash = ${JSON.stringify('#' + route)}`)
+        await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1') && document.querySelector('main h1').textContent.trim() !== ${JSON.stringify(previous)}`)
+        if (route === '/producto/rotulacion-furgonetas') {
+          await wait(`(()=>{const image=document.querySelector('[data-carousel-vehicle][data-active="true"] img');return Boolean(image?.complete&&image.naturalWidth>0)})()`)
+        }
+        await wait('document.fonts.status === "loaded"')
+        const geometry = await evaluate('(()=>({title:document.querySelector("main h1")?.textContent.trim(),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,height:document.documentElement.scrollHeight,images:document.querySelectorAll("main img").length,brokenImages:Array.from(document.querySelectorAll("main img")).filter(image=>image.getAttribute("src")&&image.complete&&image.naturalWidth===0).map(image=>image.currentSrc||image.src)}))()')
+        const metrics = await send('Page.getLayoutMetrics')
+        const screenshot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: metrics.cssContentSize.width, height: metrics.cssContentSize.height, scale: 1 } })
+        const slug = route === '/' ? 'home' : route.slice(1).replaceAll('/', '-')
+        const filename = `${slug}-${width}.png`
+        await writeFile(path.join(out, filename), Buffer.from(screenshot.data, 'base64'))
+        assert.ok(geometry.title && !geometry.overflow, `Invalid visual layout ${route} at ${width}: ${JSON.stringify(geometry)}`)
+        audit.push({ route, width, ...geometry, axe: 'not run in capture pass', screenshot: filename })
+        console.log(`Captured ${route} at ${width}px`)
+      }
+    }
+    await writeFile(path.join(out, 'visual-captures.json'), JSON.stringify({ status: 'PASS', audit, errors, failedRequests }, null, 2))
+    assert.deepEqual(errors, [], 'Browser console errors')
+    assert.deepEqual(failedRequests, [], 'Failed browser requests')
+    console.log(JSON.stringify({ status: 'PASS', captures: audit.length }))
   } else if (process.argv.includes('--commercial')) {
     const routes = [
       '/', '/catalogo', '/portafolio',
@@ -172,6 +207,18 @@ try {
         await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1') && (${headingChanged})`)
         const result = await evaluate(`(()=>{const main=document.querySelector('main');const h=main.querySelector('h1');return {title:h.textContent.trim(),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,details:main.querySelectorAll('.commercial-disclosure').length,links:main.querySelectorAll('a[href*="presupuesto"]').length,height:Math.round(main.getBoundingClientRect().height)}})()`)
         assert.ok(result.title && !result.overflow, `Invalid commercial layout ${route} at ${width}: ${JSON.stringify(result)}`)
+        if (route === '/catalogo') {
+          const catalogDisclosure = await evaluate(`(()=>{const all=[...document.querySelectorAll('.catalog-category-disclosure')];const first=all.find(item=>!item.open&&item.querySelectorAll('.catalog-product-card').length>0);if(!first)return {count:all.length,opened:false,items:0};first.querySelector('summary').click();return {count:all.length,opened:first.open,items:first.querySelectorAll('.catalog-product-card').length}})()`)
+          assert.ok(catalogDisclosure.count === 3 && catalogDisclosure.opened && catalogDisclosure.items > 0, `Catalog family disclosure failed at ${width}: ${JSON.stringify(catalogDisclosure)}`)
+          assert.equal(await evaluate('Array.from(document.querySelectorAll(".catalog-category-disclosure__count")).some(item=>item.textContent.includes("0 opciones"))'), false, 'Empty catalog group should not be shown')
+          await evaluate(`document.querySelector('.catalog-category-disclosure[open] summary').click()`)
+          result.catalogGroups = catalogDisclosure.count
+          result.catalogItemsInDisclosure = catalogDisclosure.items
+        }
+        if (route === '/presupuesto' && width >= 360 && width <= 760) {
+          const columns = await evaluate(`getComputedStyle(document.querySelector('.service-selector-grid')).gridTemplateColumns.split(' ').length`)
+          assert.equal(columns, 2, `Quote selector should use two compact columns at ${width}px`)
+        }
         if (result.details) {
           const opened = await evaluate(`(()=>{const d=document.querySelector('.commercial-disclosure');d.querySelector('summary').click();return d.open})()`)
           assert.ok(opened, `Disclosure failed ${route}`)

@@ -2,9 +2,9 @@
 
 ## Current resume pointer — 2026-12-17
 
-The active continuation is **Phase 12 final consolidation + Phase 13A operational dashboard audit**. Resume from branch `feat/ridaos-phase-12b-automotive-carousel`, local checkpoint commit `f9b6ce1` (closeout documentation) and implementation commit `8a5e6032893138ebc7eeadefb30e00bcd64901b9`, using the [current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). Phase 11B and Phase 01 are ancestors of this branch. DTI remains in its separate worktree/branch and must not be merged wholesale. Historical untracked QA files, private local assets and backups remain intentionally unstaged.
+The active continuation is **Phase 12 final consolidation + Phase 13A operational dashboard audit**. Resume from branch `feat/ridaos-phase-12b-automotive-carousel`, latest checkpoint commit `25360c0` and implementation commit `8a5e6032893138ebc7eeadefb30e00bcd64901b9`, using the [current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). Phase 11B and Phase 01 are ancestors of this branch. DTI remains in its separate worktree/branch and must not be merged wholesale. Historical untracked QA files, private local assets and backups remain intentionally unstaged.
 
-The branch is not yet a release candidate. Current local checks/evidence are recorded in the checkpoint. GitHub is a public repository and the candidate history includes private-preview automotive contact-sheet evidence; do not push this history until those materials are removed from the public-bound history or the repository owner changes the repository visibility. Production remains unchanged. See [Phase 12 consolidation report](phase-12-final-consolidation.md) and [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md).
+The branch is not yet a release candidate. GitHub is public and the candidate history includes private-Preview automotive contact sheets; do not push it. Vercel's prebuilt route is the private alternative, but local `vercel build` currently fails on Windows cache symlink creation (`EPERM`), so the latest Preview remains older than local HEAD. Production remains unchanged. See the [Phase 12 consolidation report](phase-12-final-consolidation.md) and [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md).
 
 ## Recovery pointer — 2026-12-10
 

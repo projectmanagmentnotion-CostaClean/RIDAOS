@@ -1,5 +1,7 @@
 # Checkpoint — Phase 12B y continuación Phase 12/13A
 
+> Superseded on 2026-12-17 by [Phase 12B/13A resume checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). The current HEAD is not `f9b2df0`; use the newer checkpoint for branch state, evidence and resume steps.
+
 ## Estado al pausar — 17 diciembre 2026
 
 Rama `feat/ridaos-phase-12b-automotive-carousel`. HEAD local `f9b2df01404e8c52449a3891c0f2eb5a2b4db29a` (`checkpoint: fullscreen automotive design and commercial compact layouts`). El árbol de cambios rastreados estaba limpio al guardar este checkpoint. Hay archivos de QA antiguos sin seguimiento; conservarlos y no limpiar/resetear el árbol.

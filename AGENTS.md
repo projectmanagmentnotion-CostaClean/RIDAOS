@@ -4,6 +4,10 @@
 
 Prioriza la composición visual y la conversión antes de compactar. Aprovecha el viewport con una escena principal adaptable y evita márgenes, tarjetas y bloques repetidos. Organiza las referencias secundarias mediante paneles accesibles y conserva los formularios, títulos, contenido SEO y acciones comerciales. En móvil prioriza el gesto táctil y evita flechas innecesarias. Permite el desplazamiento natural, sin scroll hijacking ni alturas que recorten contenido. Ajusta la densidad al propósito de cada servicio. Verifica los cambios con la checklist de Visual QA.
 
+## Calidad de diseño operativo
+
+La aplicación administrativa se rige por minimalismo funcional empresarial, separado de la dirección Industrial Cinema comercial. Prioriza tareas, estados, búsqueda, filtros guardables, detalle contextual y trazabilidad; no añadas gráficos decorativos ni una biblioteca completa sin requisitos verificables. Trata las áreas legacy que se identifican como demostración como no operativas. No conectes módulos a datos reales sin autenticación, permisos por rol, límites de entorno, registro de cambios y pruebas de recuperación definidos. Mantén DTI QA separado del panel general.
+
 ## Cinematic Commerce design work
 
 For the Ridaos Cinematic Commerce redesign, read docs/ridaos-cinematic-commerce/README.md and the applicable role skill under .agents/skills/ before proposing or implementing a visual change.

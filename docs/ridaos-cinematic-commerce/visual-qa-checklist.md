@@ -6,6 +6,9 @@ No component is complete without relevant functional and visual evidence. Mark e
 
 - [ ] Hero y contenido principal aprovechan el viewport sin márgenes involuntarios ni texto superpuesto al producto.
 - [ ] La densidad responde al propósito comercial. No hay tarjetas repetidas ni espacios verticales sin función.
+- [ ] Se revisó primero la composición y el foco de conversión; la compactación posterior eliminó repeticiones sin esconder decisiones necesarias.
+- [ ] La altura total es proporcional a la tarea. Cada bloque largo aporta una decisión, demostración, confianza o información útil; los paneles contraídos siguen visibles y se entienden por sus títulos.
+- [ ] El catálogo conserva todas las familias y productos aunque la navegación secundaria se agrupe en disclosures accesibles.
 - [ ] Los paneles secundarios conservan títulos, contenido, navegación por teclado y acceso a la acción principal.
 - [ ] En móvil funcionan los gestos táctiles y no aparecen flechas innecesarias. El scroll sigue siendo natural.
 - [ ] A 200 % de zoom y en orientación horizontal el contenido puede crecer sin recortes.
@@ -31,6 +34,7 @@ No component is complete without relevant functional and visual evidence. Mark e
 - [ ] Color is not the only signal for selection, error, or status.
 - [ ] Drawer/modal focus, Escape behavior and return focus are correct.
 - [ ] prefers-reduced-motion removes nonessential motion; content and CTA still work.
+- [ ] Native disclosures/tabs work with keyboard, screen reader semantics, touch, browser zoom and direct links where appropriate; no required step is hidden by default.
 - [ ] Review contrast and semantics against WCAG 2.2 AA target.
 
 ## State and commerce

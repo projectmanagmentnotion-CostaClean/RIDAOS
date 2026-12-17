@@ -156,48 +156,67 @@ function HomeServicesSection() {
         <p className="home-services__concept-note">Las imágenes de esta selección son conceptos visuales provisionales; no representan trabajos de clientes.</p>
       </header>
 
-      {serviceCollections.map((collection) => <section className={`home-services__collection${collection.featured ? ' home-services__collection--featured' : ''}`} key={collection.title}>
-        <header className="home-services__collection-heading">
-          <h3>{collection.title}</h3>
-          <p>{collection.description}</p>
-        </header>
-        <div className="home-services__grid">
-        {collection.items.map((service) => (
-          <a
-            className="home-service-card cinema-card"
-            data-accent={service.accent}
-            data-has-image={service.image ? 'true' : undefined}
-            data-visual={service.visual}
-            data-cursor="interest"
-            href={service.href}
-            key={service.number}
-          >
-            <div className="home-service-card__topline">
-              <span className="cinema-badge">{service.mode}</span>
-            </div>
-            <div aria-hidden="true" className="home-service-card__visual">
-              {service.image ? (
-                <div
-                  className="home-service-card__image-layer"
-                  data-parallax={parallaxVisuals.has(service.visual) ? '' : undefined}
-                  data-parallax-strength="3"
-                >
-                  <img alt="" className="home-service-card__image" loading="lazy" decoding="async" src={service.image}
-                    srcSet={service.image === ppfConceptImage ? ppfConceptSources : responsivePilot(service.image)} sizes="(max-width: 700px) 40vw, (max-width: 1100px) 35vw, 25vw" />
-                </div>
-              ) : null}
-              <span className="home-service-card__visual-mark" />
-              <span className="home-service-card__visual-line" />
-            </div>
-            <div className="home-service-card__copy">
-              <h4>{service.name}</h4>
-              <p>{service.description}</p>
-              <span className="home-service-card__action">{service.action}<span aria-hidden="true"> ↗</span></span>
-            </div>
-          </a>
-        ))}
+      {serviceCollections.map((collection) => {
+        const cards = <div className="home-services__grid">
+          {collection.items.map((service) => (
+            <a
+              className="home-service-card cinema-card"
+              data-accent={service.accent}
+              data-has-image={service.image ? 'true' : undefined}
+              data-visual={service.visual}
+              data-cursor="interest"
+              href={service.href}
+              key={service.number}
+            >
+              <div className="home-service-card__topline">
+                <span className="cinema-badge">{service.mode}</span>
+              </div>
+              <div aria-hidden="true" className="home-service-card__visual">
+                {service.image ? (
+                  <div
+                    className="home-service-card__image-layer"
+                    data-parallax={parallaxVisuals.has(service.visual) ? '' : undefined}
+                    data-parallax-strength="3"
+                  >
+                    <img alt="" className="home-service-card__image" loading="lazy" decoding="async" src={service.image}
+                      srcSet={service.image === ppfConceptImage ? ppfConceptSources : responsivePilot(service.image)} sizes="(max-width: 700px) 40vw, (max-width: 1100px) 35vw, 25vw" />
+                  </div>
+                ) : null}
+                <span className="home-service-card__visual-mark" />
+                <span className="home-service-card__visual-line" />
+              </div>
+              <div className="home-service-card__copy">
+                <h4>{service.name}</h4>
+                <p>{service.description}</p>
+                <span className="home-service-card__action">{service.action}<span aria-hidden="true"> ↗</span></span>
+              </div>
+            </a>
+          ))}
         </div>
-      </section>)}
+
+        if (collection.featured) {
+          return <section className="home-services__collection home-services__collection--featured" key={collection.title}>
+            <header className="home-services__collection-heading">
+              <h3>{collection.title}</h3>
+              <p>{collection.description}</p>
+            </header>
+            {cards}
+          </section>
+        }
+
+        return <details className="home-services__collection home-services__collection--disclosure" key={collection.title}>
+          <summary className="home-services__collection-summary">
+            <span className="home-services__collection-summary-title">
+              <span className="home-services__collection-heading">
+                <h3 className="home-services__collection-title">{collection.title}</h3>
+                <span className="home-services__collection-count">{collection.items.length} servicios</span>
+              </span>
+              <span className="home-services__collection-description">{collection.description}</span>
+            </span>
+          </summary>
+          {cards}
+        </details>
+      })}
     </section>
   )
 }

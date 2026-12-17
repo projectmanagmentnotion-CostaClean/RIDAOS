@@ -4,6 +4,23 @@
 
 El hero puede ocupar el viewport completo cuando la escena lo justifique. El contenido debe reordenarse según el espacio disponible, mantener una medida de lectura clara y crecer si el texto o el zoom lo requieren. Las referencias secundarias usan paneles nativos accesibles. Los formularios y las acciones principales permanecen visibles y operativos. En carruseles táctiles se evitan flechas innecesarias. Se conserva el desplazamiento natural en todas las páginas comerciales.
 
+### Prioridad de diseño y compactación
+
+Primero fija la escena, jerarquía, narrativa y acción principal de la página; después compacta el contenido repetido. No reduzcas densidad antes de resolver el diseño. Conserva información de decisión, SEO, confianza y accesibilidad; agrupa material, proceso, acabados, garantías verificadas y FAQs en disclosures o pestañas solo si la relación entre contenidos sigue clara. No escondas un paso requerido, un precio confirmado, una limitación comercial ni una acción primaria. El contenido puede crecer con texto ampliado y zoom; ningún hero o sección debe truncarlo.
+
+### Aplicación por plantilla
+
+- Inicio: hero de marca y caminos de servicio claros; el resto ayuda a elegir y convertir.
+- Catálogo: agrupar familias y productos, reducir repeticiones y mantener accesible el catálogo completo.
+- DTI: densidad guiada por configuración, archivos, validación, carrito y compra; preservar pasos, errores y resumen.
+- Servicios a medida: una narrativa visual y un CTA de presupuesto; referencias secundarias compactas, sin presentar conceptos como trabajos reales.
+- Formularios, carrito y checkout: secuencia de tarea y recuperación; no aplicar compactación que debilite etiquetas, instrucciones o validación.
+- Contacto y ayuda: mantener canales confirmados, ubicación con consentimiento y respuesta directa sin bloques decorativos.
+
+### Aplicación operativa
+
+El dashboard futuro usa una estética funcional empresarial propia: navegación persistente adaptable, lista de trabajo, búsqueda/filtros, estado explícito, edición contextual y actividad auditable. Su densidad se optimiza para completar tareas, no para exhibir animación o marca. No reutilizar el hero cinematográfico comercial. Lee la decisión y el mapa funcional en [Phase 13A](phase-13a-dashboard-architecture.md).
+
 ## Source of truth
 
 Phase A documents direction and page concepts. Phase B Figma variables/components become the approved design reference. Production code remains authoritative for current behavior until implementation is approved. Record divergence rather than silently treating either source as changed.

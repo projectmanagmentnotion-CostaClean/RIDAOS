@@ -1,6 +1,6 @@
 # RIDAOS Motion Design System
 
-**Status:** design specification for Phase 04; implementation and browser acceptance remain future work.
+**Status:** Phase 04 specification, extended by the Phase 12C Signature Motion implementation. Local focused browser checks passed on 2026-12-17; this does not certify every route or assistive technology.
 
 ## Purpose
 
@@ -9,6 +9,10 @@ Use motion to make print, material, fit, vehicle coverage, and project states ea
 ## Existing implementation context
 
 The app already depends on GSAP and Lenis. Existing motion logic appears in `src/lib/animations.ts`, `src/features/motion/scrollMotion.ts`, `src/motion/cinematic/`, `src/lib/smoothScroll.ts`, `src/features/navigation/useNavigationMotion.ts`, and page-level styles. `App.tsx` synchronizes ScrollTrigger with Lenis and opts out for reduced motion. Phase 05 should extend this code rather than introduce another animation runtime. Before implementation, map page selectors and lifecycle ownership to the shared systems; do not attach a second Lenis loop or duplicate global ScrollTriggers.
+
+Phase 12C adds native View Transitions through `src/features/navigation/signatureRouteMotion.css` and `src/lib/signatureRouteMotion.mjs`. It applies to eligible editorial/commercial route changes, with a CSS fallback. Sensitive/form journeys such as checkout, quote, account and DTI are excluded. History navigation remains native; interrupted transitions must not delay route state. Reduced motion skips the nonessential transition. This is an enhancement to route changes, not a gate or loading screen. The utility has focused unit/browser evidence in `tests/signatureRouteMotion.test.mjs` and `dist-review/phase-12b-qa-2026-12-17/signature-motion.json`.
+
+The van carousel remains a component-scoped GSAP interaction: a single selected vehicle is visually in focus per state, input can interrupt an active transition, and touch/keyboard/CTA controls are separate from animation. Reuse nodes for transition continuity; do not render several legible vehicle positions as a simultaneous showroom. Layout remains content-driven outside the full-viewport hero.
 
 ## Motion principles
 

@@ -1,5 +1,24 @@
 # Master roadmap
 
+## Active consolidation — 2026-12-17
+
+Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-carousel`; Phase 01 and 11B are its ancestors. Automotive, Signature Motion, and compact commercial UI have local test/capture evidence in [Phase 12 consolidation](phase-12-final-consolidation.md) and [the current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). Phase 13A has completed its read-only inventory and proposed ADR in [dashboard architecture](phase-13a-dashboard-architecture.md); no dashboard package has been added and no dashboard was built. The branch has not been pushed or redeployed after its local changes: GitHub is public and the candidate history includes private-preview contact sheets. The latest known Preview deployment is `8a80c42`, earlier than local HEAD. Production and `main` remain unchanged. Current release decision: **NO-GO** until distribution, Preview SHA and outstanding QA gates are resolved.
+
+### Phase 12 exit criteria
+
+| Workstream | State | Evidence / remaining gate |
+| --- | --- | --- |
+| Branch graph | Local ancestry verified; no merge to main | [Consolidation report](phase-12-final-consolidation.md); DTI worktree remains separate |
+| Commercial UX | Compactness improved on commercial templates, but full visual signoff remains partial | 37 routes × seven widths geometry + 18 captures across nine representative routes; review remaining page families |
+| Automotive | Local interactions and layout pass focused browser runner | 12 original designs authorized for Preview, 16 independent options; original images remain private; candidate Preview deployment pending |
+| Signature Motion | Implemented on eligible routes; forms/checkout excluded, history and reduced motion checked | Focused `signature-motion.json`; full-route and assistive-technology certification still open |
+| Performance | Local transfer/nav data recorded | Need standardized reproducible LCP/CLS/TBT and critical-route waterfall; field Web Vitals unavailable |
+| Release | Not ready | Public repo privacy, fast-forward push, Preview refresh/SHA, final accessible/visual acceptance remain gates |
+
+### Phase 13A exit criteria
+
+The audit deliverables are the comparison matrix, ADR, sitemap, module inventory, process states and role matrix in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md). Acceptance is architectural only. Do not start a full dashboard build until an owner selects a pilot workflow and its real data/permissions. Keep current general Admin demo clearly marked; preserve isolated DTI QA.
+
 La [Preview de revisión de Phase 11B](https://ridaos-crnu3wh7a-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) figura READY con protección SSO. El [checkpoint](phase-11b-checkpoint.md) recoge los pendientes de fotografía y aprobación.
 
 ## Phase 11B · Reutilización visual

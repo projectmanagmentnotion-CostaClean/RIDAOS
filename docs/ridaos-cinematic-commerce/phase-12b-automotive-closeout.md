@@ -2,15 +2,15 @@
 
 ## Implementación
 
-`AutomotiveCinematicHero` sustituye la cabecera de rotulación únicamente en la Preview habilitada. Cinco nodos reutilizables sostienen las tres posiciones visibles y las entradas y salidas. GSAP anima la posición continua, la escala, la opacidad, el desenfoque y la luz ambiental. Una nueva orden interrumpe la animación desde su posición actual. Las preferencias de movimiento reducido aplican el cambio inmediatamente. El escenario utiliza WebP de las referencias de taller proporcionadas y no contiene texto superpuesto.
+`AutomotiveCinematicHero` sustituye la cabecera de rotulación en la Preview habilitada. Se reutilizan cinco nodos de imagen para continuidad de transición, pero el estado visual muestra una sola furgoneta en foco a la vez. GSAP anima posición, escala, opacidad, desenfoque y luz ambiental; el cambio nuevo interrumpe el anterior desde su posición actual. Las preferencias de movimiento reducido aplican el estado final inmediatamente. El escenario usa WebP de las referencias de taller proporcionadas y no contiene texto editorial detrás del vehículo. La composición preserva sombra de contacto, proporción y un hero a todo el ancho y la altura útil del viewport.
 
 Se mantienen controles nativos, teclado sobre las flechas, gestos táctiles y enlaces de presupuesto y configurador. La Preview utiliza exclusivamente las variantes autorizadas registradas en `phase-11b-originals-evidence.json`. La configuración de publicación sigue deshabilitada por defecto.
 
 ## Evidencia
 
-El script `scripts/phase-12b-automotive-qa.mjs --record` ejecuta Chromium local sobre un build con `VITE_PHASE11B_AUTOMOTIVE=1`. Comprueba 320, 390, 768, 1440 y 1920 px, 12 diseños en ambos sentidos, navegación rápida, teclado, gesto táctil, transformación intermedia, movimiento reducido, 16 celdas, decodificación, desbordamiento, Axe WCAG A/AA, consola y solicitudes fallidas.
+El script `scripts/phase-12b-automotive-qa.mjs` ejecuta Chromium local sobre un build con `VITE_PHASE11B_AUTOMOTIVE=1`. La evidencia de 2026-12-17 comprueba 320, 375, 390, 768, 1024, 1440 y 1920 px, 12 diseños, 16 celdas independientes, dos alturas reducidas, decodificación, desbordamiento, Axe (sin hallazgos en esta ruta), reduced motion, consola y solicitudes fallidas. La ejecución específica de movimiento prueba ida/vuelta, exclusiones, history y reduced motion. Los 18 full-page captures son una muestra representativa de nueve rutas a 390/1440, no 22 familias.
 
-El resultado local está en `dist-review/phase-12b-qa/results.json`. La misma carpeta contiene las capturas de escritorio y móvil y `carousel-forward-reverse.gif`. Los recursos de revisión y las capturas se conservan localmente para evitar añadir datos comerciales visibles al historial Git. Las cifras de transferencia del informe son de laboratorio local.
+El resultado local actualizado está en `dist-review/phase-12b-qa-2026-12-17/results.json`; las capturas y `visual-captures.json` están en la misma carpeta. El laboratorio cargó 121 recursos, transfirió 15,758,228 bytes (imágenes: 15,447,312; JS: 270,954) y registró 160 ms de navegación bajo las condiciones del runner; esto no es LCP, CLS ni medición de campo. Las capturas son muestra, no revisión visual de todas las rutas. Los originales con rotulación comercial y recursos de revisión privada permanecen fuera del historial Git.
 
 ## Límites
 

@@ -99,9 +99,13 @@ try {
   const vehicle = '[data-carousel-vehicle]'
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`)
   const selected = () => evaluate(`document.querySelector(${JSON.stringify(title)}).textContent.trim()`)
-  const key = async key => {
-    await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: key === 'ArrowLeft' ? 37 : 39 })
-    await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: key === 'ArrowLeft' ? 37 : 39 })
+  const key = async value => {
+    const codes = { ArrowLeft: 37, ArrowRight: 39, Tab: 9, Enter: 13, Space: 32 }
+    const code = value === 'Space' ? 'Space' : value
+    const keyValue = value === 'Space' ? ' ' : value
+    const windowsVirtualKeyCode = codes[value]
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: keyValue, code, windowsVirtualKeyCode })
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: keyValue, code, windowsVirtualKeyCode })
   }
   await send('Page.enable')
   await send('Runtime.enable')
@@ -218,6 +222,22 @@ try {
         if (route === '/presupuesto' && width >= 360 && width <= 760) {
           const columns = await evaluate(`getComputedStyle(document.querySelector('.service-selector-grid')).gridTemplateColumns.split(' ').length`)
           assert.equal(columns, 2, `Quote selector should use two compact columns at ${width}px`)
+        }
+        if (route === '/' && width <= 700) {
+          const homeGroups = await evaluate(`(()=>{const s=document.querySelectorAll('.home-services__collection--disclosure');const cards=document.querySelectorAll('.home-service-card');const summaries=[...s].map(x=>x.querySelector('summary'));return {groups:s.length,closed:[...s].filter(x=>!x.open).length,cards:cards.length,summaries:summaries.every(Boolean)}})()`)
+          assert.deepEqual(homeGroups, { groups: 2, closed: 2, cards: 11, summaries: true }, 'Home should retain all services while grouping secondary families into accessible disclosures')
+          await evaluate(`document.querySelector('.home-services__collection--disclosure summary').focus()`)
+          await key('Space')
+          assert.equal(await evaluate(`document.querySelector('.home-services__collection--disclosure').open`), true, 'Home disclosures should expand with keyboard Space')
+          await key('Space')
+          assert.equal(await evaluate(`document.querySelector('.home-services__collection--disclosure').open`), false, 'Home disclosures should collapse with keyboard Space')
+          const expandedServices = await evaluate(`(()=>{document.querySelectorAll('.home-services__collection--disclosure').forEach(x=>x.open=true);return {groups:[...document.querySelectorAll('.home-services__collection--disclosure')].filter(x=>x.open).length,cards:document.querySelectorAll('.home-service-card').length}})()`)
+          assert.deepEqual(expandedServices, { groups: 2, cards: 11 }, 'All home service cards should remain available when panels expand')
+          await evaluate(`document.querySelectorAll('.home-services__collection--disclosure').forEach(x=>x.open=false)`)
+          if (width === 390) {
+            const pageHeight = await evaluate('document.documentElement.scrollHeight')
+            assert.ok(pageHeight < 4200, `Home mobile page should avoid excessive stacking after grouping (${pageHeight}px)`)
+          }
         }
         if (result.details) {
           const opened = await evaluate(`(()=>{const d=document.querySelector('.commercial-disclosure');d.querySelector('summary').click();return d.open})()`)

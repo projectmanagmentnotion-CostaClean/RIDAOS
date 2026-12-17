@@ -1,7 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
+import { flushSync } from 'react-dom'
 import './App.css'
 import './features/brand/functionalMinimalism.css'
 import './features/brand/cinematicCommerce.css'
+import './features/navigation/signatureRouteMotion.css'
 import NotFoundPage from './components/NotFoundPage'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
 import { LiveToastProvider } from './features/live-feedback'
@@ -19,6 +21,7 @@ import { useResolvedPublicationPolicy } from './config/usePublicationPolicy'
 import { isPublicationRouteAllowed, resolvePublicationRoute, PUBLICATION_ROUTE_BY_KEY } from './config/publicationPolicy.mjs'
 import DtiAuthCallback from './admin/components/DtiAuthCallback'
 import { DTI_AUTH_CALLBACK_PATH } from './admin/services/dtiAuthFlow.mjs'
+import { shouldUseSignatureRouteMotion } from './lib/signatureRouteMotion.mjs'
 
 type RouteKey =
   | 'home'
@@ -311,6 +314,10 @@ function App() {
     const initialRoute = getRouteFromHash(getCurrentHashRoute())
     return resolvePublicationRoute(initialRoute, publicationPolicy) as RouteKey
   })
+  const [signatureMotionSequence, setSignatureMotionSequence] = useState(0)
+  const previousRouteRef = useRef(route)
+  const previousHashRouteRef = useRef(currentHashRoute)
+  const activeViewTransitionRef = useRef<{ skipTransition?: () => void } | null>(null)
   const [isHeaderHidden, setIsHeaderHidden] = useState(false)
   const [isHeaderSolid, setIsHeaderSolid] = useState(false)
   const cursorEligible = usePremiumCursorEligibility()
@@ -346,9 +353,55 @@ function App() {
         return
       }
 
-      setCurrentHashRoute(nextHashRoute)
       const visible = resolveVisibleRoute(nextHashRoute)
-      setRoute(visible.route)
+      if (previousRouteRef.current === visible.route && previousHashRouteRef.current === nextHashRoute) return
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const useSignatureMotion = shouldUseSignatureRouteMotion(previousRouteRef.current, visible.route, reducedMotion)
+      previousRouteRef.current = visible.route
+      previousHashRouteRef.current = nextHashRoute
+
+      const updateRoute = () => {
+        flushSync(() => {
+          setCurrentHashRoute(nextHashRoute)
+          setRoute(visible.route)
+          if (useSignatureMotion) setSignatureMotionSequence((sequence) => sequence + 1)
+        })
+      }
+
+      const viewTransitionDocument = document as Document & {
+        startViewTransition?: (update: () => void) => {
+          ready?: Promise<unknown>
+          updateCallbackDone?: Promise<unknown>
+          finished?: Promise<unknown>
+          skipTransition?: () => void
+        }
+      }
+
+      if (useSignatureMotion && viewTransitionDocument.startViewTransition) {
+        const activeTransition = activeViewTransitionRef.current
+        if (activeTransition) {
+          activeViewTransitionRef.current = null
+          activeTransition.skipTransition?.()
+          updateRoute()
+          return
+        }
+
+        try {
+          const transition = viewTransitionDocument.startViewTransition(updateRoute)
+          activeViewTransitionRef.current = transition
+          void transition.ready?.catch(() => undefined)
+          void transition.updateCallbackDone?.catch(() => undefined)
+          void transition.finished?.then(
+            () => { if (activeViewTransitionRef.current === transition) activeViewTransitionRef.current = null },
+            () => { if (activeViewTransitionRef.current === transition) activeViewTransitionRef.current = null },
+          )
+        } catch {
+          updateRoute()
+        }
+      } else {
+        updateRoute()
+      }
     }
 
     syncRoute()
@@ -460,15 +513,24 @@ function App() {
               isHeaderHidden ? ' site-header--hidden' : ''
             }${isHeaderSolid ? ' site-header--solid' : ''}`}
           >
-            <PremiumNavBar brandLabel={previewNavigation.brandLabel} currentHashRoute={visibleRoute.hash} />
+          <PremiumNavBar
+            brandLabel={previewNavigation.brandLabel}
+            currentHashRoute={visibleRoute.hash}
+            signatureMotionSequence={signatureMotionSequence}
+          />
           </header>
 
           <main className={`page-shell${visibleRoute.route === 'home' ? ' page-shell--home' : ''}`} id="main-content" tabIndex={-1}>
-            <RouteErrorBoundary fallback={<NotFoundPage />}>
-              <Suspense fallback={<PageLoadingFallback />}>
-                <ActivePage />
-              </Suspense>
-            </RouteErrorBoundary>
+            <div
+              key={signatureMotionSequence}
+              className={signatureMotionSequence ? 'route-transition-content route-transition-content--signature' : 'route-transition-content'}
+            >
+              <RouteErrorBoundary fallback={<NotFoundPage />}>
+                <Suspense fallback={<PageLoadingFallback />}>
+                  <ActivePage />
+                </Suspense>
+              </RouteErrorBoundary>
+            </div>
           </main>
 
           {/* Editable Zone: FOOTER_MAIN | Content: src/content/footerContent.ts */}

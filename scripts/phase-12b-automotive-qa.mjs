@@ -7,15 +7,21 @@ import path from 'node:path'
 // Build with VITE_PHASE11B_AUTOMOTIVE=1 before running this local-only check.
 // Set CHROME_PATH for another Chromium binary. --record also saves transition frames.
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const stopChild = child => new Promise(resolve => {
+  if (!child || child.exitCode !== null) { resolve(); return }
+  const timeout = setTimeout(resolve, 5000)
+  child.once('exit', () => { clearTimeout(timeout); resolve() })
+  child.kill()
+})
 const origin = 'http://127.0.0.1:5198'
-const out = path.resolve('dist-review/phase-12b-qa')
+const out = path.resolve('dist-review/phase-12b-qa-2026-12-17')
 const record = process.argv.includes('--record')
 const profile = await mkdtemp(path.join(os.tmpdir(), 'ridaos-carousel-qa-'))
 await mkdir(out, { recursive: true })
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '5198', '--strictPort'], {
   env: { ...process.env, RIDAOS_PRIVATE_ASSET_REVIEW: '1' }, stdio: 'ignore', windowsHide: true,
 })
-let browser, socket
+let browser, socket, closeBrowser
 try {
   let ready = false
   for (let i = 0; i < 150; i++) {
@@ -35,6 +41,17 @@ try {
     catch { await sleep(100) }
   }
   assert.ok(debugPort, 'Chromium debugging endpoint unavailable')
+  closeBrowser = async () => {
+    const version = await (await fetch(`http://127.0.0.1:${debugPort}/json/version`)).json()
+    const control = new WebSocket(version.webSocketDebuggerUrl)
+    await new Promise((resolve, reject) => {
+      control.addEventListener('open', resolve, { once: true })
+      control.addEventListener('error', reject, { once: true })
+    })
+    control.send(JSON.stringify({ id: 1, method: 'Browser.close' }))
+    await sleep(250)
+    control.close()
+  }
   const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()
   socket = new WebSocket(targets.find(target => target.type === 'page').webSocketDebuggerUrl)
   await new Promise((resolve, reject) => {
@@ -89,26 +106,72 @@ try {
   await send('Page.enable')
   await send('Runtime.enable')
   await send('Network.enable')
-  if (process.argv.includes('--commercial')) {
+  if (process.argv.includes('--motion')) {
+    await send('Page.navigate', { url: `${origin}/#/` })
+    await wait('!!document.querySelector("main h1")')
+    const nativeViewTransition = await evaluate('typeof document.startViewTransition === "function"')
+    await evaluate(`(()=>{const original=document.startViewTransition?.bind(document);window.__ridaosMotion={calls:0};if(original){Object.defineProperty(document,'startViewTransition',{configurable:true,value:update=>{window.__ridaosMotion.calls++;return original(update)}})}})()`)
+    const title = () => evaluate('document.querySelector("main h1")?.textContent.trim() || ""')
+    const go = async route => {
+      const before = await title()
+      await evaluate(`location.hash=${JSON.stringify('#' + route)}`)
+      await wait(`location.hash===${JSON.stringify('#' + route)}&&!!document.querySelector('main h1')&&document.querySelector('main h1').textContent.trim()!==${JSON.stringify(before)}`)
+    }
+    await go('/producto/rotulacion-furgonetas')
+    assert.ok(await evaluate('!!document.querySelector(".route-transition-content--signature")'), 'Editorial entry reveal missing')
+    assert.ok(await evaluate('document.querySelector(".site-header .ridaos-nav__logo img")?.src.endsWith("ridaos-logo-white.svg")'), 'Original SVG wordmark missing')
+    await go('/servicios/ppf')
+    const callsAfterCommercial = await evaluate('window.__ridaosMotion.calls')
+    assert.ok(nativeViewTransition ? callsAfterCommercial >= 1 : callsAfterCommercial === 0, 'Unexpected native view transition count')
+    await evaluate('history.back()')
+    await wait('location.hash==="#/producto/rotulacion-furgonetas"')
+    await wait('document.querySelector("main h1")?.textContent.trim().length>0')
+    await evaluate('history.forward()')
+    await wait('location.hash==="#/servicios/ppf"')
+    await wait('document.querySelector("main h1")?.textContent.trim().length>0')
+    const beforeCheckoutCalls = await evaluate('window.__ridaosMotion.calls')
+    await go('/checkout')
+    assert.equal(await evaluate('window.__ridaosMotion.calls'), beforeCheckoutCalls, 'Checkout was included in the branded transition')
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+    await go('/')
+    assert.equal(await evaluate('window.__ridaosMotion.calls'), beforeCheckoutCalls, 'Reduced motion did not bypass the branded transition')
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
+    await writeFile(path.join(out, 'signature-motion.json'), JSON.stringify({ status: 'PASS', nativeViewTransition, transitionCalls: callsAfterCommercial, browserBackForward: 'PASS', checkoutExcluded: 'PASS', reducedMotion: 'PASS', logo: 'original SVG preserved' }, null, 2))
+    assert.deepEqual(errors, [], 'Browser console errors')
+    assert.deepEqual(failedRequests, [], 'Failed browser requests')
+    console.log(JSON.stringify({ status: 'PASS', nativeViewTransition, transitionCalls: callsAfterCommercial, browserBackForward: 'PASS', checkoutExcluded: 'PASS', reducedMotion: 'PASS' }))
+  } else if (process.argv.includes('--commercial')) {
     const routes = [
+      '/', '/catalogo', '/portafolio',
       '/producto/dti-por-metro', '/producto/rotulacion-furgonetas', '/producto/pegatinas-personalizadas',
       '/producto/tarjetas-visita', '/producto/flyers-personalizados', '/producto/vinilo-impreso',
       '/producto/textil-personalizado', '/catalogo/textil', '/catalogo/tarjetas', '/catalogo/flyers',
-      '/catalogo/vinilo-impreso', '/catalogo/pegatinas', '/catalogo/rotulacion', '/servicios/wrapping',
-      '/servicios/ppf', '/servicios/rotulacion-comercial', '/servicios/escaparates',
-      '/servicios/lonas-carteleria', '/servicios/diseno-grafico', '/servicios/neones',
+      '/catalogo/dti', '/catalogo/vinilo-impreso', '/catalogo/pegatinas', '/catalogo/rotulacion',
+      '/servicios/carteleria', '/servicios/neones', '/servicios/wrapping', '/servicios/ppf',
+      '/servicios/rotulacion-comercial', '/servicios/escaparates', '/servicios/lonas-carteleria',
+      '/servicios/diseno-grafico', '/presupuesto', '/guia', '/upload', '/carrito', '/checkout',
+      '/mi-cuenta', '/mi-cuenta/pedidos', '/mi-cuenta/pedidos/demo', '/mi-cuenta/archivos',
+      '/contacto', '/ayuda', '/legal',
     ]
+    const routeArgument = process.argv.indexOf('--route')
+    const widthArgument = process.argv.indexOf('--width')
+    const selectedRoutes = routeArgument >= 0 ? routes.filter(route => route === process.argv[routeArgument + 1]) : routes
+    const selectedWidths = widthArgument >= 0 ? [Number(process.argv[widthArgument + 1])] : [320, 375, 390, 768, 1024, 1440, 1920]
     const audit = []
-    await send('Page.navigate', { url: origin })
+    await send('Page.navigate', { url: `${origin}/#/ayuda` })
     await wait('!!document.querySelector("main")')
-    for (const width of [390, 1440]) {
-      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 })
-      for (const route of routes) {
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
+    for (const width of selectedWidths) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 })
+      for (const route of selectedRoutes) {
+        await evaluate('Boolean(window.__ridaosPreviousHeading = document.querySelector("main h1"))')
         await evaluate(`location.hash = ${JSON.stringify('#' + route)}`)
-        await sleep(500)
-        await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1')`)
+        const headingChanged = route === '/upload'
+          ? `!!document.querySelector('main h1')`
+          : `document.querySelector('main h1') !== window.__ridaosPreviousHeading`
+        await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1') && (${headingChanged})`)
         const result = await evaluate(`(()=>{const main=document.querySelector('main');const h=main.querySelector('h1');return {title:h.textContent.trim(),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,details:main.querySelectorAll('.commercial-disclosure').length,links:main.querySelectorAll('a[href*="presupuesto"]').length,height:Math.round(main.getBoundingClientRect().height)}})()`)
-        assert.ok(result.title && !result.overflow, `Invalid commercial layout ${route} at ${width}`)
+        assert.ok(result.title && !result.overflow, `Invalid commercial layout ${route} at ${width}: ${JSON.stringify(result)}`)
         if (result.details) {
           const opened = await evaluate(`(()=>{const d=document.querySelector('.commercial-disclosure');d.querySelector('summary').click();return d.open})()`)
           assert.ok(opened, `Disclosure failed ${route}`)
@@ -125,7 +188,8 @@ try {
   let laboratory
   await send('Page.navigate', { url: `${origin}/#/producto/rotulacion-furgonetas` })
   await wait(`!!document.querySelector(${JSON.stringify(root)})`)
-  for (const width of [320, 390, 768, 1440, 1920]) {
+  if (!process.argv.includes('--compact')) {
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 })
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] })
     await evaluate('window.scrollTo(0,0)')
@@ -173,6 +237,22 @@ try {
     const nodes = await evaluate(`document.querySelectorAll(${JSON.stringify(vehicle)}).length`)
     assert.ok(nodes <= 5, `Too many vehicle nodes: ${nodes}`)
     results.push({ width, uniqueDesigns: names.length, decoded: decoded.length, nodes, overflow: false })
+  }
+  }
+  const compactViewports = [
+    { width: 1440, height: 500, mobile: false, output: 'automotive-short-desktop-1440x500.png' },
+    { width: 667, height: 375, mobile: true, output: 'automotive-mobile-landscape-667x375.png' },
+  ]
+  for (const viewport of compactViewports) {
+    await send('Emulation.setDeviceMetricsOverride', { width: viewport.width, height: viewport.height, deviceScaleFactor: 1, mobile: viewport.mobile })
+    await wait(`!!document.querySelector(${JSON.stringify(root)}) && Math.abs(innerWidth-${viewport.width})<1`)
+    await wait(`Math.abs(parseFloat(getComputedStyle(document.querySelector(${JSON.stringify(root)})).getPropertyValue('--auto-viewport-width'))-document.documentElement.clientWidth)<1`)
+    const geometry = await evaluate(`(()=>{const stage=document.querySelector(${JSON.stringify(stage)}).getBoundingClientRect();return {width:stage.width,height:stage.height,viewportWidth:document.documentElement.clientWidth,viewportHeight:innerHeight,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,intro:document.querySelector('.automotive-hero__intro').getBoundingClientRect().toJSON(),bar:document.querySelector('.automotive-hero__bar').getBoundingClientRect().toJSON()}})()`)
+    assert.ok(Math.abs(geometry.width - geometry.viewportWidth) <= 1 && Math.abs(geometry.height - geometry.viewportHeight) <= 1, `Compact automotive hero does not fill viewport: ${JSON.stringify(geometry)}`)
+    assert.equal(geometry.overflow, false, `Compact automotive hero overflows: ${JSON.stringify(geometry)}`)
+    const screenshot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true })
+    await writeFile(path.join(out, viewport.output), Buffer.from(screenshot.data, 'base64'))
+    results.push({ width: viewport.width, height: viewport.height, viewport: 'compact', overflow: geometry.overflow })
   }
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
   const activeTransform = () => evaluate(`getComputedStyle(document.querySelector(${JSON.stringify(vehicle + '[data-active="true"]')})).transform`)
@@ -253,9 +333,9 @@ try {
   console.log(JSON.stringify(report))
   }
 } finally {
+  try { await closeBrowser?.() } catch { /* browser may already have exited */ }
   socket?.close()
-  browser?.kill()
-  server.kill()
-  await sleep(300)
-  await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
+  await stopChild(browser)
+  await stopChild(server)
+  await rm(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 500 })
 }

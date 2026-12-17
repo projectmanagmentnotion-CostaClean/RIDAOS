@@ -11,9 +11,10 @@ import { isPublicationNavigationItemAllowed } from '../../config/publicationPoli
 type PremiumNavBarProps = {
   brandLabel: string
   currentHashRoute: string
+  signatureMotionSequence?: number
 }
 
-export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarProps) {
+export function PremiumNavBar({ brandLabel, currentHashRoute, signatureMotionSequence = 0 }: PremiumNavBarProps) {
   const publicationPolicy = usePublicationPolicy()
   const {
     desktopOpen,
@@ -41,7 +42,11 @@ export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarPro
           data-cursor="interactive"
           href={getPublicHref('home')}
         >
-          <BrandLogo className="brand__logo" priority />
+          <BrandLogo
+            key={signatureMotionSequence}
+            className={`brand__logo${signatureMotionSequence ? ' brand-logo--signature' : ''}`}
+            priority
+          />
           <span className="sr-only">{brandLabel}</span>
         </a>
 

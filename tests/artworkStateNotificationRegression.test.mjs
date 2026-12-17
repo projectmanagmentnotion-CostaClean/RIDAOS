@@ -18,3 +18,7 @@ test('artwork validation context stays referentially stable until its inputs cha
   assert.match(sectionSource, /validationContext=\{validationContext\}/)
   assert.doesNotMatch(sectionSource, /validationContext=\{\s*\{/)
 })
+
+test('a missing or unapproved artwork file never emits a confirmation toast', () => {
+  assert.match(sectionSource, /state\.confirmed\s*&&\s*state\.acceptance\?\.status === 'client-approved'/)
+})

@@ -59,10 +59,10 @@ export function ProductConfiguratorSection({
   }) => {
     onArtworkStateChange?.(state)
 
-    if (state.confirmed && !confirmedToastShownRef.current) {
+    if (state.confirmed && state.acceptance?.status === 'client-approved' && !confirmedToastShownRef.current) {
       confirmedToastShownRef.current = true
       success('Archivo confirmado', 'La pieza queda lista para continuar con tu pedido.', 2200)
-    } else if (!state.confirmed) {
+    } else if (!state.confirmed || state.acceptance?.status !== 'client-approved') {
       confirmedToastShownRef.current = false
     }
   }, [onArtworkStateChange, success])

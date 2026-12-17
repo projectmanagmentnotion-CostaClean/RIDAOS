@@ -8118,6 +8118,14 @@ body.lenis {
   font-size: clamp(2.8rem, 6vw, 5.6rem);
 }
 
+.storefront-category-hero__header .section-title {
+  max-width: 100%;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.98;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
 .storefront-catalog-hero__header .text-word {
   white-space: nowrap;
 }
@@ -8547,6 +8555,16 @@ body.lenis {
 
   .storefront-catalog-hero__header .text-word {
     white-space: nowrap;
+  }
+
+  .storefront-category-hero__header .section-title {
+    font-size: clamp(1.6rem, 7.3vw, 2rem);
+    line-height: 1;
+  }
+
+  .storefront-category-hero__header .text-word {
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   .product-option-grid--compact {

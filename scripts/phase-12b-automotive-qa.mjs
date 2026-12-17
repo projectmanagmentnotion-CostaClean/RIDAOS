@@ -146,13 +146,16 @@ try {
     console.log(JSON.stringify({ status: 'PASS', nativeViewTransition, transitionCalls: callsAfterCommercial, browserBackForward: 'PASS', checkoutExcluded: 'PASS', reducedMotion: 'PASS' }))
   } else if (process.argv.includes('--visual-captures')) {
     const routes = [
-      '/', '/catalogo', '/portafolio', '/producto/dti-por-metro',
-      '/producto/pegatinas-personalizadas', '/producto/tarjetas-visita', '/producto/flyers-personalizados',
-      '/producto/vinilo-impreso', '/producto/textil-personalizado', '/producto/rotulacion-furgonetas',
-      '/servicios/wrapping', '/servicios/ppf', '/servicios/rotulacion-comercial',
-      '/servicios/carteleria', '/servicios/neones', '/servicios/lonas-carteleria',
-      '/servicios/escaparates', '/servicios/diseno-grafico', '/presupuesto', '/guia',
-      '/carrito', '/checkout', '/mi-cuenta', '/mi-cuenta/pedidos', '/contacto', '/ayuda', '/legal',
+      '/', '/catalogo', '/portafolio',
+      '/producto/dti-por-metro', '/producto/rotulacion-furgonetas', '/producto/pegatinas-personalizadas',
+      '/producto/tarjetas-visita', '/producto/flyers-personalizados', '/producto/vinilo-impreso',
+      '/producto/textil-personalizado', '/catalogo/textil', '/catalogo/tarjetas', '/catalogo/flyers',
+      '/catalogo/dti', '/catalogo/vinilo-impreso', '/catalogo/pegatinas', '/catalogo/rotulacion',
+      '/servicios/carteleria', '/servicios/neones', '/servicios/wrapping', '/servicios/ppf',
+      '/servicios/rotulacion-comercial', '/servicios/escaparates', '/servicios/lonas-carteleria',
+      '/servicios/diseno-grafico', '/presupuesto', '/guia', '/upload', '/carrito', '/checkout',
+      '/mi-cuenta', '/mi-cuenta/pedidos', '/mi-cuenta/pedidos/demo', '/mi-cuenta/archivos',
+      '/contacto', '/ayuda', '/legal',
     ]
     const widths = [390, 1440]
     const audit = []
@@ -162,13 +165,25 @@ try {
     for (const width of widths) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 })
       for (const route of routes) {
-        const previous = await evaluate('document.querySelector("main h1")?.textContent.trim() || ""')
+        await evaluate('Boolean(window.__ridaosPreviousCaptureHeading = document.querySelector("main h1"))')
+        await evaluate('window.__ridaosPreviousCaptureText = document.querySelector("main h1")?.textContent.trim() || ""')
         await evaluate(`location.hash = ${JSON.stringify('#' + route)}`)
-        await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1') && document.querySelector('main h1').textContent.trim() !== ${JSON.stringify(previous)}`)
+        const headingChanged = route === '/upload'
+          ? `!!document.querySelector('main h1')`
+          : `(document.querySelector('main h1') !== window.__ridaosPreviousCaptureHeading || document.querySelector('main h1')?.textContent.trim() !== window.__ridaosPreviousCaptureText)`
+        await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1') && ${headingChanged}`)
         if (route === '/producto/rotulacion-furgonetas') {
           await wait(`(()=>{const image=document.querySelector('[data-carousel-vehicle][data-active="true"] img');return Boolean(image?.complete&&image.naturalWidth>0)})()`)
         }
         await wait('document.fonts.status === "loaded"')
+        if (route.startsWith('/catalogo/')) {
+          const brokenHeroWords = await evaluate(`(()=>{const title=document.querySelector('.storefront-category-hero__header .section-title');if(!title)return ['missing category hero: '+(document.querySelector('main h1')?.textContent.trim()||'no h1')];const bounds=title.getBoundingClientRect();const lineHeight=parseFloat(getComputedStyle(title).lineHeight);return [...title.querySelectorAll('.text-word')].filter(word=>{const rect=word.getBoundingClientRect();return rect.height>lineHeight*1.25||rect.left<bounds.left-1||rect.right>bounds.right+1}).map(word=>word.textContent.trim())})()`)
+          assert.deepEqual(brokenHeroWords, [], `Category hero words must stay intact within the title at ${width}px: ${JSON.stringify(brokenHeroWords)}`)
+        }
+        if (route.startsWith('/producto/')) {
+          const falseConfirmationToast = await evaluate(`Array.from(document.querySelectorAll('.live-toast')).some(toast => toast.querySelector('strong')?.textContent.trim() === 'Archivo confirmado' && !document.querySelector('input[type="file"]')?.files?.length)`)
+          assert.equal(falseConfirmationToast, false, `An empty artwork field must not announce confirmation on ${route}`)
+        }
         const geometry = await evaluate('(()=>({title:document.querySelector("main h1")?.textContent.trim(),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,height:document.documentElement.scrollHeight,images:document.querySelectorAll("main img").length,brokenImages:Array.from(document.querySelectorAll("main img")).filter(image=>image.getAttribute("src")&&image.complete&&image.naturalWidth===0).map(image=>image.currentSrc||image.src)}))()')
         const metrics = await send('Page.getLayoutMetrics')
         const screenshot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: metrics.cssContentSize.width, height: metrics.cssContentSize.height, scale: 1 } })
@@ -205,19 +220,25 @@ try {
     const axeFindings = []
     const axeSource = await readFile('node_modules/axe-core/axe.min.js', 'utf8')
     await send('Page.navigate', { url: `${origin}/#/ayuda` })
-    await wait('!!document.querySelector("main")')
+    await wait('!!document.querySelector("main h1")')
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
     for (const width of selectedWidths) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 })
       for (const route of selectedRoutes) {
         await evaluate('Boolean(window.__ridaosPreviousHeading = document.querySelector("main h1"))')
+        await evaluate('window.__ridaosPreviousHeadingText = document.querySelector("main h1")?.textContent.trim() || ""')
         await evaluate(`location.hash = ${JSON.stringify('#' + route)}`)
         const headingChanged = route === '/upload'
           ? `!!document.querySelector('main h1')`
-          : `document.querySelector('main h1') !== window.__ridaosPreviousHeading`
+          : `(document.querySelector('main h1') !== window.__ridaosPreviousHeading || document.querySelector('main h1')?.textContent.trim() !== window.__ridaosPreviousHeadingText)`
         await wait(`location.hash === ${JSON.stringify('#' + route)} && !!document.querySelector('main h1') && (${headingChanged})`)
         const result = await evaluate(`(()=>{const main=document.querySelector('main');const h=main.querySelector('h1');return {title:h.textContent.trim(),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,details:main.querySelectorAll('.commercial-disclosure').length,links:main.querySelectorAll('a[href*="presupuesto"]').length,height:Math.round(main.getBoundingClientRect().height)}})()`)
         assert.ok(result.title && !result.overflow, `Invalid commercial layout ${route} at ${width}: ${JSON.stringify(result)}`)
+        if (route.startsWith('/catalogo/')) {
+          const brokenHeroWords = await evaluate(`(()=>{const title=document.querySelector('.storefront-category-hero__header .section-title');if(!title)return ['missing category hero'];const bounds=title.getBoundingClientRect();const lineHeight=parseFloat(getComputedStyle(title).lineHeight);return [...title.querySelectorAll('.text-word')].filter(word=>{const rect=word.getBoundingClientRect();return rect.height>lineHeight*1.25||rect.left<bounds.left-1||rect.right>bounds.right+1}).map(word=>word.textContent.trim())})()`)
+          assert.deepEqual(brokenHeroWords, [], `Category hero words must stay intact within the title at ${width}px: ${JSON.stringify(brokenHeroWords)}`)
+          result.categoryHeroWords = 'PASS'
+        }
         if (route === '/catalogo') {
           const catalogDisclosure = await evaluate(`(()=>{const all=[...document.querySelectorAll('.catalog-category-disclosure')];const first=all.find(item=>!item.open&&item.querySelectorAll('.catalog-product-card').length>0);if(!first)return {count:all.length,opened:false,items:0};first.querySelector('summary').click();return {count:all.length,opened:first.open,items:first.querySelectorAll('.catalog-product-card').length}})()`)
           assert.ok(catalogDisclosure.count === 3 && catalogDisclosure.opened && catalogDisclosure.items > 0, `Catalog family disclosure failed at ${width}: ${JSON.stringify(catalogDisclosure)}`)

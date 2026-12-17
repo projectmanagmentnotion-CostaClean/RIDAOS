@@ -2,7 +2,7 @@
 
 ## Current resume pointer — 2026-12-17
 
-The active continuation is **Phase 12 final consolidation + Phase 13A operational dashboard audit**. Resume from branch `feat/ridaos-phase-12b-automotive-carousel`, local commit `1d4b535a112bedb7604a82df230c10586caa26ea`, using the [current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). Phase 11B and Phase 01 are ancestors of this branch. DTI remains in its separate worktree/branch and must not be merged wholesale. Current source work is committed; historical untracked QA files, private local assets and backups remain intentionally unstaged.
+The active continuation is **Phase 12 final consolidation + Phase 13A operational dashboard audit**. Resume from branch `feat/ridaos-phase-12b-automotive-carousel`, local checkpoint commit `d98dc934f287627d84a51ef9c9cda796446bdda5`, using the [current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). The latest implementation commit is `402607be7a666746e57d04f9340292228da7420d`. Phase 11B and Phase 01 are ancestors of this branch. DTI remains in its separate worktree/branch and must not be merged wholesale. Historical untracked QA files, private local assets and backups remain intentionally unstaged.
 
 The branch is not yet a release candidate. Current local checks/evidence are recorded in the checkpoint. GitHub is a public repository and the candidate history includes private-preview automotive contact-sheet evidence; do not push this history until those materials are removed from the public-bound history or the repository owner changes the repository visibility. Production remains unchanged. See [Phase 12 consolidation report](phase-12-final-consolidation.md) and [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md).
 

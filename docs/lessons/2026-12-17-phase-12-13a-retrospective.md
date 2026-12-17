@@ -17,7 +17,9 @@ Se conservaron los tres servicios principales como primer bloque y las otras dos
 - Suite Node: 188/188.
 - Lint y build (TypeScript + Vite): PASS.
 - QA comercial: 259 controles geométricos, sin errores de consola ni solicitudes fallidas; Home disclosure abre/cierra con Space.
-- 18 capturas full-page actualizadas (nueve rutas a 390/1440); Home a 390 px: 5.122 → 3.387 px, reducción del 33,9 %, con 11 tarjetas conservadas.
+- 54 capturas full-page actualizadas (27 rutas a 390/1440); Home a 390 px: 5.122 → 3.387 px, reducción del 33,9 %, con 11 tarjetas conservadas.
+- Se corrigieron los cortes de palabras del hero del catálogo de escritorio y el solapamiento del vehículo conceptual en móvil. Las páginas de pegatinas, flyers, tarjetas y vinilo bajaron entre 24–44% en altura móvil mediante disclosures nativos que conservan las opciones y estados.
+- El runner comercial pasó 74 combinaciones Axe (37 rutas × 390/1440), sin violaciones confirmadas, consola ni solicitudes fallidas. El contraste sobre gradientes queda como comprobación humana; hay 10 rutas sin captura completa independiente en esta pasada.
 - Revisiones focalizadas de automotive/motion están en `dist-review/phase-12b-qa-2026-12-17/`; no constituyen certificación completa de 22 familias, lector de pantalla o zoom 200 %.
 - Evidencia Git confirma Phase 01 y 11B como ancestros; DTI vive en worktree independiente; `main` sin cambios.
 
@@ -27,7 +29,7 @@ Primero revisar y resolver la jerarquía de contenido, luego elegir compactació
 
 ## Riesgos / trabajo pendiente
 
-El push actual es inseguro en el repositorio público debido al contenido histórico de Preview privada. Hace falta un destino privado aprobado o un historial nuevo saneado que no borre ni sustituya trabajo local. La Preview desplegada sigue en `8a80c42`, no en este candidato. Requiere revisión posterior de rutas comerciales restantes, accesibilidad ampliada y métricas de rendimiento reproducibles. Production, pagos reales, mensajería, main y DNS no se tocaron.
+El push actual es inseguro en el repositorio público debido al contenido histórico de Preview privada. Hace falta un destino privado aprobado o un historial nuevo saneado que no borre ni sustituya trabajo local. La Preview desplegada sigue en `8a80c42`, no en este candidato. Requiere revisión posterior de rutas comerciales restantes, contraste manual, zoom ampliado y métricas de rendimiento reproducibles. Production, pagos reales, mensajería, main y DNS no se tocaron.
 
 ## Propuesta al estándar maestro
 

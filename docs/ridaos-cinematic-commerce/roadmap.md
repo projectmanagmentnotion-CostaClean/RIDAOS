@@ -9,7 +9,7 @@ Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-
 | Workstream | State | Evidence / remaining gate |
 | --- | --- | --- |
 | Branch graph | Local ancestry verified; no merge to main | [Consolidation report](phase-12-final-consolidation.md); DTI worktree remains separate |
-| Commercial UX | Compactness improved on commercial templates, but full visual signoff remains partial | 37 routes × seven widths geometry + 18 captures across nine representative routes; review remaining page families |
+| Commercial UX | Compactness and category hero typography corrected; final visual signoff remains partial | 37 routes × seven widths geometry + 74 full-page captures across 390/1440; remaining states need focused review |
 | Automotive | Local interactions and layout pass focused browser runner | 12 original designs authorized for Preview, 16 independent options; original images remain private; candidate Preview deployment pending |
 | Signature Motion | Implemented on eligible routes; forms/checkout excluded, history and reduced motion checked | Focused `signature-motion.json`; full-route and assistive-technology certification still open |
 | Performance | Local transfer/nav data recorded | Need standardized reproducible LCP/CLS/TBT and critical-route waterfall; field Web Vitals unavailable |

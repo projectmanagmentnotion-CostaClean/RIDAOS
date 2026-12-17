@@ -5,7 +5,7 @@ Date: 2026-12-17
 ## Repository state
 
 - Branch: `feat/ridaos-phase-12b-automotive-carousel`
-- Latest saved code commit: `402607be7a666746e57d04f9340292228da7420d` (`feat: refine commercial page visual density`), after `6e3b9d006ba3f7a8f528a86fc824f3bcb9bfb270`.
+- Latest saved code commit: `8a5e6032893138ebc7eeadefb30e00bcd64901b9` (`fix: stabilize category heroes and artwork confirmation`).
 - Previous source checkpoint: `a81e831dbb7350e82954ff8a12755d0e0909f5f2` (`checkpoint: compact commercial catalog and quote flow`).
 - Production, `main`, DNS, Stripe LIVE, Supabase and Brevo were not changed.
 - The separate DTI branch was inspected and left untouched; it is a sibling branch with unrelated checkout, consent, schema and Edge Function changes and must not be merged wholesale.
@@ -46,12 +46,12 @@ Date: 2026-12-17
 
 ## Resume note
 
-- The saved branch history ends at `402607b` (full SHA above). Numerous pre-existing untracked QA artifacts, local private review assets, backups and reset helpers remain intentionally unstaged; do not bulk-add them or clean them up.
-- Most recent local capture evidence: `dist-review/phase-12b-qa-2026-12-17/` (54 full-page screenshots across 27 routes at 390/1440 px, contact sheets and `visual-captures.json`).
+- The saved branch history now ends at `8a5e603` (full SHA above). Numerous pre-existing untracked QA artifacts, local private review assets, backups and reset helpers remain intentionally unstaged; do not bulk-add them or clean them up.
+- Most recent local capture evidence: `dist-review/phase-12b-qa-2026-12-17/` (74 full-page screenshots across 37 route endpoints at 390/1440 px, contact sheets and `visual-captures.json`; `/upload` shares the guide view).
 - Catalog mobile capture decreased from about 25,558 px before the compactness work to about 3,500–3,800 px while keeping all product groups available. Home mobile capture decreased from 5,122 px to 3,387 px with two secondary disclosures. These are local rendered measurements, not universal page-height targets.
 - Continue Phase 12/13A; current overall objective remains open because the updated Preview and full QA gates are not complete.
-- Latest verification for the saved code: `npm test` 188/188 passed; `npm run lint` passed; `VITE_PHASE11B_AUTOMOTIVE=1 npm run build` passed (516 modules); `node scripts/phase-12b-automotive-qa.mjs --commercial` passed 259 geometry checks and 74 Axe runs, zero confirmed violations, zero console errors and zero failed requests; `--visual-captures` passed 54 captures; `git diff --check` passed. No push or deployment was made. Do not push this branch to the public GitHub repository while private-preview assets/evidence remain in candidate history. Production, `main`, DNS, Stripe, Supabase and Brevo remain unchanged.
-- This continuation fixes catalog hero word wrapping and the mobile concept-vehicle overlap. Product mobile pages use contextual native disclosures; four measured pages are 24–44% shorter while retaining their controls and content. Remaining contrast review is manual; 10 routes still lack an independent full-page capture.
+- Latest verification for the current local code: `npm test` 189/189 passed; `npm run lint` passed; `VITE_PHASE11B_AUTOMOTIVE=1 npm run build` passed (516 modules); final `--commercial` passed 259 geometry checks and 74 Axe runs with zero confirmed violations, console errors or failed requests; `--visual-captures` passed 74 captures. Axe contrast is still a manual gate. No push or deployment was made. Do not push this branch to the public GitHub repository while private-preview assets/evidence remain in candidate history. Production, `main`, DNS, Stripe, Supabase and Brevo remain unchanged.
+- This continuation fixes category hero word wrapping and a false “Archivo confirmado” toast on an empty product page. Product mobile pages use contextual native disclosures; four measured pages are 24–44% shorter while retaining their controls and content. Remaining contrast review is manual; every commercial endpoint now has a full-page capture at 390 and 1440 px.
 
 
 - Continuation findings: catalog hero wrapping and mobile concept-vehicle overlap were corrected. Product-page mobile full-page heights dropped by 24–44% on the measured sticker, flyer, card and vinyl routes. The commercial runner verifies persistent configurator selections and the contextual artwork-template guide. Axe still leaves color contrast for human review.

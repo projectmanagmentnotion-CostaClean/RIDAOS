@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ConfigState } from '../../../../lib/configuratorState'
 import type { ConfiguratorField } from '../../../../types/product'
 import ConfiguratorFieldRenderer from '../../../../components/ConfiguratorFieldRenderer'
@@ -536,24 +537,36 @@ export function ProductConfiguratorVisualFields({
         .filter(Boolean) as ConfiguratorField[],
     }))
     .filter((section) => section.fields.length > 0)
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({})
 
   return (
     <div className="product-config-sections">
-      {sections.map((section) => {
+      {sections.map((section, index) => {
         const selectedLabels = section.fields
           .map((field) => getFieldValueLabel(field, config[field.key] ?? ''))
           .filter(Boolean)
           .join(' · ')
+        const hasError = section.fields.some((field) => Boolean(fieldErrors[field.key]))
 
         return (
-          <section className="product-option-section" key={section.id}>
-            <header className="product-option-section__header">
-              <div>
-                <p className="section-label">{section.title}</p>
-                {section.description ? <p className="product-option-section__description">{section.description}</p> : null}
-              </div>
+          <details
+            className="product-option-section"
+            data-has-error={hasError ? 'true' : 'false'}
+            data-product-option-section
+            onToggle={(event) => {
+              const isOpen = event.currentTarget.open
+              setOpenSections((current) => current[section.id] === isOpen ? current : { ...current, [section.id]: isOpen })
+            }}
+            open={openSections[section.id] ?? (index < 1 || hasError)}
+            key={section.id}
+          >
+            <summary className="product-option-section__toggle">
+              <span className="product-option-section__heading">
+                <span className="section-label">{section.title}</span>
+                {section.description ? <span className="product-option-section__description">{section.description}</span> : null}
+              </span>
               <span className="product-option-section__summary">{selectedLabels || 'Por definir'}</span>
-            </header>
+            </summary>
 
             <div className="product-option-section__content">
               {section.fields.map((field) => (
@@ -569,7 +582,7 @@ export function ProductConfiguratorVisualFields({
                 </div>
               ))}
             </div>
-          </section>
+          </details>
         )
       })}
     </div>

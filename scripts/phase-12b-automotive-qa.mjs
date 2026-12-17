@@ -146,8 +146,13 @@ try {
     console.log(JSON.stringify({ status: 'PASS', nativeViewTransition, transitionCalls: callsAfterCommercial, browserBackForward: 'PASS', checkoutExcluded: 'PASS', reducedMotion: 'PASS' }))
   } else if (process.argv.includes('--visual-captures')) {
     const routes = [
-      '/', '/catalogo', '/producto/dti-por-metro', '/producto/rotulacion-furgonetas',
-      '/servicios/ppf', '/presupuesto', '/contacto', '/carrito', '/checkout',
+      '/', '/catalogo', '/portafolio', '/producto/dti-por-metro',
+      '/producto/pegatinas-personalizadas', '/producto/tarjetas-visita', '/producto/flyers-personalizados',
+      '/producto/vinilo-impreso', '/producto/textil-personalizado', '/producto/rotulacion-furgonetas',
+      '/servicios/wrapping', '/servicios/ppf', '/servicios/rotulacion-comercial',
+      '/servicios/carteleria', '/servicios/neones', '/servicios/lonas-carteleria',
+      '/servicios/escaparates', '/servicios/diseno-grafico', '/presupuesto', '/guia',
+      '/carrito', '/checkout', '/mi-cuenta', '/mi-cuenta/pedidos', '/contacto', '/ayuda', '/legal',
     ]
     const widths = [390, 1440]
     const audit = []
@@ -224,6 +229,26 @@ try {
         if (route === '/presupuesto' && width >= 360 && width <= 760) {
           const columns = await evaluate(`getComputedStyle(document.querySelector('.service-selector-grid')).gridTemplateColumns.split(' ').length`)
           assert.equal(columns, 2, `Quote selector should use two compact columns at ${width}px`)
+        }
+        if (route === '/producto/pegatinas-personalizadas' && width === 390) {
+          const shape = `Array.from(document.querySelectorAll('[data-product-option-section]')).find(item=>item.querySelector('.product-option-section__heading')?.textContent.includes('Forma y corte'))`
+          assert.equal(await evaluate(`(${shape})?.open`), false, 'Secondary option panels should start collapsed')
+          await evaluate(`(${shape})?.querySelector('summary')?.click()`)
+          await wait(`(${shape})?.open===true`)
+          await evaluate(`Array.from((${shape})?.querySelectorAll('[role="radio"]')??[]).find(option=>option.textContent.includes('Rectangular'))?.click()`)
+          await wait(`(${shape})?.querySelector('[role="radio"][aria-checked="true"]')?.textContent.includes('Rectangular')`)
+          assert.equal(await evaluate(`(${shape})?.open`), true, 'An option selection should not collapse its panel')
+          await evaluate(`(${shape})?.querySelector('summary')?.click()`)
+          await wait(`(${shape})?.open===false`)
+          const template = 'document.querySelector(".template-download-disclosure")'
+          assert.equal(await evaluate(`${template}?.open`), false, 'Template details should start collapsed')
+          await evaluate(`${template}?.querySelector('summary')?.click()`)
+          await wait(`${template}?.open===true`)
+          assert.ok(await evaluate(`${template}?.querySelector('.template-guide-panel')!==null`), 'Expanded template details should retain the full guide')
+          await evaluate(`${template}?.querySelector('summary')?.click()`)
+          await wait(`${template}?.open===false`)
+          result.configDisclosure = 'PASS'
+          result.templateDisclosure = 'PASS'
         }
         if (route === '/' && width <= 700) {
           const homeGroups = await evaluate(`(()=>{const s=document.querySelectorAll('.home-services__collection--disclosure');const cards=document.querySelectorAll('.home-service-card');const summaries=[...s].map(x=>x.querySelector('summary'));return {groups:s.length,closed:[...s].filter(x=>!x.open).length,cards:cards.length,summaries:summaries.every(Boolean)}})()`)

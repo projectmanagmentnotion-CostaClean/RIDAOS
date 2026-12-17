@@ -8,6 +8,7 @@ type ProductTemplateDownloadsProps = {
   title?: string
   description?: string
   compact?: boolean
+  collapsible?: boolean
 }
 
 export function ProductTemplateDownloads({
@@ -15,19 +16,19 @@ export function ProductTemplateDownloads({
   title = 'Descarga una plantilla recomendada',
   description = 'Usa una plantilla base para respetar corte, sangrado y zona segura antes de subir el archivo.',
   compact = false,
+  collapsible = false,
 }: ProductTemplateDownloadsProps) {
   const { templates, isLoading } = useProductTemplates(ruleKey)
   const primaryTemplate = templates[0]
-
-  return (
-    <section className={`template-downloads${compact ? ' template-downloads-compact' : ''}`} data-cursor="interest">
-      <div className="premium-panel-header">
+  const content = (
+    <>
+      {!collapsible ? <div className="premium-panel-header">
         <div>
           <p className="section-label">Plantillas</p>
           <h3>{title}</h3>
           <p>{description}</p>
         </div>
-      </div>
+      </div> : null}
 
       {isLoading ? <p className="file-meta">Cargando plantillas recomendadas...</p> : null}
       {!isLoading && templates.length === 0 ? (
@@ -42,6 +43,17 @@ export function ProductTemplateDownloads({
           <TemplateGuidePanel template={primaryTemplate} />
         </div>
       ) : null}
-    </section>
+    </>
   )
+
+  const section = <section className={`template-downloads${compact ? ' template-downloads-compact' : ''}`} data-cursor="interest">{content}</section>
+
+  return collapsible ? (
+    <details className="template-download-disclosure">
+      <summary>
+        <span><strong>{title}</strong><small>{description}</small></span>
+      </summary>
+      <div className="template-download-disclosure__content">{section}</div>
+    </details>
+  ) : section
 }

@@ -272,6 +272,7 @@ export function ArtworkUploadFlow({
           description="Prepara tu archivo con una base clara de sangrado, corte y zona segura antes de exportarlo."
           ruleKey={ruleKey}
           title="Plantilla recomendada antes de subir el archivo"
+          collapsible
         /> : null}
 
         {showUploadField ? (

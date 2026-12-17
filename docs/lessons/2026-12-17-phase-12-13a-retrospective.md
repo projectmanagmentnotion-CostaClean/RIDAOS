@@ -30,7 +30,7 @@ Primero revisar y resolver la jerarquía de contenido, luego elegir compactació
 
 ## Riesgos / trabajo pendiente
 
-El push actual es inseguro en el repositorio público debido al contenido histórico de Preview privada. Hace falta un destino privado aprobado o un historial nuevo saneado que no borre ni sustituya trabajo local. La Preview desplegada sigue en `8a80c42`, no en este candidato. Requiere revisión posterior de rutas comerciales restantes, contraste manual, zoom ampliado y métricas de rendimiento reproducibles. Production, pagos reales, mensajería, main y DNS no se tocaron.
+El push actual es inseguro en el repositorio público debido al contenido histórico de Preview privada. Se comprobó una alternativa oficial de Vercel prebuilt que evita subir el historial, pero el build local falló porque Windows bloqueó la creación de symlinks (`EPERM`) en la caché del builder. No se intentó eludir esa barrera; la descarga temporal de variables fue eliminada sin inspeccionarla y no se creó ningún deployment. La Preview sigue en `8a80c42`, no en este candidato. Requiere revisión posterior de contraste manual, zoom real, lector de pantalla y métricas de rendimiento reproducibles. Production, pagos reales, mensajería, main y DNS no se tocaron.
 
 ## Propuesta al estándar maestro
 

@@ -93,7 +93,7 @@ function GuiaArchivos() {
 
         <article className="content-card upload-preview-card" data-animate="panel">
           <p className="section-label">Zona de carga</p>
-          <div className="upload-preview-box" aria-label="Panel visual de carga de archivos">
+          <div className="upload-preview-box" role="group" aria-label="Panel visual de carga de archivos">
             <div aria-hidden="true" className="upload-preview-icon">
               +
             </div>

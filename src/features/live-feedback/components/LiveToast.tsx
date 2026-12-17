@@ -49,7 +49,9 @@ export function LiveToast({ toast, onDismiss }: LiveToastProps) {
             onClick={() => onDismiss(toast.id)}
             type="button"
           >
-            x
+            <svg aria-hidden="true" focusable="false" height="14" viewBox="0 0 24 24" width="14">
+              <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+            </svg>
           </button>
         ) : null}
       </div>

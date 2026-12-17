@@ -47,7 +47,7 @@ export function ProductExperienceLayout({
         {stickySummary}
       </div>
       {motionStudy}
-      <div className="commercial-details" aria-label="Información del producto y servicio">
+      <div className="commercial-details" role="group" aria-label="Información del producto y servicio">
         <CommercialDetailDisclosure title="Imágenes y referencias">{gallery}</CommercialDetailDisclosure>
         <CommercialDetailDisclosure title="Preparación de archivos y recursos">{templateDownloads || optionAssets ? <>{templateDownloads}{optionAssets}</> : null}</CommercialDetailDisclosure>
         <CommercialDetailDisclosure title="Materiales, condiciones y características">{specs}</CommercialDetailDisclosure>

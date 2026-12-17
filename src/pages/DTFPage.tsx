@@ -340,7 +340,7 @@ function DTFPage() {
         <a className="dti-text-link" href="#dti-configurator" onClick={(event) => { event.preventDefault(); scrollToSection('dti-configurator') }}>Volver al configurador ↑</a>
       </section>
 
-      <div className="dti-mobile-cta" aria-label="Acceso rápido al configurador DTI">
+      <div className="dti-mobile-cta" role="group" aria-label="Acceso rápido al configurador DTI">
         <div className="dti-mobile-cta__price" aria-live="polite">
           <span>TOTAL ESTIMADO</span>
           <strong>{price.valid ? currency.format(total) : 'Pendiente'}</strong>

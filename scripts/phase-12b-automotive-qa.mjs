@@ -197,6 +197,8 @@ try {
     const selectedRoutes = routeArgument >= 0 ? routes.filter(route => route === process.argv[routeArgument + 1]) : routes
     const selectedWidths = widthArgument >= 0 ? [Number(process.argv[widthArgument + 1])] : [320, 375, 390, 768, 1024, 1440, 1920]
     const audit = []
+    const axeFindings = []
+    const axeSource = await readFile('node_modules/axe-core/axe.min.js', 'utf8')
     await send('Page.navigate', { url: `${origin}/#/ayuda` })
     await wait('!!document.querySelector("main")')
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
@@ -243,10 +245,16 @@ try {
           const opened = await evaluate(`(()=>{const d=document.querySelector('.commercial-disclosure');d.querySelector('summary').click();return d.open})()`)
           assert.ok(opened, `Disclosure failed ${route}`)
         }
+        if (width === 390 || width === 1440) {
+          if (!await evaluate('typeof axe !== "undefined"')) await evaluate(axeSource)
+          const axe = await evaluate(`axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}).then(result=>({violations:result.violations.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.length})),incomplete:result.incomplete.map(item=>({id:item.id,impact:item.impact,nodes:item.nodes.length,sample:item.nodes.slice(0,2).map(node=>({target:node.target,html:node.html.slice(0,180)}))}))}))`)
+          axeFindings.push({ route, width, ...axe })
+          assert.deepEqual(axe.violations, [], `Axe violations at ${route} / ${width}px: ${JSON.stringify(axe.violations)}`)
+        }
         audit.push({ route, width, ...result })
       }
     }
-    await writeFile(path.join(out, 'commercial-audit.json'), JSON.stringify({ status: 'PASS', audit, errors, failedRequests }, null, 2))
+    await writeFile(path.join(out, 'commercial-audit.json'), JSON.stringify({ status: 'PASS', audit, axeFindings, errors, failedRequests }, null, 2))
     assert.deepEqual(errors, [], 'Browser console errors')
     assert.deepEqual(failedRequests, [], 'Failed browser requests')
     console.log(JSON.stringify({ status: 'PASS', checks: audit.length }))

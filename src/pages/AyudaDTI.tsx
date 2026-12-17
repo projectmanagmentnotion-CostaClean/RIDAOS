@@ -36,7 +36,7 @@ function AyudaDTI() {
         <p>Información sobre la compra, los archivos y la preparación del transfer DTI Innuro por metro.</p>
       </div>
 
-      <div className="content-card dti-help-faq" aria-label="Preguntas frecuentes de DTI Innuro">
+      <div className="content-card dti-help-faq" role="group" aria-label="Preguntas frecuentes de DTI Innuro">
         {questions.map(({ question, answer }) => (
           <details className="dti-help-faq__item" key={question}>
             <summary>{question}</summary>

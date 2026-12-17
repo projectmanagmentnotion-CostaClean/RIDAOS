@@ -142,8 +142,8 @@ export function AutomotiveCinematicHero({ title, description, eyebrow }: { title
       </div>)}
       <span className="automotive-hero__index" aria-hidden="true">{String(selected + 1).padStart(2, '0')} / {String(concepts.length).padStart(2, '0')}</span>
       <div className="automotive-hero__controls">
-        <button type="button" data-carousel-prev aria-label="Diseño anterior" onClick={() => move(-1)}>←</button>
-        <button type="button" data-carousel-next aria-label="Diseño siguiente" onClick={() => move(1)}>→</button>
+        <button type="button" data-carousel-prev onClick={() => move(-1)}><span aria-hidden="true">←</span><span className="sr-only">Diseño anterior</span></button>
+        <button type="button" data-carousel-next onClick={() => move(1)}><span aria-hidden="true">→</span><span className="sr-only">Diseño siguiente</span></button>
         <select className="automotive-hero__mobile-select" aria-label="Elegir diseño" value={selected} onChange={event => selectDesign(Number(event.target.value))}>
           {concepts.map((item, index) => <option key={item.id} value={index}>{item.name}</option>)}
         </select>

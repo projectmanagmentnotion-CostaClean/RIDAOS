@@ -264,11 +264,11 @@ function DTFPage() {
               <div className="dti-step-panel__title"><span>01</span><div><h3>¿Cuánto necesitas?</h3><p>DTI Innuro por metros lineales.</p></div></div>
               <div className="dti-meter-step__meta"><span>METROS LINEALES</span><span>15 €/m · IVA incl.</span></div>
               <div className="dti-meter-field">
-                <button aria-label="Disminuir metros" disabled={meters <= DTI_INNURO_MINIMUM_METERS} onClick={() => adjustMeters(-0.1)} type="button">−</button>
+                <button disabled={meters <= DTI_INNURO_MINIMUM_METERS} onClick={() => adjustMeters(-0.1)} type="button"><span aria-hidden="true">−</span><span className="sr-only">Disminuir metros</span></button>
                 <label className="dti-visually-hidden" htmlFor="dti-meters">Metros lineales de DTI Innuro</label>
                 <input id="dti-meters" inputMode="decimal" min={DTI_INNURO_MINIMUM_METERS} onChange={(event) => setMetersInput(event.target.value)} step="0.1" type="number" value={metersInput} />
                 <span>m</span>
-                <button aria-label="Aumentar metros" onClick={() => adjustMeters(0.1)} type="button">+</button>
+                <button onClick={() => adjustMeters(0.1)} type="button"><span aria-hidden="true">+</span><span className="sr-only">Aumentar metros</span></button>
               </div>
               {!price.valid ? <p className="dti-field-error" role="alert">El pedido mínimo es de 1 m.</p> : null}
               <p className="dti-field-hint">Ancho útil fijo: <strong>55 cm</strong> · 15 €/m IVA incluido</p>

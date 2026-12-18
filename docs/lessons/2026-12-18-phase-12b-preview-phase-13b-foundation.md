@@ -71,3 +71,9 @@ Browser checks on the latest URL: the dashboard loads; React Aria tabs switch wi
 DTI QA values are configured only for Preview and two older branch scopes. This source-less CLI deployment is not branch-matched and must not be used to claim DTI QA certification. No DTI request or transaction was run, and no secret/configuration was changed.
 
 Deployment path note: the earlier tar archive attempt on a different run stalled at Vercel account usage limits; on this resumed run the limit had cleared, and a fresh dry-run-reviewed clean archive completed with the current 66.6.0 CLI. This is already covered by Vercel CLI's documented remote deploy and dry-run behavior; no transferable DDF standard change was identified.
+
+## Phase 13B high-zoom reflow follow-up — 2026-12-18
+
+After the native 200%-zoom screenshot exposed clipping inside dashboard panels (the tab strip itself had already been corrected), the mobile admin layout now constrains nested grid/flex children and wraps long text. Browser verification of the deployed build at a 320 CSS px viewport showed no horizontal document overflow (`scrollWidth` and `clientWidth` both 320) and preserved mouse/ArrowRight tab switching. This confirms narrow responsive reflow; a fresh screenshot with native browser zoom at 200% remains an explicit open check. No transferable learning beyond the existing responsive reflow/zoom QA standard emerged.
+
+The focused code change is commit `e7bfb8406bcbb77bfe29740d218edd7c2bea043d`; the reviewed archived Preview `dpl_JDWwM362NpWCsiBCz5t77mQaaJAe` is READY at https://ridaos-360lzxkpe-projectmanagmentnotion-costacleans-projects.vercel.app/, with SSO enabled. The full 189-test suite, lint, build and diff check passed. Production SHA remains `1b21fb68d527fc73b6c15280ac0a7f0c34bcab4e`; DTI QA environment scope, complex-surface contrast, and standardized LCP/CLS/TBT measurements remain release blockers.

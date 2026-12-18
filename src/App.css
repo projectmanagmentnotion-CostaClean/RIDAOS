@@ -5182,10 +5182,24 @@ body.lenis {
 }
 
 .admin-shell {
+  --ops-canvas: #f3f6f7;
+  --ops-surface: #ffffff;
+  --ops-surface-muted: #f8fafb;
+  --ops-ink: #1d2a33;
+  --ops-muted: #5b6b75;
+  --ops-border: #dce4e8;
+  --ops-accent: #126d78;
+  --ops-accent-soft: #e6f1f2;
+  --ops-radius: 14px;
+  --ops-shadow: 0 1px 3px rgba(20, 38, 48, 0.07);
   display: grid;
   grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
   gap: 18px;
   align-items: start;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--ops-canvas);
+  color: var(--ops-ink);
 }
 
 .admin-sidebar,
@@ -5197,12 +5211,37 @@ body.lenis {
 .admin-production-card,
 .admin-detail-card,
 .admin-quick-action {
-  background:
-    linear-gradient(180deg, rgba(26, 217, 226, 0.06), rgba(255, 255, 255, 0.02)),
-    rgba(10, 10, 10, 0.88);
-  border: 1px solid rgba(26, 217, 226, 0.14);
-  border-radius: 22px;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+  background: var(--ops-surface);
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius);
+  box-shadow: var(--ops-shadow);
+}
+
+.admin-shell .admin-overview-card {
+  background: var(--ops-surface);
+  border: 1px solid var(--ops-border);
+  color: var(--ops-ink);
+}
+
+.admin-shell .section-label,
+.admin-shell .admin-stat-card p,
+.admin-shell .admin-overview-card p,
+.admin-shell .admin-inline-note,
+.admin-shell .timeline-copy span,
+.admin-shell .admin-list-row small {
+  color: var(--ops-muted);
+}
+
+.admin-shell .admin-sidebar-mode .status-badge {
+  border: 1px solid var(--ops-border);
+  color: var(--ops-muted);
+  background: var(--ops-surface-muted);
+}
+
+.admin-shell .admin-sidebar-mode .status-badge.status-warning {
+  border-color: #ead9a6;
+  color: #72510c;
+  background: #fff7df;
 }
 
 .admin-sidebar {
@@ -5242,22 +5281,25 @@ body.lenis {
 .admin-sidebar-link {
   display: block;
   padding: 12px 14px;
-  border-radius: 14px;
-  color: rgba(245, 241, 235, 0.92);
+  border-radius: 10px;
+  color: var(--ops-muted);
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.03);
+  background: transparent;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .admin-sidebar-link:hover,
 .admin-sidebar-link:focus-visible {
-  background: rgba(26, 217, 226, 0.12);
+  background: var(--ops-accent-soft);
+  color: var(--ops-ink);
   transform: translateY(-1px);
 }
 
 .admin-sidebar-link.is-active {
-  background: rgba(26, 217, 226, 0.16);
-  border: 1px solid rgba(26, 217, 226, 0.22);
+  background: var(--ops-accent-soft);
+  border: 1px solid #c5dfe2;
+  color: var(--ops-accent);
+  font-weight: 650;
 }
 
 .admin-main {
@@ -5290,8 +5332,9 @@ body.lenis {
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(218, 214, 208, 0.74);
+  background: var(--ops-surface-muted);
+  color: var(--ops-muted);
+  border: 1px solid var(--ops-border);
   font-size: 0.82rem;
 }
 
@@ -5382,10 +5425,10 @@ body.lenis {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 10px;
   color: inherit;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--ops-surface-muted);
 }
 
 .admin-list-row-block {
@@ -5401,11 +5444,11 @@ body.lenis {
 
 .admin-list-row small,
 .timeline-copy span {
-  color: rgba(218, 214, 208, 0.64);
+  color: var(--ops-muted);
 }
 
 .admin-inline-note {
-  color: rgba(218, 214, 208, 0.74);
+  color: var(--ops-muted);
   line-height: 1.5;
 }
 

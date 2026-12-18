@@ -5234,6 +5234,50 @@ body.lenis {
   color: var(--ops-ink);
 }
 
+.admin-shell .content-card {
+  background: var(--ops-surface);
+  border: 1px solid var(--ops-border);
+  color: var(--ops-ink);
+  box-shadow: var(--ops-shadow);
+}
+
+.admin-shell .content-card :where(h1, h2, h3, h4, strong, b) {
+  color: var(--ops-ink);
+}
+
+.admin-shell .content-card :where(p, small, td:first-child, .summary-row span) {
+  color: var(--ops-muted);
+}
+
+.admin-shell .content-card .summary-row strong,
+.admin-shell .content-card .admin-data-row,
+.admin-shell .content-card .card-link {
+  color: var(--ops-ink);
+}
+
+.admin-shell .report-preview-panel .form-input {
+  border-color: var(--ops-border);
+  background: var(--ops-surface);
+  color: var(--ops-ink);
+}
+
+.admin-shell .operational-document,
+.admin-shell .document-metric-card {
+  border-color: var(--ops-border);
+  background: var(--ops-surface-muted);
+  color: var(--ops-ink);
+}
+
+.admin-shell .document-table td {
+  border-color: var(--ops-border);
+  color: var(--ops-ink);
+}
+
+.admin-shell .document-table td:first-child,
+.admin-shell .report-export-feedback {
+  color: var(--ops-muted);
+}
+
 .admin-shell .section-label,
 .admin-shell .admin-stat-card p,
 .admin-shell .admin-overview-card p,

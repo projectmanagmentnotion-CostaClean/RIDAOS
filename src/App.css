@@ -5241,6 +5241,11 @@ body.lenis {
   box-shadow: var(--ops-shadow);
 }
 
+.admin-shell .content-card::before,
+.admin-shell .content-card::after {
+  display: none;
+}
+
 .admin-shell .content-card :where(h1, h2, h3, h4, strong, b) {
   color: var(--ops-ink);
 }

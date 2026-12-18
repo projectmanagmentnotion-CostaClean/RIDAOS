@@ -5696,6 +5696,21 @@ body.lenis {
   gap: 18px;
 }
 
+@media (max-width: 640px) {
+  .admin-view-tab-list {
+    width: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .admin-view-tab {
+    flex: 1 1 9rem;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .admin-data-table-scroll:focus-visible {
   outline: 3px solid var(--ops-focus);
   outline-offset: 3px;

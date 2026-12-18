@@ -28,7 +28,7 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
 
   return (
     <div className="admin-shell">
-      <aside className={`admin-sidebar${mobileSidebarOpen ? ' is-open' : ''}`}>
+      <aside id="admin-sidebar" className={`admin-sidebar${mobileSidebarOpen ? ' is-open' : ''}`}>
         <div className="admin-sidebar-head">
           <p className="section-label">RidaosPrint</p>
           <h2>Operaciones</h2>
@@ -71,12 +71,14 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
             </div>
           </div>
           <button
+            aria-controls="admin-sidebar"
             aria-expanded={mobileSidebarOpen}
+            aria-label="Secciones de operaciones"
             className="action-button action-button-muted admin-menu-button"
             onClick={toggleMobileSidebar}
             type="button"
           >
-            Menu
+            Secciones
           </button>
         </header>
         <div className="admin-content">{children}</div>

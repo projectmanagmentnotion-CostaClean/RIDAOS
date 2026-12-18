@@ -1,5 +1,5 @@
-import { cmsDefaultDocuments } from '../../cms/data/cmsDefaultDocuments'
-import { CMS_MOCK_STORAGE_KEY } from '../../cms/services/mockContentRepository'
+import { CMS_MOCK_STORAGE_KEY } from '../../cms/services/cmsStorageConstants'
+import { CMS_DOCUMENT_SOURCE_PATHS } from '../../cms/data/cmsDocumentSourcePaths'
 
 export const CMS_PREVIEW_FLAG_KEY = 'ridaosprint-cms-preview-enabled'
 export const CMS_PREVIEW_QUERY_KEY = 'cmsPreview'
@@ -16,7 +16,7 @@ type StoredState = {
   overrides: Record<string, StoredOverride>
 }
 
-const knownSourcePaths = new Set(cmsDefaultDocuments.map((document) => document.sourcePath))
+const knownSourcePaths: ReadonlySet<string> = new Set(Object.values(CMS_DOCUMENT_SOURCE_PATHS))
 
 function getStorage() {
   if (typeof window === 'undefined') {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { CMS_MOCK_STORAGE_EVENT } from '../../cms/services/mockContentRepository'
+import { CMS_MOCK_STORAGE_EVENT } from '../../cms/services/cmsStorageConstants'
 import type { CmsPreviewContextValue } from '../types/cmsPreview'
 import { CmsPreviewContext } from './CmsPreviewContext'
 import {

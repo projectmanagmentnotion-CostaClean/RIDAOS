@@ -1,12 +1,13 @@
 import { siteMap, siteMapById } from '../../../config/siteMap'
 import { cmsDefaultDocuments } from '../data/cmsDefaultDocuments'
+import { CMS_MOCK_STORAGE_EVENT, CMS_MOCK_STORAGE_KEY } from './cmsStorageConstants'
 import type { ContentRepository } from './contentRepository'
 import type { CmsDocument, CmsSnapshot, CmsZoneStatus, CmsZoneView } from '../types/cms'
 import { cloneCmsPayload } from '../utils/cmsSerialization'
 import { isCmsSnapshot } from '../utils/cmsValidation'
 
-export const CMS_MOCK_STORAGE_KEY = 'ridaosprint-mock-cms:v1'
-export const CMS_MOCK_STORAGE_EVENT = 'ridaosprint:cms-storage-updated'
+export { CMS_MOCK_STORAGE_EVENT }
+export { CMS_MOCK_STORAGE_KEY }
 
 type StoredOverride = {
   sourcePath: string

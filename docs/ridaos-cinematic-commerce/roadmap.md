@@ -50,3 +50,7 @@ Do not generate more general Stitch proposals; continue from the approved concep
 # Phase 11 — Cierre de experiencia visual
 
 Implementación y comprobaciones en el [checkpoint](phase-11-checkpoint.md). La aprobación artística final depende de originales y derechos. La decisión de lanzamiento de Production permanece pendiente.\n
+
+### Phase 13B Preview follow-up — 2026-12-18
+
+The new dashboard/table code is now available in protected Preview: https://ridaos-qxsli4be6-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_4koPBehdDsaVXJmdnZNJPtitAJPK`, READY, Vercel authentication enabled). Browser inspection confirmed the demo disclosure, working React Aria dashboard tabs, and a semantic sortable table over five sample orders. These remain illustrative only. Existing 189-test/lint/build/audit evidence applies to the deployed code package; browser verification is new. No field or standardized lab performance claims are added. RC remains not ready pending the existing gates in the checkpoint.

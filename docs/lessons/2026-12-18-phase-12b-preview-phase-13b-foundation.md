@@ -61,3 +61,13 @@ Phase 13B avanzó como prototipo de design system solo para la demo administrati
 ## Phase 13B Preview follow-up — 2026-12-18
 
 The usage-limit block expired and the previously reviewed clean distribution deployed successfully to protected Vercel Preview. Direct browser inspection confirmed the updated operations dashboard tabs switch content, the admin disclosure says demo/simulated data, and the orders page presents a semantic sortable table. This validates the routed UI and interaction without introducing real operational data. No reusable framework change emerged; the existing framework guidance already covers route-level UI verification, separation of demo data, and measured justification for virtualization. No framework PR is warranted. No Production, `main`, DNS, payment, database, mail, or GitHub changes were made.
+
+### Current Preview state — 2026-12-18
+
+The new archived CLI Preview deployment is READY and protected at https://ridaos-ec75w9lgy-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_FtLFMhDYgb9rvcWVN5NuMjAfw5kd`). It was pinned to the existing Ridaos project and built remotely from the reviewed clean distribution; no GitHub push, production target, promotion, or config change occurred. Vercel returns no Git SHA in CLI deployment metadata, so source provenance was verified against the local manifest (1,321 code/source blobs matched commit `df7abd4` plus 24 approved responsive van WebPs). The Vercel `--dry --json` manifest and CLI deployment output are preserved outside the repository alongside the distribution.
+
+Browser checks on the latest URL: the dashboard loads; React Aria tabs switch with click and ArrowRight; orders table is semantic and sorting by order ID changes row order; the van configurator accepts M + Integral and updates the quote link. Full-site Axe, real 200% zoom, visual contrast on imagery/gradients and standardized fresh-load LCP/CLS/TBT were not measured in this focused pass. Production's latest SHA remains `1b21fb68d527fc73b6c15280ac0a7f0c34bcab4e` on `main`.
+
+DTI QA values are configured only for Preview and two older branch scopes. This source-less CLI deployment is not branch-matched and must not be used to claim DTI QA certification. No DTI request or transaction was run, and no secret/configuration was changed.
+
+Deployment path note: the earlier tar archive attempt on a different run stalled at Vercel account usage limits; on this resumed run the limit had cleared, and a fresh dry-run-reviewed clean archive completed with the current 66.6.0 CLI. This is already covered by Vercel CLI's documented remote deploy and dry-run behavior; no transferable DDF standard change was identified.

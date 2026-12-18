@@ -13,7 +13,7 @@ Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-
 | Automotive | Protected Preview visual check complete | 12 authorized designs render in the single-van carousel; 24 responsive WebP files are packaged from private originals; configurator retains 16 independent options |
 | Signature Motion | Implemented on eligible routes; forms/checkout excluded, history and reduced motion checked | Focused `signature-motion.json`; full-route and assistive-technology certification still open |
 | Performance | Local transfer/nav data recorded | Standardized LCP/CLS/TBT remain open: Lighthouse/Playwright are absent, CDP runner could not start Chrome/Edge headless, and the integrated browser could not reach local loopback; field Web Vitals unavailable |
-| Release | Not ready | Branch-scoped DTI QA variables are blocked because Vercel cannot bind Preview variables to a branch absent from connected Git; human contrast/200% zoom and reproducible local lab performance gates remain |
+| Release | Not ready | DTI QA values exist only as Preview variables on older branches, not this local-source candidate; human contrast/200% zoom and reproducible local lab performance gates remain |
 
 ### Phase 13B start
 

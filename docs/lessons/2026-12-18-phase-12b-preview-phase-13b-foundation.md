@@ -109,3 +109,7 @@ To work around headless browser startup limits without changing project dependen
 ## Native zoom title correction — 2026-12-18
 
 Chrome's real 200% zoom exposed clipping of a long product hero title that a 320px viewport simulation had not caught. The shared narrow-viewport product H1 now scales fluidly and can wrap long words; visual review of the protected Preview at native 200% confirmed the whole van-page title on three lines. A local Chromium check at CSS viewport widths 195–760 px measured no document overflow. This is a focused correction and a reminder that viewport proxies do not replace browser zoom review; the existing Visual QA checklist already requires both, so no DDF change or framework PR is needed. Production was unchanged.
+
+## Focused commercial responsive follow-up — 2026-12-18
+
+A one-pass Chromium/Axe sweep over 12 commercial product routes at 320/390/768 CSS px (36 runs) after the shared hero-title fix produced zero confirmed A/AA violations, horizontal overflow, broken images, console/page errors, or failed requests. Axe contrast checks remained incomplete on image/gradient surfaces and require human review. The evidence supports only this route/viewport slice; it does not certify full-route zoom or accessibility. No new transferable DDF rule was identified; local measurements remain clearly scoped and production was not changed.

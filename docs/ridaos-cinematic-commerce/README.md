@@ -1,10 +1,10 @@
 # RIDAOS Cinematic Commerce — Phases 01–13A
 
-## Current resume pointer — 2026-12-17
+## Current resume pointer — 2026-12-18
 
-The active continuation is **Phase 12 final consolidation + Phase 13A operational dashboard audit**. Resume from branch `feat/ridaos-phase-12b-automotive-carousel`, latest checkpoint commit `25360c0` and implementation commit `8a5e6032893138ebc7eeadefb30e00bcd64901b9`, using the [current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). Phase 11B and Phase 01 are ancestors of this branch. DTI remains in its separate worktree/branch and must not be merged wholesale. Historical untracked QA files, private local assets and backups remain intentionally unstaged.
+The active continuation is **Phase 12 final consolidation + Phase 13B operational dashboard design-system foundation**. Resume on `feat/ridaos-phase-12b-automotive-carousel` at local HEAD `a04459d`; use the [current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md) and [master roadmap](roadmap.md). The latest local commercial source fix is `01411c5`; later commits record checkpoints and evidence. Historical untracked QA captures, private assets and backups remain intentionally untouched.
 
-The branch is not yet a release candidate. GitHub is public and the candidate history includes private-Preview automotive contact sheets; do not push it. Vercel's prebuilt route is the private alternative, but local `vercel build` currently fails on Windows cache symlink creation (`EPERM`), so the latest Preview remains older than local HEAD. Production remains unchanged. See the [Phase 12 consolidation report](phase-12-final-consolidation.md) and [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md).
+The latest protected Preview is deployment `dpl_5rTYzYV8VczFQUqUjVD5JwaK6` at [Ridaos Phase 13B Preview](https://ridaos-3ku1w2j6a-projectmanagmentnotion-costacleans-projects.vercel.app/), READY with Vercel Authentication. The deployment was built from a reviewed local archive without GitHub push, `--prod`, promotion or production changes. Release remains NO-GO: DTI QA environment binding/transaction certification, contrast review on imagery, full-route native zoom/accessibility acceptance and standardized performance follow-up remain. The operations dashboard is a simulated UI foundation only; do not connect operational or customer data until the Phase 13A security and data-owner gates are met. Production, main, DNS, Stripe LIVE, Supabase production and Brevo are unchanged.
 
 ## Recovery pointer — 2026-12-10
 

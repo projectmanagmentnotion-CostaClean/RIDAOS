@@ -15,3 +15,11 @@ Cuando un build local aislado no funciona, el deploy directo desde una distribuc
 ## Límites y propuesta al framework
 
 Pruebas, lint y build locales pasan; el contraste de gradientes, zoom real al 200% y métricas LCP/CLS/TBT aún requieren evidencia. La Preview no tiene configuración DTI QA específica de esta rama. No se propone cambio al framework maestro: las reglas existentes de distribución, secretos y QA cubren este caso. Production, pagos reales, mensajería, main, DNS y servicios QA no se modificaron.
+
+## Continuación verificada — 2026-12-18
+
+La Preview anterior fue reemplazada por `dpl_2n9gwJTAXNq2PM5BMrM4K3Mzq2ET`, READY con SHA `8d1ddd10cd4124d6781809b688b5a2139fca6b1f`. Se comprobó el manifiesto completo de la distribución limpia antes de subirla: 1.346 archivos, 29.889.003 bytes, cero entradas inseguras y los 24 WebP responsive autorizados; los módulos anidados de infraestructura Supabase que necesita el build se conservaron. La construcción remota de Vercel funcionó y la protección SSO del proyecto sigue activa. El panel se revisó en navegador y continúa rotulado como demostración con datos simulados; la ruta automotriz carga el taller y los recursos de vehículos. Las 189 pruebas, lint y build de 516 módulos quedaron aprobados. No se repitió la matriz completa ya aprobada.
+
+El intento previo del archivo tar.gz no había terminado dentro del límite observado; el envío directo desde la distribución limpia con build remoto es la vía funcional verificada para esta entrega. No se subió GitHub ni se promovió un deployment. Se corrigió `.vercelignore` para excluir el directorio Supabase de distribución en la raíz sin filtrar el código fuente Supabase anidado, necesario para compilar.
+
+Los bloqueos de salida siguen iguales: Vercel no permite acotar variables de Preview a la rama local no conectada; no se amplió el alcance de secretos. La certificación manual de contraste en fondos variables y zoom real al 200%, más mediciones reproducibles LCP/CLS/TBT y una selección del piloto operativo con datos/permisos reales, siguen pendientes. Production SHA continúa `1b21fb68d527fc73b6c15280ac0a7f0c34bcab4e`; no hubo cambios remotos a Production, `main`, DNS ni servicios de pago/QA.

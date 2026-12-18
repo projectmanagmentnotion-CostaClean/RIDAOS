@@ -2,7 +2,7 @@
 
 ## Active consolidation — 2026-12-18
 
-Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-carousel` at `8c3b5147b7226ded301a2f8f3427acb55cc79eb8`. The latest code is available in a protected READY Vercel Preview at [rotulación de furgonetas](https://ridaos-iv7254fl6-projectmanagmentnotion-costacleans-projects.vercel.app/#/producto/rotulacion-furgonetas); project SSO is enabled and no GitHub push was used. Deployment used local source with Vercel's remote build; the archive route timed out, so a direct source upload was used instead. The full dry-run manifest contained 1,046 files / 22,521,307 bytes, no unsafe files, and exactly 24 authorized responsive automotive WebP assets. Phase 13A's ADR remains the architecture reference; Phase 13B has started with a scoped administrative token/contrast foundation only. Production and `main` remain unchanged. Release decision: **NO-GO** until branch-scoped DTI QA variables can be supplied and remaining accessibility/performance acceptance is completed.
+Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-carousel` at `8d1ddd10cd4124d6781809b688b5a2139fca6b1f`. The latest code is available in a protected READY Vercel Preview at [rotulación de furgonetas](https://ridaos-kcs0qa200-projectmanagmentnotion-costacleans-projects.vercel.app/#/producto/rotulacion-furgonetas); project SSO is enabled and no GitHub push was used. Deployment used a clean local source distribution and Vercel's remote build; the reviewed dry-run manifest contained 1,346 files / 29,889,003 bytes, zero unsafe files, and all 24 authorized responsive vehicle WebPs. Phase 13A's ADR remains the architecture reference; Phase 13B has begun with admin visual foundations, still demo-only and without real-data connections. Production and `main` remain unchanged. Release decision: **NO-GO** until branch-scoped DTI QA variables can be supplied and remaining accessibility/performance acceptance is completed.
 
 ### Phase 12 exit criteria
 
@@ -17,7 +17,7 @@ Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-
 
 ### Phase 13B start
 
-The operational dashboard design system has started with an incremental, CSS-only administrative foundation. The existing panel remains explicitly demo-only and has no real order/DTI/Supabase connection. Follow ADR-13A: React Aria Components for complex interactions, TanStack Table for real filtered lists, and TanStack Virtual only after measured need. No dependencies or data integrations were added.
+The operational dashboard design system has started with an incremental administrative foundation: neutral cards, clearer state colors and contrast, visible keyboard focus, responsive themes, reduced motion, and a mobile section-navigation control. The existing panel remains explicitly demo-only and has no real order/DTI/Supabase connection. Follow ADR-13A: React Aria Components for complex interactions, TanStack Table for real filtered lists, and TanStack Virtual only after measured need. No dependencies or data integrations were added.
 
 ### Phase 13A exit criteria
 

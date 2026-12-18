@@ -24,7 +24,6 @@ docs/
 framework/
 scripts/
 tests/
-supabase/
 qa-artifacts/
 qa-backups/
 playwright-report/

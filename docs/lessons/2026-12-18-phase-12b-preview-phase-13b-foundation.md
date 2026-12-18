@@ -121,3 +121,7 @@ The authenticated Vercel project UI resolved deployment recency when the CLI and
 ## Mobile product-flow compaction — 2026-12-18
 
 Visual review of the rendered neon configurator found that a one-column upload timeline and repeated quote actions made mobile completion unnecessarily long. A narrow two-column timeline preserves all seven labels, widens its final odd item, and reverts to one column at 360 px; quote-only duplicate summary actions are omitted on mobile while the primary form and final quote actions stay available. Chromium confirmed no horizontal overflow at 320/390 px, zero confirmed Axe violations, and a 340 px (4.6%) full-page reduction at 390 px. Contrast checks on imagery remain incomplete. This is a project-specific design adjustment, not a new transferable framework rule.
+
+## Preview publication attempt for mobile compaction — 2026-12-18
+
+The locally verified UI fix was committed, but `vercel deploy --dry --archive=tgz` failed before producing a manifest because the runner could not resolve `api.vercel.com`. The attempt uploaded no files and created no deployment. The local code, Preview deployment and Production state are therefore distinct; checkpoint only verified facts and exact dependency.

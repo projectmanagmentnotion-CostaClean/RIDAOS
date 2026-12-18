@@ -234,3 +234,9 @@ On the newest protected Preview `dpl_3ZzxmfLDcoxumu56WxGv14KFTGsb`, Chrome rende
 - Post-build Playwright checks at 320 and 390 px confirmed document width equals viewport, the quote-summary duplicate action is hidden, the primary “Solicitar presupuesto” action remains visible, and the final upload step spans both columns at 390 px. No page errors were captured.
 - Axe 4.14.1 on the neon route at 320 and 390 px: zero confirmed WCAG A/AA violations, no broken images, console/page errors or failed requests. Color-contrast remains incomplete for 153/155 nodes and requires human visual review; these are not confirmed violations.
 - Final code verification: `npm test` 189/189, `npm run lint`, `npm run build` (TypeScript plus Vite, 1,940 modules), and `git diff --check` passed. The source change is local and still requires a protected Preview deployment; Production remains unchanged.
+
+## Preview publication attempt after mobile compaction — 2026-12-18
+
+- Local implementation commit: `e167af2ef77fa10c9f3e9b595bc739161a012a89`. Tests/lint/build and focused Chromium/Axe evidence are recorded immediately above.
+- The authorized Preview archive flow was retried with `vercel deploy --dry --archive=tgz --environment preview --project prj_BomiTcU0J0KRZFXIcHvbMnsSPCPU --yes --json`. Vercel CLI 66.6.0 returned a network error before manifest preparation: `api.vercel.com` could not be resolved. No files were uploaded and no deployment was created or changed. The previously verified protected Preview remains `dpl_5rTYzYV8VczFQUXfuqUjVD5JwaK6`; it does not contain this latest local mobile adjustment.
+- Production, `main`, project protection, environment variables, domains and services remain unchanged. To publish this exact local commit, Vercel API hostname resolution must be available to the deployment environment; do not substitute a different project, push source to GitHub, or promote a Preview.

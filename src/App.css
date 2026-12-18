@@ -5228,6 +5228,10 @@ body.lenis {
   box-shadow: var(--ops-shadow);
 }
 
+.admin-shell :focus-visible {
+  outline-color: var(--ops-focus);
+}
+
 .admin-shell .admin-overview-card {
   background: var(--ops-surface);
   border: 1px solid var(--ops-border);

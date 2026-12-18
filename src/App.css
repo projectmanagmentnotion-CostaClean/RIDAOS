@@ -7661,6 +7661,47 @@ body.lenis {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .admin-shell :where(
+    .admin-main,
+    .admin-content,
+    .admin-view-tabs,
+    .admin-view-panels,
+    .admin-view-panel,
+    .admin-overview-strip,
+    .admin-two-column,
+    .admin-section,
+    .admin-overview-card,
+    .admin-stat-card,
+    .admin-list-card,
+    .admin-quick-actions,
+    .admin-quick-action,
+    .admin-list-row,
+    .admin-section-head
+  ) {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .admin-shell :where(h1, h2, h3, h4, p, small, strong, a, span) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-section-head,
+  .admin-list-row,
+  .admin-list-row-meta {
+    flex-wrap: wrap;
+  }
+
+  .admin-overview-card,
+  .admin-stat-card,
+  .admin-list-card,
+  .admin-quick-action {
+    overflow-wrap: anywhere;
+  }
+
   .admin-sidebar {
     display: none;
   }

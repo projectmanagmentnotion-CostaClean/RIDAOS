@@ -27,6 +27,10 @@ Lighthouse 13.9.0 on the existing local build reported mobile scores Home 96, va
 
 The public shell now avoids loading the CMS editor's default-document data. Focused browser verification still found all 14 editable documents in Admin and the van product rendered without console errors. The isolated build reduced its route Lighthouse transfer by about 13 KB overall, but van Performance remained 84 and LCP 4.5 s; investigate deeper route loading before considering the performance gate closed.
 
+### Phase 13B isolated browser follow-up — 2026-12-18
+
+Three fresh unthrottled Chromium runs per route/viewport (Home, DTI, vans, Admin, Orders at 390/1440 px) completed 30 checks against compiled `dist`: zero confirmed Axe violations, overflow, broken images, console/page errors, or failed requests. Contrast remains incomplete for human review; the check is not full-site certification. Local unthrottled LCP medians were 408/408/408/72/376 ms at 390 px and 524/452/436/392/120 ms at 1440 px in that route order; report these only as browser-local lab observations, not standardized Lighthouse or field metrics. The established Lighthouse mobile baseline remains Home 96, vans 84 (LCP 4.5 s), DTI 95. Native 200% zoom and complex-surface contrast remain open; see the resume checkpoint for method and limits.
+
 ### Phase 13A exit criteria
 
 The audit deliverables are the comparison matrix, ADR, sitemap, module inventory, process states and role matrix in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md). Acceptance is architectural only. Do not start a full dashboard build until an owner selects a pilot workflow and its real data/permissions. Keep current general Admin demo clearly marked; preserve isolated DTI QA.

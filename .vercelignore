@@ -17,7 +17,14 @@ node_modules/
 *.tgz
 .codex/
 .agents/
+AGENTS.md
+README.md
+skills-lock.json
 docs/
+framework/
+scripts/
+tests/
+supabase/
 qa-artifacts/
 qa-backups/
 playwright-report/
@@ -27,3 +34,5 @@ dist-review/
 review-assets/
 screenshots/
 api/qa/
+.deployment-tmp-*/
+.deployment-report-*/

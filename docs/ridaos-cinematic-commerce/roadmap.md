@@ -1,8 +1,8 @@
 # Master roadmap
 
-## Active consolidation — 2026-12-17
+## Active consolidation — 2026-12-18
 
-Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-carousel`; Phase 01 and 11B are its ancestors. Automotive, Signature Motion, and compact commercial UI have local test/capture evidence in [Phase 12 consolidation](phase-12-final-consolidation.md) and [the current checkpoint](phase-12b-13a-resume-checkpoint-2026-12-17.md). Phase 13A has completed its read-only inventory and proposed ADR in [dashboard architecture](phase-13a-dashboard-architecture.md); no dashboard package has been added and no dashboard was built. The branch has not been pushed or redeployed after its local changes: GitHub is public and the candidate history includes private-Preview contact sheets. Vercel's official prebuilt route avoids Git history upload, but local `vercel build` currently fails creating cache symlinks on Windows (`EPERM`). The latest Preview remains `8a80c42`, earlier than local HEAD. Production and `main` remain unchanged. Current release decision: **NO-GO** until private distribution, Preview SHA and outstanding QA gates are resolved.
+Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-carousel` at `8c3b5147b7226ded301a2f8f3427acb55cc79eb8`. The latest code is available in a protected READY Vercel Preview at [rotulación de furgonetas](https://ridaos-iv7254fl6-projectmanagmentnotion-costacleans-projects.vercel.app/#/producto/rotulacion-furgonetas); project SSO is enabled and no GitHub push was used. Deployment used local source with Vercel's remote build; the archive route timed out, so a direct source upload was used instead. The full dry-run manifest contained 1,046 files / 22,521,307 bytes, no unsafe files, and exactly 24 authorized responsive automotive WebP assets. Phase 13A's ADR remains the architecture reference; Phase 13B has started with a scoped administrative token/contrast foundation only. Production and `main` remain unchanged. Release decision: **NO-GO** until branch-scoped DTI QA variables can be supplied and remaining accessibility/performance acceptance is completed.
 
 ### Phase 12 exit criteria
 
@@ -10,10 +10,14 @@ Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-
 | --- | --- | --- |
 | Branch graph | Local ancestry verified; no merge to main | [Consolidation report](phase-12-final-consolidation.md); DTI worktree remains separate |
 | Commercial UX | Compactness and category hero typography corrected; final visual signoff remains partial | 37 routes × seven widths geometry + 74 full-page captures across 390/1440; remaining states need focused review |
-| Automotive | Local interactions and layout pass focused browser runner | 12 original designs authorized for Preview, 16 independent options; original images remain private; candidate Preview deployment pending |
+| Automotive | Protected Preview visual check complete | 12 authorized designs render in the single-van carousel; 24 responsive WebP files are packaged from private originals; configurator retains 16 independent options |
 | Signature Motion | Implemented on eligible routes; forms/checkout excluded, history and reduced motion checked | Focused `signature-motion.json`; full-route and assistive-technology certification still open |
 | Performance | Local transfer/nav data recorded | Need standardized reproducible LCP/CLS/TBT and critical-route waterfall; field Web Vitals unavailable |
-| Release | Not ready | Public repo privacy, fast-forward push, Preview refresh/SHA, final accessible/visual acceptance remain gates |
+| Release | Not ready | Branch-scoped DTI QA variables are blocked because Vercel cannot bind Preview variables to a branch absent from connected Git; human contrast/200% zoom and reproducible local lab performance gates remain |
+
+### Phase 13B start
+
+The operational dashboard design system has started with an incremental, CSS-only administrative foundation. The existing panel remains explicitly demo-only and has no real order/DTI/Supabase connection. Follow ADR-13A: React Aria Components for complex interactions, TanStack Table for real filtered lists, and TanStack Virtual only after measured need. No dependencies or data integrations were added.
 
 ### Phase 13A exit criteria
 

@@ -21,6 +21,10 @@ Latest Preview load observation (2026-12-18): vehicle route Navigation Timing 26
 
 The operational dashboard design system now includes a UI-only prototype using React Aria Components 1.23.0 for accessible dashboard tabs and TanStack React Table 9.3.1 for a sortable semantic table over the existing five simulated orders. The orders filters remain active, sorting is available by column, and the mobile table uses labeled horizontal scrolling. The panel stays explicitly demo-only; no real orders, DTI, Supabase or quote data are connected. TanStack Virtual was not added because five fixture rows do not warrant it. This fulfills the design-system start without meeting the separate pilot/data-permissions gate for a real operations dashboard. `npm audit` is clear after the newly resolved development-tool advisories. The updated local UI is now on protected Preview; browser verification confirms the demo tabs and sortable sample table. Vercel CLI deployment metadata does not include a Git SHA, so provenance is established from the reviewed local source manifest instead.
 
+### Phase 13B local laboratory follow-up — 2026-12-18
+
+Lighthouse 13.9.0 on the existing local build reported mobile scores Home 96, van product 84, and DTI product 95; Accessibility was 100 on each route. Corresponding LCP was 2.6 s, 4.5 s, and 2.7 s; CLS 0.064, 0, and 0; TBT 30 ms, 90 ms, and 130 ms. This narrows the next performance work to the van route while retaining lab-only status. Local Vite Preview cannot serve Vercel's host-aware SEO function, so robots/sitemap Lighthouse failures there are not treated as production defects. Full site and production-like endpoint verification remain open; see the resume checkpoint.
+
 ### Phase 13A exit criteria
 
 The audit deliverables are the comparison matrix, ADR, sitemap, module inventory, process states and role matrix in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md). Acceptance is architectural only. Do not start a full dashboard build until an owner selects a pilot workflow and its real data/permissions. Keep current general Admin demo clearly marked; preserve isolated DTI QA.

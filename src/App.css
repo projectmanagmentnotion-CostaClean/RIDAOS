@@ -5260,6 +5260,17 @@ body.lenis {
   color: var(--ops-ink);
 }
 
+.admin-shell .admin-comment-item .card-link {
+  color: var(--ops-accent);
+  border-color: currentColor;
+}
+
+.admin-shell .admin-comment-item .card-link:hover,
+.admin-shell .admin-comment-item .card-link:focus-visible {
+  color: var(--ops-info);
+  text-shadow: none;
+}
+
 .admin-shell .report-preview-panel .form-input {
   border-color: var(--ops-border);
   background: var(--ops-surface);

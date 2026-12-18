@@ -25,6 +25,8 @@ The operational dashboard design system now includes a UI-only prototype using R
 
 Lighthouse 13.9.0 on the existing local build reported mobile scores Home 96, van product 84, and DTI product 95; Accessibility was 100 on each route. Corresponding LCP was 2.6 s, 4.5 s, and 2.7 s; CLS 0.064, 0, and 0; TBT 30 ms, 90 ms, and 130 ms. This narrows the next performance work to the van route while retaining lab-only status. Local Vite Preview cannot serve Vercel's host-aware SEO function, so robots/sitemap Lighthouse failures there are not treated as production defects. Full site and production-like endpoint verification remain open; see the resume checkpoint.
 
+The public shell now avoids loading the CMS editor's default-document data. Focused browser verification still found all 14 editable documents in Admin and the van product rendered without console errors. The isolated build reduced its route Lighthouse transfer by about 13 KB overall, but van Performance remained 84 and LCP 4.5 s; investigate deeper route loading before considering the performance gate closed.
+
 ### Phase 13A exit criteria
 
 The audit deliverables are the comparison matrix, ADR, sitemap, module inventory, process states and role matrix in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md). Acceptance is architectural only. Do not start a full dashboard build until an owner selects a pilot workflow and its real data/permissions. Keep current general Admin demo clearly marked; preserve isolated DTI QA.

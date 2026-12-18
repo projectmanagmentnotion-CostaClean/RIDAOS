@@ -113,3 +113,7 @@ Chrome's real 200% zoom exposed clipping of a long product hero title that a 320
 ## Focused commercial responsive follow-up — 2026-12-18
 
 A one-pass Chromium/Axe sweep over 12 commercial product routes at 320/390/768 CSS px (36 runs) after the shared hero-title fix produced zero confirmed A/AA violations, horizontal overflow, broken images, console/page errors, or failed requests. Axe contrast checks remained incomplete on image/gradient surfaces and require human review. The evidence supports only this route/viewport slice; it does not certify full-route zoom or accessibility. No new transferable DDF rule was identified; local measurements remain clearly scoped and production was not changed.
+
+## Preview state reconciliation — 2026-12-18
+
+The authenticated Vercel project UI resolved deployment recency when the CLI and API paths were unavailable. It showed the archive deployment READY and project-level Vercel Authentication enabled, while QA variables remained Preview-only but branch-scoped to older branches. The source-less deployment has no Git SHA in its source view; provenance must therefore be retained from the local archive manifest and reviewed source files. No settings or credentials were changed. This is a local operational lesson, not a proposed DDF rule.

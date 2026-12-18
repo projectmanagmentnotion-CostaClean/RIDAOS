@@ -98,6 +98,10 @@ Date: 2026-12-17
 - The master Digital Development Framework is now 1.2.0 while this project remains explicitly on 1.1.0. Its additive Mobile-First standards were reviewed; no automatic adoption or project-version change was made. No new transferable lesson or framework PR is proposed for this continuation.
 - Production SHA remains `1b21fb68d527fc73b6c15280ac0a7f0c34bcab4e`. Production, `main`, DNS, Stripe, Supabase, Brevo and GitHub were not changed.
 
+## Browser load-timing observation — 2026-12-18
+
+On the protected Preview vehicle route, Chrome Navigation Timing reported DOMContentLoaded at 268.2 ms and load at 453.7 ms. The already-loaded document exposed 109 resource entries; transfer-size totals reported by Resource Timing were 86,483 bytes JS, 4,758 CSS, 2,523,877 WebP, 1,482 fetch, and 600 bytes combined SVG/PNG. These are one-browser, one-route observations, not standardized performance scores. The browser's current document had no retained Largest Contentful Paint entries; its restricted CDP bridge rejected early-document instrumentation/reload commands, so LCP, CLS, and long-task/TBT remain unmeasured. They are still NO-GO gates alongside real 200% zoom and contrast review on image/gradient surfaces. A fresh-load run through an available supported Lighthouse/Playwright runner is required to close the lab metrics gate. The Preview remains open on the automotive route and the dashboard review tab remains open.
+
 ## Continuation checkpoint — 2026-12-18 (Phase 13B contrast correction)
 
 - Code commit: `7daec008d308a34196715813ff39a1a245e046a2` (`fix(admin): raise comment link contrast`). The operations activity link previously rendered pale text on a light card (measured 1.09:1). It now uses the existing operations accent `#126d78`, with a darker hover/focus color; measured contrast against `#f8fafb` is 5.76:1. This is a focused Phase 13B design-system correction, with no operational data or library added.

@@ -15,6 +15,8 @@ Phase 12 local development is consolidated on `feat/ridaos-phase-12b-automotive-
 | Performance | Local transfer/nav data recorded | Standardized LCP/CLS/TBT remain open: Lighthouse/Playwright are absent, CDP runner could not start Chrome/Edge headless, and the integrated browser could not reach local loopback; field Web Vitals unavailable |
 | Release | Not ready | DTI QA values exist only as Preview variables on older branches, not this local-source candidate; human contrast/200% zoom and reproducible local lab performance gates remain |
 
+Latest Preview load observation (2026-12-18): vehicle route Navigation Timing 268.2 ms DOMContentLoaded / 453.7 ms load in one Chrome session; 109 resource entries, including about 2.52 MB transferred WebP. This does not close standardized LCP/CLS/TBT; early instrumentation is still blocked in the current browser bridge.
+
 ### Phase 13B start
 
 The operational dashboard design system has started with an incremental administrative foundation: neutral cards, clearer state colors and contrast, visible keyboard focus, responsive themes, reduced motion, and a mobile section-navigation control. The existing panel remains explicitly demo-only and has no real order/DTI/Supabase connection. Follow ADR-13A: React Aria Components for complex interactions, TanStack Table for real filtered lists, and TanStack Virtual only after measured need. No dependencies or data integrations were added.

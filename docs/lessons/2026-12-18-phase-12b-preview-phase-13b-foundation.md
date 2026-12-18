@@ -117,3 +117,7 @@ A one-pass Chromium/Axe sweep over 12 commercial product routes at 320/390/768 C
 ## Preview state reconciliation — 2026-12-18
 
 The authenticated Vercel project UI resolved deployment recency when the CLI and API paths were unavailable. It showed the archive deployment READY and project-level Vercel Authentication enabled, while QA variables remained Preview-only but branch-scoped to older branches. The source-less deployment has no Git SHA in its source view; provenance must therefore be retained from the local archive manifest and reviewed source files. No settings or credentials were changed. This is a local operational lesson, not a proposed DDF rule.
+
+## Mobile product-flow compaction — 2026-12-18
+
+Visual review of the rendered neon configurator found that a one-column upload timeline and repeated quote actions made mobile completion unnecessarily long. A narrow two-column timeline preserves all seven labels, widens its final odd item, and reverts to one column at 360 px; quote-only duplicate summary actions are omitted on mobile while the primary form and final quote actions stay available. Chromium confirmed no horizontal overflow at 320/390 px, zero confirmed Axe violations, and a 340 px (4.6%) full-page reduction at 390 px. Contrast checks on imagery remain incomplete. This is a project-specific design adjustment, not a new transferable framework rule.

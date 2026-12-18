@@ -5148,10 +5148,9 @@ body.lenis {
     padding: 14px 15px;
   }
 
-  .artwork-upload-flow__steps {
-    grid-template-columns: 1fr;
-  }
+}
 
+@media (max-width: 360px) {
   .checkbox-row {
     grid-template-columns: 24px minmax(0, 1fr);
     padding: 12px 14px;
@@ -9355,6 +9354,32 @@ body.lenis {
 
   .dti-help-faq__item > p {
     padding: 0 14px 16px;
+  }
+}
+
+@media (max-width: 430px) {
+  .artwork-upload-flow__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artwork-upload-flow__step {
+    padding: 0.7rem;
+  }
+
+  .artwork-upload-flow__step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .artwork-upload-flow__steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .product-experience-layout--quote .product-summary-card__actions {
+    display: none;
   }
 }
 

@@ -190,6 +190,7 @@ export function ProductExperiencePage({
   return (
     <ProductExperienceLayout
       className={pageConfig.className}
+      isQuoteFlow={!isDirectFlow}
       configurator={isVehicleQuoteFlow ? <VehicleConfigurator /> :
         enabled.has('configurator') ? (
           <ProductConfiguratorSection

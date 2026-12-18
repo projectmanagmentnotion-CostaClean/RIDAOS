@@ -5,6 +5,7 @@ import { CommercialDetailDisclosure } from './CommercialDetailDisclosure'
 type ProductExperienceLayoutProps = {
   pageRef: RefObject<HTMLElement | null>
   className?: string
+  isQuoteFlow?: boolean
   hero: ReactNode
   gallery?: ReactNode
   motionStudy?: ReactNode
@@ -24,6 +25,7 @@ type ProductExperienceLayoutProps = {
 export function ProductExperienceLayout({
   pageRef,
   className,
+  isQuoteFlow = false,
   hero,
   gallery,
   motionStudy,
@@ -42,7 +44,7 @@ export function ProductExperienceLayout({
   return (
     <PageShell className={`premium-page product-experience-page${className ? ` ${className}` : ''}`} ref={pageRef}>
       {hero}
-      <div className="split-grid immersive-grid product-layout product-experience-layout">
+      <div className={`split-grid immersive-grid product-layout product-experience-layout${isQuoteFlow ? ' product-experience-layout--quote' : ''}`}>
         {configurator}
         {stickySummary}
       </div>

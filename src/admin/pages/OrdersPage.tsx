@@ -20,12 +20,6 @@ const priorityOptions: Array<{ value: AdminOrderPriority | 'all'; label: string 
   { value: 'urgent', label: 'Urgente' },
 ]
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  }).format(value)
-
 function getInitialOperationsFilters(): OperationsFilters {
   const base = { ...defaultOperationsFilters }
 
@@ -152,19 +146,6 @@ function OrdersPage() {
               ))}
             </select>
           </label>
-          <label className="field-group">
-            <span className="field-label">Ordenar por</span>
-            <select
-              className="form-input"
-              onChange={(event) => setFilters((current) => ({ ...current, sort: event.target.value as OperationsFilters['sort'] }))}
-              value={filters.sort}
-            >
-              <option value="newest">Mas recientes</option>
-              <option value="dueDate">Vencimiento</option>
-              <option value="priority">Prioridad</option>
-              <option value="customer">Cliente</option>
-            </select>
-          </label>
         </AdminFilterBar>
       </AdminSection>
 
@@ -178,7 +159,7 @@ function OrdersPage() {
             title="No hay pedidos para estos filtros"
           />
         ) : (
-          <OperationsOrderTable formatCurrency={formatCurrency} orders={orders} />
+          <OperationsOrderTable orders={orders} />
         )}
       </AdminSection>
     </AdminShell>

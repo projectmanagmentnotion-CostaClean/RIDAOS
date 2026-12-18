@@ -12,6 +12,7 @@ import { useOperationsDashboard } from '../../features/operations/hooks/useOpera
 import ClientServiceDashboardWidgets from '../../features/operations/client-service/components/ClientServiceDashboardWidgets'
 import { useOperationsClientService } from '../../features/operations/client-service/hooks/useOperationsClientService'
 import { ReportPreviewPanel, buildAdminKpiReport } from '../../features/reporting'
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'react-aria-components'
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat('es-ES', {
@@ -58,126 +59,74 @@ function DashboardPage() {
         }
       />
 
-      <div className="admin-overview-strip">
-        <article className="content-card admin-overview-card">
-          <p className="section-label">Estado operativo</p>
-          <h3>Revision, produccion y salida ya viven como workflows separados.</h3>
-          <p>La cola deja claro que bloquea arte, que esta en maquina y que esta listo para expedir.</p>
-        </article>
-        <article className="content-card admin-overview-card">
-          <p className="section-label">Escalado futuro</p>
-          <h3>Operadores, notas y pipeline quedan listos para persistencia real.</h3>
-          <p>La lectura del panel ya ordena produccion, revision y salida con una sola vista.</p>
-        </article>
-      </div>
-
-      {capacity ? (
-        <AdminSection
-          description="Capacidad diaria, carga por operador, cola por maquina y entregas cercanas en una sola lectura."
-          title="Capacidad y carga operativa"
-        >
-          <CapacityDashboardWidgets data={capacity} />
-        </AdminSection>
-      ) : null}
-
-      {dispatch ? (
-        <AdminSection
-          description="Preparacion de salida, recogidas, entregas e incidencias con lectura operativa unificada."
-          title="Despacho y entrega"
-        >
-          <DispatchDashboardWidgets data={dispatch} />
-        </AdminSection>
-      ) : null}
-
-      {clientService ? (
-        <AdminSection
-          description="Open tickets, approvals pendientes, SLA y escalados bajo la misma lectura operativa."
-          title="Client service y approvals"
-        >
-          <ClientServiceDashboardWidgets data={clientService} />
-        </AdminSection>
-      ) : null}
-
-      <div className="admin-two-column">
-        <AdminSection
-          description="Exporta un resumen de KPIs, urgentes y lectura operativa del panel."
-          title="KPI report"
-        >
-          {kpiReport ? <ReportPreviewPanel report={kpiReport} title="REPORT_ADMIN_KPIS" /> : null}
-        </AdminSection>
-
-        <AdminSection
-          actions={
-            <div className="catalog-card-actions">
-              <a className="action-button action-link-button" href="#/admin/orders">
-                Abrir pedidos
-              </a>
+      <Tabs className="admin-view-tabs" defaultSelectedKey="overview">
+        <TabList aria-label="Vistas del panel de operaciones" className="admin-view-tab-list">
+          <Tab className="admin-view-tab" id="overview">Resumen</Tab>
+          <Tab className="admin-view-tab" id="workflows">Flujos de trabajo</Tab>
+          <Tab className="admin-view-tab" id="service">Atención y actividad</Tab>
+        </TabList>
+        <TabPanels className="admin-view-panels">
+          <TabPanel className="admin-view-panel" id="overview">
+            <div className="admin-overview-strip">
+              <article className="content-card admin-overview-card">
+                <p className="section-label">Estado operativo</p>
+                <h3>Revisión, producción y salida en flujos separados.</h3>
+                <p>La cola distingue bloqueos de arte, trabajo en máquina y pedidos listos para expedir.</p>
+              </article>
+              <article className="content-card admin-overview-card">
+                <p className="section-label">Entorno de demostración</p>
+                <h3>Los datos de esta vista son ejemplos locales.</h3>
+                <p>No se leen ni modifican pedidos reales.</p>
+              </article>
             </div>
-          }
-          description="Pedidos recientes con estado interno, lectura publica y siguiente accion."
-          title="Urgentes y bloqueos"
-        >
-          <div className="admin-list-card">
-            {!dashboard || dashboard.urgentOrders.length === 0 ? (
-              <EmptyAdminState description="Cuando existan urgentes o pedidos bloqueados apareceran aqui." title="Sin urgentes activos" />
-            ) : (
-              dashboard.urgentOrders.map((order) => (
-                <a className="admin-list-row" href={`#/admin/orders/${order.id}`} key={order.id}>
-                  <div>
-                    <strong>{order.id}</strong>
-                    <p>{order.customer}</p>
-                    <small>{order.operator.name} · vence {new Date(order.dueDate).toLocaleDateString('es-ES')}</small>
-                  </div>
-                  <div className="admin-list-row-meta">
-                    <span>{formatCurrency(order.total)}</span>
-                    <OrderStatusBadge status={order.status} />
-                  </div>
-                  <p className="admin-inline-note">{order.tags.join(' · ')}</p>
-                </a>
-              ))
-            )}
-          </div>
-        </AdminSection>
-
-        <AdminSection
-          description="Atajos internos para mover revision, cola productiva y salida desde un solo panel."
-          title="Acciones rapidas"
-        >
-          <div className="admin-quick-actions">
-            {dashboard?.quickActions.map((action) => (
-              <a className="content-card admin-quick-action" href={action.href} key={action.href}>
-                <strong>{action.label}</strong>
-              </a>
-            ))}
-          </div>
-        </AdminSection>
-      </div>
-
-      <div className="admin-two-column">
-        <AdminSection description="Revision tecnica pendiente o reuploads listos para volver a comprobar." title="Revision de artwork">
-          <div className="admin-list-card">
-            {dashboard?.artworkQueue.map((upload) => (
-              <a className="admin-list-row" href="#/admin/uploads" key={upload.id}>
-                <div>
-                  <strong>{upload.fileName}</strong>
-                  <p>{upload.customer}</p>
-                  <small>{upload.operator.name} · {upload.product}</small>
+            <div className="admin-two-column">
+              <AdminSection
+                actions={<div className="catalog-card-actions"><a className="action-button action-link-button" href="#/admin/orders">Abrir pedidos</a></div>}
+                description="Pedidos de muestra con estado interno y próxima acción."
+                title="Urgentes y bloqueos"
+              >
+                <div className="admin-list-card">
+                  {!dashboard || dashboard.urgentOrders.length === 0 ? (
+                    <EmptyAdminState description="Cuando existan urgentes o pedidos bloqueados aparecerán aquí." title="Sin urgentes activos" />
+                  ) : dashboard.urgentOrders.map((order) => (
+                    <a className="admin-list-row" href={`#/admin/orders/${order.id}`} key={order.id}>
+                      <div><strong>{order.id}</strong><p>{order.customer}</p><small>{order.operator.name} · vence {new Date(order.dueDate).toLocaleDateString('es-ES')}</small></div>
+                      <div className="admin-list-row-meta"><span>{formatCurrency(order.total)}</span><OrderStatusBadge status={order.status} /></div>
+                      <p className="admin-inline-note">{order.tags.join(' · ')}</p>
+                    </a>
+                  ))}
                 </div>
-                <div className="admin-list-row-meta">
-                  <span>{upload.formatLabel}</span>
-                  <span className={`priority-pill priority-${upload.validationState === 'blocked' ? 'urgent' : upload.validationState === 'warning' ? 'high' : 'low'}`}>
-                    {upload.validationState === 'blocked' ? 'Bloqueado' : upload.validationState === 'warning' ? 'Pendiente' : 'Listo'}
-                  </span>
+              </AdminSection>
+              <AdminSection description="Atajos internos para las áreas de muestra." title="Acciones rápidas">
+                <div className="admin-quick-actions">
+                  {dashboard?.quickActions.map((action) => <a className="content-card admin-quick-action" href={action.href} key={action.href}><strong>{action.label}</strong></a>)}
                 </div>
-              </a>
-            ))}
-          </div>
-        </AdminSection>
-
-        <AdminSection description="Actividad operativa reciente: QA, produccion e incidencias registradas en el panel." title="Activity feed">
-          <OperationsActivityFeed items={dashboard?.activityFeed ?? []} />
-        </AdminSection>
-      </div>
+              </AdminSection>
+            </div>
+          </TabPanel>
+          <TabPanel className="admin-view-panel" id="workflows">
+            {capacity ? <AdminSection description="Capacidad diaria y carga por operador. Valores de muestra." title="Capacidad y carga operativa"><CapacityDashboardWidgets data={capacity} /></AdminSection> : null}
+            {dispatch ? <AdminSection description="Preparación de salida, recogidas y entregas. Valores de muestra." title="Despacho y entrega"><DispatchDashboardWidgets data={dispatch} /></AdminSection> : null}
+            <AdminSection description="Revisión de archivo pendiente o reuploads de muestra." title="Revisión de arte">
+              <div className="admin-list-card">
+                {dashboard?.artworkQueue.map((upload) => (
+                  <a className="admin-list-row" href="#/admin/uploads" key={upload.id}>
+                    <div><strong>{upload.fileName}</strong><p>{upload.customer}</p><small>{upload.operator.name} · {upload.product}</small></div>
+                    <div className="admin-list-row-meta"><span>{upload.formatLabel}</span><span className={`priority-pill priority-${upload.validationState === 'blocked' ? 'urgent' : upload.validationState === 'warning' ? 'high' : 'low'}`}>{upload.validationState === 'blocked' ? 'Bloqueado' : upload.validationState === 'warning' ? 'Pendiente' : 'Listo'}</span></div>
+                  </a>
+                ))}
+              </div>
+            </AdminSection>
+          </TabPanel>
+          <TabPanel className="admin-view-panel" id="service">
+            {clientService ? <AdminSection description="Solicitudes de atención de muestra, SLA y escalados simulados." title="Atención al cliente"><ClientServiceDashboardWidgets data={clientService} /></AdminSection> : null}
+            <div className="admin-two-column">
+              <AdminSection description="Informe de referencia generado con datos simulados." title="Informe de indicadores">{kpiReport ? <ReportPreviewPanel report={kpiReport} title="REPORT_ADMIN_KPIS" /> : null}</AdminSection>
+              <AdminSection description="Actividad de muestra del panel." title="Actividad reciente"><OperationsActivityFeed items={dashboard?.activityFeed ?? []} /></AdminSection>
+            </div>
+          </TabPanel>
+        </TabPanels>
+      </Tabs>
     </AdminShell>
   )
 }

@@ -7618,6 +7618,9 @@ body.lenis {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    font-size: clamp(1.15rem, 7vw, 1.8rem);
+    line-height: 1.04;
+    overflow-wrap: anywhere;
   }
 
   .product-visual-hero__copy {

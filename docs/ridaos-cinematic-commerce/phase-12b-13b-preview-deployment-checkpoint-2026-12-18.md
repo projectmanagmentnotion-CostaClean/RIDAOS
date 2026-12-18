@@ -14,7 +14,7 @@ Documentation HEAD at deployment: `c8aa1905b6fc9258f23bdd7e92b874be6e1ec31a`
 - Deployment: `dpl_ETGLv7QuHvYvbDzkby5QCzkHFLSZ`; state `READY`; target `preview`; `productionUrl=null`.
 - URL: https://ridaos-89msf3doi-projectmanagmentnotion-costacleans-projects.vercel.app/
 - Method: Vercel CLI `deploy --archive=tgz --environment preview`; Vercel performed the Vite build remotely. No `--prod`, promotion, push, merge, or DNS edit.
-- Protection evidence: deployment metadata reports `vercel_authentication`; an anonymous HTTP request returned `302` to Vercel SSO. Authenticated Chrome rendered Home, vans and DTI. Those three Preview routes were left open for review.
+- Protection evidence: deployment metadata reports `vercel_authentication`; an anonymous HTTP request returned `302` to Vercel SSO. Authenticated Chrome rendered Home, vans, DTI and the admin dashboard. All four Preview routes were left open for review. The dashboard identifies itself as demo data, shows React Aria tabs, and states it does not connect to real orders or Supabase.
 - Provenance: direct archive deployments do not have `gitSource` metadata or a server-side commit SHA. The submitted local code corresponds to the source commit above; record this limitation rather than presenting it as a Vercel Git SHA.
 - Preflight: `vercel deploy --dry --archive=tgz --environment preview --project prj_BomiTcU0J0KRZFXIcHvbMnsSPCPU --yes --json` succeeded before upload. It reported one archive upload chunk of 25,168,233 bytes and 332 ignored paths. `.vercelignore` excludes environment files, `.git`, browser profiles, private QA/backups, screenshots, docs, tests, and scripts.
 

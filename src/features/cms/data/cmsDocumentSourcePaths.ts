@@ -1,6 +1,5 @@
 /** Lightweight identifiers used by both the public preview toggle and the deferred CMS editor. */
 export const CMS_DOCUMENT_SOURCE_PATHS = {
-  editableZones: 'src/config/siteMap.ts',
   homeContent: 'src/content/homeContent.ts',
   navigationContent: 'src/content/navigationContent.ts',
   footerContent: 'src/content/footerContent.ts',

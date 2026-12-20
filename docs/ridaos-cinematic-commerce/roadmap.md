@@ -41,11 +41,13 @@ Latest Preview load observation (2026-12-18): vehicle route Navigation Timing 26
 
 Phase 13B follows the owner-approved Web Control Center scope, not the superseded operations/ERP proposal. The shell consolidation groups ecommerce, content and control-center destinations, labels existing local demos, and shows unfinished destinations as non-interactive status text. Legacy screens remain routable and marked as samples until their dependencies are audited. The demo has no real ecommerce, customer or general Supabase records. DTI remains separately gated. TanStack Virtual remains unnecessary for the five-row fixture; use it only if a real, measured list justifies it.
 
-Phase 13C local boundary: Content Studio edits browser-local drafts. Saved overrides and preview flags use this browser's localStorage; exports are local JSON downloads. This is not a connected CMS, shared revision history, authenticated approval, or server publication. The UI now states those limits explicitly. Real multi-user CMS remains gated on a separately authorized QA Auth/RLS implementation and data model; no remote CMS data is claimed.
+Phase 13C local boundary: Content Studio edits browser-local drafts. Saved overrides and preview flags use this browser's localStorage; exports are local JSON downloads. This is not a connected CMS, shared revision history, authenticated approval, or server publication. The UI states those limits explicitly. The site map is navigation metadata, not content: it remains the index for 115 zones but is no longer loaded as an editable JSON document. Real multi-user CMS remains gated on a separately authorized QA Auth/RLS implementation and data model; no remote CMS data is claimed.
 
 ### Phase 13B CMS density follow-up — 2026-12-20
 
 The 115-zone local CMS index is now rendered eight items at a time with an accessible result range and previous/next navigation; the current page is clamped when filters shorten the result set. Advanced JSON starts collapsed using native disclosure semantics. Draft persistence and preview remain browser-local. Two focused pagination tests cover page boundaries and filter shrinkage. Local compiled Preview did not open in the isolated Chrome environment (`ERR_CONNECTION_TIMED_OUT` to loopback); no visual-browser acceptance is claimed for this change. `npm test` passed 196/196; lint and TypeScript/Vite build passed. No remote service or Production setting changed.
+
+Follow-up: remove the read-only `siteMap` registry from the list of editable CMS documents. It was being selected first and rendered all 115 metadata records as form fields, defeating pagination and implying that route metadata was normal content. The map remains available for lookup; only actual content/configuration documents enter the draft editor. Regression test added. Final focused check: `npm test` 197/197; lint and TypeScript/Vite build PASS.
 
 ### Phase 13B local laboratory follow-up — 2026-12-18
 

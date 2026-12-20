@@ -21,3 +21,10 @@ test('CMS copy distinguishes browser-local drafts and review from publication', 
   assert.match(source, /Ejemplo de flujo editorial · muestra/)
   assert.doesNotMatch(source, /no escribe en disco/i)
 })
+
+test('the CMS does not treat its zone index as an editable content document', async () => {
+  const source = await readFile(new URL('../src/features/cms/data/cmsDefaultDocuments.ts', import.meta.url), 'utf8')
+
+  assert.doesNotMatch(source, /editable-zones-map|siteMapPayload|CMS_DOCUMENT_SOURCE_PATHS\.editableZones/)
+  assert.doesNotMatch(source, /from ['"].*config\/siteMap/)
+})

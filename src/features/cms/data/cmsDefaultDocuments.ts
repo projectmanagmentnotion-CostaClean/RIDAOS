@@ -1,4 +1,3 @@
-import { siteMap } from '../../../config/siteMap'
 import { DTF_PRICING_CONFIG } from '../../../config/pricing/dtfPricing'
 import { printPricingConfig } from '../../../config/pricing/printPricing'
 import { productPricingConfig } from '../../../config/pricing/productPricing'
@@ -56,25 +55,12 @@ const adminMockContentPayload = {
   adminMockQuickActions,
 }
 
-const siteMapPayload = {
-  siteMap,
-}
-
 const cinematicPayload = {
   cinematicScenes,
   cinematicAssets,
 }
 
 export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
-  {
-    id: 'editable-zones-map',
-    label: 'Mapa maestro de zonas editables',
-    description: 'Registro central de IDs, tipos y archivos asociados para toda la web.',
-    sourcePath: CMS_DOCUMENT_SOURCE_PATHS.editableZones,
-    type: 'config',
-    zoneIds: siteMap.map((zone) => zone.id),
-    payload: siteMapPayload,
-  },
   {
     id: 'home-content',
     label: 'Contenido de home',

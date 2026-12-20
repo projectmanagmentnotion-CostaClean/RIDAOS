@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useAdminUiStore } from '../store/useAdminUiStore'
+import { ADMIN_HOME, ADMIN_NAVIGATION, isAdminNavigationItemActive } from '../navigation/adminNavigation.mjs'
 
 type AdminShellProps = {
   title: string
@@ -7,18 +8,6 @@ type AdminShellProps = {
   hasDtiWorkspace?: boolean
   children: ReactNode
 }
-
-const adminNavigation = [
-  { href: '#/admin', label: 'Operations' },
-  { href: '#/admin/content', label: 'Content Studio' },
-  { href: '#/admin/service', label: 'Client service' },
-  { href: '#/admin/accounts', label: 'Accounts' },
-  { href: '#/admin/reporting', label: 'Reporting' },
-  { href: '#/admin/orders', label: 'Pedidos' },
-  { href: '#/admin/uploads', label: 'Artwork review' },
-  { href: '#/admin/customers', label: 'Clientes' },
-  { href: '#/admin/production', label: 'Produccion' },
-]
 
 function AdminShell({ title, description, hasDtiWorkspace = false, children }: AdminShellProps) {
   const mobileSidebarOpen = useAdminUiStore((state) => state.mobileSidebarOpen)
@@ -31,23 +20,49 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
       <aside id="admin-sidebar" className={`admin-sidebar${mobileSidebarOpen ? ' is-open' : ''}`}>
         <div className="admin-sidebar-head">
           <p className="section-label">RidaosPrint</p>
-          <h2>Operaciones</h2>
-          <p>{hasDtiWorkspace ? 'Operaciones DTI protegidas por Supabase QA. Las áreas legacy de este panel conservan sus datos de demostración.' : 'Demostracion local del panel de revision, produccion, notas internas y salida.'}</p>
+          <h2>Web Control Center</h2>
+          <p>{hasDtiWorkspace ? 'Espacio DTI aislado en QA. El resto del panel es una muestra local.' : 'Administra la tienda, sus contenidos y sus controles.'}</p>
         </div>
         <div className="admin-sidebar-mode">
           <span className={`status-badge ${hasDtiWorkspace ? 'status-info' : 'status-warning'}`}>{hasDtiWorkspace ? 'DTI QA · acceso por rol' : 'Modo demo · no operativo'}</span>
-          <span className="status-badge status-muted">{hasDtiWorkspace ? 'Legacy · datos simulados' : 'Datos simulados · no son pedidos reales'}</span>
+          {hasDtiWorkspace ? <span className="status-badge status-muted">Las demás áreas son muestras</span> : null}
         </div>
-        <nav aria-label="Admin" className="admin-sidebar-nav">
-          {adminNavigation.map((item) => (
-            <a
-              className={`admin-sidebar-link${currentHash === item.href ? ' is-active' : ''}`}
-              href={item.href}
-              key={item.href}
-              onClick={closeMobileSidebar}
-            >
-              {item.label}
-            </a>
+        <nav aria-label="Navegación del panel" className="admin-sidebar-nav">
+          <a
+            aria-current={isAdminNavigationItemActive(ADMIN_HOME.href, currentHash) ? 'page' : undefined}
+            className={`admin-sidebar-link${isAdminNavigationItemActive(ADMIN_HOME.href, currentHash) ? ' is-active' : ''}`}
+            href={ADMIN_HOME.href}
+            onClick={closeMobileSidebar}
+          >
+            <span>{ADMIN_HOME.label}</span>
+            <small>Muestra</small>
+          </a>
+          {ADMIN_NAVIGATION.map((group) => (
+            <details className="admin-sidebar-group" key={group.id} open={group.openByDefault}>
+              <summary>{group.label}</summary>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <a
+                        aria-current={isAdminNavigationItemActive(item.href, currentHash) ? 'page' : undefined}
+                        className={`admin-sidebar-link${isAdminNavigationItemActive(item.href, currentHash) ? ' is-active' : ''}`}
+                        href={item.href}
+                        onClick={closeMobileSidebar}
+                      >
+                        <span>{item.label}</span>
+                        <small>{item.status === 'demo' ? 'Muestra' : 'En preparación'}</small>
+                      </a>
+                    ) : (
+                      <div aria-disabled="true" className="admin-sidebar-link is-pending">
+                        <span>{item.label}</span>
+                        <small>En preparación</small>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
           ))}
         </nav>
       </aside>
@@ -64,9 +79,8 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
                 <span>Las demás áreas siguen siendo demos</span>
                 <span>Permisos comprobados por Supabase en cada acción</span>
               </> : <>
-                <span>Demostracion local</span>
-                <span>Los cambios solo afectan datos de muestra</span>
-                <span>No conecta con pedidos DTI ni con Supabase</span>
+                <span>Demostración local · no modifica datos de negocio</span>
+                <span>Pedidos, permisos y contenidos mostrados son muestras</span>
               </>}
             </div>
           </div>

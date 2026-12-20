@@ -163,18 +163,18 @@ function ContentStudioPage() {
 
       <div className="admin-overview-strip cms-studio-strip">
         <article className="content-card admin-overview-card cms-studio-banner">
-          <p className="section-label">Edicion local</p>
-          <h3>Este panel no escribe en disco ni toca el storefront en vivo.</h3>
-          <p>Guarda respaldos locales y mantiene el contenido de trabajo separado del storefront publicado.</p>
+          <p className="section-label">Borrador local de este navegador</p>
+          <h3>Los cambios se guardan en este navegador; no se publican.</h3>
+          <p>Los borradores se conservan en el almacenamiento local de este navegador. No se sincronizan con un servidor ni cambian el sitio publicado.</p>
           <div className="catalog-card-actions cms-preview-actions">
             <span className={`status-badge ${previewEnabled ? 'status-info' : 'status-muted'}`}>
-              Vista previa {previewEnabled ? 'activo' : 'inactivo'}
+              Vista previa local {previewEnabled ? 'activa' : 'inactiva'}
             </span>
             <button
               className="action-button action-button-muted"
               onClick={() => {
                 setPreviewEnabled(true)
-                success('Vista previa activada', 'La navegacion publica ya puede leer los cambios guardados localmente.', 2200)
+                success('Vista previa local activada', 'Este navegador puede revisar los borradores del sitio. No se ha publicado ningún cambio.', 2200)
               }}
               type="button"
             >
@@ -184,14 +184,14 @@ function ContentStudioPage() {
               className="action-button action-button-muted"
               onClick={() => {
                 setPreviewEnabled(false)
-                success('Vista previa desactivada', 'La web vuelve a la version base visible.', 2200)
+                success('Vista previa local desactivada', 'Este navegador vuelve a mostrar la versión base del sitio.', 2200)
               }}
               type="button"
             >
               Desactivar vista previa
             </button>
             <a className="action-button action-link-button" href="?cmsPreview=1#/">
-              Abrir home en vista previa
+              Revisar home con borradores
             </a>
           </div>
         </article>
@@ -217,7 +217,7 @@ function ContentStudioPage() {
             <input accept="application/json" aria-label="Importar contenido JSON" className="sr-only" onChange={handleImportChange} ref={importRef} type="file" />
           </div>
         }
-        description="Filtra por tipo de zona, busca por ID y abre el documento asociado."
+        description="Edita borradores locales, busca por zona y guarda o exporta una copia de este navegador."
         title="Zonas editables"
       >
         <AdminFilterBar>
@@ -368,8 +368,8 @@ function ContentStudioPage() {
               </ul>
             </article>
             <article className="content-card cms-status-note">
-              <p className="section-label">Publicacion de contenido</p>
-              <p>La publicacion de contenido sigue un flujo de aprobacion visual antes de consolidar cambios.</p>
+              <p className="section-label">Ejemplo de flujo editorial</p>
+              <p>Este panel ilustra una revisión interna. No registra aprobaciones reales ni publica contenido.</p>
               <AdminApprovalChainsPanel
                 chains={[
                   {

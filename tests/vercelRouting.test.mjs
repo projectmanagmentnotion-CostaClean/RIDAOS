@@ -4,6 +4,7 @@ import test from 'node:test'
 
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
 const rewrites = new Map(config.rewrites.map(({ source, destination }) => [source, destination]))
+const deployIgnore = readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8')
 
 test('SEO asset rewrite sources are backed by the dynamic Vercel function, not public files', () => {
   assert.equal(rewrites.get('/robots.txt'), '/api/seo-assets?asset=robots')
@@ -34,5 +35,11 @@ test('canonical and legacy route families plus commerce routes reach the SPA ent
     ['/mi-cuenta/:path*', '/index.html'],
   ]) {
     assert.equal(rewrites.get(route), expected, route)
+  }
+})
+
+test('direct Preview archives exclude local builds, environment files, private QA and Git history', () => {
+  for (const excluded of ['/dist', '.env', '.env.*', '.git/', 'node_modules/', 'qa-artifacts/', 'qa-backups/']) {
+    assert.ok(deployIgnore.split(/\r?\n/).includes(excluded), `expected .vercelignore to exclude ${excluded}`)
   }
 })

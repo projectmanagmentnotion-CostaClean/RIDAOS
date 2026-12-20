@@ -5381,7 +5381,57 @@ body.lenis {
 
 .admin-sidebar-nav {
   display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.admin-sidebar-group {
+  border-top: 1px solid var(--ops-border);
+  padding-top: 7px;
+}
+
+.admin-sidebar-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--ops-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.admin-sidebar-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-sidebar-group > summary::after {
+  content: '+';
+  color: var(--ops-muted);
+  font-size: 1rem;
+}
+
+.admin-sidebar-group[open] > summary::after {
+  content: '−';
+}
+
+.admin-sidebar-group > summary:hover,
+.admin-sidebar-group > summary:focus-visible {
+  background: var(--ops-surface-muted);
+  color: var(--ops-ink);
+}
+
+.admin-sidebar-group ul {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 2px 0 0;
+  list-style: none;
 }
 
 .admin-sidebar-mode {
@@ -5391,8 +5441,11 @@ body.lenis {
 }
 
 .admin-sidebar-link {
-  display: block;
-  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
   border-radius: 10px;
   color: var(--ops-muted);
   text-decoration: none;
@@ -5400,8 +5453,31 @@ body.lenis {
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
+.admin-sidebar-link span {
+  min-width: 0;
+}
+
+.admin-sidebar-link small {
+  flex: 0 0 auto;
+  color: var(--ops-muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.admin-sidebar-link.is-pending {
+  cursor: default;
+  opacity: 0.75;
+}
+
 .admin-sidebar-link:hover,
 .admin-sidebar-link:focus-visible {
+  background: var(--ops-accent-soft);
+  color: var(--ops-ink);
+  transform: translateY(-1px);
+}
+
+.admin-sidebar-link[href]:hover {
   background: var(--ops-accent-soft);
   color: var(--ops-ink);
   transform: translateY(-1px);

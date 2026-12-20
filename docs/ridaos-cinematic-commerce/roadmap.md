@@ -8,6 +8,20 @@ DTI remains fail-closed and uncertified on this Preview: the three `VITE_DTI_*` 
 
 Phase 13B dashboard design-system foundation uses the existing scoped operational tokens, React Aria Components for dashboard tabs, and TanStack Table for the five-row demo list; no virtualization is warranted by that fixture. Legacy operations remain explicitly simulated and DTI stays separate. No operational or customer data integration has begun. Details: [deployment checkpoint](phase-12b-13b-preview-deployment-checkpoint-2026-12-18.md).
 
+### Phase 13 product scope — owner reset 2026-12-20
+
+The forward product scope is **Ecommerce**, **Customer Area**, and **RIDAOS Web Control Center**. The previous Phase 13A operations sitemap and proposed roles are retained as historical audit material only. Do not plan new CRM, ERP, standalone accounting or invoicing, employee management, business inventory, or advanced production management: RIDAOS already has business-management software. Do not delete existing modules until route, import, persistence, security and test dependencies have been audited. Existing demo modules must stay clearly labelled and must not imply real business records or permissions.
+
+Framework check: GitHub's latest stable release is DDF 1.4.0 (`v1.4.0`, published 2026-12-20; Brand Motion & Seamless Transitions). This project's existing adoption remains pinned to 1.1.0. Review the release diff and project-specific acceptance before changing that pin; do not replace AGENTS.md or silently migrate the project's adopted framework.
+
+| Phase | Current objective | Completion gate |
+| --- | --- | --- |
+| 13B · Web Control Center | Consolidate app shell, navigation, demo/live states, reusable filters/tables and responsive contexts using React Aria Components and TanStack Table already installed | Actual routes only; unfinished destinations are non-interactive; demos labelled; empty/error/loading and keyboard/responsive acceptance documented |
+| 13C · CMS | Secure products/categories/prices/services/content/media/SEO drafts, preview, versions and recovery | Auth/RLS, server-side validation, audit and recovery verified in isolated QA; no public publishing from this phase |
+| 13D · Ecommerce | Consolidate cart, checkout, guest purchase, server price checks, Stripe Payment Element, wallet availability, payment idempotency, secure artwork and quotes | DTI-only Production policy retained; sandbox proof, server validation and replay/cleanup tests; no live payment or real email |
+| 13E · Customer Area | Real sign-in, personal/business profile, addresses, order/quote/file history and tracking | Auth providers, privacy/legal basis, account ownership and RLS approved and tested in QA |
+| 13F · Security/integrations | Supabase Auth/RLS, server-enforced roles, admin MFA/audit, abuse controls, Stripe/Brevo and existing-business-software connector if an authorized interface exists | Least privilege, environment isolation, recovery, observability and owner-approved external scope; no Production mutation |
+
 ### Phase 12 exit criteria
 
 | Workstream | State | Evidence / remaining gate |
@@ -23,7 +37,9 @@ Latest Preview load observation (2026-12-18): vehicle route Navigation Timing 26
 
 ### Phase 13B start
 
-The operational dashboard design system now includes a UI-only prototype using React Aria Components 1.23.0 for accessible dashboard tabs and TanStack React Table 9.3.1 for a sortable semantic table over the existing five simulated orders. The orders filters remain active, sorting is available by column, and the mobile table uses labeled horizontal scrolling. The panel stays explicitly demo-only; no real orders, DTI, Supabase or quote data are connected. TanStack Virtual was not added because five fixture rows do not warrant it. This fulfills the design-system start without meeting the separate pilot/data-permissions gate for a real operations dashboard. `npm audit` is clear after the newly resolved development-tool advisories. The updated local UI is now on protected Preview; browser verification confirms the demo tabs and sortable sample table. Vercel CLI deployment metadata does not include a Git SHA, so provenance is established from the reviewed local source manifest instead.
+Phase 13B follows the owner-approved Web Control Center scope, not the superseded operations/ERP proposal. The shell consolidation groups ecommerce, content and control-center destinations, labels existing local demos, and shows unfinished destinations as non-interactive status text. Legacy screens remain routable and marked as samples until their dependencies are audited. The demo has no real ecommerce, customer or general Supabase records. DTI remains separately gated. TanStack Virtual remains unnecessary for the five-row fixture; use it only if a real, measured list justifies it.
+
+Phase 13C local boundary: Content Studio edits browser-local drafts. Saved overrides and preview flags use this browser's localStorage; exports are local JSON downloads. This is not a connected CMS, shared revision history, authenticated approval, or server publication. The UI now states those limits explicitly. Real multi-user CMS remains gated on a separately authorized QA Auth/RLS implementation and data model; no remote CMS data is claimed.
 
 ### Phase 13B local laboratory follow-up — 2026-12-18
 
@@ -37,7 +53,7 @@ Three fresh unthrottled Chromium runs per route/viewport (Home, DTI, vans, Admin
 
 ### Phase 13A exit criteria
 
-The audit deliverables are the comparison matrix, ADR, sitemap, module inventory, process states and role matrix in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md). Acceptance is architectural only. Do not start a full dashboard build until an owner selects a pilot workflow and its real data/permissions. Keep current general Admin demo clearly marked; preserve isolated DTI QA.
+The comparison matrix and ADR in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md) remain historical evidence. Its CRM, finance, inventory, employee and advanced-production proposals are superseded for forward planning by the scope reset above. Existing implementations remain preserved while their dependencies and security are audited.
 
 La [Preview de revisión de Phase 11B](https://ridaos-crnu3wh7a-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) figura READY con protección SSO. El [checkpoint](phase-11b-checkpoint.md) recoge los pendientes de fotografía y aprobación.
 

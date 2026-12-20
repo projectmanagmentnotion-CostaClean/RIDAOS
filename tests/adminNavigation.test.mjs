@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { ADMIN_HOME, ADMIN_NAVIGATION, isAdminNavigationItemActive } from '../src/admin/navigation/adminNavigation.mjs'
+
+const existingRoutes = new Set([
+  '#/admin',
+  '#/admin/orders',
+  '#/admin/content',
+  '#/admin/reporting',
+  '#/admin/accounts',
+  '#/admin/service',
+  '#/admin/uploads',
+  '#/admin/customers',
+  '#/admin/production',
+])
+
+test('admin navigation uses the approved ecommerce and Web Control Center groups', () => {
+  assert.deepEqual(ADMIN_NAVIGATION.map(({ label }) => label), [
+    'Ecommerce', 'Contenido', 'Control Center', 'Otras muestras existentes',
+  ])
+  assert.equal(ADMIN_HOME.label, 'Inicio')
+})
+
+test('only existing routes are links; unfinished areas are explicitly planned text', () => {
+  const items = ADMIN_NAVIGATION.flatMap(({ items: groupItems }) => groupItems)
+  const linkedRoutes = items.filter(({ href }) => href).map(({ href }) => href)
+  const planned = items.filter(({ status }) => status === 'planned')
+
+  assert.ok(linkedRoutes.every((href) => existingRoutes.has(href)))
+  assert.ok(planned.length > 0)
+  assert.ok(planned.every(({ href }) => href === undefined))
+  assert.ok(items.filter(({ href }) => href).every(({ status }) => status === 'demo'))
+})
+
+test('nested order detail routes keep their parent navigation item active', () => {
+  assert.equal(isAdminNavigationItemActive('#/admin', '#/admin'), true)
+  assert.equal(isAdminNavigationItemActive('#/admin', '#/admin/orders'), false)
+  assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/orders'), true)
+  assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/orders/RP-24031'), true)
+  assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/content'), false)
+})

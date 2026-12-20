@@ -50,3 +50,14 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 3. Keep CMS and ecommerce in demo/fail-closed state until the isolated QA service authorization and credentials are available; do not widen scopes or use Production.
 4. Audit dependencies before removing any legacy module.
 5. Continue Phase 13C with a reviewable CMS persistence and authorization design using existing architecture; proceed through 13D–13F only behind their stated data, security and payment gates.
+
+## Latest continuation — 2026-12-20
+
+- Source commit: `dadb002` (`feat(admin): compact CMS zone review`), on `feat/ridaos-phase-12b-automotive-carousel`.
+- CMS zones now display eight entries per page with a result range, accessible navigation, and filter-shrink clamping. The advanced JSON editor is a native collapsed disclosure. This changes presentation only; storage remains browser-local.
+- Verification on the committed source: `npm test` 196/196 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,942 modules); `git diff --check` PASS.
+- The updated archive passed Vercel dry-run with one chunk at 15,323,896 bytes. `.env.local`, `.git`, tests, QA reports/backups, and `api/qa/brevo-sandbox-probe.mjs` were excluded.
+- Protected Preview: https://ridaos-icln1s7ke-projectmanagmentnotion-costacleans-projects.vercel.app/ , deployment `dpl_32iLwGztiTnUnQT5EuzkzLEQnDRu`, `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated browser review confirmed the CMS first and second page ranges (1–8 / 9–16 of 115) and the advanced JSON disclosure closed by default. The review tab is left open.
+- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. No push or merge was performed.
+- This is a focused CMS interaction check, not full responsive/keyboard/accessibility certification. Phase 13 remains open: general CMS persistence and publication, non-DTI commerce, general customer accounts, and shared roles need an authorized non-production project and approved data scope; DTI QA must stay separate. Release status remains **NO-GO**.
+- Browser-only additions could not be tested against loopback because the isolated Chrome environment timed out to `127.0.0.1`; after protected deployment, the same built Preview was successfully inspected instead.

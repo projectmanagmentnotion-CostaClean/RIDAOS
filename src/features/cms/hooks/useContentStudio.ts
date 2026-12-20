@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import type { CmsDocument, CmsDocumentType, CmsSnapshot, CmsZoneView } from '../types/cms'
 import { mockContentRepository } from '../services/mockContentRepository'
 import { cloneCmsPayload, stringifyCmsPayload } from '../utils/cmsSerialization'
+import { getCmsZonePayload, mergeCmsZonePayload } from '../utils/cmsZonePayload.mjs'
 
 type DraftState = {
   sourcePath: string | null
@@ -138,19 +139,28 @@ export function useContentStudio(): UseContentStudioState {
     }
   }, [draftState.payload, draftState.rawJson, draftState.sourcePath, selectedDocument])
 
+  const selectedPayloadKey = selectedZone && selectedDocument
+    ? selectedDocument.zonePayloadKeys?.[selectedZone.id]
+    : undefined
+  const draftZonePayload = useMemo(
+    () => getCmsZonePayload(effectiveDraft.payload, selectedPayloadKey),
+    [effectiveDraft.payload, selectedPayloadKey],
+  )
+
   const setDraftPayload = useCallback(
     (value: unknown) => {
       if (!selectedDocument) {
         return
       }
 
+      const payload = mergeCmsZonePayload(effectiveDraft.payload, selectedPayloadKey, value)
       setDraftState({
         sourcePath: selectedDocument.sourcePath,
-        payload: value,
-        rawJson: stringifyCmsPayload(value),
+        payload,
+        rawJson: stringifyCmsPayload(payload),
       })
     },
-    [selectedDocument],
+    [effectiveDraft.payload, selectedDocument, selectedPayloadKey],
   )
 
   const setRawJson = useCallback(
@@ -281,7 +291,7 @@ export function useContentStudio(): UseContentStudioState {
     selectedZoneId: activeZoneId,
     selectedZone,
     selectedDocument,
-    draftPayload: effectiveDraft.payload,
+    draftPayload: draftZonePayload,
     rawJson: effectiveDraft.rawJson,
     statusMessage,
     isLoading: false,

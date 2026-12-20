@@ -49,6 +49,10 @@ The 115-zone local CMS index is now rendered eight items at a time with an acces
 
 Follow-up: remove the read-only `siteMap` registry from the list of editable CMS documents. It was being selected first and rendered all 115 metadata records as form fields, defeating pagination and implying that route metadata was normal content. The map remains available for lookup; only actual content/configuration documents enter the draft editor. Regression test added. Final focused check: `npm test` 197/197; lint and TypeScript/Vite build PASS.
 
+### Phase 13C section editor follow-up — 2026-12-20
+
+Home zones share one source document. The visual editor now projects only the selected mapped section and merges edits back into that document while preserving sibling sections; raw JSON remains the complete document for advanced editing and export. The seven Home zone mappings are explicit. Tests cover projection, sibling preservation and unchanged whole-document behavior for unmapped documents. Full suite: 199/199; lint, TypeScript/Vite build and diff check PASS. This remains browser-local draft editing, not shared persistence or publishing.
+
 ### Phase 13B local laboratory follow-up — 2026-12-18
 
 Lighthouse 13.9.0 on the existing local build reported mobile scores Home 96, van product 84, and DTI product 95; Accessibility was 100 on each route. Corresponding LCP was 2.6 s, 4.5 s, and 2.7 s; CLS 0.064, 0, and 0; TBT 30 ms, 90 ms, and 130 ms. This narrows the next performance work to the van route while retaining lab-only status. Local Vite Preview cannot serve Vercel's host-aware SEO function, so robots/sitemap Lighthouse failures there are not treated as production defects. Full site and production-like endpoint verification remain open; see the resume checkpoint.

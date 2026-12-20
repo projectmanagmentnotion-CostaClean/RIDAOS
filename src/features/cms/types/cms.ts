@@ -9,6 +9,7 @@ export type CmsDocumentDefinition = {
   sourcePath: string
   type: CmsDocumentType
   zoneIds: string[]
+  zonePayloadKeys?: Record<string, string>
   payload: unknown
 }
 

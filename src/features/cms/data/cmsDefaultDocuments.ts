@@ -67,6 +67,15 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     description: 'Hero, metricas, foundation, proceso y bloques de confianza de la home.',
     sourcePath: CMS_DOCUMENT_SOURCE_PATHS.homeContent,
     type: 'section',
+    zonePayloadKeys: {
+      HOME_HERO: 'homeHeroContent',
+      HOME_METRICS: 'homeMetricsContent',
+      HOME_FOUNDATION: 'homeFoundationContent',
+      HOME_PROCESS: 'homeProcessContent',
+      HOME_EDITORIAL: 'homeEditorialContent',
+      HOME_PREPARATION: 'homePreparationContent',
+      HOME_TRUST: 'homeTrustContent',
+    },
     zoneIds: [
       'HOME_HERO',
       'HOME_METRICS',

@@ -68,3 +68,12 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Verification: `npm test` 197/197 PASS, including a regression check that the zone registry is not an editable CMS document; lint, TypeScript/Vite build and diff check PASS.
 - Updated protected Preview: https://ridaos-dsy4aw6gb-projectmanagmentnotion-costacleans-projects.vercel.app/ , deployment `dpl_8z9vwcQdPv89RyMzKcpZv83HvCZQ`, `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated browser verified the CMS summary shows 13 documents, the first editor is `Contenido de home`, its source points to `src/content/homeContent.ts`, and the advanced JSON disclosure is closed. Review tab left open.
 - No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. No push or merge. Full Phase 13 remains open under the existing QA authorization and security gates.
+# Resume update — Home zone editor
+
+- Source HEAD at start: `35e1151` (`docs: record CMS source boundary preview`).
+- Local implementation in progress: Home section fields now map per editable zone. The visual editor projects only that section and merges saves into the full local draft, retaining its sibling sections. The advanced JSON editor stays document-wide.
+- Verification: `npm test` 199/199 PASS; lint PASS; TypeScript/Vite production build PASS; `git diff --check` PASS.
+- Scope remains browser-local drafts. No Supabase, general QA schema, customer records, Production or provider configuration was changed.
+- External blocker unchanged: no dedicated authorized non-DTI QA project/data boundary for shared CMS, ecommerce, customer accounts and server role policies. Do not repurpose DTI QA.
+- Next: commit this focused fix and update protected Preview if the final diff remains limited to the CMS editor/docs. Then continue Phase 13B dashboard and 13C source/persistence gaps without claiming shared persistence. Phase 13D–F gates remain open as in the roadmap.
+

@@ -1,5 +1,5 @@
 import type { ContentRepository } from './contentRepository'
-import type { CmsDocument, CmsSnapshot, CmsZoneView } from '../types/cms'
+import type { CmsDocument, CmsHistoryRevision, CmsSnapshot, CmsZoneView } from '../types/cms'
 
 const futureRepositoryError = () =>
   new Error('FutureSupabaseContentRepository is a placeholder. Real CMS persistence is not active yet.')
@@ -17,11 +17,19 @@ export class FutureSupabaseContentRepository implements ContentRepository {
     throw futureRepositoryError()
   }
 
+  async getDocumentHistory(): Promise<CmsHistoryRevision[]> {
+    throw futureRepositoryError()
+  }
+
   async saveDocument(): Promise<CmsDocument> {
     throw futureRepositoryError()
   }
 
   async resetDocument(): Promise<CmsDocument> {
+    throw futureRepositoryError()
+  }
+
+  async restoreDocumentRevision(): Promise<CmsDocument> {
     throw futureRepositoryError()
   }
 

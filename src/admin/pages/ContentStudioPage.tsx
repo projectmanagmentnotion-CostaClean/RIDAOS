@@ -43,6 +43,7 @@ function ContentStudioPage() {
     selectedZoneId,
     selectedZone,
     selectedDocument,
+    documentHistory,
     draftPayload,
     rawJson,
     statusMessage,
@@ -55,6 +56,7 @@ function ContentStudioPage() {
     setRawJson,
     saveDocument,
     resetDocument,
+    restoreDocumentRevision,
     resetAll,
     exportSnapshot,
     importSnapshot,
@@ -110,6 +112,25 @@ function ContentStudioPage() {
           success('Estudio reiniciado', 'Los cambios locales se han limpiado.')
         } catch (error) {
           setLocalError(error instanceof Error ? error.message : 'No se pudo reiniciar la copia local.')
+        }
+      },
+    })
+  }
+
+  const handleRestoreRevision = (revisionId: string, updatedAt: string) => {
+    confirm({
+      title: 'Restaurar versión local',
+      description: `Se aplicará la versión guardada el ${new Date(updatedAt).toLocaleString('es-ES')}. La revisión actual seguirá en el historial de este navegador.`,
+      cancelLabel: 'Cancelar',
+      confirm: { label: 'Restaurar versión', intent: 'default' },
+      intent: 'default',
+      onConfirm: async () => {
+        setLocalError('')
+        try {
+          await restoreDocumentRevision(revisionId)
+          success('Versión restaurada', 'La revisión se aplicó al borrador local de este navegador.')
+        } catch (error) {
+          setLocalError(error instanceof Error ? error.message : 'No se pudo restaurar la versión local.')
         }
       },
     })
@@ -308,6 +329,27 @@ function ContentStudioPage() {
                 </div>
                 <CmsFieldEditor label="Contenido" onChange={setDraftPayload} value={draftPayload} />
               </article>
+
+              <details className="cms-json-advanced cms-revision-history">
+                <summary>Historial local · {documentHistory.length} versiones</summary>
+                <article className="content-card cms-revision-history__body">
+                  <p>Las versiones se guardan solo en este navegador (máximo 20 por documento). No son un historial compartido.</p>
+                  {documentHistory.length === 0 ? (
+                    <p>Aún no hay versiones guardadas para este documento.</p>
+                  ) : (
+                    <ol className="cms-revision-history__list">
+                      {documentHistory.map((revision) => (
+                        <li key={revision.id}>
+                          <time dateTime={revision.updatedAt}>{new Date(revision.updatedAt).toLocaleString('es-ES')}</time>
+                          <button className="action-button action-button-muted" onClick={() => handleRestoreRevision(revision.id, revision.updatedAt)} type="button">
+                            Restaurar
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </article>
+              </details>
 
               <CmsJsonEditor onApply={handleApplyJson} onChange={setRawJson} value={rawJson} />
             </div>

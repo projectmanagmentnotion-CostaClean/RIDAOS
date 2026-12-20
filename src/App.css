@@ -5624,6 +5624,38 @@ body.lenis {
   background: var(--ops-surface-muted);
 }
 
+.cms-revision-history__body {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.cms-revision-history__body > p {
+  margin: 0;
+  color: var(--ops-muted);
+}
+
+.cms-revision-history__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cms-revision-history__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ops-border);
+}
+
+.cms-revision-history__list time {
+  color: var(--ops-muted);
+}
+
 @media (max-width: 720px) {
   .admin-control-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -5632,6 +5664,11 @@ body.lenis {
   .admin-control-summary,
   .admin-control-next,
   .admin-control-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cms-revision-history__list li {
     align-items: flex-start;
     flex-direction: column;
   }

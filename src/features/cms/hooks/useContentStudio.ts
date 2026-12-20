@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react'
-import type { CmsDocument, CmsDocumentType, CmsSnapshot, CmsZoneView } from '../types/cms'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { CmsDocument, CmsDocumentType, CmsHistoryRevision, CmsSnapshot, CmsZoneView } from '../types/cms'
 import { mockContentRepository } from '../services/mockContentRepository'
 import { cloneCmsPayload, stringifyCmsPayload } from '../utils/cmsSerialization'
 import { getCmsZonePayload, mergeCmsZonePayload } from '../utils/cmsZonePayload.mjs'
@@ -19,6 +19,7 @@ type UseContentStudioState = {
   selectedZoneId: string | null
   selectedZone: CmsZoneView | null
   selectedDocument: CmsDocument | null
+  documentHistory: CmsHistoryRevision[]
   draftPayload: unknown
   rawJson: string
   statusMessage: string
@@ -31,6 +32,7 @@ type UseContentStudioState = {
   setRawJson: (value: string) => void
   saveDocument: () => Promise<void>
   resetDocument: () => Promise<void>
+  restoreDocumentRevision: (revisionId: string) => Promise<void>
   resetAll: () => Promise<void>
   exportSnapshot: () => Promise<void>
   importSnapshot: (file: File) => Promise<void>
@@ -73,6 +75,7 @@ export function useContentStudio(): UseContentStudioState {
   const [filter, setFilter] = useState<CmsDocumentType | 'all'>('all')
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(initialStudioState.zones[0]?.id ?? null)
   const [statusMessage, setStatusMessage] = useState('Edicion local activa.')
+  const [documentHistoryState, setDocumentHistoryState] = useState<{ sourcePath: string | null; revisions: CmsHistoryRevision[] }>({ sourcePath: null, revisions: [] })
   const [draftState, setDraftState] = useState<DraftState>(() => {
     const firstDocument = initialStudioState.documents.find((document) =>
       document.zoneIds.includes(initialStudioState.zones[0]?.id ?? ''),
@@ -116,6 +119,19 @@ export function useContentStudio(): UseContentStudioState {
 
     return documents.find((document) => document.zoneIds.includes(selectedZone.id)) ?? null
   }, [documents, selectedZone])
+
+  useEffect(() => {
+    if (!selectedDocument) return
+    let active = true
+    void mockContentRepository.getDocumentHistory(selectedDocument.sourcePath).then((history) => {
+      if (active) setDocumentHistoryState({ sourcePath: selectedDocument.sourcePath, revisions: history })
+    })
+    return () => { active = false }
+  }, [selectedDocument])
+
+  const documentHistory = selectedDocument?.sourcePath === documentHistoryState.sourcePath
+    ? documentHistoryState.revisions
+    : []
 
   const effectiveDraft = useMemo(() => {
     if (!selectedDocument) {
@@ -208,6 +224,7 @@ export function useContentStudio(): UseContentStudioState {
     const nextZones = await mockContentRepository.getZones()
     setAllZones(nextZones)
     setDraftState(buildDraftFromDocument(saved))
+    setDocumentHistoryState({ sourcePath: saved.sourcePath, revisions: await mockContentRepository.getDocumentHistory(saved.sourcePath) })
     setStatusMessage(`Cambios guardados localmente para ${saved.label}.`)
   }, [effectiveDraft.payload, selectedDocument])
 
@@ -221,7 +238,18 @@ export function useContentStudio(): UseContentStudioState {
     const nextZones = await mockContentRepository.getZones()
     setAllZones(nextZones)
     setDraftState(buildDraftFromDocument(reset))
+    setDocumentHistoryState({ sourcePath: reset.sourcePath, revisions: await mockContentRepository.getDocumentHistory(reset.sourcePath) })
     setStatusMessage(`Reset aplicado: ${reset.label} vuelve al default del repositorio.`)
+  }, [selectedDocument])
+
+  const restoreDocumentRevision = useCallback(async (revisionId: string) => {
+    if (!selectedDocument) return
+    const restored = await mockContentRepository.restoreDocumentRevision(selectedDocument.sourcePath, revisionId)
+    setDocuments((current) => current.map((document) => (document.sourcePath === restored.sourcePath ? restored : document)))
+    setAllZones(await mockContentRepository.getZones())
+    setDocumentHistoryState({ sourcePath: restored.sourcePath, revisions: await mockContentRepository.getDocumentHistory(restored.sourcePath) })
+    setDraftState(buildDraftFromDocument(restored))
+    setStatusMessage(`Versión local restaurada para ${restored.label}.`)
   }, [selectedDocument])
 
   const resetAll = useCallback(async () => {
@@ -291,6 +319,7 @@ export function useContentStudio(): UseContentStudioState {
     selectedZoneId: activeZoneId,
     selectedZone,
     selectedDocument,
+    documentHistory,
     draftPayload: draftZonePayload,
     rawJson: effectiveDraft.rawJson,
     statusMessage,
@@ -303,6 +332,7 @@ export function useContentStudio(): UseContentStudioState {
     setRawJson,
     saveDocument,
     resetDocument,
+    restoreDocumentRevision,
     resetAll,
     exportSnapshot,
     importSnapshot,

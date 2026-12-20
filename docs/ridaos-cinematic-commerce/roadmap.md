@@ -17,12 +17,12 @@ Framework check: GitHub's latest stable release is DDF 1.4.0 (`v1.4.0`, publishe
 | Phase | Current objective | Current state | Completion gate |
 | --- | --- | --- | --- |
 | 13B · Web Control Center | Consolidate app shell, navigation, demo/live states, reusable filters/tables and responsive contexts using existing React Aria Components and TanStack Table | Foundation and route grouping implemented; sample screens remain explicitly local. Content zone list now paginates at eight entries and advanced JSON is collapsed by default. | Authenticated visual review of this change, responsive/keyboard acceptance, and verified loading/error/empty states on connected repositories. |
-| 13C · CMS | Secure products/categories/prices/services/content/media/SEO drafts, preview, versions and recovery | Local browser drafts and export/import exist. No shared persistence, authenticated approval, durable history, or server publication. | Auth/RLS, server-side validation, audit and recovery verified in a separately authorized QA project; no public publishing from this phase. |
+| 13C · CMS | Secure products/categories/prices/services/content/media/SEO drafts, preview, versions and recovery | Browser-local drafts, preview, export/import and a bounded 20-version local history with restore exist. No shared persistence, authenticated approval, server audit or publication. | Auth/RLS, server-side validation, audit and recovery verified in a separately authorized QA project; no public publishing from this phase. |
 | 13D · Ecommerce | Consolidate cart, checkout, guest purchase, server price checks, Stripe Payment Element, wallet availability, payment idempotency, secure artwork and quotes | DTI implementation and isolated QA controls exist; other catalog purchases remain quote-first. The latest general Preview remains fail-closed and is not certified for DTI checkout. | DTI-only Production policy retained; current Preview sandbox proof, server validation and replay/cleanup tests; no live payment or real email. |
 | 13E · Customer Area | Real sign-in, personal/business profile, addresses, order/quote/file history and tracking | Only existing DTI guest-order access is backed by the specific DTI flow. General account, address and cross-service history are not connected. | Auth providers, privacy/legal basis, account ownership and RLS approved and tested in QA. |
 | 13F · Security/integrations | Supabase Auth/RLS, server-enforced roles, admin MFA/audit, abuse controls, Stripe/Brevo and existing-business-software connector if an authorized interface exists | DTI and quote safeguards are scoped to their existing flows; a general CMS/ecommerce/customer QA boundary and shared schema are absent. | Least privilege, environment isolation, recovery, observability and owner-approved external scope; no Production mutation. |
 
-Current external blocker: the connected Supabase projects identified so far are DTI QA and DTI Production, plus unrelated workspaces. DTI QA must remain separate from general administration. Implementing shared CMS, accounts, ecommerce and role policies requires a separately authorized non-production project and owner-approved account/data scope. Do not repurpose the DTI schema or write to a remote project as a substitute.
+Current external blocker: the read-only Supabase connector inventory confirms Ridaos DTI QA and DTI Production, but no general Ridaos QA project. SARIBA QA belongs to another organization and is not a candidate. DTI QA must remain separate from general administration. Implementing shared CMS, accounts, ecommerce and role policies requires a separately authorized non-production project and owner-approved account/data scope. Do not repurpose the DTI schema or write to a remote project as a substitute.
 
 ### Phase 12 exit criteria
 
@@ -54,6 +54,16 @@ Follow-up: remove the read-only `siteMap` registry from the list of editable CMS
 Home zones share one source document. The visual editor now projects only the selected mapped section and merges edits back into that document while preserving sibling sections; raw JSON remains the complete document for advanced editing and export. The seven Home zone mappings are explicit. Tests cover projection, sibling preservation and unchanged whole-document behavior for unmapped documents. Full suite: 199/199; lint, TypeScript/Vite build and diff check PASS. This remains browser-local draft editing, not shared persistence or publishing.
 
 Commit `a7553e20dfd9b7c0644c266c02a7c3f75d153ea8` is deployed to the protected Preview (`dpl_3EpA16wCvhir1BuCtfCRWAZ9oUGc`, READY, HTTP 200). Authenticated browser check confirmed Home hero and metrics zones render their own respective fields. No environment variables or external services changed.
+
+### Phase 13C local revision recovery — 2026-12-20
+
+The browser-local repository now keeps up to 20 saved revisions per document and can restore one as a new local version. Existing v1 local overrides are read and migrated to the v2 state shape without deleting them. Restore and reset remain local to the current browser. No shared CMS or server audit is claimed.
+
+Protected Preview `dpl_CP2fiGfZhTuYGCPwFjTDX5dYvd5x` is READY (HTTP 200, Vercel authentication). Authenticated browser QA saved two synthetic local revisions, restored the first as a third, then reset the browser-local test state to zero overrides and zero revisions. No user quote or other personal data was used or transmitted. Full verification: 202/202 tests, lint, build and diff check PASS.
+
+### Phase 13D quote boundary check — 2026-12-20
+
+The quote API has body, consent/version, origin, idempotency, rate-limit and sandbox gates, but the client adapter remains local-only. A read-only Preview variable-name check found the provider key in Preview scope, while the provider approval, DPA/privacy, sender, rate-limit configuration and quote origin settings required to enable the endpoint were absent. No values were read or changed and no email was sent. The endpoint remains fail-closed until its full approval set is configured; Production remains DTI-only.
 
 ### Phase 13B Control Center home — 2026-12-20
 

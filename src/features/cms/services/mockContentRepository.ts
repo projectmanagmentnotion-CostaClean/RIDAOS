@@ -2,9 +2,10 @@ import { siteMap, siteMapById } from '../../../config/siteMap'
 import { cmsDefaultDocuments } from '../data/cmsDefaultDocuments'
 import { CMS_MOCK_STORAGE_EVENT, CMS_MOCK_STORAGE_KEY } from './cmsStorageConstants'
 import type { ContentRepository } from './contentRepository'
-import type { CmsDocument, CmsSnapshot, CmsZoneStatus, CmsZoneView } from '../types/cms'
+import type { CmsDocument, CmsHistoryRevision, CmsSnapshot, CmsZoneStatus, CmsZoneView } from '../types/cms'
 import { cloneCmsPayload } from '../utils/cmsSerialization'
 import { isCmsSnapshot } from '../utils/cmsValidation'
+import { appendCmsHistory } from '../utils/cmsHistory.mjs'
 
 export { CMS_MOCK_STORAGE_EVENT }
 export { CMS_MOCK_STORAGE_KEY }
@@ -16,9 +17,12 @@ type StoredOverride = {
 }
 
 type StoredState = {
-  version: 1
+  version: 2
   overrides: Record<string, StoredOverride>
+  history: Record<string, CmsHistoryRevision[]>
 }
+
+const emptyStoredState = (): StoredState => ({ version: 2, overrides: {}, history: {} })
 
 const defaultDocumentsMap = Object.fromEntries(cmsDefaultDocuments.map((document) => [document.sourcePath, document]))
 
@@ -34,28 +38,31 @@ function readStoredState(): StoredState {
   const storage = getStorage()
 
   if (!storage) {
-    return { version: 1, overrides: {} }
+    return emptyStoredState()
   }
 
   const raw = storage.getItem(CMS_MOCK_STORAGE_KEY)
 
   if (!raw) {
-    return { version: 1, overrides: {} }
+    return emptyStoredState()
   }
 
   try {
-    const parsed = JSON.parse(raw) as Partial<StoredState>
+    const parsed = JSON.parse(raw) as { version?: number; overrides?: Record<string, StoredOverride>; history?: unknown }
 
-    if (parsed.version !== 1 || typeof parsed.overrides !== 'object' || !parsed.overrides) {
-      return { version: 1, overrides: {} }
+    if ((parsed.version !== 1 && parsed.version !== 2) || typeof parsed.overrides !== 'object' || !parsed.overrides) {
+      return emptyStoredState()
     }
 
     return {
-      version: 1,
+      version: 2,
       overrides: parsed.overrides as Record<string, StoredOverride>,
+      history: parsed.version === 2 && typeof parsed.history === 'object' && parsed.history
+        ? Object.fromEntries(Object.entries(parsed.history).filter(([, revisions]) => Array.isArray(revisions))) as Record<string, CmsHistoryRevision[]>
+        : {},
     }
   } catch {
-    return { version: 1, overrides: {} }
+    return emptyStoredState()
   }
 }
 
@@ -124,11 +131,17 @@ export class MockContentRepository implements ContentRepository {
     }
 
     const storedState = readStoredState()
+    const updatedAt = new Date().toISOString()
     storedState.overrides[sourcePath] = {
       sourcePath,
       payload: cloneCmsPayload(payload),
-      updatedAt: new Date().toISOString(),
+      updatedAt,
     }
+    storedState.history = appendCmsHistory(storedState.history, sourcePath, {
+      id: `${updatedAt}-${Math.random().toString(36).slice(2, 8)}`,
+      updatedAt,
+      payload: cloneCmsPayload(payload),
+    })
     writeStoredState(storedState)
 
     return {
@@ -159,7 +172,36 @@ export class MockContentRepository implements ContentRepository {
   }
 
   async resetAll(): Promise<void> {
-    writeStoredState({ version: 1, overrides: {} })
+    writeStoredState(emptyStoredState())
+  }
+
+  async getDocumentHistory(sourcePath: string): Promise<CmsHistoryRevision[]> {
+    const history = readStoredState().history[sourcePath]
+    return (Array.isArray(history) ? history : [])
+      .map((revision) => ({ ...revision, payload: cloneCmsPayload(revision.payload) }))
+      .reverse()
+  }
+
+  async restoreDocumentRevision(sourcePath: string, revisionId: string): Promise<CmsDocument> {
+    const document = defaultDocumentsMap[sourcePath]
+    if (!document) throw new Error(`Unknown CMS source path: ${sourcePath}`)
+
+    const storedState = readStoredState()
+    const history = Array.isArray(storedState.history[sourcePath]) ? storedState.history[sourcePath] : []
+    const revision = history.find((item) => item.id === revisionId)
+    if (!revision) throw new Error('CMS revision is no longer available in this browser.')
+
+    const updatedAt = new Date().toISOString()
+    const payload = cloneCmsPayload(revision.payload)
+    storedState.overrides[sourcePath] = { sourcePath, payload, updatedAt }
+    storedState.history = appendCmsHistory(storedState.history, sourcePath, {
+      id: `${updatedAt}-${Math.random().toString(36).slice(2, 8)}`,
+      updatedAt,
+      payload: cloneCmsPayload(payload),
+    })
+    writeStoredState(storedState)
+
+    return { ...document, payload, updatedAt, isModified: true }
   }
 
   async exportSnapshot(): Promise<CmsSnapshot> {
@@ -195,8 +237,9 @@ export class MockContentRepository implements ContentRepository {
     )
 
     writeStoredState({
-      version: 1,
+      version: 2,
       overrides,
+      history: {},
     })
   }
 }

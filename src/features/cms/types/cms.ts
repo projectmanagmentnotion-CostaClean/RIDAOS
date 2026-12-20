@@ -30,6 +30,12 @@ export type CmsSnapshot = {
   records: CmsSnapshotRecord[]
 }
 
+export type CmsHistoryRevision = {
+  id: string
+  updatedAt: string
+  payload: unknown
+}
+
 export type CmsZoneStatus = 'default' | 'modified'
 
 export type CmsZoneView = EditableZone & {
@@ -41,8 +47,10 @@ export type CmsRepository = {
   getZones: () => Promise<CmsZoneView[]>
   getDocuments: () => Promise<CmsDocument[]>
   getDocumentBySourcePath: (sourcePath: string) => Promise<CmsDocument | null>
+  getDocumentHistory: (sourcePath: string) => Promise<CmsHistoryRevision[]>
   saveDocument: (sourcePath: string, payload: unknown) => Promise<CmsDocument>
   resetDocument: (sourcePath: string) => Promise<CmsDocument>
+  restoreDocumentRevision: (sourcePath: string, revisionId: string) => Promise<CmsDocument>
   resetAll: () => Promise<void>
   exportSnapshot: () => Promise<CmsSnapshot>
   importSnapshot: (snapshot: CmsSnapshot) => Promise<void>

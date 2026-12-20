@@ -18,5 +18,6 @@ test('CMS copy distinguishes browser-local drafts and review from publication', 
   assert.match(source, /Borrador local de este navegador/)
   assert.match(source, /No se sincronizan con un servidor ni cambian el sitio publicado/)
   assert.match(source, /No registra aprobaciones reales ni publica contenido/)
+  assert.match(source, /Ejemplo de flujo editorial · muestra/)
   assert.doesNotMatch(source, /no escribe en disco/i)
 })

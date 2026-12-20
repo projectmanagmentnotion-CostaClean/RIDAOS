@@ -374,6 +374,7 @@ function ContentStudioPage() {
                 chains={[
                   {
                     ...approvalChainBlueprints.content_publish_mock,
+                    label: 'Ejemplo de flujo editorial · muestra',
                     steps: [
                       {
                         id: 'content-publish-admin',

@@ -57,7 +57,7 @@ Commit `a7553e20dfd9b7c0644c266c02a7c3f75d153ea8` is deployed to the protected P
 
 ### Phase 13B Control Center home — 2026-12-20
 
-The `/admin` home now presents truthful implementation states for Ecommerce, local CMS drafts, customer-area connection, and local account/integration samples. It does not show mock production KPIs as if they were live. The former operations dashboard remains accessible at `/admin/operations` and is still marked as sample data. Protected Preview deployment `dpl_DLoSef2diqUN1EcyLej677JpBr5Z` is READY (HTTP 200, Vercel authentication). Authenticated browser review covered desktop and 390 px mobile; no horizontal overflow was present. QA: 201/201 tests, lint, TypeScript/Vite build and diff check PASS. Phase 13 remains open; general QA project and data-boundary approval remain prerequisites for shared CMS/accounts.
+Commit `4c4146af8b02b54918eaa4a595919f6c35925ec1` puts the truthful `/admin` state view in place for Ecommerce, local CMS drafts, customer-area connection, and local account/integration samples. It does not show mock production KPIs as if they were live. The former operations dashboard remains accessible at `/admin/operations` and is still marked as sample data. Protected Preview deployment `dpl_DLoSef2diqUN1EcyLej677JpBr5Z` is READY (HTTP 200, Vercel authentication). Authenticated browser review covered desktop and 390 px mobile; no horizontal overflow was present. QA: 201/201 tests, lint, TypeScript/Vite build and diff check PASS. Phase 13 remains open; general QA project and data-boundary approval remain prerequisites for shared CMS/accounts.
 
 ### Phase 13B local laboratory follow-up — 2026-12-18
 

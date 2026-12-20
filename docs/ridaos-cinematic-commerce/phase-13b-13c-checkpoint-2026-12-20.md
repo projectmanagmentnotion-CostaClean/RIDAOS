@@ -80,7 +80,7 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 
 ## Resume update — Control Center home
 
-- New local UI implementation: `/admin` is now the Web Control Center landing page with current, non-simulated status for Ecommerce, CMS drafts, customer area and integrations. Existing operations dashboard is preserved at `/admin/operations` and remains labeled as sample data.
+- New local UI implementation commit: `4c4146af8b02b54918eaa4a595919f6c35925ec1`. `/admin` is now the Web Control Center landing page with current, non-simulated status for Ecommerce, CMS drafts, customer area and integrations. Existing operations dashboard is preserved at `/admin/operations` and remains labeled as sample data.
 - Tests: 201/201 PASS; lint PASS; TypeScript/Vite build PASS; `git diff --check` PASS.
 - Protected Preview: https://ridaos-9e6zn9fvj-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_DLoSef2diqUN1EcyLej677JpBr5Z`, READY, HTTP 200, Vercel authentication). Browser verified the Control Center at desktop and 390 px mobile, with no horizontal overflow; legacy operations route loads its separate sample dashboard. Preview tab left open at `/admin`.
 - No changes to Production, main, DNS, external credentials, Supabase, Stripe or Brevo. Full Phase 13 remains incomplete under the independent QA-boundary gate in the roadmap.

@@ -61,3 +61,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. No push or merge was performed.
 - This is a focused CMS interaction check, not full responsive/keyboard/accessibility certification. Phase 13 remains open: general CMS persistence and publication, non-DTI commerce, general customer accounts, and shared roles need an authorized non-production project and approved data scope; DTI QA must stay separate. Release status remains **NO-GO**.
 - Browser-only additions could not be tested against loopback because the isolated Chrome environment timed out to `127.0.0.1`; after protected deployment, the same built Preview was successfully inspected instead.
+
+## CMS editor source-boundary follow-up
+
+- Source commit: `3faf387` (`fix(admin): keep CMS zone index read only`). The site map remains the 115-zone lookup index and is no longer part of the editable content-document registry. Selecting `HOME_HERO` now opens the Home content fields instead of the full map.
+- Verification: `npm test` 197/197 PASS, including a regression check that the zone registry is not an editable CMS document; lint, TypeScript/Vite build and diff check PASS.
+- Updated protected Preview: https://ridaos-dsy4aw6gb-projectmanagmentnotion-costacleans-projects.vercel.app/ , deployment `dpl_8z9vwcQdPv89RyMzKcpZv83HvCZQ`, `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated browser verified the CMS summary shows 13 documents, the first editor is `Contenido de home`, its source points to `src/content/homeContent.ts`, and the advanced JSON disclosure is closed. Review tab left open.
+- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. No push or merge. Full Phase 13 remains open under the existing QA authorization and security gates.

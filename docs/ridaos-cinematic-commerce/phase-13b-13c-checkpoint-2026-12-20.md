@@ -71,9 +71,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 # Resume update — Home zone editor
 
 - Source HEAD at start: `35e1151` (`docs: record CMS source boundary preview`).
-- Local implementation in progress: Home section fields now map per editable zone. The visual editor projects only that section and merges saves into the full local draft, retaining its sibling sections. The advanced JSON editor stays document-wide.
+- Local implementation commit: `a7553e20dfd9b7c0644c266c02a7c3f75d153ea8`. Home section fields now map per editable zone. The visual editor projects only that section and merges saves into the full local draft, retaining its sibling sections. The advanced JSON editor stays document-wide.
 - Verification: `npm test` 199/199 PASS; lint PASS; TypeScript/Vite production build PASS; `git diff --check` PASS.
+- Updated protected Preview: https://ridaos-5bqi0kc4j-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_3EpA16wCvhir1BuCtfCRWAZ9oUGc`, READY, Preview, `productionUrl=null`, Vercel authentication). Deployment verification returned HTTP 200. Authenticated browser verified `HOME_HERO` displays hero fields and `HOME_METRICS` displays its three metric items; switching sections changed the editor fields without exposing sibling fields. Preview tab left open.
 - Scope remains browser-local drafts. No Supabase, general QA schema, customer records, Production or provider configuration was changed.
 - External blocker unchanged: no dedicated authorized non-DTI QA project/data boundary for shared CMS, ecommerce, customer accounts and server role policies. Do not repurpose DTI QA.
-- Next: commit this focused fix and update protected Preview if the final diff remains limited to the CMS editor/docs. Then continue Phase 13B dashboard and 13C source/persistence gaps without claiming shared persistence. Phase 13D–F gates remain open as in the roadmap.
+- Next: continue Phase 13B dashboard and 13C source/persistence gaps without claiming shared persistence. Phase 13D–F gates remain open as in the roadmap.
 

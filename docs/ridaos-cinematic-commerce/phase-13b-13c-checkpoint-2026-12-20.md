@@ -94,3 +94,11 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Implementation commit: `75b4a567a3327e8610918c878c6f18332ca0d83c`.
 - Verification: 202/202 tests, lint, TypeScript/Vite build and diff check PASS.
 
+## Resume update — catalog editorial preview
+
+- The local CMS catalog document now feeds the public catalog's editorial preview for product names and short descriptions, including the featured product. Product routes, purchase modes, prices and checkout fields continue to come from the catalog registry; local draft pricing therefore cannot change purchase behavior.
+- Added `applyCatalogDraftPresentation` and three regression tests for field allowlisting, malformed drafts and missing data.
+- Verification: `npm test` 205/205 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,947 modules); `git diff --check` PASS.
+- Browser-rendered verification could not run: the isolated browser timed out connecting to the local preview on `127.0.0.1:5190`. The production build completed and the merge utility is covered by unit tests. Do not claim a visual pass or deploy this change until a reachable local/Preview browser path is available.
+- No remote services, environment settings, Production, `main`, or customer data were changed. No email or payment action occurred. The current general QA-project blocker and quote fail-closed state remain unchanged.
+

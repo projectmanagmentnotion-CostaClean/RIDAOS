@@ -8,6 +8,10 @@ import SeoContentBlock from '../components/SeoContentBlock'
 import SectionHeader from '../components/SectionHeader'
 import StatusBadge from '../components/StatusBadge'
 import { getContentByEntryId } from '../catalog/content/contentSelectors'
+import { catalogMock } from '../catalog/catalogMock'
+import { editableCatalogCategories } from '../catalog/categories'
+import { applyCatalogDraftPresentation } from '../catalog/catalogDraftPresentation.mjs'
+import { editableCatalogProducts } from '../catalog/products'
 import { catalogContent } from '../content/catalogContent'
 import { useCmsPreviewDocument } from '../features/cms-preview'
 import {
@@ -54,10 +58,24 @@ function getStatusCopy(entry: CatalogEntry) {
 function Catalogo() {
   const pageRef = useRef<HTMLElement | null>(null)
   const previewCatalogContent = useCmsPreviewDocument('src/content/catalogContent.ts', catalogContent)
-  const featuredProduct = useMemo(() => getFeaturedProducts()[0], [])
+  const previewCatalogData = useCmsPreviewDocument('src/catalog/catalogMock.ts', {
+    catalogMock,
+    editableCatalogProducts,
+    editableCatalogCategories,
+  })
+  const featuredProduct = useMemo(
+    () => applyCatalogDraftPresentation(getFeaturedProducts(), previewCatalogData.editableCatalogProducts)[0],
+    [previewCatalogData.editableCatalogProducts],
+  )
   const featuredFamilies = useMemo(() => catalogFamilies.filter((family) => family.featured), [])
   const secondaryFamilies = useMemo(() => catalogFamilies.filter((family) => !family.featured), [])
-  const catalogSections = useMemo(() => getCatalogSections(), [])
+  const catalogSections = useMemo(
+    () => getCatalogSections().map((section) => ({
+      ...section,
+      entries: applyCatalogDraftPresentation(section.entries, previewCatalogData.editableCatalogProducts),
+    })),
+    [previewCatalogData.editableCatalogProducts],
+  )
   const categorySections = useMemo(
     () => catalogSections.filter((section) => section.key !== 'featured' && section.entries.length > 0),
     [catalogSections],

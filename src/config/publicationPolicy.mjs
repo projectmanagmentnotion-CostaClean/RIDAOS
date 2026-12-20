@@ -72,6 +72,8 @@ const publicLaunchHosts = new Set([
   // Exact protected branch alias used for DTI QA. Keep this allowlist explicit:
   // arbitrary Vercel previews must retain the full private storefront.
   'ridaos-git-f-2c0516-projectmanagmentnotion-costacleans-projects.vercel.app',
+  // Exact protected Vercel DTI production-candidate branch alias.
+  'ridaos-git-f-2d86a3-projectmanagmentnotion-costacleans-projects.vercel.app',
 ])
 
 const alwaysAvailableRoutes = new Set([

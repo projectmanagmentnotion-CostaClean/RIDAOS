@@ -91,5 +91,6 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Quote API is deliberately not wired to the form; the adapter returns `local-only`. The fail-closed server endpoint requires more approval/configuration than the provider key. A name-only Vercel Preview environment listing found no provider/legal/privacy/sender/rate-limit/origin readiness variables. No environment values were requested, changed or exposed; no email was sent.
 - Current connected Supabase inventory confirms only the Ridaos DTI QA and Production projects under the Ridaos organization. SARIBA QA is under a different organization and was not used. No general Ridaos QA project is available.
 - Protected Preview: https://ridaos-bkq7syst5-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_CP2fiGfZhTuYGCPwFjTDX5dYvd5x`, READY, HTTP 200, Vercel authentication). Browser QA saved two synthetic local revisions, restored the first as a third, then cleared the synthetic override/history; the editor reported zero edited zones and zero versions afterward. No personal data was used or transmitted. Production, main and all providers remain untouched.
-- Verification: 202/202 tests, lint, TypeScript/Vite build and diff check PASS. The CMS history implementation and evidence are ready for a local commit.
+- Implementation commit: `75b4a567a3327e8610918c878c6f18332ca0d83c`.
+- Verification: 202/202 tests, lint, TypeScript/Vite build and diff check PASS.
 

@@ -57,7 +57,7 @@ Commit `a7553e20dfd9b7c0644c266c02a7c3f75d153ea8` is deployed to the protected P
 
 ### Phase 13C local revision recovery — 2026-12-20
 
-The browser-local repository now keeps up to 20 saved revisions per document and can restore one as a new local version. Existing v1 local overrides are read and migrated to the v2 state shape without deleting them. Restore and reset remain local to the current browser. No shared CMS or server audit is claimed.
+Commit `75b4a567a3327e8610918c878c6f18332ca0d83c` adds up to 20 saved browser-local revisions per document and can restore one as a new local version. Existing v1 local overrides are read and migrated to the v2 state shape without deleting them. Restore and reset remain local to the current browser. No shared CMS or server audit is claimed.
 
 Protected Preview `dpl_CP2fiGfZhTuYGCPwFjTDX5dYvd5x` is READY (HTTP 200, Vercel authentication). Authenticated browser QA saved two synthetic local revisions, restored the first as a third, then reset the browser-local test state to zero overrides and zero revisions. No user quote or other personal data was used or transmitted. Full verification: 202/202 tests, lint, build and diff check PASS.
 

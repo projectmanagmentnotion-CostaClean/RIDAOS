@@ -8,7 +8,7 @@ Date: 2026-12-20
 - Starting HEAD: `235f36f5e9552380ceb15c3664ba6483390d095a`.
 - Local implementation commit: `ba95d0f6158cecab1c608834a5b95fd48fa4402d`.
 - Protected Preview before this work: [existing Phase 12B Preview](https://ridaos-89msf3doi-projectmanagmentnotion-costacleans-projects.vercel.app/), deployment `dpl_ETGLv7QuHvYvbDzkby5QCzkHFLSZ`.
-- Source commit deployed: `ba95d0f6158cecab1c608834a5b95fd48fa4402d`. The checkpoint-only commit follows the source deployment.
+- Source commit deployed: `f278ce77db62d5ddd278f2220a67c0919d3e1d03`. The CMS sample-label fix was deployed after the initial shell consolidation.
 
 ## Phase 13B changes
 
@@ -29,8 +29,8 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - `npm run build` (TypeScript + Vite): PASS; 1,941 modules transformed.
 - `git diff --check`: PASS; only Git's existing LF-to-CRLF working-copy notices were printed.
 - Vercel dry-run PASS: one archive chunk, 15,334,625 bytes, 334 ignored paths. It excluded `.env.local`, `.git`, browser profiles, `dist`, tests, QA reports/backups and the QA sandbox endpoint.
-- Deployment `dpl_3faWPA8SQy6jk5zPzGZwa4HNo1Vw` is `READY`, `environment=preview`, `productionUrl=null`, with `vercel_authentication`. URL: https://ridaos-klv6gsmvn-projectmanagmentnotion-costacleans-projects.vercel.app/ . An anonymous HTTP request returned `302` to Vercel SSO.
-- Authenticated Chrome rendered Home, the grouped admin menu, Content Studio, van product and DTI. CMS text identified browser-local drafts and no publication; the DTI page kept “Añadir al carrito” disabled and stated it sends no real order or charge. This is focused visual/browser verification, not full responsive or accessibility certification.
+- The first deployment `dpl_3faWPA8SQy6jk5zPzGZwa4HNo1Vw` is superseded by `dpl_12zDWxhRbspZUW6G5dkDgbPzhGRo`, `READY`, `environment=preview`, `productionUrl=null`, with `vercel_authentication`. Current URL: https://ridaos-imi59vpmn-projectmanagmentnotion-costacleans-projects.vercel.app/ . An anonymous HTTP request to the current deployment returned `302` to Vercel SSO.
+- Authenticated Chrome rendered Home, the grouped admin menu, Content Studio, van product and DTI. On the newest deployment the CMS text identified browser-local drafts, no publication and the approval workflow as a sample. On the prior deployment, DTI kept “Añadir al carrito” disabled and stated it sends no real order or charge; the CMS-only update did not change DTI code/configuration. This is focused visual/browser verification, not full responsive or accessibility certification.
 - The CLI initially could not resolve Vercel DNS in the restricted environment. The authorized network-enabled retry completed the preview deployment; no Production, domain, DNS or variable setting was changed.
 - Existing Preview remains protected by Vercel Authentication. DTI is fail-closed there due Preview-only public settings scoped to older Git branches; no DTI transaction was run.
 

@@ -7529,6 +7529,56 @@ body.lenis {
   align-items: flex-end;
 }
 
+.cms-zone-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px 0;
+  color: var(--admin-text-muted, #a4a8ae);
+  font-size: 0.82rem;
+}
+
+.cms-zone-pagination > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cms-zone-pagination .action-button {
+  min-height: 36px;
+  padding: 7px 10px;
+}
+
+.cms-zone-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.cms-json-advanced > summary {
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--admin-text-muted, #a4a8ae);
+  cursor: pointer;
+}
+
+.cms-json-advanced[open] > summary {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 560px) {
+  .cms-zone-pagination,
+  .cms-zone-pagination > div {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .cms-zone-pagination {
+    flex-direction: column;
+  }
+}
+
 .cms-studio-layout {
   align-items: start;
 }

@@ -14,13 +14,15 @@ The forward product scope is **Ecommerce**, **Customer Area**, and **RIDAOS Web 
 
 Framework check: GitHub's latest stable release is DDF 1.4.0 (`v1.4.0`, published 2026-12-20; Brand Motion & Seamless Transitions). This project's existing adoption remains pinned to 1.1.0. Review the release diff and project-specific acceptance before changing that pin; do not replace AGENTS.md or silently migrate the project's adopted framework.
 
-| Phase | Current objective | Completion gate |
-| --- | --- | --- |
-| 13B · Web Control Center | Consolidate app shell, navigation, demo/live states, reusable filters/tables and responsive contexts using React Aria Components and TanStack Table already installed | Actual routes only; unfinished destinations are non-interactive; demos labelled; empty/error/loading and keyboard/responsive acceptance documented |
-| 13C · CMS | Secure products/categories/prices/services/content/media/SEO drafts, preview, versions and recovery | Auth/RLS, server-side validation, audit and recovery verified in isolated QA; no public publishing from this phase |
-| 13D · Ecommerce | Consolidate cart, checkout, guest purchase, server price checks, Stripe Payment Element, wallet availability, payment idempotency, secure artwork and quotes | DTI-only Production policy retained; sandbox proof, server validation and replay/cleanup tests; no live payment or real email |
-| 13E · Customer Area | Real sign-in, personal/business profile, addresses, order/quote/file history and tracking | Auth providers, privacy/legal basis, account ownership and RLS approved and tested in QA |
-| 13F · Security/integrations | Supabase Auth/RLS, server-enforced roles, admin MFA/audit, abuse controls, Stripe/Brevo and existing-business-software connector if an authorized interface exists | Least privilege, environment isolation, recovery, observability and owner-approved external scope; no Production mutation |
+| Phase | Current objective | Current state | Completion gate |
+| --- | --- | --- | --- |
+| 13B · Web Control Center | Consolidate app shell, navigation, demo/live states, reusable filters/tables and responsive contexts using existing React Aria Components and TanStack Table | Foundation and route grouping implemented; sample screens remain explicitly local. Content zone list now paginates at eight entries and advanced JSON is collapsed by default. | Authenticated visual review of this change, responsive/keyboard acceptance, and verified loading/error/empty states on connected repositories. |
+| 13C · CMS | Secure products/categories/prices/services/content/media/SEO drafts, preview, versions and recovery | Local browser drafts and export/import exist. No shared persistence, authenticated approval, durable history, or server publication. | Auth/RLS, server-side validation, audit and recovery verified in a separately authorized QA project; no public publishing from this phase. |
+| 13D · Ecommerce | Consolidate cart, checkout, guest purchase, server price checks, Stripe Payment Element, wallet availability, payment idempotency, secure artwork and quotes | DTI implementation and isolated QA controls exist; other catalog purchases remain quote-first. The latest general Preview remains fail-closed and is not certified for DTI checkout. | DTI-only Production policy retained; current Preview sandbox proof, server validation and replay/cleanup tests; no live payment or real email. |
+| 13E · Customer Area | Real sign-in, personal/business profile, addresses, order/quote/file history and tracking | Only existing DTI guest-order access is backed by the specific DTI flow. General account, address and cross-service history are not connected. | Auth providers, privacy/legal basis, account ownership and RLS approved and tested in QA. |
+| 13F · Security/integrations | Supabase Auth/RLS, server-enforced roles, admin MFA/audit, abuse controls, Stripe/Brevo and existing-business-software connector if an authorized interface exists | DTI and quote safeguards are scoped to their existing flows; a general CMS/ecommerce/customer QA boundary and shared schema are absent. | Least privilege, environment isolation, recovery, observability and owner-approved external scope; no Production mutation. |
+
+Current external blocker: the connected Supabase projects identified so far are DTI QA and DTI Production, plus unrelated workspaces. DTI QA must remain separate from general administration. Implementing shared CMS, accounts, ecommerce and role policies requires a separately authorized non-production project and owner-approved account/data scope. Do not repurpose the DTI schema or write to a remote project as a substitute.
 
 ### Phase 12 exit criteria
 
@@ -40,6 +42,10 @@ Latest Preview load observation (2026-12-18): vehicle route Navigation Timing 26
 Phase 13B follows the owner-approved Web Control Center scope, not the superseded operations/ERP proposal. The shell consolidation groups ecommerce, content and control-center destinations, labels existing local demos, and shows unfinished destinations as non-interactive status text. Legacy screens remain routable and marked as samples until their dependencies are audited. The demo has no real ecommerce, customer or general Supabase records. DTI remains separately gated. TanStack Virtual remains unnecessary for the five-row fixture; use it only if a real, measured list justifies it.
 
 Phase 13C local boundary: Content Studio edits browser-local drafts. Saved overrides and preview flags use this browser's localStorage; exports are local JSON downloads. This is not a connected CMS, shared revision history, authenticated approval, or server publication. The UI now states those limits explicitly. Real multi-user CMS remains gated on a separately authorized QA Auth/RLS implementation and data model; no remote CMS data is claimed.
+
+### Phase 13B CMS density follow-up — 2026-12-20
+
+The 115-zone local CMS index is now rendered eight items at a time with an accessible result range and previous/next navigation; the current page is clamped when filters shorten the result set. Advanced JSON starts collapsed using native disclosure semantics. Draft persistence and preview remain browser-local. Two focused pagination tests cover page boundaries and filter shrinkage. Local compiled Preview did not open in the isolated Chrome environment (`ERR_CONNECTION_TIMED_OUT` to loopback); no visual-browser acceptance is claimed for this change. `npm test` passed 196/196; lint and TypeScript/Vite build passed. No remote service or Production setting changed.
 
 ### Phase 13B local laboratory follow-up — 2026-12-18
 

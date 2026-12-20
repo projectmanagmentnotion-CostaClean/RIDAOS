@@ -8,7 +8,7 @@ Date: 2026-12-20
 - Starting HEAD: `235f36f5e9552380ceb15c3664ba6483390d095a`.
 - Local implementation commit: `ba95d0f6158cecab1c608834a5b95fd48fa4402d`.
 - Protected Preview before this work: [existing Phase 12B Preview](https://ridaos-89msf3doi-projectmanagmentnotion-costacleans-projects.vercel.app/), deployment `dpl_ETGLv7QuHvYvbDzkby5QCzkHFLSZ`.
-- This checkpoint covers local source changes only until a later deployment is recorded. Do not infer this work is in Preview from the pre-existing deployment.
+- Source commit deployed: `ba95d0f6158cecab1c608834a5b95fd48fa4402d`. The checkpoint-only commit follows the source deployment.
 
 ## Phase 13B changes
 
@@ -28,7 +28,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - `npm run lint`: PASS.
 - `npm run build` (TypeScript + Vite): PASS; 1,941 modules transformed.
 - `git diff --check`: PASS; only Git's existing LF-to-CRLF working-copy notices were printed.
-- Browser review of these changes and an updated Preview deployment are not yet recorded in this checkpoint. The local Vercel CLI could not reach `api.vercel.com` because DNS resolution failed, so no remote deploy was attempted/completed.
+- Vercel dry-run PASS: one archive chunk, 15,334,625 bytes, 334 ignored paths. It excluded `.env.local`, `.git`, browser profiles, `dist`, tests, QA reports/backups and the QA sandbox endpoint.
+- Deployment `dpl_3faWPA8SQy6jk5zPzGZwa4HNo1Vw` is `READY`, `environment=preview`, `productionUrl=null`, with `vercel_authentication`. URL: https://ridaos-klv6gsmvn-projectmanagmentnotion-costacleans-projects.vercel.app/ . An anonymous HTTP request returned `302` to Vercel SSO.
+- Authenticated Chrome rendered Home, the grouped admin menu, Content Studio, van product and DTI. CMS text identified browser-local drafts and no publication; the DTI page kept “Añadir al carrito” disabled and stated it sends no real order or charge. This is focused visual/browser verification, not full responsive or accessibility certification.
+- The CLI initially could not resolve Vercel DNS in the restricted environment. The authorized network-enabled retry completed the preview deployment; no Production, domain, DNS or variable setting was changed.
 - Existing Preview remains protected by Vercel Authentication. DTI is fail-closed there due Preview-only public settings scoped to older Git branches; no DTI transaction was run.
 
 ## Framework and gates

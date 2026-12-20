@@ -5558,6 +5558,85 @@ body.lenis {
   gap: 14px;
 }
 
+.admin-control-summary,
+.admin-control-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius);
+  background: var(--ops-surface);
+  box-shadow: var(--ops-shadow);
+}
+
+.admin-control-summary h2,
+.admin-control-next h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+}
+
+.admin-control-summary p:not(.section-label),
+.admin-control-next p:not(.section-label) {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ops-muted);
+}
+
+.admin-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-control-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 22px);
+}
+
+.admin-control-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-control-card-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.admin-control-card > p {
+  margin: 0;
+  color: var(--ops-muted);
+}
+
+.admin-control-pending {
+  color: var(--ops-muted);
+  font-size: 0.9rem;
+}
+
+.admin-control-next {
+  background: var(--ops-surface-muted);
+}
+
+@media (max-width: 720px) {
+  .admin-control-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-control-summary,
+  .admin-control-next,
+  .admin-control-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .admin-overview-card {
   display: grid;
   gap: 8px;

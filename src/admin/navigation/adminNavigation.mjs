@@ -34,6 +34,7 @@ export const ADMIN_NAVIGATION = [
     label: 'Otras muestras existentes',
     openByDefault: false,
     items: [
+      { label: 'Dashboard de operaciones', href: '#/admin/operations', status: 'demo' },
       { label: 'Atención al cliente', href: '#/admin/service', status: 'demo' },
       { label: 'Revisión de archivos', href: '#/admin/uploads', status: 'demo' },
       { label: 'Clientes de muestra', href: '#/admin/customers', status: 'demo' },

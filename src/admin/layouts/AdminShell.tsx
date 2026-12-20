@@ -35,7 +35,7 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
             onClick={closeMobileSidebar}
           >
             <span>{ADMIN_HOME.label}</span>
-            <small>Muestra</small>
+            <small>Estado local</small>
           </a>
           {ADMIN_NAVIGATION.map((group) => (
             <details className="admin-sidebar-group" key={group.id} open={group.openByDefault}>

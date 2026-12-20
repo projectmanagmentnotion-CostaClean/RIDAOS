@@ -40,6 +40,7 @@ type RouteKey =
   | 'detallePedido'
   | 'historialArchivos'
   | 'admin'
+  | 'adminOperations'
   | 'adminContent'
   | 'adminService'
   | 'adminAccounts'
@@ -118,6 +119,7 @@ const routes: Record<string, RouteKey> = {
   '#/mi-cuenta/pedidos/demo': 'detallePedido',
   '#/mi-cuenta/archivos': 'historialArchivos',
   '#/admin': 'admin',
+  '#/admin/operations': 'adminOperations',
   '#/admin/content': 'adminContent',
   '#/admin/service': 'adminService',
   '#/admin/accounts': 'adminAccounts',
@@ -186,6 +188,7 @@ const ServiceStorefrontsPage = lazy(() => import('./pages/services/Escaparates')
 const ServiceLargeFormatPage = lazy(() => import('./pages/services/LonasCarteleria'))
 const ServiceGraphicPage = lazy(() => import('./pages/services/DisenoGrafico'))
 const DashboardPage = lazy(() => import('./admin/pages/DashboardPage'))
+const AdminControlCenterPage = lazy(() => import('./admin/pages/AdminControlCenterPage'))
 const ContentStudioPage = lazy(() => import('./admin/pages/ContentStudioPage'))
 const ClientServicePage = lazy(() => import('./admin/pages/ClientServicePage'))
 const AccountsPage = lazy(() => import('./admin/pages/AccountsPage'))
@@ -263,7 +266,8 @@ const pageComponents: Record<RouteKey, ComponentType> = {
   misPedidos: MisPedidos,
   detallePedido: DetallePedido,
   historialArchivos: HistorialArchivos,
-  admin: DashboardPage,
+  admin: AdminControlCenterPage,
+  adminOperations: DashboardPage,
   adminContent: ContentStudioPage,
   adminService: ClientServicePage,
   adminAccounts: AccountsPage,

@@ -4,6 +4,7 @@ import { ADMIN_HOME, ADMIN_NAVIGATION, isAdminNavigationItemActive } from '../sr
 
 const existingRoutes = new Set([
   '#/admin',
+  '#/admin/operations',
   '#/admin/orders',
   '#/admin/content',
   '#/admin/reporting',
@@ -38,4 +39,13 @@ test('nested order detail routes keep their parent navigation item active', () =
   assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/orders'), true)
   assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/orders/RP-24031'), true)
   assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/content'), false)
+})
+
+test('the legacy operations sample stays available without occupying Control Center home', () => {
+  const operations = ADMIN_NAVIGATION.flatMap(({ items }) => items).find(({ href }) => href === '#/admin/operations')
+
+  assert.equal(operations?.label, 'Dashboard de operaciones')
+  assert.equal(operations?.status, 'demo')
+  assert.equal(isAdminNavigationItemActive('#/admin', '#/admin/operations'), false)
+  assert.equal(isAdminNavigationItemActive('#/admin/operations', '#/admin/operations'), true)
 })

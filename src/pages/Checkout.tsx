@@ -156,7 +156,7 @@ function Checkout() {
         'Antes de confirmar, revisa y acepta el archivo final o solicita ayuda de diseno en cada linea pendiente.'
     }
 
-    if (dtiOnly && !hasOnlyOneDtiLine(cartItems)) nextErrors.cart = 'Para usar el checkout DTI de pruebas, tramita una sola línea DTI por pedido y separa otros productos.'
+    if (dtiOnly && !hasOnlyOneDtiLine(cartItems)) nextErrors.cart = 'Para tramitar en el checkout DTI, usa una sola línea DTI por solicitud y separa otros productos.'
     if (dtiOnly && !dtiBackendConfigured()) nextErrors.cart = 'Checkout DTI desactivado: falta configurar la conexión backend.'
     if (dtiOnly && (cartItems[0]?.configuration.adaptationRequested || cartItems[0]?.pricing.quoteRequired)
       && (String(cartItems[0]?.configuration.adaptationBrief ?? '').trim().length < 10 || cartItems[0]?.configuration.adaptationConsentAccepted !== true)) {
@@ -276,7 +276,7 @@ function Checkout() {
     }
 
     setLoading('checkout', true)
-    setDtiStatus('Reintentando la subida al pedido QA existente…')
+    setDtiStatus('Reintentando la subida al mismo pedido de validación…')
     try {
       const upload = await callDtiFunction<{ versionId: string; validation: string; reviewRequired: boolean }>(
         'dti-artwork', {},
@@ -290,11 +290,11 @@ function Checkout() {
       setDtiRemoteOrder(await callDtiFunction<DtiRemoteOrderResponse>('dti-orders', { orderId: dtiOrderAccess.orderId }, { method: 'GET', orderToken: dtiOrderAccess.token }))
       setDtiStatus(upload.reviewRequired || upload.validation === 'manual_review'
         ? 'El archivo llegó al mismo pedido y requiere revisión profesional. Aún no se ha iniciado ningún pago.'
-        : `Archivo recibido y validado en el mismo pedido QA. ${dtiClientAccepted ? 'Aceptación del cliente registrada. ' : 'La aceptación del cliente sigue pendiente. '}Aún no se ha iniciado ningún pago.`)
+        : `Archivo recibido y validado en el mismo pedido. ${dtiClientAccepted ? 'Aceptación del cliente registrada. ' : 'La aceptación del cliente sigue pendiente. '}Aún no se ha iniciado ningún pago.`)
     } catch (cause) {
       const message = cause instanceof TypeError && cause.message === 'Failed to fetch'
-        ? 'El navegador no pudo completar la subida al backend QA. El pedido sigue guardado y no se creó otro ni se inició un pago; comprueba la conexión y reintenta aquí.'
-        : cause instanceof Error ? cause.message : 'No se pudo subir el archivo al pedido QA.'
+        ? 'El navegador no pudo completar la subida al backend. El pedido de validación sigue guardado y no se creó otro ni se inició un pago; comprueba la conexión y reintenta aquí.'
+        : cause instanceof Error ? cause.message : 'No se pudo subir el archivo al pedido actual.'
       setDtiStatus(message)
     } finally {
       setLoading('checkout', false)
@@ -315,7 +315,7 @@ function Checkout() {
         <p>{pricingContent.checkout.heroDescription}</p>
       </div>
 
-      <p className="inline-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Checkout DTI QA. El archivo se envía al entorno de pruebas y Stripe está limitado al modo TEST. No se procesan cobros reales.' : 'Vista local de prueba. Los archivos y el resumen permanecen en este dispositivo y no se realizan cobros.'}</p>
+      <p className="inline-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Candidata protegida conectada a Supabase Production. El checkout escribe el pedido y carga el archivo en Production. Usa solo datos sintéticos; Stripe está desactivado y no se realiza cobro.' : 'Vista local de prueba. Los archivos y el resumen permanecen en este dispositivo y no se realizan cobros.'}</p>
       {dtiStatus ? <p className="inline-notice" role="status">{dtiStatus}</p> : null}
 
       <div data-animate="reveal">
@@ -456,7 +456,7 @@ function Checkout() {
               {dtiOnly ? <>
                 <p className="inline-notice">{dtiBackendConfigured() ? 'Este checkout escribirá un pedido en Supabase Production y puede cargar el archivo en Storage. Usa únicamente datos sintéticos. Stripe está desactivado; no se realizará cobro.' : 'El pedido no está disponible hasta configurar la conexión backend DTI.'}</p>
                 {dtiOrderAccess ? <div className="content-card">
-                  <p>Pedido QA: {dtiOrderAccess.orderId}</p>
+                  <p>Pedido de validación: {dtiOrderAccess.orderId}</p>
                   {canRetryDtiArtwork ? <>
                     <label className="field-group" htmlFor="dti-artwork-retry">
                       <span>Archivo del mismo pedido</span>
@@ -513,7 +513,7 @@ function Checkout() {
                     ? dtiRemoteOrder.order.paymentStatus === 'paid' ? <p className="inline-notice" role="status">Pago de prueba confirmado en Stripe TEST; no se ha realizado ningún cobro real. La revisión técnica del archivo sigue pendiente.</p> : <DtiStripePayment key={dtiOrderAccess.orderId} orderId={dtiOrderAccess.orderId} orderToken={dtiOrderAccess.token} />
                     : null}
                   {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && !dtiStripeTestConfigured()
-                    ? <p className="inline-notice">Archivo validado y aceptado. El pago test está desactivado porque falta configurar la clave pública `pk_test_`.</p>
+                    ? <p className="inline-notice">Archivo validado y aceptado. Stripe está desactivado porque esta candidata no tiene configurada una clave pública de TEST.</p>
                     : null}
                 </div> : null}
               </> : <div className="shipping-option-list payment-option-list">
@@ -628,7 +628,7 @@ function Checkout() {
             {cartItems.length > 0 ? <ul className="hint-list">
               <li>El total mantiene entrega, impuestos y descuentos visibles antes de confirmar.</li>
               <li>La comprobacion inicial del archivo sigue separada para proteger medidas, formato y acabados.</li>
-              {dtiOnly && dtiBackendConfigured() ? <li>El pedido de prueba se registra en QA. El pago permanece en Stripe TEST.</li> : <li>La prueba local conserva el resumen en este dispositivo; no se envía a Ridaos ni se cobra.</li>}
+              {dtiOnly && dtiBackendConfigured() ? <li>Esta candidata guarda pedidos y archivos sintéticos en Supabase Production. Stripe está desactivado y no se realizan cobros.</li> : <li>La prueba local conserva el resumen en este dispositivo; no se envía a Ridaos ni se cobra.</li>}
             </ul> : null}
           </article>
 

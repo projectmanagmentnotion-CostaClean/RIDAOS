@@ -6,7 +6,7 @@ Home metrics now read draft labels and notes through the existing local CMS prev
 
 ## Evidence
 
-The full project suite passed 214/214; lint, TypeScript/Vite build and `git diff --check` passed. No remote service or Production setting changed. This follow-up has not been deployed or visually reviewed in browser yet.
+The full project suite passed 214/214; lint, TypeScript/Vite build and `git diff --check` passed. The source commit `2f0dec7` was deployed to the existing protected Preview (`dpl_AA3bqhVvCoVaBUpE4m2dT5A9gSXQ`), and authenticated `vercel curl` returned the compiled app shell. No remote service or Production setting changed. Rendered-browser review remains pending.
 
 ## Learning
 

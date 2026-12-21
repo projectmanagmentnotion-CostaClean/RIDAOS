@@ -142,3 +142,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Source commit: `2f0dec7` (`feat(cms): preview home metric copy`). Latest protected Preview is `dpl_AA3bqhVvCoVaBUpE4m2dT5A9gSXQ`, URL [Ridaos protected Preview](https://ridaos-e2u7pk3y1-projectmanagmentnotion-costacleans-projects.vercel.app/), `READY`, `environment=preview`, `productionUrl=null`, protected by `vercel_authentication`. Authenticated `vercel curl` returned the compiled app shell. Browser-rendered review and public protection status remain unverified due the pending authenticated integrated-browser session.
 - No changes to aliases, SSO rules, remote environment variables, domains, Production, `main`, or backend services. Deployment used a direct archive from the reviewed local commit; no push or merge was performed.
 
+## Resume update — Home process heading preview
+
+- `HOME_PROCESS` now reads its eyebrow and title from the existing browser-local CMS draft. The process steps continue to use their existing application content.
+- Focused regression tests verify the two editorial fields, malformed/oversized fallback, and retention of fallback-only properties.
+- Verification on local source: 217/217 tests PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
+- This change is committed locally but not yet deployed. Shared persistence, publication, and the rest of the Phase 13 authorization and release gates remain open.
+

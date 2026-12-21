@@ -1,5 +1,13 @@
 # Phase 13B / 13C local checkpoint
 
+## Resume update — catalog category draft preview · 2026-12-21
+
+- Connected the existing `CATALOG_FILTERS` local CMS draft fields (`label`, `description`) to the seven public catalog family cards. Category keys map explicitly to families; shared `papeleria` updates both descriptions while preserving “Tarjetas de visita” and “Flyers personalizados” as separate titles. Routes and other family fields are not editable through this adapter.
+- Added focused tests for matching, preserving commercial/navigation fields, shared-category titles, malformed drafts and absent drafts.
+- Verification: `npm test` 236/236 PASS; lint PASS; TypeScript/Vite build PASS (1,959 modules); `git diff --check` PASS.
+- Attempted rendered local review at `http://127.0.0.1:5188/#/catalogo`; the integrated browser and local HTTP request could not reach the Preview server. No visual result is claimed, and no new hosted Preview deployment has been made.
+- No changes to remote settings or services, Production, `main`, DNS, Stripe, Supabase, Brevo, secrets or customer data. Phase 13 remains open and RC remains NO-GO. Manual Brevo action remains: owner replaces only `QUOTE_EMAIL_API_KEY` in Vercel Preview scoped to `feat/ridaos-cinematic-commerce-phase-01`; the MCP key is separate.
+
 Date: 2026-12-20
 
 ## Resume update — Services and route SEO drafts · 2026-12-21

@@ -10,6 +10,7 @@ import StatusBadge from '../components/StatusBadge'
 import { getContentByEntryId } from '../catalog/content/contentSelectors'
 import { catalogMock } from '../catalog/catalogMock'
 import { editableCatalogCategories } from '../catalog/categories'
+import { applyCatalogCategoryDraft } from '../catalog/catalogCategoryDraft.mjs'
 import { applyCatalogDraftPresentation } from '../catalog/catalogDraftPresentation.mjs'
 import { editableCatalogProducts } from '../catalog/products'
 import { catalogContent } from '../content/catalogContent'
@@ -67,8 +68,12 @@ function Catalogo() {
     () => applyCatalogDraftPresentation(getFeaturedProducts(), previewCatalogData.editableCatalogProducts)[0],
     [previewCatalogData.editableCatalogProducts],
   )
-  const featuredFamilies = useMemo(() => catalogFamilies.filter((family) => family.featured), [])
-  const secondaryFamilies = useMemo(() => catalogFamilies.filter((family) => !family.featured), [])
+  const previewCatalogFamilies = useMemo(
+    () => applyCatalogCategoryDraft(catalogFamilies, previewCatalogData.editableCatalogCategories),
+    [previewCatalogData.editableCatalogCategories],
+  )
+  const featuredFamilies = useMemo(() => previewCatalogFamilies.filter((family) => family.featured), [previewCatalogFamilies])
+  const secondaryFamilies = useMemo(() => previewCatalogFamilies.filter((family) => !family.featured), [previewCatalogFamilies])
   const catalogSections = useMemo(
     () => getCatalogSections().map((section) => ({
       ...section,

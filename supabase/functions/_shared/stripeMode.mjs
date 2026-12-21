@@ -54,6 +54,11 @@ export function isStripeEventForMode(event, mode) {
   return Boolean(event && (mode === 'test' || mode === 'live') && event.livemode === (mode === 'live'))
 }
 
+export function stripeEventIdForMode(eventId, mode) {
+  if (typeof eventId !== 'string' || !eventId || (mode !== 'test' && mode !== 'live')) throw new Error('stripe_event_identity_invalid')
+  return mode === 'live' ? `live:${eventId}` : eventId
+}
+
 export function isStripeAttemptForMode(idempotencyKey, orderId, mode) {
   if (typeof idempotencyKey !== 'string' || typeof orderId !== 'string') return false
   if (mode === 'live') return idempotencyKey.startsWith(`dti-live-${orderId}-`)

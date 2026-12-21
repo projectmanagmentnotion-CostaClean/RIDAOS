@@ -6,7 +6,7 @@ export function normalizeStripeMode(value) {
   throw new Error('stripe_mode_invalid')
 }
 
-export function resolveStripeCredentials(mode, env) {
+export function resolveStripeSecretKey(mode, env) {
   if (mode !== 'test' && mode !== 'live') throw new Error('stripe_mode_invalid')
   if (mode === 'live' && env.DTI_STRIPE_LIVE_ENABLED !== LIVE_ENABLED_VALUE) {
     throw new Error('stripe_live_disabled')
@@ -19,6 +19,14 @@ export function resolveStripeCredentials(mode, env) {
   if (typeof secretKey !== 'string' || !secretKey.startsWith(requiredPrefix)) {
     throw new Error('stripe_secret_key_mode_mismatch')
   }
+  return secretKey
+}
+
+export function resolveStripeWebhookSecret(mode, env) {
+  if (mode !== 'test' && mode !== 'live') throw new Error('stripe_mode_invalid')
+  if (mode === 'live' && env.DTI_STRIPE_LIVE_ENABLED !== LIVE_ENABLED_VALUE) {
+    throw new Error('stripe_live_disabled')
+  }
 
   const webhookSecret = mode === 'live'
     ? env.STRIPE_WEBHOOK_SECRET_LIVE
@@ -26,8 +34,16 @@ export function resolveStripeCredentials(mode, env) {
   if (typeof webhookSecret !== 'string' || !webhookSecret.startsWith('whsec_')) {
     throw new Error('stripe_webhook_secret_missing')
   }
+  return webhookSecret
+}
 
-  return { mode, secretKey, webhookSecret, livemode: mode === 'live' }
+export function resolveStripeCredentials(mode, env) {
+  return {
+    mode,
+    secretKey: resolveStripeSecretKey(mode, env),
+    webhookSecret: resolveStripeWebhookSecret(mode, env),
+    livemode: mode === 'live',
+  }
 }
 
 export function isStripeIntentForMode(intent, mode) {

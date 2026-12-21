@@ -23,6 +23,12 @@ Date: 2026-12-20
 - Updated protected Preview `dpl_CzstVBqytorYoR5YnnDqADERvb4x` is READY at [Ridaos Phase 13 CMS Preview](https://ridaos-ky98rs973-projectmanagmentnotion-costacleans-projects.vercel.app/), `environment=preview`, `productionUrl=null`, with `vercel_authentication`. Authenticated browser inspection showed all 12 SEO inputs set to the expected 70/180 limits and zero local overrides. No Preview environment values were changed.
 - No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables or customer data. Phase 13 remains open and RC remains NO-GO.
 
+## Quote sandbox credential check — 2026-12-21
+
+- Read-only Vercel Preview inventory confirmed variable names for `QUOTE_EMAIL_API_KEY` and the separate `QUOTE_EMAIL_API_KEY_MCP`; no values were read. The probe source consumes only `QUOTE_EMAIL_API_KEY`, is hardwired to Brevo `X-Sib-Sandbox: drop`, and uses `dti-sandbox@example.invalid`.
+- On the exact stable QA alias, the authorized synthetic no-delivery probe returned application HTTP 502 / provider HTTP 401. No email was delivered; no repeat was made. This proves the configured API key was rejected on that Preview environment at test time. It does not expose the credential or distinguish a revoked, expired, wrong-project, or otherwise invalid key.
+- Manual owner action required: replace only `QUOTE_EMAIL_API_KEY` in Vercel Preview for `feat/ridaos-cinematic-commerce-phase-01`; keep `QUOTE_EMAIL_API_KEY_MCP` separate. Then one sandbox retry can verify authorization. The storefront quote form remains local-only; the live quote transport still fails closed pending privacy, sender, rate-limit-store, consent-version and origin configuration. No Vercel values were changed.
+
 ## Recovery
 
 - Branch: `feat/ridaos-phase-12b-automotive-carousel`.

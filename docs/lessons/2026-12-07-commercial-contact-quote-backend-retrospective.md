@@ -36,3 +36,9 @@ Aplicable a endpoints de formularios en funciones serverless. Antes de habilitar
 - **Verificación:** prueba enfocada 10/10; suite 167/167; lint, build y `git diff --check` pasan. No se llamó a Brevo, no se consultó/modificó Supabase y no se envió correo. Referencia primaria: https://vercel.com/docs/headers/request-headers.
 - **Límites y aprendizaje:** prueba de contrato y build locales; no es una prueba de entrega, tráfico real ni configuración runtime de Production. El envío del formulario sigue desconectado y cerrado hasta aprobar privacidad/proveedor y configurar secretos solo en Preview.
 - **Framework:** DDF 1.1.0 conserva su estándar; lección específica de Vercel, sin propuesta al framework maestro. `scripts/lesson.py` no existe en el repo y se usa esta ficha según `framework/FEEDBACK.md`.
+
+## Phase 13D — Brevo sandbox authentication follow-up — 2026-12-21
+
+- **Evidence:** the authorized QA probe on the exact stable Vercel alias reached Brevo but returned provider HTTP 401 (the route returned HTTP 502). The source fixes the sandbox header to `X-Sib-Sandbox: drop`, uses a non-deliverable recipient, and reads only `QUOTE_EMAIL_API_KEY`. The user-created MCP key was not used. No email was delivered and no key value was read or logged.
+- **Decision:** stop retries until the owner replaces `QUOTE_EMAIL_API_KEY` only in the authorized Preview branch. The client adapter remains local-only, and the general quote endpoint remains fail-closed while privacy, consent, sender, rate-limit-store, and origin settings are unresolved. Keep DTI QA separate from general quote intake.
+- **Learning:** a key's presence in a deployment environment does not prove provider authentication; verify with a bounded no-delivery probe and preserve the provider's status without logging response bodies or credentials. No reusable DDF change is proposed; existing provider and secret-handling standards cover this case.

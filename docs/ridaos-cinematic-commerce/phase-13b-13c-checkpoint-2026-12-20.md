@@ -186,6 +186,6 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 ## Web Control Center mobile navigation — 2026-12-21
 
 - The mobile menu trigger is labelled for the full panel, and Escape closes the inline sidebar and returns focus to the trigger.
-- Verification: 221/221 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Source commit and protected Preview render check to follow.
+- Verification: 221/221 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Source commit `80d0714` is deployed to protected Preview `dpl_3fwUWRmvq7bALzhRgjuNCr2sRn29` at [Ridaos Phase 13 Web Control Center](https://ridaos-g5ebh4rxh-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`. Authenticated Chrome at 390×844 verified the menu opens, Escape closes it, focus returns to its trigger, and no horizontal overflow is present. The Preview tab remains open at `/admin` for owner review.
 - No backend or business-data behavior changed. Phase 13 and RC remain open/NO-GO.
 

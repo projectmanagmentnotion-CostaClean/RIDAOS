@@ -26,4 +26,4 @@ For any future draft-render check, use a fresh isolated browser profile and veri
 ## Web Control Center mobile navigation
 
 - The mobile panel trigger now names the whole panel accurately, closes the expanded inline navigation on Escape, and returns keyboard focus to its trigger. The sidebar remains in normal document flow on mobile, so it does not introduce a modal focus trap or block the page.
-- Verification: 221/221 tests PASS, lint PASS, TypeScript/Vite build PASS, and `git diff --check` PASS. Protected Preview review is pending for this source update.
+- Verification: 221/221 tests PASS, lint PASS, TypeScript/Vite build PASS, and `git diff --check` PASS. Protected Preview `dpl_3fwUWRmvq7bALzhRgjuNCr2sRn29` is READY at `https://ridaos-g5ebh4rxh-projectmanagmentnotion-costacleans-projects.vercel.app`, with Vercel Authentication and `productionUrl=null`. At 390×844, browser QA confirmed the menu opens, Escape closes it and restores focus to the trigger, and the document has no horizontal overflow. The viewport was restored after the check.

@@ -1,4 +1,4 @@
-export type AdminNavigationStatus = 'demo' | 'planned'
+export type AdminNavigationStatus = 'demo' | 'local' | 'planned'
 
 export type AdminNavigationItem = {
   label: string

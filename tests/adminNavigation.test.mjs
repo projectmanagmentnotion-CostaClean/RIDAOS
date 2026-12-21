@@ -24,13 +24,16 @@ test('admin navigation uses the approved ecommerce and Web Control Center groups
 
 test('only existing routes are links; unfinished areas are explicitly planned text', () => {
   const items = ADMIN_NAVIGATION.flatMap(({ items: groupItems }) => groupItems)
-  const linkedRoutes = items.filter(({ href }) => href).map(({ href }) => href)
+  const linkedRoutes = items.filter(({ href }) => href).map(({ href }) => href.split('?')[0])
   const planned = items.filter(({ status }) => status === 'planned')
 
   assert.ok(linkedRoutes.every((href) => existingRoutes.has(href)))
   assert.ok(planned.length > 0)
   assert.ok(planned.every(({ href }) => href === undefined))
-  assert.ok(items.filter(({ href }) => href).every(({ status }) => status === 'demo'))
+  assert.ok(items.filter(({ href }) => href).every(({ status }) => status === 'demo' || status === 'local'))
+  const products = items.find(({ label }) => label === 'Productos')
+  assert.equal(products?.href, '#/admin/content?zone=CATALOG_FILTERS')
+  assert.equal(products?.status, 'local')
 })
 
 test('nested order detail routes keep their parent navigation item active', () => {

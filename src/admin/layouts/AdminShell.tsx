@@ -65,7 +65,7 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
                         onClick={closeMobileSidebar}
                       >
                         <span>{item.label}</span>
-                        <small>{item.status === 'demo' ? 'Muestra' : 'En preparación'}</small>
+                        <small>{item.status === 'demo' ? 'Muestra' : item.status === 'local' ? 'Borrador local' : 'En preparación'}</small>
                       </a>
                     ) : (
                       <div aria-disabled="true" className="admin-sidebar-link is-pending">

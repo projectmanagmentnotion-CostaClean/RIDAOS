@@ -4,6 +4,7 @@ import { mockContentRepository } from '../services/mockContentRepository'
 import { cloneCmsPayload, stringifyCmsPayload } from '../utils/cmsSerialization'
 import { getCmsZonePayload, mergeCmsZonePayload } from '../utils/cmsZonePayload.mjs'
 import { CMS_SNAPSHOT_MAX_BYTES } from '../utils/cmsValidation.mjs'
+import { getCmsRequestedZoneId } from '../utils/cmsNavigation.mjs'
 
 type DraftState = {
   sourcePath: string | null
@@ -68,18 +69,23 @@ function buildDraftFromDocument(document: CmsDocument | null): DraftState {
 }
 
 const initialStudioState = await loadStudioState()
+const initialZoneId =
+  getCmsRequestedZoneId(
+    typeof window === 'undefined' ? '' : window.location.hash,
+    initialStudioState.zones,
+  ) ?? initialStudioState.zones[0]?.id ?? null
 
 export function useContentStudio(): UseContentStudioState {
   const [allZones, setAllZones] = useState<CmsZoneView[]>(initialStudioState.zones)
   const [documents, setDocuments] = useState<CmsDocument[]>(initialStudioState.documents)
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<CmsDocumentType | 'all'>('all')
-  const [selectedZoneId, setSelectedZoneId] = useState<string | null>(initialStudioState.zones[0]?.id ?? null)
+  const [selectedZoneId, setSelectedZoneId] = useState<string | null>(initialZoneId)
   const [statusMessage, setStatusMessage] = useState('Edicion local activa.')
   const [documentHistoryState, setDocumentHistoryState] = useState<{ sourcePath: string | null; revisions: CmsHistoryRevision[] }>({ sourcePath: null, revisions: [] })
   const [draftState, setDraftState] = useState<DraftState>(() => {
     const firstDocument = initialStudioState.documents.find((document) =>
-      document.zoneIds.includes(initialStudioState.zones[0]?.id ?? ''),
+      document.zoneIds.includes(initialZoneId ?? ''),
     ) ?? null
 
     return buildDraftFromDocument(firstDocument)

@@ -4,7 +4,7 @@ export const ADMIN_NAVIGATION = [
     label: 'Ecommerce',
     openByDefault: true,
     items: [
-      { label: 'Productos', status: 'planned' },
+      { label: 'Productos', href: '#/admin/content?zone=CATALOG_FILTERS', status: 'local' },
       { label: 'Servicios', status: 'planned' },
       { label: 'Pedidos online', href: '#/admin/orders', status: 'demo' },
       { label: 'Solicitudes de presupuesto', status: 'planned' },

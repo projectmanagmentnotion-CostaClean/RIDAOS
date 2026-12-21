@@ -6,7 +6,7 @@ const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProj
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
 
 async function requestIntent(stripeKey: string, mode: 'test' | 'live', idempotencyKey: string, amount: number, orderId: string, versionId: string, quoteId?: string) {
-  const form = new URLSearchParams({ amount: String(amount), currency: 'eur', 'automatic_payment_methods[enabled]': 'true', 'metadata[order_id]': orderId, 'metadata[artwork_version_id]': versionId })
+  const form = new URLSearchParams({ amount: String(amount), currency: 'eur', 'automatic_payment_methods[enabled]': 'true', 'metadata[order_id]': orderId, 'metadata[artwork_version_id]': versionId, 'metadata[stripe_mode]': mode })
   if (quoteId) form.set('metadata[adaptation_quote_id]', quoteId)
   const response = await fetch('https://api.stripe.com/v1/payment_intents', { method: 'POST', headers: { authorization: `Bearer ${stripeKey}`, 'content-type': 'application/x-www-form-urlencoded', 'idempotency-key': idempotencyKey }, body: form })
   const intent = await response.json()
@@ -108,7 +108,7 @@ Deno.serve(async (request) => {
         : intent.status === 'processing' || intent.status === 'succeeded' ? 'processing' : 'requires_payment_method'
     const { error: saveError } = await admin.from('dti_payment_attempts').update({ stripe_payment_intent_id: intent.id, status: attemptStatus, updated_at: new Date().toISOString() }).eq('id', attempt.id)
     if (saveError) throw saveError
-    if (intent.status === 'succeeded') return reply(request, { paymentConfirmationPending: true, amountCents: amount, currency: 'EUR' }, 202)
+    if (intent.status === 'succeeded') return reply(request, { paymentConfirmationPending: true, amountCents: amount, currency: 'EUR', mode }, 202)
     if (intent.status === 'canceled') return reply(request, { error: 'payment_intent_cancelled' }, 409)
     return reply(request, { clientSecret: intent.client_secret, amountCents: amount, currency: 'EUR', paymentIntentId: intent.id, mode })
   } catch (error) {

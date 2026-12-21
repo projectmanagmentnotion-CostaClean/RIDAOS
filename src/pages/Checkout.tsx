@@ -17,7 +17,7 @@ import { submitOrder } from '../services/orderService'
 import { useCartStore } from '../store/useCartStore'
 import { useUIStore } from '../store/useUIStore'
 import type { CartItem, CustomerData, SimulatedOrder } from '../types/ecommerce'
-import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripeTestConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
+import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripePaymentConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { DtiStripePayment } from '../features/dtf/DtiStripePayment'
 import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
 import { getDtiCheckoutOrderStatusLabel, getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
@@ -509,10 +509,10 @@ function Checkout() {
                       setDtiStatus('Aceptación del cliente registrada. Esto no sustituye la revisión técnica ni autoriza producción.')
                     } catch (cause) { setDtiStatus(cause instanceof Error ? cause.message : 'No se pudo aceptar la versión.') }
                   }}>Aceptar esta versión de archivo</button> : null}
-                  {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && dtiStripeTestConfigured()
+                  {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && dtiStripePaymentConfigured()
                     ? dtiRemoteOrder.order.paymentStatus === 'paid' ? <p className="inline-notice" role="status">Pago de prueba confirmado en Stripe TEST; no se ha realizado ningún cobro real. La revisión técnica del archivo sigue pendiente.</p> : <DtiStripePayment key={dtiOrderAccess.orderId} orderId={dtiOrderAccess.orderId} orderToken={dtiOrderAccess.token} />
                     : null}
-                  {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && !dtiStripeTestConfigured()
+                  {dtiRemoteOrder?.latestArtwork?.validation === 'passed' && dtiRemoteOrder.latestArtwork.clientAcceptedAt && (!cartItems[0]?.configuration.adaptationRequested && !cartItems[0]?.pricing.quoteRequired || dtiRemoteOrder.adaptationQuote?.status === 'approved') && !dtiStripePaymentConfigured()
                     ? <p className="inline-notice">Archivo validado y aceptado. Stripe está desactivado porque esta candidata no tiene configurada una clave pública de TEST.</p>
                     : null}
                 </div> : null}

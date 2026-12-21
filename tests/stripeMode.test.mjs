@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { isStripeAttemptForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials } from '../supabase/functions/_shared/stripeMode.mjs'
+import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials } from '../supabase/functions/_shared/stripeMode.mjs'
 
 test('defaults the legacy configuration to TEST and requires test-prefixed keys', () => {
   assert.equal(normalizeStripeMode(undefined), 'test')
@@ -51,4 +51,12 @@ test('attempt idempotency is namespaced by mode; legacy attempts are TEST only',
   assert.equal(isStripeAttemptForMode('dti-live-order-abc', 'order', 'test'), false)
   assert.equal(isStripeAttemptForMode('dti-live-order-abc', 'order', 'live'), true)
   assert.equal(isStripeAttemptForMode('dti-order-abc', 'order', 'live'), false)
+})
+
+test('webhook event livemode must match the configured endpoint', () => {
+  assert.equal(isStripeEventForMode({ livemode: false }, 'test'), true)
+  assert.equal(isStripeEventForMode({ livemode: true }, 'test'), false)
+  assert.equal(isStripeEventForMode({ livemode: true }, 'live'), true)
+  assert.equal(isStripeEventForMode({ livemode: false }, 'live'), false)
+  assert.equal(isStripeEventForMode({ livemode: undefined }, 'test'), false)
 })

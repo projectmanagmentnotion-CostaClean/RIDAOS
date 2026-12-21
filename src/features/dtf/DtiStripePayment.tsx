@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { callDtiFunction, dtiStripePublishableKey, dtiStripeTestConfigured } from './dtiCheckout'
+import { callDtiFunction, dtiStripeMode, dtiStripePaymentConfigured, dtiStripePublishableKey } from './dtiCheckout'
 import { createStripeClientCache } from './stripeClientCache.mjs'
 import { getDtiPaymentResultMessage } from './dtiPaymentResult.mjs'
 import { DtiPaymentFeedback } from './DtiPaymentFeedback.mjs'
@@ -64,10 +64,12 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
   useEffect(() => {
     let disposed = false
     let paymentElement: StripeElement | null = null
-    if (!canRequestDtiPaymentIntent({ paymentRequested, testMode: dtiStripeTestConfigured() })) return
+    const mode = dtiStripeMode()
+    if (!canRequestDtiPaymentIntent({ paymentRequested, modeConfigured: dtiStripePaymentConfigured(), mode: mode ?? undefined })) return
     void (async () => {
       try {
-        const response = await callDtiFunction<{ clientSecret?: string; paymentConfirmationPending?: boolean }>('dti-payment-intent', { orderId }, { orderToken })
+        const response = await callDtiFunction<{ clientSecret?: string; paymentConfirmationPending?: boolean; mode?: 'test' | 'live' }>('dti-payment-intent', { orderId }, { orderToken })
+        if (response.mode !== mode) throw new Error('El modo de pago del servidor no coincide con esta página.')
         if (response.paymentConfirmationPending) { setConfirmationPending(true); setMessage('El pago está pendiente de confirmación del webhook de Stripe.'); return }
         if (!response.clientSecret) throw new Error('Stripe no devolvió una sesión de pago de prueba.')
         const stripe = await getStripe()
@@ -100,7 +102,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
     finally { setBusy(false) }
   }
 
-  if (!dtiStripeTestConfigured()) return <p className="inline-notice">Pago test no configurado. Añade una clave pública `pk_test_` junto con los secretos test del backend para habilitar el Payment Element.</p>
-  if (!paymentRequested) return <div className="dti-stripe-payment"><p>El intento de pago solo se prepara cuando eliges continuar al pago de prueba.</p><button className="action-button" onClick={() => setPaymentRequested(true)} type="button">Preparar pago de prueba</button></div>
-  return <div className="dti-stripe-payment"><div ref={mountRef} /><DtiPaymentFeedback message={message} /><button className="action-button" disabled={!ready || busy || confirmationPending} onClick={pay} type="button">{busy ? 'Procesando…' : confirmationPending ? 'Esperando confirmación…' : 'Pagar en entorno de prueba'}</button></div>
+  if (!dtiStripePaymentConfigured()) return <p className="inline-notice">{dtiStripeMode() === 'live' ? 'Stripe Live está desactivado o no tiene una clave pública pk_live_ válida.' : 'Stripe TEST no está configurado con una clave pública pk_test_ válida.'}</p>
+  if (!paymentRequested) return <div className="dti-stripe-payment"><p>{dtiStripeMode() === 'live' ? 'Modo Live: continuar puede iniciar un cobro real.' : 'Modo TEST: continuar prepara un intento sin cobro real.'}</p><button className="action-button" onClick={() => setPaymentRequested(true)} type="button">{dtiStripeMode() === 'live' ? 'Preparar pago Live' : 'Preparar pago de prueba'}</button></div>
+  return <div className="dti-stripe-payment"><div ref={mountRef} /><DtiPaymentFeedback message={message} /><button className="action-button" disabled={!ready || busy || confirmationPending} onClick={pay} type="button">{busy ? 'Procesando…' : confirmationPending ? 'Esperando confirmación…' : dtiStripeMode() === 'live' ? 'Pagar' : 'Pagar en entorno de prueba'}</button></div>
 }

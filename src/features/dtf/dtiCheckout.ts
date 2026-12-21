@@ -1,7 +1,7 @@
 import type { CartItem } from '../../types/ecommerce'
 
 const filesByCartItem = new Map<string, File>()
-const env = import.meta.env as ImportMetaEnv & { VITE_DTI_SUPABASE_URL?: string; VITE_DTI_SUPABASE_ANON_KEY?: string; VITE_DTI_STRIPE_PUBLISHABLE_KEY?: string }
+const env = import.meta.env as ImportMetaEnv & { VITE_DTI_SUPABASE_URL?: string; VITE_DTI_SUPABASE_ANON_KEY?: string; VITE_DTI_STRIPE_PUBLISHABLE_KEY?: string; VITE_DTI_STRIPE_MODE?: string; VITE_DTI_STRIPE_LIVE_ENABLED?: string }
 
 export function rememberDtiArtwork(itemId: string, file: File) { filesByCartItem.set(itemId, file) }
 export function getDtiArtwork(itemId: string) { return filesByCartItem.get(itemId) }
@@ -9,7 +9,18 @@ export function forgetDtiArtwork(itemId: string) { filesByCartItem.delete(itemId
 export function isDtiCart(items: CartItem[]) { return items.some((item) => item.productType === 'dtf') }
 export function hasOnlyOneDtiLine(items: CartItem[]) { return items.length === 1 && items[0].productType === 'dtf' && (items[0].lineQuantity ?? 1) === 1 }
 export function dtiBackendConfigured() { return Boolean(env.VITE_DTI_SUPABASE_URL && env.VITE_DTI_SUPABASE_ANON_KEY) }
-export function dtiStripeTestConfigured() { return Boolean(env.VITE_DTI_STRIPE_PUBLISHABLE_KEY?.startsWith('pk_test_')) }
+export function dtiStripeMode(): 'test' | 'live' | null {
+  const value = env.VITE_DTI_STRIPE_MODE
+  if (value === undefined) return 'test'
+  return value === 'test' || value === 'live' ? value : null
+}
+export function dtiStripePaymentConfigured() {
+  const mode = dtiStripeMode()
+  const key = env.VITE_DTI_STRIPE_PUBLISHABLE_KEY
+  if (mode === 'test') return Boolean(key?.startsWith('pk_test_'))
+  return mode === 'live' && env.VITE_DTI_STRIPE_LIVE_ENABLED === 'true' && Boolean(key?.startsWith('pk_live_'))
+}
+export function dtiStripeTestConfigured() { return dtiStripeMode() === 'test' && dtiStripePaymentConfigured() }
 export function dtiStripePublishableKey() { return env.VITE_DTI_STRIPE_PUBLISHABLE_KEY ?? '' }
 
 function getSessionValue(name: string, size = 32) {

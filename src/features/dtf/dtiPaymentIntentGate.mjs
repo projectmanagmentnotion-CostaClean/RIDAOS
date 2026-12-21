@@ -1,3 +1,3 @@
-export function canRequestDtiPaymentIntent({ paymentRequested, testMode }) {
-  return paymentRequested === true && testMode === true
+export function canRequestDtiPaymentIntent({ paymentRequested, modeConfigured, mode }) {
+  return paymentRequested === true && modeConfigured === true && (mode === 'test' || mode === 'live')
 }

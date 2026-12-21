@@ -1,4 +1,8 @@
-import type { RouteSeoMeta } from '../../../content/routeSeoContent'
+import {
+  MAX_ROUTE_SEO_DESCRIPTION_LENGTH,
+  MAX_ROUTE_SEO_TITLE_LENGTH,
+  type RouteSeoMeta,
+} from '../../../content/routeSeoContent'
 
 type CmsRouteSeoEditorProps = {
   value: Readonly<Record<string, RouteSeoMeta>>
@@ -28,7 +32,7 @@ export function CmsRouteSeoEditor({ value, onChange }: CmsRouteSeoEditorProps) {
               <span>Título SEO · {routeLabels[route]}</span>
               <input
                 className="form-input"
-                maxLength={70}
+                maxLength={MAX_ROUTE_SEO_TITLE_LENGTH}
                 onChange={(event) => onChange({ ...value, [route]: { ...meta, title: event.target.value } })}
                 type="text"
                 value={meta.title}
@@ -38,7 +42,7 @@ export function CmsRouteSeoEditor({ value, onChange }: CmsRouteSeoEditorProps) {
               <span>Descripción SEO · {routeLabels[route]}</span>
               <textarea
                 className="form-input form-textarea"
-                maxLength={180}
+                maxLength={MAX_ROUTE_SEO_DESCRIPTION_LENGTH}
                 onChange={(event) => onChange({ ...value, [route]: { ...meta, description: event.target.value } })}
                 rows={3}
                 value={meta.description}

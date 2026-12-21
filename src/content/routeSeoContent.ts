@@ -1,4 +1,4 @@
-import { resolveRouteSeoMeta } from './routeSeoDraft.mjs'
+import { MAX_ROUTE_SEO_DESCRIPTION_LENGTH, MAX_ROUTE_SEO_TITLE_LENGTH, resolveRouteSeoMeta } from './routeSeoDraft.mjs'
 
 export type RouteSeoMeta = {
   title: string
@@ -34,5 +34,5 @@ export const routeSeoContent: Readonly<Record<string, RouteSeoMeta>> = {
   },
 }
 
-export { resolveRouteSeoMeta }
+export { MAX_ROUTE_SEO_DESCRIPTION_LENGTH, MAX_ROUTE_SEO_TITLE_LENGTH, resolveRouteSeoMeta }
 

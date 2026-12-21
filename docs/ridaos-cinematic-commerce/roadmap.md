@@ -2,7 +2,7 @@
 
 ## Resume update — product CMS section scoping · 2026-12-21
 
-The product detail editor now projects only the selected editorial section across product families and merges draft edits back without changing sibling fields. Product FAQ, final CTA and configurator zones resolve to the product experience document instead of earlier overlapping FAQ, banner or pricing documents. `PRODUCT_SPECS` remains outside this editorial document because its visible values come from catalog and option definitions. Local verification: 217/217 tests, lint, TypeScript/Vite build and diff check PASS. Preview deploy/render confirmation remains pending; no external application settings or Production resources changed.
+The product detail editor now projects only the selected editorial section across product families and merges draft edits back without changing sibling fields. Product FAQ, final CTA and configurator zones resolve to the product experience document instead of earlier overlapping FAQ, banner or pricing documents. `PRODUCT_SPECS` remains outside this editorial document because its visible values come from catalog and option definitions. Local verification: 217/217 tests, lint, TypeScript/Vite build and diff check PASS. Deployment `dpl_EwvUikB3WHJYeR3vYHKLrevrd17Q` is READY as Preview, with `productionUrl=null` and Vercel Authentication. Anonymous request redirects to SSO (302); authenticated Chrome rendered Content Studio, Home, vans and DTI. The CMS editor showed category-specific FAQ and hero fields with no console errors and no horizontal overflow at 512×925. Production, `main`, DNS and remote integrations were untouched.
 
 ## Active consolidation — 2026-12-18
 

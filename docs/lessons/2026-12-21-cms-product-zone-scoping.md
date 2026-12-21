@@ -6,7 +6,7 @@ Product detail CMS zones now show only the editorial fields that belong to the s
 
 ## Evidence
 
-The prior Chrome observation of `PRODUCT_HERO` showed the editor rendering the full content record for all product families. The change passed 217/217 tests, lint, TypeScript/Vite build and `git diff --check`. Browser access to the local rebuilt preview failed, so runtime rendering of the corrected editor remains to be verified in the protected Preview. No remote configuration or Production state changed.
+The prior Chrome observation of `PRODUCT_HERO` showed the editor rendering the full content record for all product families. The change passed 217/217 tests, lint, TypeScript/Vite build and `git diff --check`. Protected Preview `dpl_EwvUikB3WHJYeR3vYHKLrevrd17Q` was deployed from local source commit `a76ba13`. Its anonymous URL redirected to SSO. Authenticated Chrome confirmed the FAQ zone showed only FAQ titles and the hero zone only hero copy/stickers across product families; no console errors or horizontal overflow appeared at 512×925. No draft was edited and no remote configuration or Production state changed.
 
 ## Learning
 
@@ -14,4 +14,4 @@ A shared content document can still present a section-specific editor. Verify bo
 
 ## Follow-up
 
-Deploy the committed source to the existing protected Preview using the reviewed direct archive flow, then verify a product section’s field list and a browser-local draft render without saving a persistent user change. Keep general QA, shared persistence, security roles and full release gates separate.
+For any future draft-render check, use a fresh isolated browser profile and verify the corresponding storefront result. Keep general QA, shared persistence, security roles and full release gates separate.

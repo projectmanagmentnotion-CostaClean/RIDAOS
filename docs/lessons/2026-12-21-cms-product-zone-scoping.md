@@ -27,6 +27,12 @@ For any future draft-render check, use a fresh isolated browser profile and veri
 - Learning: generic object editing is too broad for routing metadata. Provide explicit controls for the approved title/description fields and keep route identifiers out of the editor. Verify both the admin draft and the rendered public route, then reset synthetic state.
 - Verification: 231/231 tests, lint, TypeScript/Vite build and diff check PASS. Preview `dpl_CcQ1nyJE6PuCkPhVLTnYDVM3ynRQ` (Vercel Authentication, `productionUrl=null`) rendered all six SEO records and title/description fields. A synthetic Wrapping draft changed the public title and description under `cmsPreview=1`; its canonical stayed fixed. Reset returned the editor to base, zero overrides, and inactive preview; the public route then rendered base metadata. No transferable process lesson requiring a master-framework change was identified.
 
+## SEO draft import bounds
+
+- The visual control already limited titles/descriptions to 70/180 characters, but the shared route resolver did not enforce the same limits on imported local backups or advanced JSON. The editor and resolver now use one pair of constants; an oversized field falls back to its route default without discarding a valid sibling field.
+- Verification: 233/233 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Protected Preview `dpl_CzstVBqytorYoR5YnnDqADERvb4x` rendered all 12 SEO controls with their 70/180 DOM limits. Preview is Vercel-authenticated; no local overrides remain.
+- No broader CMS, routing, indexing, backend or provider behavior changed. No transferable DDF lesson requiring a master-framework change was identified.
+
 ## CMS backup import hardening
 
 - Local backup import now caps files at 5 MB, validates snapshot and record dates, rejects duplicate document paths and limits snapshots to 200 records. Unknown document paths now reject the whole import instead of being silently dropped before replacing the browser-local override set.

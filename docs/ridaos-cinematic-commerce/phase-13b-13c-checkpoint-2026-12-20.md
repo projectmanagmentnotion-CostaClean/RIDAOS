@@ -16,6 +16,13 @@ Date: 2026-12-20
 - Reset the SEO document to the repository base. The override count returned to zero, the editor showed base title/description, and local preview was switched off. Reopened the public route without the preview query and confirmed base title/description were restored. This round-trip changes only browser-local state.
 - This closes the deployed SEO draft rendering check. It does not implement server persistence or public publication. Phase 13 remains open and RC remains NO-GO under the existing CMS/auth, commerce, accounts and acceptance gates. No remote service or Production setting changed.
 
+## SEO imported-draft bounds — 2026-12-21
+
+- Commit `9c301fcacc9f77e84257270a3b979e9da9928f86` makes the SEO editor and route resolver share limits of 70 UTF-16 code units for titles and 180 for descriptions. Values imported above those bounds fall back to the route's base metadata per field; values at the limits are accepted.
+- Verification: 233/233 tests PASS, including exact-boundary acceptance and oversized imported-title fallback while retaining an independently valid description. Lint, TypeScript/Vite build and `git diff --check` PASS.
+- Updated protected Preview `dpl_CzstVBqytorYoR5YnnDqADERvb4x` is READY at [Ridaos Phase 13 CMS Preview](https://ridaos-ky98rs973-projectmanagmentnotion-costacleans-projects.vercel.app/), `environment=preview`, `productionUrl=null`, with `vercel_authentication`. Authenticated browser inspection showed all 12 SEO inputs set to the expected 70/180 limits and zero local overrides. No Preview environment values were changed.
+- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables or customer data. Phase 13 remains open and RC remains NO-GO.
+
 ## Recovery
 
 - Branch: `feat/ridaos-phase-12b-automotive-carousel`.

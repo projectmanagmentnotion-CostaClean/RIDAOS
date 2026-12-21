@@ -6,6 +6,12 @@ export function normalizeStripeMode(value) {
   throw new Error('stripe_mode_invalid')
 }
 
+export function canCreateStripePayment(mode, env) {
+  if (mode === 'test') return true
+  if (mode !== 'live') return false
+  return env.DTI_STRIPE_LIVE_ENABLED === 'true' && env.DTI_STRIPE_LIVE_PAYMENTS_ENABLED === 'true'
+}
+
 export function resolveStripeSecretKey(mode, env) {
   if (mode !== 'test' && mode !== 'live') throw new Error('stripe_mode_invalid')
   if (mode === 'live' && env.DTI_STRIPE_LIVE_ENABLED !== LIVE_ENABLED_VALUE) {

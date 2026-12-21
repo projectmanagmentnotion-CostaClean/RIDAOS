@@ -1,6 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials, stripeEventIdForMode, stripeRequestModeMatches } from '../supabase/functions/_shared/stripeMode.mjs'
+import { canCreateStripePayment, isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials, stripeEventIdForMode, stripeRequestModeMatches } from '../supabase/functions/_shared/stripeMode.mjs'
+
+test('Live payment creation has a server-side kill switch independent of Live webhook mode', () => {
+  assert.equal(canCreateStripePayment('test', {}), true)
+  assert.equal(canCreateStripePayment('live', { DTI_STRIPE_LIVE_ENABLED: 'true' }), false)
+  assert.equal(canCreateStripePayment('live', { DTI_STRIPE_LIVE_ENABLED: 'true', DTI_STRIPE_LIVE_PAYMENTS_ENABLED: 'false' }), false)
+  assert.equal(canCreateStripePayment('live', { DTI_STRIPE_LIVE_ENABLED: 'true', DTI_STRIPE_LIVE_PAYMENTS_ENABLED: 'true' }), true)
+  assert.equal(canCreateStripePayment('production', { DTI_STRIPE_LIVE_ENABLED: 'true', DTI_STRIPE_LIVE_PAYMENTS_ENABLED: 'true' }), false)
+})
 
 test('request mode matcher rejects cross-mode requests', () => {
   assert.equal(stripeRequestModeMatches('test', 'test'), true)

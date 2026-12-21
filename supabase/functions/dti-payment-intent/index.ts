@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { checkDtiPaymentEligibility, sha256Hex, dtiCorsHeaders, dtiCorsOriginsForProject } from '../_shared/dtiCommerce.mjs'
-import { isStripeAttemptForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeSecretKey, stripeRequestModeMatches } from '../_shared/stripeMode.mjs'
+import { canCreateStripePayment, isStripeAttemptForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeSecretKey, stripeRequestModeMatches } from '../_shared/stripeMode.mjs'
 
 const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('DTI_ALLOWED_ORIGIN_EXTRA') ?? ''), 'authorization, apikey, content-type, x-dti-order-token', 'POST, OPTIONS')
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -30,6 +30,10 @@ Deno.serve(async (request) => {
     let stripeKey: string
     try {
       mode = normalizeStripeMode(Deno.env.get('DTI_STRIPE_MODE'))
+      if (!canCreateStripePayment(mode, {
+        DTI_STRIPE_LIVE_ENABLED: Deno.env.get('DTI_STRIPE_LIVE_ENABLED'),
+        DTI_STRIPE_LIVE_PAYMENTS_ENABLED: Deno.env.get('DTI_STRIPE_LIVE_PAYMENTS_ENABLED'),
+      })) return reply(request, { error: 'stripe_live_payments_disabled' }, 503)
       stripeKey = resolveStripeSecretKey(mode, {
         DTI_STRIPE_LIVE_ENABLED: Deno.env.get('DTI_STRIPE_LIVE_ENABLED'),
         STRIPE_SECRET_KEY_TEST: Deno.env.get('STRIPE_SECRET_KEY_TEST'),

@@ -6,7 +6,7 @@ Home trust heading copy now reads from the browser-local CMS draft. Trust grid i
 
 ## Evidence
 
-The full project suite passed 223/223; lint, TypeScript/Vite build and `git diff --check` passed. No remote service or Production setting changed. This source update is committed locally and awaits protected Preview deployment.
+The full project suite passed 223/223; lint, TypeScript/Vite build and `git diff --check` passed. Commit `4fac5ab` was deployed to the existing protected Preview (`dpl_9L2TfP5YA1m5RiKwmSNhRyqLQKQv`), and authenticated `vercel curl` returned the compiled app shell. No remote service or Production setting changed. Rendered-browser review remains pending.
 
 ## Learning
 
@@ -14,4 +14,4 @@ No framework-wide lesson is proposed. Content that can be interpreted as custome
 
 ## Follow-up
 
-Deploy to the existing protected Preview and verify after authenticated browser access is available. Keep browser-local drafts distinct from shared CMS publication and DDF 1.1.0 until reviewed.
+Verify the trust heading after authenticated browser access is available. Keep browser-local drafts distinct from shared CMS publication and DDF 1.1.0 until reviewed.

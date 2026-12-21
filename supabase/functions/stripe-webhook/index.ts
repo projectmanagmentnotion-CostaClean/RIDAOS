@@ -33,7 +33,7 @@ Deno.serve(async (request) => {
     if (!intent?.metadata?.order_id) return new Response('ignored', { status: 200 })
     const settledAmount = event.type === 'payment_intent.succeeded' ? intent?.amount_received : intent?.amount
     const orderId = intent.metadata.order_id
-    if (!isStripeIntentForMode(intent, mode) || typeof event.id !== 'string' || !intent?.id || !/^[0-9a-f-]{36}$/i.test(orderId) || !Number.isSafeInteger(intent.amount) || !Number.isSafeInteger(settledAmount) || intent.currency !== 'eur') return new Response('invalid_event', { status: 400 })
+    if (!isStripeIntentForMode(intent, mode) || (intent.metadata?.stripe_mode !== undefined && intent.metadata.stripe_mode !== mode) || (mode === 'live' && intent.metadata?.stripe_mode !== 'live') || typeof event.id !== 'string' || !intent?.id || !/^[0-9a-f-]{36}$/i.test(orderId) || !Number.isSafeInteger(intent.amount) || !Number.isSafeInteger(settledAmount) || intent.currency !== 'eur') return new Response('invalid_event', { status: 400 })
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
     const { data, error } = await admin.rpc('dti_process_stripe_payment_event', {
       p_event_id: `${mode}:${event.id}`,

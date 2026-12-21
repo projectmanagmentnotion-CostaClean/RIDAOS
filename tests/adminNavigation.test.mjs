@@ -37,6 +37,9 @@ test('only existing routes are links; unfinished areas are explicitly planned te
   const services = items.find(({ label }) => label === 'Servicios')
   assert.equal(services?.href, '#/admin/content?zone=SERVICE_EDITORIALS')
   assert.equal(services?.status, 'local')
+  const seo = items.find(({ label }) => label === 'SEO y analítica')
+  assert.equal(seo?.href, '#/admin/content?zone=SEO_META')
+  assert.equal(seo?.status, 'local')
 })
 
 test('nested order detail routes keep their parent navigation item active', () => {

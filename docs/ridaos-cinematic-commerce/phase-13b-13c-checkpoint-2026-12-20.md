@@ -2,6 +2,14 @@
 
 Date: 2026-12-20
 
+## Resume update — Services and route SEO drafts · 2026-12-21
+
+- Services editorial management now covers six service pages using the existing Content Studio and local draft history. Runtime verification on protected Preview confirmed six rows, a contextual Wrapping editor, and the draft title rendering on `#/servicios/wrapping` with `cmsPreview=1`. The synthetic draft was reset; the editor then showed the base title, zero overrides, and preview inactive.
+- SEO metadata editing now has a fixed route list for six public service routes. The editor limits changes to title (70 characters) and description (180 characters); routing, canonical URLs, robots/indexation, Open Graph image selection, and structured data remain owned by the application. This uses the existing local CMS storage and is not server persistence or public publication.
+- Verification after these source changes: `npm test` 231/231 PASS; lint PASS; TypeScript/Vite build PASS (1,958 modules); `git diff --check` PASS.
+- The latest deployed Preview inspected for the Services round-trip is `dpl_2LAQV33ZafTJvAhrC1aWqiYFkGm5` at `https://ridaos-eak1ga2bb-projectmanagmentnotion-costacleans-projects.vercel.app/`, protected by Vercel Authentication. The SEO source additions have not yet been deployed or rendered.
+- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. RC remains NO-GO; shared CMS/roles and general QA remain external gates, and DTI QA stays isolated.
+
 ## Recovery
 
 - Branch: `feat/ridaos-phase-12b-automotive-carousel`.

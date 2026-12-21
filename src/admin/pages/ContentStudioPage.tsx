@@ -10,7 +10,9 @@ import { CmsStudioSummary } from '../../features/cms/components/CmsStudioSummary
 import { CmsZoneList } from '../../features/cms/components/CmsZoneList'
 import { CmsCatalogProductEditor } from '../../features/cms/components/CmsCatalogProductEditor'
 import { CmsServiceEditorialEditor } from '../../features/cms/components/CmsServiceEditorialEditor'
+import { CmsRouteSeoEditor } from '../../features/cms/components/CmsRouteSeoEditor'
 import { useContentStudio } from '../../features/cms/hooks/useContentStudio'
+import { routeSeoContent } from '../../content/routeSeoContent'
 import type { CmsDocumentType } from '../../features/cms/types/cms'
 import AdminApprovalChainsPanel from '../../features/admin-accounts/components/AdminApprovalChainsPanel'
 import { approvalChainBlueprints } from '../../features/admin-accounts/mock/adminAccountsMockData'
@@ -333,6 +335,8 @@ function ContentStudioPage() {
                   <CmsCatalogProductEditor onChange={setDraftPayload} value={draftPayload} />
                 ) : selectedZone.id === 'SERVICE_EDITORIALS' ? (
                   <CmsServiceEditorialEditor onChange={setDraftPayload} value={draftPayload} />
+                ) : selectedZone.id === 'SEO_META' ? (
+                  <CmsRouteSeoEditor onChange={setDraftPayload} value={(draftPayload as typeof routeSeoContent) ?? routeSeoContent} />
                 ) : <CmsFieldEditor label="Contenido" onChange={setDraftPayload} value={draftPayload} />}
               </article>
 

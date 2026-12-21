@@ -19,6 +19,7 @@ import {
 } from '../../../content/homeContent'
 import { navigationContent } from '../../../content/navigationContent'
 import { serviceEditorials } from '../../../content/serviceEditorials'
+import { routeSeoContent } from '../../../content/routeSeoContent'
 import { pricingContent } from '../../../content/pricingContent'
 import { editableCatalogCategories } from '../../../catalog/categories'
 import { catalogMock } from '../../../catalog/catalogMock'
@@ -99,6 +100,15 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     zoneIds: ['SERVICE_EDITORIALS'],
     zonePayloadKeys: { SERVICE_EDITORIALS: 'service-section:editorials' },
     payload: { serviceEditorials },
+  },
+  {
+    id: 'route-seo-content',
+    label: 'Metadatos SEO de servicios',
+    description: 'Títulos y descripciones para buscadores de páginas de servicio. Las rutas, indexación y datos estructurados permanecen protegidos.',
+    sourcePath: CMS_DOCUMENT_SOURCE_PATHS.routeSeoContent,
+    type: 'config',
+    zoneIds: ['SEO_META'],
+    payload: routeSeoContent,
   },
   {
     id: 'catalog-content',

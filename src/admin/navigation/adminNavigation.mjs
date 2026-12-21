@@ -15,9 +15,9 @@ export const ADMIN_NAVIGATION = [
     label: 'Contenido',
     openByDefault: true,
     items: [
-      { label: 'Contenidos', href: '#/admin/content', status: 'demo' },
+      { label: 'Contenidos', href: '#/admin/content', status: 'local' },
       { label: 'Medios', status: 'planned' },
-      { label: 'SEO y analítica', href: '#/admin/reporting', status: 'demo' },
+      { label: 'SEO y analítica', href: '#/admin/content?zone=SEO_META', status: 'local' },
     ],
   },
   {

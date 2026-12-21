@@ -22,6 +22,7 @@ import { isPublicationRouteAllowed, resolvePublicationRoute, PUBLICATION_ROUTE_B
 import DtiAuthCallback from './admin/components/DtiAuthCallback'
 import { DTI_AUTH_CALLBACK_PATH } from './admin/services/dtiAuthFlow.mjs'
 import { shouldUseSignatureRouteMotion } from './lib/signatureRouteMotion.mjs'
+import { routeSeoContent } from './content/routeSeoContent'
 
 type RouteKey =
   | 'home'
@@ -313,6 +314,7 @@ function PageLoadingFallback() {
 function App() {
   const isDtiAuthCallback = window.location.pathname === DTI_AUTH_CALLBACK_PATH
   const publicationPolicy = useResolvedPublicationPolicy(window.location.hostname)
+  const previewRouteSeo = useCmsPreviewDocument('src/content/routeSeoContent.ts', routeSeoContent)
   const [currentHashRoute, setCurrentHashRoute] = useState(() => getCurrentHashRoute())
   const [route, setRoute] = useState<RouteKey>(() => {
     const initialRoute = getRouteFromHash(getCurrentHashRoute())
@@ -435,8 +437,8 @@ function App() {
   }, [route])
 
   useEffect(() => {
-    applySEO(resolveVisibleRoute(currentHashRoute).hash)
-  }, [currentHashRoute, publicationPolicy, resolveVisibleRoute])
+    applySEO(resolveVisibleRoute(currentHashRoute).hash, previewRouteSeo)
+  }, [currentHashRoute, previewRouteSeo, publicationPolicy, resolveVisibleRoute])
 
   useEffect(() => {
     let frame = 0

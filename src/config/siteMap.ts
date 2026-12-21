@@ -43,6 +43,14 @@ export const siteMap: EditableZone[] = [
     type: 'commerce',
   },
   {
+    id: 'SEO_META',
+    label: 'Metadatos SEO de servicios',
+    description: 'Títulos y descripciones para buscadores; rutas, indexación y datos estructurados permanecen protegidos.',
+    filePath: 'src/lib/seo.ts',
+    editableContentPath: 'src/content/routeSeoContent.ts',
+    type: 'config',
+  },
+  {
     id: 'CINEMATIC_SCROLL_SYSTEM',
     label: 'Sistema cinematografico de scroll',
     description: 'Capas decorativas, escenas GSAP + ScrollTrigger y placeholders de assets para la home.',

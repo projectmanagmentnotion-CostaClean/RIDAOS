@@ -3,6 +3,7 @@ import { catalogEntries } from '../catalog/registry/catalogRegistry'
 import { localSeoContent, siteUrl } from '../content/localSeoContent'
 import { publicRoutes } from './navigation'
 import { getSeoSiteOrigin } from './seoSiteOrigin.mjs'
+import { resolveRouteSeoMeta, type RouteSeoDraft } from '../content/routeSeoContent'
 
 type StaticSeoEntry = {
   title: string
@@ -416,7 +417,7 @@ function buildReviewSchemaPlaceholder(): JsonLdRecord[] {
   return []
 }
 
-export function applySEO(routeHash: string) {
+export function applySEO(routeHash: string, routeSeoDraft: RouteSeoDraft = {}) {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
     return
   }
@@ -426,8 +427,12 @@ export function applySEO(routeHash: string) {
   const staticSeo = staticRouteSEO[pathOnly] ?? defaultSEO
   const contentSeo = getSeoForRoute(normalizedHash)
   const canonicalUrl = buildAbsoluteUrl(normalizedHash)
-  const title = buildPageTitle(contentSeo?.seoTitle ?? staticSeo.title)
-  const description = buildMetaDescription(contentSeo?.metaDescription ?? staticSeo.description)
+  const resolvedRouteSeo = resolveRouteSeoMeta(normalizedHash, routeSeoDraft, {
+    title: contentSeo?.seoTitle ?? staticSeo.title,
+    description: contentSeo?.metaDescription ?? staticSeo.description,
+  })
+  const title = buildPageTitle(resolvedRouteSeo.title)
+  const description = buildMetaDescription(resolvedRouteSeo.description)
   const ogData = buildOpenGraphData({
     title,
     description,

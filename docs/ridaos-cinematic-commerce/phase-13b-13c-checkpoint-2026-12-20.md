@@ -102,3 +102,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Browser-rendered verification could not run: the isolated browser timed out connecting to the local preview on `127.0.0.1:5190`. The production build completed and the merge utility is covered by unit tests. Do not claim a visual pass or deploy this change until a reachable local/Preview browser path is available.
 - No remote services, environment settings, Production, `main`, or customer data were changed. No email or payment action occurred. The current general QA-project blocker and quote fail-closed state remain unchanged.
 
+## Resume update — product page editorial preview
+
+- The protected deployment `dpl_Fb8f3ixpoaxq4gm6fWFBKaah2KZC` is `READY`, `environment=preview`, `productionUrl=null`, and reports `vercel_authentication`. Authenticated `vercel curl` fetched its HTML successfully. The integrated browser session is logged out and stops at Vercel login; no public share link was created. Browser-rendered acceptance for the catalog change remains pending owner sign-in.
+- Product detail draft preview now applies bounded copy changes to fallback title/eyebrow/description, FAQ title, support copy, story blocks, gallery labels, and process steps. It keeps section visibility, artwork asset paths, CTA links, recommendation links, product price, payment, and configurator behavior from the base product configuration. Malformed or oversized editorial values fall back to existing copy.
+- Verification on the updated local source: `npm test` 208/208 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,948 modules); `git diff --check` PASS. No rendered browser check is claimed for this un-deployed follow-up.
+- Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables and customer data remain untouched.
+

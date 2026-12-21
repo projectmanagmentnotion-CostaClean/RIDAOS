@@ -33,6 +33,9 @@ import {
 import { VehicleConfigurator } from '../../vehicle-configurator/VehicleConfigurator'
 import { AutomotiveCinematicHero } from '../../vehicle-configurator/AutomotiveCinematicHero'
 import { automotivePreviewEnabled, localOriginalsReviewEnabled } from '../../vehicle-configurator/automotivePreview'
+import { useCmsPreviewDocument } from '../../cms-preview'
+import { productExperienceContent } from './data/productExperienceContent'
+import { resolveProductEditorialPreview } from './utils/resolveProductEditorialPreview.mjs'
 
 type ProductExperiencePageProps = {
   category: CatalogCategoryKey
@@ -76,7 +79,7 @@ export function ProductExperiencePage({
 }: ProductExperiencePageProps) {
   const pageRef = useRef<HTMLElement | null>(null)
   const {
-    pageConfig,
+    pageConfig: basePageConfig,
     selectedProduct,
     displayEntry,
     optionDefinition,
@@ -93,6 +96,14 @@ export function ProductExperiencePage({
     handlePrimaryAction,
     isDirectFlow,
   } = useProductDetailState(category, initialProductId, allowedProductIds)
+  const previewExperienceContent = useCmsPreviewDocument(
+    'src/features/products/product-detail/data/productExperienceContent.ts',
+    productExperienceContent,
+  )
+  const pageConfig = useMemo(
+    () => resolveProductEditorialPreview(basePageConfig, previewExperienceContent[category]),
+    [basePageConfig, category, previewExperienceContent],
+  )
   const [artworkState, setArtworkState] = useState<{
     metadata: ArtworkUploadFlowState['metadata']
     summary: ArtworkPreviewSummary | null

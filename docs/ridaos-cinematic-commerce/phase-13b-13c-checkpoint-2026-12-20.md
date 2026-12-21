@@ -160,3 +160,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Source commit `a140250` (`feat(cms): preview home foundation copy`) is deployed as `dpl_224qrG6pcm35nfCbXknHhv7pJNxt`, [Ridaos protected Preview](https://ridaos-ncgrj2yrv-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`; authenticated `vercel curl` returned the compiled app shell. Browser-rendered review and anonymous protection status remain unverified pending integrated-browser sign-in.
 - No alias, SSO, remote variable, domain, Production, `main`, or backend configuration changed; direct archive deployment only.
 
+## Resume update — Home trust heading preview
+
+- `HOME_TRUST` now previews only its eyebrow and heading from the existing browser-local CMS draft. The trust grid, including its proof/items, remains application-owned and cannot be replaced by draft payload data.
+- Focused regression tests verify allowed heading edits, malformed/oversized fallback, and retention of application trust content.
+- Local verification: `npm test` 223/223 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
+- This change is committed locally and awaits protected Preview deployment. Existing shared CMS, owner browser-authentication and release gates remain open.
+

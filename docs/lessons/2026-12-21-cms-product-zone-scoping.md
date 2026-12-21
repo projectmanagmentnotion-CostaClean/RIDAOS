@@ -16,6 +16,11 @@ A shared content document can still present a section-specific editor. Verify bo
 
 For any future draft-render check, use a fresh isolated browser profile and verify the corresponding storefront result. Keep general QA, shared persistence, security roles and full release gates separate.
 
+## Draft-preview round-trip
+
+- Evidence from the protected Preview on 2026-12-21: the browser-local CMS repository wrote schema version 2 while the separate CMS preview reader rejected every version except 1. The admin editor therefore showed a saved local change that the storefront preview silently ignored.
+- The reader now accepts versions 1 and 2, filters to the known source-path allowlist, and has focused regression tests. Final live round-trip verification is pending the Preview deployment. A future draft QA must confirm both persisted storage and the storefront-rendered result before treating “saved” as preview-ready.
+
 ## CMS backup import hardening
 
 - Local backup import now caps files at 5 MB, validates snapshot and record dates, rejects duplicate document paths and limits snapshots to 200 records. Unknown document paths now reject the whole import instead of being silently dropped before replacing the browser-local override set.

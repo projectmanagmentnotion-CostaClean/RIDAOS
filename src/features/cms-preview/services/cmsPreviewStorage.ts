@@ -1,20 +1,10 @@
 import { CMS_MOCK_STORAGE_KEY } from '../../cms/services/cmsStorageConstants'
 import { CMS_DOCUMENT_SOURCE_PATHS } from '../../cms/data/cmsDocumentSourcePaths'
+import { parseCmsPreviewOverrideMap } from './cmsPreviewOverrideMap.mjs'
 
 export const CMS_PREVIEW_FLAG_KEY = 'ridaosprint-cms-preview-enabled'
 export const CMS_PREVIEW_QUERY_KEY = 'cmsPreview'
 export const CMS_PREVIEW_EVENT = 'ridaosprint:cms-preview-toggled'
-
-type StoredOverride = {
-  sourcePath: string
-  payload: unknown
-  updatedAt: string
-}
-
-type StoredState = {
-  version: 1
-  overrides: Record<string, StoredOverride>
-}
 
 const knownSourcePaths: ReadonlySet<string> = new Set(Object.values(CMS_DOCUMENT_SOURCE_PATHS))
 
@@ -94,23 +84,5 @@ export function readCmsPreviewOverrideMap() {
     return {}
   }
 
-  const raw = storage.getItem(CMS_MOCK_STORAGE_KEY)
-  if (!raw) {
-    return {}
-  }
-
-  try {
-    const parsed = JSON.parse(raw) as Partial<StoredState>
-    if (parsed.version !== 1 || typeof parsed.overrides !== 'object' || !parsed.overrides) {
-      return {}
-    }
-
-    return Object.fromEntries(
-      Object.values(parsed.overrides)
-        .filter((record) => record && typeof record.sourcePath === 'string' && knownSourcePaths.has(record.sourcePath))
-        .map((record) => [record.sourcePath, record.payload]),
-    )
-  } catch {
-    return {}
-  }
+  return parseCmsPreviewOverrideMap(storage.getItem(CMS_MOCK_STORAGE_KEY), knownSourcePaths)
 }

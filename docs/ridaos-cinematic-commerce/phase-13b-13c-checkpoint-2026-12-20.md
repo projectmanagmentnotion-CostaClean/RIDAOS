@@ -199,3 +199,9 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - Verification on final source: 224/224 tests PASS before the CSS-only width follow-up; final TypeScript/Vite build and lint PASS; `git diff --check` PASS. Both commits `fee640f` and `5bfb760` are local. Archive deployment has no Git source binding; provenance is the reviewed local source commit/tree. Production, `main`, DNS, remote variables, DTI, Stripe, Supabase, Brevo, and customer data are unchanged. Phase 13 remains open and RC remains NO-GO.
 - Focused live Preview check: pagination reached page 3 (17–24 of 24); searching for “DTI” from page 3 reset to page 1 and returned one item; clearing search restored page 1 and all 24. No editorial change was saved.
 
+## CMS local draft preview round-trip — 2026-12-21
+
+- An isolated local draft test saved a temporary product name in browser storage, then opened the catalog with the CMS preview flag. The editor showed the saved value, but the catalog still showed its base value. The repository writes storage schema version 2 while the preview reader accepted only version 1.
+- The reader now accepts both schema versions and continues filtering to known document paths. Added regression coverage for v2 current state, v1 compatibility, malformed state, unsupported versions and invalid override containers. Verification: 227/227 tests, lint, TypeScript/Vite build (1,953 modules), and `git diff --check` PASS.
+- The temporary Preview draft was reset through the editor, the local preview flag was switched off, and the override counter returned to zero. No remote data or other browser drafts were touched. Updated code is not yet deployed; the live CMS preview round-trip must pass before this requirement is closed.
+

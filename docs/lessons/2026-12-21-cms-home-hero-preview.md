@@ -6,7 +6,7 @@ The Home hero now reads its eyebrow, two title lines, supporting description and
 
 ## Evidence
 
-The full project suite passed 208/208; lint and the TypeScript/Vite build passed. The Preview deployment does not yet include this commit and authenticated rendered verification remains pending. No remote service or Production setting changed.
+The full project suite passed 208/208; lint and the TypeScript/Vite build passed. The commit was deployed to protected Preview `dpl_WGTnJDE1WyUxBG6t9F1BD3jekhKb`, and authenticated HTTP verification returned the compiled app shell. Rendered-browser verification remains pending because the integrated browser requires Vercel authentication. No remote service or Production setting changed.
 
 ## Learning
 
@@ -14,4 +14,4 @@ No framework-wide lesson is proposed. An editable CMS field only provides a usef
 
 ## Follow-up
 
-Deploy to the existing protected Preview and verify the hero after an authenticated browser session is available. Keep local draft behavior distinct from shared CMS publication and DDF 1.1.0 until reviewed.
+Verify the hero after an authenticated browser session is available. Keep local draft behavior distinct from shared CMS publication and DDF 1.1.0 until reviewed.

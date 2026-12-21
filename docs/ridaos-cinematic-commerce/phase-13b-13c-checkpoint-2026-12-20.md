@@ -113,12 +113,12 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 
 - `HOME_HERO` now consumes its browser-local CMS draft for two title lines, eyebrow, supporting description and both CTA labels. The CTA destinations and hero image remain fixed by the public application. The Home hero defaults moved into its existing content object so the editor can change them without adding another data store.
 - Verification on the updated local source: 208/208 tests PASS, lint PASS, TypeScript/Vite build PASS (1,948 modules), and `git diff --check` PASS.
-- This source change is not yet included in the deployed Preview. Browser rendering remains unverified until the owner completes Vercel sign-in in the integrated browser.
+- This source change is included in the latest protected Preview below. Browser rendering remains unverified until the owner completes Vercel sign-in in the integrated browser.
 - No changes to Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables or customer data.
 
-## Latest protected Preview — product page editorial drafts
+## Latest protected Preview — integrated CMS drafts
 
-- Commit `029919f97606cbcfbd102c8233afa47f7e1512d5` was deployed to the existing Ridaos project as `dpl_2ejqJt2WbBXvKTX8aKmHtriD9gcW`, URL [Ridaos protected Preview](https://ridaos-6kgq6j5b7-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication` protection.
-- Authenticated `vercel curl` fetched the deployment HTML with the app root and module script. This is deployment verification only, not a rendered-browser check. The integrated browser session is logged out and requires owner sign-in; no share bypass link was created.
+- Commit `c0f52e6ed2f950f21cd8973c2ba0e91cc575ba07` was deployed to the existing Ridaos project as `dpl_WGTnJDE1WyUxBG6t9F1BD3jekhKb`, URL [Ridaos protected Preview](https://ridaos-dma46auk2-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication` protection. It contains the catalog, product-detail and Home hero local CMS preview changes.
+- Authenticated `vercel curl` fetched the deployment HTML with the app root and module script. This is deployment verification only, not a rendered-browser check. The integrated browser session requires owner sign-in; no share bypass link was created.
 - The Vercel CLI direct archive carries no connected Git source SHA. Provenance is the reviewed, committed local archive. No aliases, SSO rules, environment variables, domains or Production resources were changed.
 

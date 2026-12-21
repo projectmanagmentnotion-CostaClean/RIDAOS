@@ -148,4 +148,6 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Focused regression tests verify the two editorial fields, malformed/oversized fallback, and retention of fallback-only properties.
 - Verification on local source: 217/217 tests PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
 - This change is committed locally but not yet deployed. Shared persistence, publication, and the rest of the Phase 13 authorization and release gates remain open.
+- Source commit: `3a2371e` (`feat(cms): preview home process headings`). Latest Preview deployment: `dpl_2tZA5o8Fm1Tre2Z1kF87EyiS7Wwe`, [Ridaos protected Preview](https://ridaos-2hzvdlvbp-projectmanagmentnotion-costacleans-projects.vercel.app/), `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated `vercel curl` returned the compiled app shell. This does not verify rendered browser behavior or anonymous protection state; integrated browser auth is still pending.
+- No aliases, SSO rules, remote variables, domains, Production, `main`, or backend services were changed. The deployment used the committed source archive without push or merge.
 

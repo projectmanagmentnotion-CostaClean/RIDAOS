@@ -2,7 +2,7 @@
 
 ## Resume update — catalog product editor mobile reachability · 2026-12-21
 
-The product catalog table now keeps its edit-action column visible at the edge of its horizontal scroll region on narrow screens, and each Editar control has a product-specific accessible name. Local verification: 224/224 tests, lint, TypeScript/Vite build (1,952 modules) passed. Browser rendering showed the table at a narrow viewport, but reliable activation of the control was not verified; the updated source has not yet been deployed. Phase 13 remains open and RC remains NO-GO. Production, `main`, DNS and remote integrations are unchanged.
+The product catalog table keeps its edit-action column visible at the edge of its horizontal scroll region on narrow screens, and each Editar control has a product-specific accessible name. Local verification: 224/224 tests, lint and TypeScript/Vite build (1,952 modules) passed; after the CSS-only container-width correction, build and lint passed again. Protected Preview `dpl_2Pzx8je2pPw3s2yvfTp2yRc9AhT2` is READY at [Ridaos Phase 13 CMS Preview](https://ridaos-8nv9as1nh-projectmanagmentnotion-costacleans-projects.vercel.app/), with Vercel Authentication and `productionUrl=null`. At a 497 px viewport, the table region measured 429 px and the sticky action cell ended at x=463 px. The product editor opened from its action button, and the page had no horizontal overflow. No draft was edited. Source commit `5bfb760`; see the [checkpoint](phase-13b-13c-checkpoint-2026-12-20.md). Phase 13 remains open and RC remains NO-GO. Production, `main`, DNS and remote integrations are unchanged.
 
 ## Resume update — product CMS section scoping · 2026-12-21
 

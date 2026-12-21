@@ -157,4 +157,6 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Focused regression tests verify copy edits, malformed/oversized fallback, preservation of route keys and rejection of an injected draft destination.
 - Local verification: `npm test` 220/220 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
 - This change is committed locally and awaits the protected Preview deployment. It does not create shared persistence or change any backend/provider scope.
+- Source commit `a140250` (`feat(cms): preview home foundation copy`) is deployed as `dpl_224qrG6pcm35nfCbXknHhv7pJNxt`, [Ridaos protected Preview](https://ridaos-ncgrj2yrv-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`; authenticated `vercel curl` returned the compiled app shell. Browser-rendered review and anonymous protection status remain unverified pending integrated-browser sign-in.
+- No alias, SSO, remote variable, domain, Production, `main`, or backend configuration changed; direct archive deployment only.
 

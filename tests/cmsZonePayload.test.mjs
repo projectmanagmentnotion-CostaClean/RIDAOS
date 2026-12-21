@@ -70,3 +70,35 @@ test('catalog product zone exposes editorial fields and preserves commercial sib
   assert.deepEqual(updated.editableCatalogCategories, original.editableCatalogCategories)
   assert.deepEqual(updated.catalogMock, original.catalogMock)
 })
+
+test('service CMS zone exposes editorial copy and preserves routing, composition and media fields', () => {
+  const original = {
+    serviceEditorials: {
+      ppf: {
+        key: 'ppf', service: 'ppf', composition: 'precision', eyebrow: 'PPF', title: 'Protección PPF',
+        description: 'Consulta técnica', visualTitle: 'Mapa conceptual', visualNote: 'Imagen conceptual',
+        visualSrc: '/assets/ppf.webp', baseVisualSrc: '/assets/ppf-base.webp', cta: 'Consultar PPF',
+        detailTitle: 'Alcance', detailCopy: 'Se concreta al revisar', nextSteps: ['Vehículo'],
+        decisionLabel: 'Zona', decisions: [{ label: 'Frontal', detail: 'Consultar' }],
+      },
+    },
+    other: { retained: true },
+  }
+
+  assert.deepEqual(getCmsZonePayload(original, 'service-section:editorials'), {
+    ppf: {
+      eyebrow: 'PPF', title: 'Protección PPF', description: 'Consulta técnica', visualTitle: 'Mapa conceptual',
+      visualNote: 'Imagen conceptual', cta: 'Consultar PPF', detailTitle: 'Alcance', detailCopy: 'Se concreta al revisar',
+      nextSteps: ['Vehículo'], decisionLabel: 'Zona', decisions: [{ label: 'Frontal', detail: 'Consultar' }],
+    },
+  })
+
+  const updated = mergeCmsZonePayload(original, 'service-section:editorials', {
+    ppf: { title: 'Protección actualizada', composition: 'hacked', service: 'direct-sale', visualSrc: '/unapproved.webp' },
+  })
+  assert.equal(updated.serviceEditorials.ppf.title, 'Protección actualizada')
+  assert.equal(updated.serviceEditorials.ppf.service, 'ppf')
+  assert.equal(updated.serviceEditorials.ppf.composition, 'precision')
+  assert.equal(updated.serviceEditorials.ppf.visualSrc, '/assets/ppf.webp')
+  assert.deepEqual(updated.other, { retained: true })
+})

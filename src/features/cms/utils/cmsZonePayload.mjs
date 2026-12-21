@@ -13,6 +13,10 @@ const catalogSectionFields = {
   categories: ['label', 'description'],
 }
 
+const serviceSectionFields = {
+  editorials: ['eyebrow', 'title', 'description', 'visualTitle', 'visualNote', 'cta', 'detailTitle', 'detailCopy', 'nextSteps', 'decisionLabel', 'decisions'],
+}
+
 function getProductSection(key) {
   const prefix = 'product-section:'
   return typeof key === 'string' && key.startsWith(prefix) ? key.slice(prefix.length) : null
@@ -20,6 +24,11 @@ function getProductSection(key) {
 
 function getCatalogSection(key) {
   const prefix = 'catalog-section:'
+  return typeof key === 'string' && key.startsWith(prefix) ? key.slice(prefix.length) : null
+}
+
+function getServiceSection(key) {
+  const prefix = 'service-section:'
   return typeof key === 'string' && key.startsWith(prefix) ? key.slice(prefix.length) : null
 }
 
@@ -41,6 +50,19 @@ export function getCmsZonePayload(payload, key) {
   if (catalogFields) {
     const records = getCatalogRecords(payload, catalogSection)
     return Array.isArray(records) ? records.map((record) => projectCatalogRecord(record, catalogFields)) : []
+  }
+  const serviceSection = getServiceSection(key)
+  const serviceFields = serviceSectionFields[serviceSection]
+  if (serviceFields && payload && typeof payload === 'object' && !Array.isArray(payload)) {
+    const records = payload.serviceEditorials
+    return records && typeof records === 'object' && !Array.isArray(records)
+      ? Object.fromEntries(
+          Object.entries(records).map(([service, record]) => [
+            service,
+            projectCatalogRecord(record, serviceFields),
+          ]),
+        )
+      : {}
   }
   const productSection = getProductSection(key)
   const fields = productSectionFields[productSection]
@@ -74,6 +96,27 @@ export function mergeCmsZonePayload(payload, key, value) {
     return catalogSection === 'products'
       ? { ...payload, editableCatalogProducts: updatedRecords }
       : { ...payload, editableCatalogCategories: updatedRecords }
+  }
+  const serviceSection = getServiceSection(key)
+  const serviceFields = serviceSectionFields[serviceSection]
+  const serviceRecords = payload && typeof payload === 'object' && !Array.isArray(payload)
+    ? payload.serviceEditorials
+    : null
+  if (
+    serviceFields && serviceRecords && typeof serviceRecords === 'object' && !Array.isArray(serviceRecords) &&
+    value && typeof value === 'object' && !Array.isArray(value)
+  ) {
+    const updatedRecords = Object.fromEntries(Object.entries(serviceRecords).map(([service, record]) => {
+      const updates = value[service]
+      if (!record || typeof record !== 'object' || Array.isArray(record) || !updates || typeof updates !== 'object' || Array.isArray(updates)) {
+        return [service, record]
+      }
+      const safeUpdates = Object.fromEntries(serviceFields
+        .filter((field) => field in updates && field in record)
+        .map((field) => [field, updates[field]]))
+      return [service, { ...record, ...safeUpdates }]
+    }))
+    return { ...payload, serviceEditorials: updatedRecords }
   }
   const productSection = getProductSection(key)
   const fields = productSectionFields[productSection]

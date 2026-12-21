@@ -5,7 +5,7 @@ export const ADMIN_NAVIGATION = [
     openByDefault: true,
     items: [
       { label: 'Productos', href: '#/admin/content?zone=CATALOG_PRODUCTS', status: 'local' },
-      { label: 'Servicios', status: 'planned' },
+      { label: 'Servicios', href: '#/admin/content?zone=SERVICE_EDITORIALS', status: 'local' },
       { label: 'Pedidos online', href: '#/admin/orders', status: 'demo' },
       { label: 'Solicitudes de presupuesto', status: 'planned' },
     ],

@@ -35,6 +35,14 @@ export const siteMap: EditableZone[] = [
     type: 'section',
   },
   {
+    id: 'SERVICE_EDITORIALS',
+    label: 'Servicios y páginas editoriales',
+    description: 'Textos editoriales de wrapping, PPF, rotulación comercial, escaparates, gran formato y diseño gráfico.',
+    filePath: 'src/features/service-editorials/ServiceEditorialPage.tsx',
+    editableContentPath: 'src/content/serviceEditorials.ts',
+    type: 'commerce',
+  },
+  {
     id: 'CINEMATIC_SCROLL_SYSTEM',
     label: 'Sistema cinematografico de scroll',
     description: 'Capas decorativas, escenas GSAP + ScrollTrigger y placeholders de assets para la home.',

@@ -1,6 +1,7 @@
 /** Lightweight identifiers used by both the public preview toggle and the deferred CMS editor. */
 export const CMS_DOCUMENT_SOURCE_PATHS = {
   homeContent: 'src/content/homeContent.ts',
+  serviceEditorials: 'src/content/serviceEditorials.ts',
   navigationContent: 'src/content/navigationContent.ts',
   footerContent: 'src/content/footerContent.ts',
   catalogContent: 'src/content/catalogContent.ts',

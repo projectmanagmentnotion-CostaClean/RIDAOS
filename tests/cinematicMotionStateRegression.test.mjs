@@ -4,6 +4,7 @@ import test from 'node:test'
 
 const root = new URL('../src/', import.meta.url)
 const serviceSource = await readFile(new URL('features/service-editorials/ServiceEditorialPage.tsx', root), 'utf8')
+const serviceContent = await readFile(new URL('content/serviceEditorials.ts', root), 'utf8')
 const serviceStyles = await readFile(new URL('features/service-editorials/serviceEditorial.css', root), 'utf8')
 const neonSource = await readFile(new URL('features/products/product-detail/sections/NeonLightingStudySection.tsx', root), 'utf8')
 const neonStyles = await readFile(new URL('features/products/product-detail/sections/neonLightingStudy.css', root), 'utf8')
@@ -22,7 +23,7 @@ test('quote service selection exposes its selected state to assistive technology
 
 test('PPF visual zone follows the selected conceptual interest and keeps the disclosure', () => {
   assert.match(serviceSource, /data-zone=\{content\.composition === 'precision' \? selected \?\? 'none' : undefined\}/)
-  assert.match(serviceSource, /Las zonas son referencias para la conversación/)
+  assert.match(serviceContent, /Las zonas son referencias para la conversación/)
   assert.match(serviceSource, /PpfCoverageOverlay selection=\{selected\}/)
   assert.match(serviceStyles, /\.ppf-coverage-overlay path\.is-selected/)
 })

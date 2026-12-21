@@ -7,12 +7,13 @@ const source = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8'
 test('editorial cards use dedicated concepts without decorative codes', async () => {
   const home = await source('src/features/home/HomeServicesSection.tsx')
   const editorial = await source('src/features/service-editorials/ServiceEditorialPage.tsx')
+  const editorialContent = await source('src/content/serviceEditorials.ts')
   for (const asset of ['graphic-design-studio-concept-r01.svg', 'large-format-banner-concept-r01.svg', 'storefront-glass-concept-r01.svg']) {
     assert.ok(home.includes(asset))
-    assert.ok(editorial.includes(asset))
+    assert.ok(editorialContent.includes(asset))
   }
   assert.doesNotMatch(home, /home-service-card__visual-code|home-service-card__number/)
-  assert.match(editorial, /baseVisualSrc: '\/assets\/editorial\/storefronts\/storefront-glass-neutral-r01\.svg'/)
+  assert.match(editorialContent, /baseVisualSrc: '\/assets\/editorial\/storefronts\/storefront-glass-neutral-r01\.svg'/)
   assert.match(editorial, /conceptView === 'base' && content\.baseVisualSrc/)
 })
 

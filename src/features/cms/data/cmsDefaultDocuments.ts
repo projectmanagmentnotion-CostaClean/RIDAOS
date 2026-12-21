@@ -18,6 +18,7 @@ import {
   homeServicesContent,
 } from '../../../content/homeContent'
 import { navigationContent } from '../../../content/navigationContent'
+import { serviceEditorials } from '../../../content/serviceEditorials'
 import { pricingContent } from '../../../content/pricingContent'
 import { editableCatalogCategories } from '../../../catalog/categories'
 import { catalogMock } from '../../../catalog/catalogMock'
@@ -88,6 +89,16 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     type: 'section',
     zoneIds: ['FOOTER_MAIN'],
     payload: footerContent,
+  },
+  {
+    id: 'service-editorials',
+    label: 'Servicios editoriales',
+    description: 'Copy de páginas de servicio; rutas, composición visual, presupuesto y comportamiento permanecen definidos en la aplicación.',
+    sourcePath: CMS_DOCUMENT_SOURCE_PATHS.serviceEditorials,
+    type: 'commerce',
+    zoneIds: ['SERVICE_EDITORIALS'],
+    zonePayloadKeys: { SERVICE_EDITORIALS: 'service-section:editorials' },
+    payload: { serviceEditorials },
   },
   {
     id: 'catalog-content',

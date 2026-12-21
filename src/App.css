@@ -5818,7 +5818,9 @@ body.lenis {
 }
 
 .cms-catalog-product-editor .admin-data-table th:last-child,
-.cms-catalog-product-editor .admin-data-table td:last-child {
+.cms-catalog-product-editor .admin-data-table td:last-child,
+.cms-service-editorials .admin-data-table th:last-child,
+.cms-service-editorials .admin-data-table td:last-child {
   position: sticky;
   right: 0;
   z-index: 1;
@@ -5832,14 +5834,18 @@ body.lenis {
 }
 
 .cms-document-editor:has(.cms-catalog-product-editor),
-.cms-document-form:has(.cms-catalog-product-editor) {
+.cms-document-form:has(.cms-catalog-product-editor),
+.cms-document-editor:has(.cms-service-editorials),
+.cms-document-form:has(.cms-service-editorials) {
   width: 100%;
   min-width: 0;
   max-width: 100%;
 }
 
 .cms-catalog-product-editor,
-.cms-catalog-product-editor .admin-data-table-scroll {
+.cms-catalog-product-editor .admin-data-table-scroll,
+.cms-service-editorials,
+.cms-service-editorials .admin-data-table-scroll {
   width: 100%;
   min-width: 0;
   max-width: 100%;

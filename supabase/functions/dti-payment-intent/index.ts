@@ -1,22 +1,23 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { checkDtiPaymentEligibility, sha256Hex, dtiCorsHeaders, dtiCorsOriginsForProject } from '../_shared/dtiCommerce.mjs'
+import { isStripeAttemptForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials } from '../_shared/stripeMode.mjs'
 
 const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('DTI_ALLOWED_ORIGIN_EXTRA') ?? ''), 'authorization, apikey, content-type, x-dti-order-token', 'POST, OPTIONS')
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
 
-async function requestIntent(stripeKey: string, idempotencyKey: string, amount: number, orderId: string, versionId: string, quoteId?: string) {
+async function requestIntent(stripeKey: string, mode: 'test' | 'live', idempotencyKey: string, amount: number, orderId: string, versionId: string, quoteId?: string) {
   const form = new URLSearchParams({ amount: String(amount), currency: 'eur', 'automatic_payment_methods[enabled]': 'true', 'metadata[order_id]': orderId, 'metadata[artwork_version_id]': versionId })
   if (quoteId) form.set('metadata[adaptation_quote_id]', quoteId)
   const response = await fetch('https://api.stripe.com/v1/payment_intents', { method: 'POST', headers: { authorization: `Bearer ${stripeKey}`, 'content-type': 'application/x-www-form-urlencoded', 'idempotency-key': idempotencyKey }, body: form })
   const intent = await response.json()
-  if (!response.ok || intent.livemode !== false || !intent.id || !intent.client_secret) throw new Error('stripe_request_failed')
+  if (!response.ok || !isStripeIntentForMode(intent, mode) || !intent.id || !intent.client_secret) throw new Error('stripe_request_failed')
   return intent
 }
 
-async function retrieveIntent(stripeKey: string, paymentIntentId: string) {
+async function retrieveIntent(stripeKey: string, mode: 'test' | 'live', paymentIntentId: string) {
   const response = await fetch(`https://api.stripe.com/v1/payment_intents/${encodeURIComponent(paymentIntentId)}`, { headers: { authorization: `Bearer ${stripeKey}` } })
   const intent = await response.json()
-  if (!response.ok || intent.livemode !== false || !intent.id || !intent.client_secret) throw new Error('stripe_retrieve_failed')
+  if (!response.ok || !isStripeIntentForMode(intent, mode) || !intent.id || !intent.client_secret) throw new Error('stripe_retrieve_failed')
   return intent
 }
 
@@ -24,8 +25,25 @@ Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: request.headers.get('origin') && !cors(request).has('access-control-allow-origin') ? 403 : 200, headers: cors(request) })
   if (request.method !== 'POST') return reply(request, { error: 'method_not_allowed' }, 405)
   try {
-    const url = Deno.env.get('SUPABASE_URL'), key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'), stripeKey = Deno.env.get('STRIPE_SECRET_KEY')
-    if (!url || !key || !stripeKey?.startsWith('sk_test_')) return reply(request, { error: 'test_payment_unavailable' }, 503)
+    const url = Deno.env.get('SUPABASE_URL'), key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+    let mode: 'test' | 'live'
+    let stripeKey: string
+    try {
+      mode = normalizeStripeMode(Deno.env.get('DTI_STRIPE_MODE'))
+      stripeKey = resolveStripeCredentials(mode, {
+        DTI_STRIPE_LIVE_ENABLED: Deno.env.get('DTI_STRIPE_LIVE_ENABLED'),
+        STRIPE_SECRET_KEY_TEST: Deno.env.get('STRIPE_SECRET_KEY_TEST'),
+        STRIPE_SECRET_KEY: Deno.env.get('STRIPE_SECRET_KEY'),
+        STRIPE_WEBHOOK_SECRET_TEST: Deno.env.get('STRIPE_WEBHOOK_SECRET_TEST'),
+        STRIPE_WEBHOOK_SECRET: Deno.env.get('STRIPE_WEBHOOK_SECRET'),
+        STRIPE_SECRET_KEY_LIVE: Deno.env.get('STRIPE_SECRET_KEY_LIVE'),
+        STRIPE_WEBHOOK_SECRET_LIVE: Deno.env.get('STRIPE_WEBHOOK_SECRET_LIVE'),
+      }).secretKey
+    } catch (error) {
+      const code = error instanceof Error ? error.message : 'stripe_configuration_invalid'
+      return reply(request, { error: code }, 503)
+    }
+    if (!url || !key) return reply(request, { error: 'payment_service_unavailable' }, 503)
     const { orderId } = await request.json()
     if (typeof orderId !== 'string' || !/^[0-9a-f-]{36}$/i.test(orderId)) return reply(request, { error: 'invalid_order' }, 400)
     const admin = createClient(url, key, { auth: { persistSession: false } })
@@ -62,11 +80,12 @@ Deno.serve(async (request) => {
     if (attemptsError) throw attemptsError
     let attempt = existingAttempts?.[0]
 
+    if (attempt && !isStripeAttemptForMode(attempt.idempotency_key, order.id, mode)) return reply(request, { error: 'payment_mode_conflict' }, 409)
     if (attempt && (attempt.amount_cents !== amount || attempt.artwork_version_id !== latest.id || attempt.adaptation_quote_id !== (quote?.id ?? null))) {
       return reply(request, { error: 'payment_attempt_state_conflict' }, 409)
     }
     if (!attempt) {
-      const attemptKey = `dti-${order.id}-${crypto.randomUUID()}`
+      const attemptKey = `dti-${mode}-${order.id}-${crypto.randomUUID()}`
       const { data: created, error: createError } = await admin.from('dti_payment_attempts').insert({
         order_id: order.id, idempotency_key: attemptKey, artwork_version_id: latest.id,
         adaptation_quote_id: quote?.id ?? null, amount_cents: amount, currency_code: 'EUR', status: 'creating',
@@ -85,8 +104,8 @@ Deno.serve(async (request) => {
     if (!updatedOrder) return reply(request, { error: 'order_state_conflict' }, 409)
 
     const intent = attempt.stripe_payment_intent_id
-      ? await retrieveIntent(stripeKey, attempt.stripe_payment_intent_id)
-      : await requestIntent(stripeKey, attempt.idempotency_key, amount, order.id, latest.id, quote?.id)
+      ? await retrieveIntent(stripeKey, mode, attempt.stripe_payment_intent_id)
+      : await requestIntent(stripeKey, mode, attempt.idempotency_key, amount, order.id, latest.id, quote?.id)
     const attemptStatus = intent.status === 'requires_action' ? 'requires_action'
       : intent.status === 'canceled' ? 'cancelled'
         : intent.status === 'processing' || intent.status === 'succeeded' ? 'processing' : 'requires_payment_method'
@@ -94,7 +113,7 @@ Deno.serve(async (request) => {
     if (saveError) throw saveError
     if (intent.status === 'succeeded') return reply(request, { paymentConfirmationPending: true, amountCents: amount, currency: 'EUR' }, 202)
     if (intent.status === 'canceled') return reply(request, { error: 'payment_intent_cancelled' }, 409)
-    return reply(request, { clientSecret: intent.client_secret, amountCents: amount, currency: 'EUR', paymentIntentId: intent.id })
+    return reply(request, { clientSecret: intent.client_secret, amountCents: amount, currency: 'EUR', paymentIntentId: intent.id, mode })
   } catch (error) {
     console.error('dti-payment-intent failure', error instanceof Error ? error.message : 'unknown')
     return reply(request, { error: 'payment_initialization_failed' }, 502)

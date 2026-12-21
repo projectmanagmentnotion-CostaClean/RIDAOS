@@ -278,7 +278,7 @@ function DTFPage() {
             ) : (
               <button className="dti-button dti-button--accent dti-order-card__submit" disabled={!price.valid || !selectedFile || !artworkCanContinue} onClick={handleAddToCart} type="button">Añadir al carrito <span aria-hidden="true">↗</span></button>
             )}
-            <p className="dti-order-card__disclaimer">{dtiBackendConfigured() ? 'Preview QA · El pedido se tramita como prueba y Stripe permanece en modo TEST.' : 'Vista local · El resumen se guarda en este dispositivo y no se realiza ningún cobro.'}</p>
+            <p className="dti-order-card__disclaimer">{dtiBackendConfigured() ? 'Candidata protegida conectada a Supabase Production. Usa solo datos sintéticos; Stripe está desactivado y no se realizarán cobros.' : 'Vista local · El resumen se guarda en este dispositivo y no se realiza ningún cobro.'}</p>
           </aside>
         </div>
       </section>

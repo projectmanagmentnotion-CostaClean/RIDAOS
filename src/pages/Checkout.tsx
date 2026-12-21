@@ -98,7 +98,7 @@ function Checkout() {
   const dtiCheckoutNoticeItems = [
     'DTI Innuro: 15 €/m IVA incluido; envío peninsular: 5 € IVA incluido.',
     'PNG y PDF: impresión directa solo después de la validación técnica del servidor. AI, PSD, SVG y CDR: revisión profesional obligatoria antes de aprobar producción.',
-    'El pago TEST se habilita después de validar técnicamente el archivo; el pedido de QA no activa producción.',
+    'Esta Preview está conectada a Supabase Production y el checkout puede guardar un pedido y su archivo. Usa solo datos sintéticos. Stripe está desactivado y no se realizarán cobros.',
     'Si solicitas adaptación, el presupuesto de 35 €/hora + IVA debe aprobarse antes del pago.',
     `Preparación: ${dtiPreparation?.label ?? 'bajo consulta'}. ${dtiCutoffCopy} El transporte se suma al tiempo de preparación.`,
   ]
@@ -157,7 +157,7 @@ function Checkout() {
     }
 
     if (dtiOnly && !hasOnlyOneDtiLine(cartItems)) nextErrors.cart = 'Para usar el checkout DTI de pruebas, tramita una sola línea DTI por pedido y separa otros productos.'
-    if (dtiOnly && !dtiBackendConfigured()) nextErrors.cart = 'Checkout DTI desactivado: falta conectar un proyecto Supabase QA aislado.'
+    if (dtiOnly && !dtiBackendConfigured()) nextErrors.cart = 'Checkout DTI desactivado: falta configurar la conexión backend.'
     if (dtiOnly && (cartItems[0]?.configuration.adaptationRequested || cartItems[0]?.pricing.quoteRequired)
       && (String(cartItems[0]?.configuration.adaptationBrief ?? '').trim().length < 10 || cartItems[0]?.configuration.adaptationConsentAccepted !== true)) {
       nextErrors.cart = 'Vuelve al configurador DTI para completar la descripción y el consentimiento de la solicitud de adaptación.'
@@ -454,7 +454,7 @@ function Checkout() {
               <p className="section-label">Confirmacion</p>
               <h2>{pricingContent.checkout.paymentTitle}</h2>
               {dtiOnly ? <>
-                <p className="inline-notice">{dtiBackendConfigured() ? 'Se registrará un pedido de prueba y se validará el archivo en servidor. La aceptación del cliente, revisión técnica y aprobación de presupuesto son estados separados.' : 'El pedido real de prueba no está disponible hasta configurar un proyecto Supabase QA aislado.'}</p>
+                <p className="inline-notice">{dtiBackendConfigured() ? 'Este checkout escribirá un pedido en Supabase Production y puede cargar el archivo en Storage. Usa únicamente datos sintéticos. Stripe está desactivado; no se realizará cobro.' : 'El pedido no está disponible hasta configurar la conexión backend DTI.'}</p>
                 {dtiOrderAccess ? <div className="content-card">
                   <p>Pedido QA: {dtiOrderAccess.orderId}</p>
                   {canRetryDtiArtwork ? <>

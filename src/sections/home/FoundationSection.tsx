@@ -1,5 +1,7 @@
 import CtaPanel from '../../components/CtaPanel'
 import { homeFoundationContent } from '../../content/homeContent'
+import { useCmsPreviewDocument } from '../../features/cms-preview'
+import { resolveHomeFoundationPreview } from './resolveHomeFoundationPreview.mjs'
 import SectionHeader from '../../components/SectionHeader'
 import { getPublicCtaHref } from '../../lib/navigation'
 
@@ -9,29 +11,36 @@ import { getPublicCtaHref } from '../../lib/navigation'
  * Visual component: src/sections/home/FoundationSection.tsx
  */
 function FoundationSection() {
+  const previewFoundation = useCmsPreviewDocument(
+    'src/content/homeContent.ts',
+    homeFoundationContent,
+    (document: { homeFoundationContent?: typeof homeFoundationContent }) => document.homeFoundationContent,
+  )
+  const foundationContent = resolveHomeFoundationPreview(homeFoundationContent, previewFoundation)
+
   return (
     <div className="split-grid home-lower-grid" data-animate="reveal" data-scene="TEXTILE_DTF_TRANSITION" data-zone="HOME_FOUNDATION">
       <CtaPanel
         actions={
           <>
             <a className="action-button action-link-button" data-cursor="interest" href={getPublicCtaHref('catalogo')}>
-              {homeFoundationContent.panelPrimaryCtaLabel}
+              {foundationContent.panelPrimaryCtaLabel}
             </a>
             <a className="card-link" data-cursor="interest" href={getPublicCtaHref('guia')}>
-              {homeFoundationContent.panelSecondaryCtaLabel}
+              {foundationContent.panelSecondaryCtaLabel}
             </a>
           </>
         }
         className="home-foundation-panel cursor-interest"
-        description={homeFoundationContent.panelDescription}
-        label={homeFoundationContent.panelLabel}
-        title={homeFoundationContent.panelTitle}
+        description={foundationContent.panelDescription}
+        label={foundationContent.panelLabel}
+        title={foundationContent.panelTitle}
       />
 
       <article className="content-card home-quick-panel hover-lift cursor-interest" data-animate="panel" data-cursor="interest" tabIndex={0}>
-        <SectionHeader title={homeFoundationContent.quickPanelTitle} />
+        <SectionHeader title={foundationContent.quickPanelTitle} />
         <ul className="detail-list">
-          {homeFoundationContent.quickLinks.map((link) => (
+          {foundationContent.quickLinks.map((link) => (
             <li key={link.label}>
               <a className="card-link" data-cursor="interest" href={getPublicCtaHref(link.routeKey)}>
                 {link.label}

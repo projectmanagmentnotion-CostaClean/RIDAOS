@@ -151,3 +151,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Source commit: `3a2371e` (`feat(cms): preview home process headings`). Latest Preview deployment: `dpl_2tZA5o8Fm1Tre2Z1kF87EyiS7Wwe`, [Ridaos protected Preview](https://ridaos-2hzvdlvbp-projectmanagmentnotion-costacleans-projects.vercel.app/), `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated `vercel curl` returned the compiled app shell. This does not verify rendered browser behavior or anonymous protection state; integrated browser auth is still pending.
 - No aliases, SSO rules, remote variables, domains, Production, `main`, or backend services were changed. The deployment used the committed source archive without push or merge.
 
+## Resume update — Home foundation editorial preview
+
+- `HOME_FOUNDATION` now reads its panel copy, CTA labels, quick-link heading and link labels from the existing local CMS draft. Destinations stay mapped to the approved application route keys.
+- Focused regression tests verify copy edits, malformed/oversized fallback, preservation of route keys and rejection of an injected draft destination.
+- Local verification: `npm test` 220/220 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
+- This change is committed locally and awaits the protected Preview deployment. It does not create shared persistence or change any backend/provider scope.
+

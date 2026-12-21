@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { verifyStripeWebhookSignature } from '../_shared/dtiCommerce.mjs'
-import { isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeWebhookSecret } from '../_shared/stripeMode.mjs'
+import { isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeWebhookSecret, stripeEventIdForMode } from '../_shared/stripeMode.mjs'
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return new Response('method_not_allowed', { status: 405 })
@@ -36,7 +36,7 @@ Deno.serve(async (request) => {
     if (!isStripeIntentForMode(intent, mode) || (intent.metadata?.stripe_mode !== undefined && intent.metadata.stripe_mode !== mode) || (mode === 'live' && intent.metadata?.stripe_mode !== 'live') || typeof event.id !== 'string' || !intent?.id || !/^[0-9a-f-]{36}$/i.test(orderId) || !Number.isSafeInteger(intent.amount) || !Number.isSafeInteger(settledAmount) || intent.currency !== 'eur') return new Response('invalid_event', { status: 400 })
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
     const { data, error } = await admin.rpc('dti_process_stripe_payment_event', {
-      p_event_id: `${mode}:${event.id}`,
+      p_event_id: stripeEventIdForMode(event.id, mode),
       p_event_type: event.type,
       p_payment_intent_id: intent.id,
       p_order_id: orderId,

@@ -133,3 +133,10 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Source commit: `21d0826` (`feat(cms): preview home service drafts`). The change was deployed to the existing protected Ridaos Preview as `dpl_5ewaeqtRf83bNG5VwtTuL38ytt5A`, URL [Ridaos protected Preview](https://ridaos-mc9krbukg-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication` protection. Authenticated `vercel curl` returned the compiled app shell. This does not constitute a rendered-browser or public-protection check; the browser owner sign-in gate remains outstanding.
 - No aliases, SSO rules, remote environment variables, domains, Production resources or backend services were changed. The deployment used an archive from the reviewed local commit; no push or merge was performed.
 
+## Resume update — Home metrics editorial preview
+
+- `HOME_METRICS` now previews labels and explanatory notes from the existing browser-local CMS draft. The metric values remain application-owned, including the displayed DTI price, and cannot be changed through this draft projection.
+- Focused source regression tests cover copy edits, malformed/oversized values, ignored extra entries, and preservation of metric values.
+- Verification: `npm test` 214/214 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS. This follow-up has not yet been deployed; the protected Preview above contains the preceding Home services change.
+- No shared CMS persistence or backend scope was added. Existing Release NO-GO gates remain open.
+

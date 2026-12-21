@@ -7,8 +7,14 @@ Date: 2026-12-20
 - Services editorial management now covers six service pages using the existing Content Studio and local draft history. Runtime verification on protected Preview confirmed six rows, a contextual Wrapping editor, and the draft title rendering on `#/servicios/wrapping` with `cmsPreview=1`. The synthetic draft was reset; the editor then showed the base title, zero overrides, and preview inactive.
 - SEO metadata editing now has a fixed route list for six public service routes. The editor limits changes to title (70 characters) and description (180 characters); routing, canonical URLs, robots/indexation, Open Graph image selection, and structured data remain owned by the application. This uses the existing local CMS storage and is not server persistence or public publication.
 - Verification after these source changes: `npm test` 231/231 PASS; lint PASS; TypeScript/Vite build PASS (1,958 modules); `git diff --check` PASS.
-- The latest deployed Preview inspected for the Services round-trip is `dpl_2LAQV33ZafTJvAhrC1aWqiYFkGm5` at `https://ridaos-eak1ga2bb-projectmanagmentnotion-costacleans-projects.vercel.app/`, protected by Vercel Authentication. The SEO source additions have not yet been deployed or rendered.
+- At the initial Services round-trip, the inspected deployment was `dpl_2LAQV33ZafTJvAhrC1aWqiYFkGm5` at `https://ridaos-eak1ga2bb-projectmanagmentnotion-costacleans-projects.vercel.app/`, protected by Vercel Authentication. The later SEO deployment and rendered round-trip are recorded below.
 - No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. RC remains NO-GO; shared CMS/roles and general QA remain external gates, and DTI QA stays isolated.
+
+## SEO draft round-trip follow-up — 2026-12-21
+
+- On authenticated Preview `dpl_CcQ1nyJE6PuCkPhVLTnYDVM3ynRQ`, saved synthetic title and description values for the Wrapping route using the SEO editor. With `cmsPreview=1`, the rendered page title and `meta[name=description]` matched the local draft; the canonical remained `https://ridaos.vercel.app/servicios/wrapping`.
+- Reset the SEO document to the repository base. The override count returned to zero, the editor showed base title/description, and local preview was switched off. Reopened the public route without the preview query and confirmed base title/description were restored. This round-trip changes only browser-local state.
+- This closes the deployed SEO draft rendering check. It does not implement server persistence or public publication. Phase 13 remains open and RC remains NO-GO under the existing CMS/auth, commerce, accounts and acceptance gates. No remote service or Production setting changed.
 
 ## Recovery
 

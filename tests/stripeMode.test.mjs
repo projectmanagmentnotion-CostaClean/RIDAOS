@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials } from '../supabase/functions/_shared/stripeMode.mjs'
+import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials, stripeEventIdForMode } from '../supabase/functions/_shared/stripeMode.mjs'
 
 test('defaults the legacy configuration to TEST and requires test-prefixed keys', () => {
   assert.equal(normalizeStripeMode(undefined), 'test')
@@ -59,4 +59,10 @@ test('webhook event livemode must match the configured endpoint', () => {
   assert.equal(isStripeEventForMode({ livemode: true }, 'live'), true)
   assert.equal(isStripeEventForMode({ livemode: false }, 'live'), false)
   assert.equal(isStripeEventForMode({ livemode: undefined }, 'test'), false)
+})
+
+test('TEST webhook IDs preserve existing idempotency keys while Live is namespaced', () => {
+  assert.equal(stripeEventIdForMode('evt_test_123', 'test'), 'evt_test_123')
+  assert.equal(stripeEventIdForMode('evt_live_123', 'live'), 'live:evt_live_123')
+  assert.throws(() => stripeEventIdForMode('', 'test'), /stripe_event_identity_invalid/)
 })

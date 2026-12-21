@@ -8,6 +8,7 @@ import { CmsFieldEditor } from '../../features/cms/components/CmsFieldEditor'
 import { CmsJsonEditor } from '../../features/cms/components/CmsJsonEditor'
 import { CmsStudioSummary } from '../../features/cms/components/CmsStudioSummary'
 import { CmsZoneList } from '../../features/cms/components/CmsZoneList'
+import { CmsCatalogProductEditor } from '../../features/cms/components/CmsCatalogProductEditor'
 import { useContentStudio } from '../../features/cms/hooks/useContentStudio'
 import type { CmsDocumentType } from '../../features/cms/types/cms'
 import AdminApprovalChainsPanel from '../../features/admin-accounts/components/AdminApprovalChainsPanel'
@@ -327,7 +328,9 @@ function ContentStudioPage() {
                     {hasUnsavedChanges ? 'Cambios pendientes' : 'Sin cambios'}
                   </span>
                 </div>
-                <CmsFieldEditor label="Contenido" onChange={setDraftPayload} value={draftPayload} />
+                {selectedZone.id === 'CATALOG_PRODUCTS' ? (
+                  <CmsCatalogProductEditor onChange={setDraftPayload} value={draftPayload} />
+                ) : <CmsFieldEditor label="Contenido" onChange={setDraftPayload} value={draftPayload} />}
               </article>
 
               <details className="cms-json-advanced cms-revision-history">

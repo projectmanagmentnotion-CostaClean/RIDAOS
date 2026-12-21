@@ -9,7 +9,7 @@ const productSectionFields = {
 }
 
 const catalogSectionFields = {
-  products: ['name', 'description', 'shortDescription'],
+  products: ['id', 'name', 'description', 'shortDescription'],
   categories: ['label', 'description'],
 }
 

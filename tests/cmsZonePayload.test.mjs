@@ -53,8 +53,8 @@ test('catalog product zone exposes editorial fields and preserves commercial sib
   }
 
   assert.deepEqual(getCmsZonePayload(original, 'catalog-section:products'), [
-    { name: 'Producto', description: 'Descripción', shortDescription: 'Resumen' },
-    { name: 'Otro', description: 'Otra descripción', shortDescription: 'Otra línea' },
+    { id: 'p-1', name: 'Producto', description: 'Descripción', shortDescription: 'Resumen' },
+    { id: 'p-2', name: 'Otro', description: 'Otra descripción', shortDescription: 'Otra línea' },
   ])
 
   const updated = mergeCmsZonePayload(original, 'catalog-section:products', [

@@ -189,3 +189,9 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - Verification: 221/221 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Source commit `80d0714` is deployed to protected Preview `dpl_3fwUWRmvq7bALzhRgjuNCr2sRn29` at [Ridaos Phase 13 Web Control Center](https://ridaos-g5ebh4rxh-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`. Authenticated Chrome at 390×844 verified the menu opens, Escape closes it, focus returns to its trigger, and no horizontal overflow is present. The Preview tab remains open at `/admin` for owner review.
 - No backend or business-data behavior changed. Phase 13 and RC remain open/NO-GO.
 
+## Catalog product editor mobile reachability — 2026-12-21
+
+- The catalog product table keeps its final edit-action column sticky at the right edge of its horizontal scroll region, so the control remains visible on narrow screens. Each repeated Editar button now has an accessible name that includes its product name.
+- Verification: full suite 224/224 PASS, lint PASS, TypeScript/Vite build PASS (1,952 modules). `git diff --check` is recorded after commit. Browser inspection exposed the narrow viewport layout; the browser automation adapter did not complete a reliable activation of the offscreen control, so opening the contextual editor remains unverified in rendered Preview.
+- The protected Preview has not yet been updated with this correction. Local source is committed separately; no backend, business data, Production, `main`, DNS, Stripe, Supabase or Brevo changed. Phase 13 and RC remain open/NO-GO.
+

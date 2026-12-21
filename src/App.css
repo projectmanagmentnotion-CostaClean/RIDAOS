@@ -5817,6 +5817,20 @@ body.lenis {
   color: var(--ops-muted);
 }
 
+.cms-catalog-product-editor .admin-data-table th:last-child,
+.cms-catalog-product-editor .admin-data-table td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  min-width: 104px;
+  background: var(--ops-surface);
+  box-shadow: -8px 0 12px rgb(15 23 42 / 7%);
+}
+
+.cms-catalog-product-editor .admin-data-table th:last-child {
+  background: var(--ops-surface-muted);
+}
+
 .admin-table-sort {
   display: inline-flex;
   align-items: center;

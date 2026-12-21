@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — catalog product editor mobile reachability · 2026-12-21
+
+The product catalog table now keeps its edit-action column visible at the edge of its horizontal scroll region on narrow screens, and each Editar control has a product-specific accessible name. Local verification: 224/224 tests, lint, TypeScript/Vite build (1,952 modules) passed. Browser rendering showed the table at a narrow viewport, but reliable activation of the control was not verified; the updated source has not yet been deployed. Phase 13 remains open and RC remains NO-GO. Production, `main`, DNS and remote integrations are unchanged.
+
 ## Resume update — product CMS section scoping · 2026-12-21
 
 The product detail editor now projects only the selected editorial section across product families and merges draft edits back without changing sibling fields. Product FAQ, final CTA and configurator zones resolve to the product experience document instead of earlier overlapping FAQ, banner or pricing documents. `PRODUCT_SPECS` remains outside this editorial document because its visible values come from catalog and option definitions. Local backup import now validates size, dates, duplicate paths and unknown document paths before replacing browser-local overrides. The Control Center mobile sidebar closes on Escape and returns keyboard focus to its trigger. Current local verification: 221/221 tests, lint, TypeScript/Vite build and diff check PASS. Latest protected Preview is `dpl_3fwUWRmvq7bALzhRgjuNCr2sRn29`, READY at [Ridaos Phase 13 Web Control Center](https://ridaos-g5ebh4rxh-projectmanagmentnotion-costacleans-projects.vercel.app/), with `productionUrl=null` and Vercel Authentication. At 390×844, authenticated Chrome verified menu open/close/focus and no horizontal overflow. Production, `main`, DNS and remote integrations were untouched.

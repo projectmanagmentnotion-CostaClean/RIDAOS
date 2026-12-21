@@ -70,6 +70,7 @@ export function CmsCatalogProductEditor({ value, onChange }: CmsCatalogProductEd
       header: 'Edición',
       cell: (info) => (
         <button
+          aria-label={`Editar ${info.row.original.name}`}
           aria-pressed={selectedId === info.row.original.id}
           className="action-button action-button-muted"
           onClick={() => setSelectedId(info.row.original.id)}

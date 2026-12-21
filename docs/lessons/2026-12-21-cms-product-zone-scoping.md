@@ -25,7 +25,7 @@ For any future draft-render check, use a fresh isolated browser profile and veri
 
 - Evidence: the Services editor showed six real route records, but public content remained a separate source. The local-preview round-trip confirmed the saved title on the service page and reset it to base afterward. SEO metadata now uses a fixed service-route allowlist and per-field length limits; routes, indexability and structured data remain read-only application behavior.
 - Learning: generic object editing is too broad for routing metadata. Provide explicit controls for the approved title/description fields and keep route identifiers out of the editor. Verify both the admin draft and the rendered public route, then reset synthetic state.
-- Verification: 231/231 tests, lint, TypeScript/Vite build and diff check PASS. SEO controls still need a rendered Preview check. No transferable process lesson requiring a master-framework change was identified.
+- Verification: 231/231 tests, lint, TypeScript/Vite build and diff check PASS. Preview `dpl_CcQ1nyJE6PuCkPhVLTnYDVM3ynRQ` (Vercel Authentication, `productionUrl=null`) rendered all six SEO records and title/description fields. Its public Wrapping route rendered the base title with the local preview flag enabled and no test draft saved. A saved SEO-draft round-trip on the deployed Preview remains unverified. No transferable process lesson requiring a master-framework change was identified.
 
 ## CMS backup import hardening
 

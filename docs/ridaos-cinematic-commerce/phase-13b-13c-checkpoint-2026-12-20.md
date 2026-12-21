@@ -197,6 +197,13 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - Verification: 221/221 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Source commit `80d0714` is deployed to protected Preview `dpl_3fwUWRmvq7bALzhRgjuNCr2sRn29` at [Ridaos Phase 13 Web Control Center](https://ridaos-g5ebh4rxh-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`. Authenticated Chrome at 390×844 verified the menu opens, Escape closes it, focus returns to its trigger, and no horizontal overflow is present. The Preview tab remains open at `/admin` for owner review.
 - No backend or business-data behavior changed. Phase 13 and RC remain open/NO-GO.
 
+## Services and route SEO drafts — 2026-12-21
+
+- Local source commit `522ecc49d162f6ed342dad784c91afea019bfde8` adds a scoped six-route SEO editor for title and description. Route paths, indexability, canonical behavior and structured data remain application-owned. Browser-local content preview accepts the current CMS document versions and only approved route/document fields.
+- Verification: 231/231 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Protected Preview deployment `dpl_CcQ1nyJE6PuCkPhVLTnYDVM3ynRQ` is READY at [Ridaos Phase 13 CMS Preview](https://ridaos-f97jxo9n6-projectmanagmentnotion-costacleans-projects.vercel.app/), `environment=preview`, `productionUrl=null`, with Vercel Authentication. Authenticated browser inspection rendered the SEO zone with six service records and its title/description controls. The public Wrapping route rendered with the base title and the clean local preview flag; no synthetic SEO draft was saved in this browser session. The prior Services CMS round-trip was verified separately on its then-current protected Preview and reset to base.
+- This validates rendering of the editor and route defaults, not a second end-to-end SEO draft-save round-trip. Browser-local preview still does not persist to a server. Shared CMS storage, real roles/approval, media library, real analytics, ecommerce outside DTI and customer account connection remain gated. Phase 13 remains open and RC remains NO-GO.
+- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables or business data. No push or merge. Preview is private and its browser tabs remain open for review.
+
 ## Catalog product editor mobile reachability — 2026-12-21
 
 - The catalog product table keeps its final edit-action column sticky at the right edge of its horizontal scroll region, so the control remains visible on narrow screens. Each repeated Editar button now has an accessible name that includes its product name.

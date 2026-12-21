@@ -5831,6 +5831,20 @@ body.lenis {
   background: var(--ops-surface-muted);
 }
 
+.cms-document-editor:has(.cms-catalog-product-editor),
+.cms-document-form:has(.cms-catalog-product-editor) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cms-catalog-product-editor,
+.cms-catalog-product-editor .admin-data-table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .admin-table-sort {
   display: inline-flex;
   align-items: center;

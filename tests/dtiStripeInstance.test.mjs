@@ -8,10 +8,10 @@ const componentSource = await readFile(new URL('../src/features/dtf/DtiStripePay
 const checkoutSource = await readFile(new URL('../src/pages/Checkout.tsx', import.meta.url), 'utf8')
 
 test('DTI PaymentIntent stays idle until an explicit request in test mode', () => {
-  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: false, testMode: true }), false)
-  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: true, testMode: false }), false)
-  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: true, testMode: true }), true)
-  assert.match(componentSource, /canRequestDtiPaymentIntent\(\{ paymentRequested, testMode: dtiStripeTestConfigured\(\) \}\)/)
+  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: false, modeConfigured: true, mode: 'test' }), false)
+  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: true, modeConfigured: false, mode: 'test' }), false)
+  assert.equal(canRequestDtiPaymentIntent({ paymentRequested: true, modeConfigured: true, mode: 'test' }), true)
+  assert.match(componentSource, /canRequestDtiPaymentIntent\(\{ paymentRequested, modeConfigured: dtiStripePaymentConfigured\(\), mode: mode \?\? undefined \}\)/)
   assert.match(componentSource, /onClick=\{\(\) => setPaymentRequested\(true\)\}/)
 })
 

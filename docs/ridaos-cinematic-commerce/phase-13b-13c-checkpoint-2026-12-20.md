@@ -109,3 +109,9 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Verification on the updated local source: `npm test` 208/208 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,948 modules); `git diff --check` PASS. No rendered browser check is claimed for this un-deployed follow-up.
 - Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables and customer data remain untouched.
 
+## Latest protected Preview — product page editorial drafts
+
+- Commit `029919f97606cbcfbd102c8233afa47f7e1512d5` was deployed to the existing Ridaos project as `dpl_2ejqJt2WbBXvKTX8aKmHtriD9gcW`, URL [Ridaos protected Preview](https://ridaos-6kgq6j5b7-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication` protection.
+- Authenticated `vercel curl` fetched the deployment HTML with the app root and module script. This is deployment verification only, not a rendered-browser check. The integrated browser session is logged out and requires owner sign-in; no share bypass link was created.
+- The Vercel CLI direct archive carries no connected Git source SHA. Provenance is the reviewed, committed local archive. No aliases, SSO rules, environment variables, domains or Production resources were changed.
+

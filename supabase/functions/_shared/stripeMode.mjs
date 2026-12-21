@@ -50,6 +50,10 @@ export function isStripeIntentForMode(intent, mode) {
   return Boolean(intent && (mode === 'test' || mode === 'live') && intent.livemode === (mode === 'live'))
 }
 
+export function isStripeEventForMode(event, mode) {
+  return Boolean(event && (mode === 'test' || mode === 'live') && event.livemode === (mode === 'live'))
+}
+
 export function isStripeAttemptForMode(idempotencyKey, orderId, mode) {
   if (typeof idempotencyKey !== 'string' || typeof orderId !== 'string') return false
   if (mode === 'live') return idempotencyKey.startsWith(`dti-live-${orderId}-`)

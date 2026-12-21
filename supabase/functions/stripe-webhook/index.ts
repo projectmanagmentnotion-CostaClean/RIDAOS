@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { verifyStripeWebhookSignature } from '../_shared/dtiCommerce.mjs'
-import { isStripeIntentForMode, normalizeStripeMode, resolveStripeWebhookSecret } from '../_shared/stripeMode.mjs'
+import { isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeWebhookSecret } from '../_shared/stripeMode.mjs'
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return new Response('method_not_allowed', { status: 405 })
@@ -26,7 +26,7 @@ Deno.serve(async (request) => {
     const signature = request.headers.get('stripe-signature') ?? ''
     if (!await verifyStripeWebhookSignature(rawBody, signature, secret)) return new Response('invalid_signature', { status: 400 })
     const event = JSON.parse(rawBody)
-    if (event.livemode !== (mode === 'live')) return new Response('stripe_event_mode_mismatch', { status: 400 })
+    if (!isStripeEventForMode(event, mode)) return new Response('stripe_event_mode_mismatch', { status: 400 })
     const supported = new Set(['payment_intent.succeeded', 'payment_intent.payment_failed', 'payment_intent.canceled', 'payment_intent.processing', 'payment_intent.requires_action'])
     if (!supported.has(event.type)) return new Response('ignored', { status: 200 })
     const intent = event.data?.object

@@ -164,3 +164,12 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - Chrome rendered Home at 512×925 with three mounted zones (`HOME_HERO`, `HOME_SERVICES`, `HOME_PROCESS`), `scrollWidth=clientWidth=497`, and no console errors. The Content Studio showed 109 zones, 13 documents, zero local overrides; selecting `HOME_PROCESS` displayed only its `eyebrow` and `title`, with visual source `src/pages/Home.tsx`. No draft was edited. This is focused runtime verification, not full responsive/keyboard/accessibility acceptance. Home and Content Studio remain open in Chrome.
 - No alias, SSO, remote variables, domain, Production, `main`, or backend configuration changed; direct archive deployment only. Release remains NO-GO under the broader Phase 13 gates.
 
+## Resume update — product CMS section scoping · 2026-12-21
+
+- The rendered CMS showed that selecting `PRODUCT_HERO` exposed the complete product experience document for every family. The data was real and already consumed by `ProductExperiencePage`, but the editor surface was not scoped to the selected zone.
+- Product editorial zones now project only their related fields across product families: hero copy, gallery, configurator support copy, story/process, recommendations, FAQ, and final CTA. Merge-back updates preserve every sibling field and category. Product detail remains available as the full-document view.
+- Removed zone/document collisions so product configurator, FAQ, and final CTA resolve to the product experience document rather than the earlier pricing, FAQ, and banner definitions. `PRODUCT_SPECS` is intentionally not mapped to this editorial document: the visible specs derive from catalog and option definitions.
+- Added a regression test for document ownership and projection/merge tests. Verification: full suite 217/217 PASS; lint PASS; TypeScript/Vite build PASS (1,950 modules); `git diff --check` PASS.
+- Browser-only local preview at ports 5190/5191 was unreachable from Chrome even though Vite announced 5191; therefore the new editor projection has not yet been visually confirmed in a browser. Previous protected Preview is still the deployed `542f75b` version. A fresh protected Preview deployment must be completed and rendered before claiming this change verified there.
+- This change is local and reversible. No quote, order, customer, authentication, payment, or provider data was edited. No remote app settings, Production, `main`, DNS, Stripe, Supabase, or Brevo changed. DDF adoption remains pinned at 1.1.0. Phase 13 and RC remain open/NO-GO.
+

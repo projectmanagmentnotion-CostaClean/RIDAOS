@@ -20,3 +20,24 @@ test('unmapped documents retain the existing whole-payload editing behavior', ()
   assert.equal(getCmsZonePayload(payload), payload)
   assert.deepEqual(mergeCmsZonePayload(payload, undefined, { title: 'Changed' }), { title: 'Changed' })
 })
+
+test('product section zones expose only their matching editorial fields across categories', () => {
+  const original = {
+    textil: { fallbackTitle: 'Textil', faqTitle: 'FAQ textil', galleryFrames: [{ title: 'Sudadera' }] },
+    rotulacion: { fallbackTitle: 'Vehículos', faqTitle: 'FAQ vehículos', galleryFrames: [{ title: 'Furgoneta' }] },
+  }
+
+  assert.deepEqual(getCmsZonePayload(original, 'product-section:faq'), {
+    textil: { faqTitle: 'FAQ textil' },
+    rotulacion: { faqTitle: 'FAQ vehículos' },
+  })
+
+  const edited = mergeCmsZonePayload(original, 'product-section:faq', {
+    textil: { faqTitle: 'Preguntas de textil', fallbackTitle: 'No editable desde FAQ' },
+    rotulacion: { faqTitle: 'Preguntas de vehículos' },
+  })
+  assert.deepEqual(edited, {
+    textil: { fallbackTitle: 'Textil', faqTitle: 'Preguntas de textil', galleryFrames: [{ title: 'Sudadera' }] },
+    rotulacion: { fallbackTitle: 'Vehículos', faqTitle: 'Preguntas de vehículos', galleryFrames: [{ title: 'Furgoneta' }] },
+  })
+})

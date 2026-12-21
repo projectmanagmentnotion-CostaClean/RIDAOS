@@ -44,3 +44,18 @@ test('editable Home zones map only to sections mounted by the current compact Ho
   assert.doesNotMatch(siteMap, /id: 'HOME_(?:METRICS|FOUNDATION|EDITORIAL|PREPARATION|TRUST|FAQ|FINAL_CTA)'/)
   assert.match(documents, /zoneIds:\s*\[[\s\S]*?'HOME_HERO'[\s\S]*?'HOME_SERVICES'[\s\S]*?'HOME_PROCESS'/)
 })
+
+test('product detail zones resolve to the product editor with section-scoped fields', async () => {
+  const documents = await readFile(new URL('../src/features/cms/data/cmsDefaultDocuments.ts', import.meta.url), 'utf8')
+  const sectionPayload = await readFile(new URL('../src/features/cms/utils/cmsZonePayload.mjs', import.meta.url), 'utf8')
+
+  assert.match(documents, /id: 'product-experience-content'[\s\S]*?zonePayloadKeys:\s*\{[\s\S]*?PRODUCT_HERO:\s*'product-section:hero'[\s\S]*?PRODUCT_FAQ:\s*'product-section:faq'/)
+  const faqStart = documents.indexOf("id: 'faq-content'")
+  const productStart = documents.indexOf("id: 'product-experience-content'")
+  const bannerStart = documents.indexOf("id: 'banner-content'")
+  const faqDefinition = documents.slice(faqStart, productStart)
+  const bannerDefinition = documents.slice(bannerStart, faqStart)
+  assert.doesNotMatch(faqDefinition, /PRODUCT_FAQ/)
+  assert.doesNotMatch(bannerDefinition, /PRODUCT_FINAL_CTA/)
+  assert.match(sectionPayload, /productSectionFields/)
+})

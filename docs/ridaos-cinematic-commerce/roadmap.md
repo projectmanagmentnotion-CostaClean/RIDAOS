@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — product CMS section scoping · 2026-12-21
+
+The product detail editor now projects only the selected editorial section across product families and merges draft edits back without changing sibling fields. Product FAQ, final CTA and configurator zones resolve to the product experience document instead of earlier overlapping FAQ, banner or pricing documents. `PRODUCT_SPECS` remains outside this editorial document because its visible values come from catalog and option definitions. Local verification: 217/217 tests, lint, TypeScript/Vite build and diff check PASS. Preview deploy/render confirmation remains pending; no external application settings or Production resources changed.
+
 ## Active consolidation — 2026-12-18
 
 Phase 12B code is on `feat/ridaos-phase-12b-automotive-carousel` at source commit `e167af2ef77fa10c9f3e9b595bc739161a012a89`; current documentation HEAD is `c8aa1905b6fc9258f23bdd7e92b874be6e1ec31a`. The existing Ridaos Vercel project remotely built a direct local archive via `vercel deploy --archive=tgz --environment preview`; no GitHub push or production promotion occurred. New protected Preview: [Ridaos Phase 12B](https://ridaos-89msf3doi-projectmanagmentnotion-costacleans-projects.vercel.app/), deployment `dpl_ETGLv7QuHvYvbDzkby5QCzkHFLSZ`, `READY`, `target=preview`, `productionUrl=null`, and Vercel Authentication enabled. Anonymous HTTP redirected to Vercel SSO (302); authenticated Chrome loaded Home, vans (12 designs and all 16 options) and DTI. Archive deployments do not carry a Git source SHA; provenance is the local commit above. The CLI dry-run reported the outgoing archive chunk and 332 excluded paths, including `.env.local`, browser profiles, QA artifacts, backups, docs, scripts, tests and `.git`.

@@ -135,7 +135,7 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     description: 'Precios base, urgencias, futuros impuestos y notas de pricing.',
     sourcePath: CMS_DOCUMENT_SOURCE_PATHS.pricingConfig,
     type: 'commerce',
-    zoneIds: ['DTF_CONFIGURATOR', 'PRODUCT_CONFIGURATOR', 'CHECKOUT_MOCK_FLOW'],
+    zoneIds: ['DTF_CONFIGURATOR', 'CHECKOUT_MOCK_FLOW'],
     payload: pricingConfigPayload,
   },
   {
@@ -144,7 +144,7 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     description: 'Bloques promocionales y CTA de cierre.',
     sourcePath: CMS_DOCUMENT_SOURCE_PATHS.bannerContent,
     type: 'section',
-    zoneIds: ['HOME_FINAL_CTA', 'PRODUCT_FINAL_CTA'],
+    zoneIds: ['HOME_FINAL_CTA'],
     payload: bannerContent,
   },
   {
@@ -153,7 +153,7 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     description: 'Titulares de FAQ y objeciones de home y DTF.',
     sourcePath: CMS_DOCUMENT_SOURCE_PATHS.faqContent,
     type: 'section',
-    zoneIds: ['HOME_FAQ', 'PRODUCT_FAQ', 'DTF_CONFIGURATOR'],
+    zoneIds: ['HOME_FAQ', 'DTF_CONFIGURATOR'],
     payload: faqContent,
   },
   {
@@ -167,12 +167,20 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
       'PRODUCT_HERO',
       'PRODUCT_GALLERY',
       'PRODUCT_CONFIGURATOR',
-      'PRODUCT_SPECS',
       'PRODUCT_STORY',
       'PRODUCT_RECOMMENDATIONS',
       'PRODUCT_FAQ',
       'PRODUCT_FINAL_CTA',
     ],
+    zonePayloadKeys: {
+      PRODUCT_HERO: 'product-section:hero',
+      PRODUCT_GALLERY: 'product-section:gallery',
+      PRODUCT_CONFIGURATOR: 'product-section:configurator',
+      PRODUCT_STORY: 'product-section:story',
+      PRODUCT_RECOMMENDATIONS: 'product-section:recommendations',
+      PRODUCT_FAQ: 'product-section:faq',
+      PRODUCT_FINAL_CTA: 'product-section:final-cta',
+    },
     payload: productExperienceContent,
   },
   {

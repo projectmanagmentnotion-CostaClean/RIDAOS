@@ -20,6 +20,7 @@ import {
   homePreparationContent,
   homeProcessContent,
   homeTrustContent,
+  homeServicesContent,
 } from '../../../content/homeContent'
 import { navigationContent } from '../../../content/navigationContent'
 import { pricingContent } from '../../../content/pricingContent'
@@ -40,6 +41,7 @@ const homeContentPayload = {
   homeEditorialContent,
   homePreparationContent,
   homeTrustContent,
+  homeServicesContent,
 }
 
 const pricingConfigPayload = {
@@ -69,6 +71,7 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     type: 'section',
     zonePayloadKeys: {
       HOME_HERO: 'homeHeroContent',
+      HOME_SERVICES: 'homeServicesContent',
       HOME_METRICS: 'homeMetricsContent',
       HOME_FOUNDATION: 'homeFoundationContent',
       HOME_PROCESS: 'homeProcessContent',
@@ -78,6 +81,7 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     },
     zoneIds: [
       'HOME_HERO',
+      'HOME_SERVICES',
       'HOME_METRICS',
       'HOME_FOUNDATION',
       'HOME_PROCESS',

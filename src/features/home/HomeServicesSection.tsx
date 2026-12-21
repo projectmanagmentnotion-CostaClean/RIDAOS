@@ -1,3 +1,7 @@
+import { useMemo } from 'react'
+import { homeServicesContent } from '../../content/homeContent'
+import { useCmsPreviewDocument } from '../cms-preview'
+import { resolveHomeServicesPreview } from './resolveHomeServicesPreview.mjs'
 import { getProductPageHref, getPublicHref } from '../../lib/navigation'
 import { pilotConcepts } from '../../lib/pilotConcepts'
 import { responsivePilot } from '../../lib/responsivePilot'
@@ -147,16 +151,38 @@ const serviceCollections = [
 ]
 
 function HomeServicesSection() {
+  const previewServicesContent = useCmsPreviewDocument(
+    'src/content/homeContent.ts',
+    homeServicesContent,
+    (document: { homeServicesContent?: typeof homeServicesContent }) => document.homeServicesContent,
+  )
+  const servicesContent = useMemo(
+    () => resolveHomeServicesPreview(homeServicesContent, previewServicesContent),
+    [previewServicesContent],
+  )
+  const displayedCollections = useMemo(() => serviceCollections.map((collection, index) => {
+    const copy = servicesContent.collections[index]
+    return {
+      ...collection,
+      title: copy?.title ?? collection.title,
+      description: copy?.description ?? collection.description,
+      items: collection.items.map((service) => {
+        const serviceCopy = servicesContent.services.find((item) => item.number === service.number)
+        return serviceCopy ? { ...service, name: serviceCopy.name, description: serviceCopy.description } : service
+      }),
+    }
+  }), [servicesContent])
+
   return (
     <section aria-labelledby="home-services-title" className="home-services content-section" data-zone="HOME_SERVICES">
       <header className="home-services__heading">
-        <p className="home-services__eyebrow">Impresión · rotulación · diseño</p>
-        <h2 id="home-services-title">Tu idea, lista para hacerse visible.</h2>
-        <p>Compra DTI por metro o explora las opciones para preparar una propuesta a medida.</p>
+        <p className="home-services__eyebrow">{servicesContent.eyebrow}</p>
+        <h2 id="home-services-title">{servicesContent.title}</h2>
+        <p>{servicesContent.description}</p>
         <p className="home-services__concept-note">Las imágenes de esta selección son conceptos visuales provisionales; no representan trabajos de clientes.</p>
       </header>
 
-      {serviceCollections.map((collection) => {
+      {displayedCollections.map((collection) => {
         const cards = <div className="home-services__grid">
           {collection.items.map((service) => (
             <a

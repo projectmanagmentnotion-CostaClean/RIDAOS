@@ -122,3 +122,12 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Authenticated `vercel curl` fetched the deployment HTML with the app root and module script. This is deployment verification only, not a rendered-browser check. The integrated browser session requires owner sign-in; no share bypass link was created.
 - The Vercel CLI direct archive carries no connected Git source SHA. Provenance is the reviewed, committed local archive. No aliases, SSO rules, environment variables, domains or Production resources were changed.
 
+## Resume update — Home services editorial preview
+
+- `HOME_SERVICES` is now an editable Home zone in the existing browser-local CMS document. It supplies the three collection headings/descriptions and the eleven service names/descriptions, plus the section eyebrow, heading and summary.
+- The public section merges only bounded editorial text (maximum 600 characters per field) into its existing content. Card routes, actions, purchase modes, images and other commercial behavior remain sourced from the application.
+- Verification on the updated local source: `npm test` 211/211 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
+- No shared CMS persistence was added. No Preview, Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables or customer data were changed during this local step. Authenticated rendered-browser review remains pending; the owner sign-in gate has not been completed.
+- The site map now contains 116 zones (previously 115). This is an additive content zone within the existing Home document, not a new CMS storage layer.
+- Release remains NO-GO under the existing Phase 13 gates; this focused CMS work does not close general QA, payment, legal, access-control or full visual certification requirements.
+

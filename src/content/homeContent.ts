@@ -13,6 +13,30 @@ export const homeHeroContent = {
   secondaryCtaLabel: 'Solicitar presupuesto',
 }
 
+export const homeServicesContent = {
+  eyebrow: 'Impresión · rotulación · diseño',
+  title: 'Tu idea, lista para hacerse visible.',
+  description: 'Compra DTI por metro o explora las opciones para preparar una propuesta a medida.',
+  collections: [
+    { title: 'Productos y vehículos', description: 'Explora el producto o define el alcance de tu vehículo.' },
+    { title: 'Vehículos y espacios', description: 'Acabados para transformar superficies y comunicar en el espacio.' },
+    { title: 'Impresión y diseño', description: 'Da forma a prendas, piezas impresas y propuestas gráficas.' },
+  ],
+  services: [
+    { number: '01', name: 'DTI Innuro', description: 'Transfer textil por metro, con configurador y precio visible.' },
+    { number: '02', name: 'Pegatinas', description: 'Explora formatos y acabados para preparar tu propuesta.' },
+    { number: '03', name: 'Furgonetas', description: 'Rotulación a medida con solicitud de presupuesto.' },
+    { number: '04', name: 'Wrapping de vehículos', description: 'Cuéntanos qué quieres transformar y pide una propuesta.' },
+    { number: '05', name: 'Protección PPF', description: 'Consulta tu proyecto con el equipo para definir el alcance.' },
+    { number: '06', name: 'Rotulación comercial', description: 'Una entrada clara para materiales y proyectos de negocio.' },
+    { number: '07', name: 'Rótulos luminosos', description: 'Explora opciones de rotulación luminosa para tu espacio.' },
+    { number: '08', name: 'Textil personalizado', description: 'Prendas y soluciones textiles personalizadas.' },
+    { number: '09', name: 'Diseño gráfico', description: 'Desde la idea y el archivo hasta una propuesta lista para producir.' },
+    { number: '10', name: 'Lonas y cartelería', description: 'Gran formato y soportes para comunicar en espacios físicos.' },
+    { number: '11', name: 'Escaparates', description: 'Vinilo y comunicación visual para superficies de cristal.' },
+  ],
+}
+
 export const homeMetricsContent = [
   {
     label: 'DTI Innuro',

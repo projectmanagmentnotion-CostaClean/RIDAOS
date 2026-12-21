@@ -19,6 +19,14 @@ export const siteMap: EditableZone[] = [
     type: 'section',
   },
   {
+    id: 'HOME_SERVICES',
+    label: 'Servicios y categorías de home',
+    description: 'Titulares y descripciones editoriales de las familias visibles en la página principal.',
+    filePath: 'src/features/home/HomeServicesSection.tsx',
+    editableContentPath: 'src/content/homeContent.ts',
+    type: 'section',
+  },
+  {
     id: 'HOME_METRICS',
     label: 'Metricas de home',
     description: 'Tarjetas de valor comercial y referencias rapidas del flujo principal.',

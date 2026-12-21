@@ -41,3 +41,32 @@ test('product section zones expose only their matching editorial fields across c
     rotulacion: { fallbackTitle: 'Vehículos', faqTitle: 'Preguntas de vehículos', galleryFrames: [{ title: 'Furgoneta' }] },
   })
 })
+
+test('catalog product zone exposes editorial fields and preserves commercial siblings on merge', () => {
+  const original = {
+    editableCatalogProducts: [
+      { id: 'p-1', name: 'Producto', description: 'Descripción', shortDescription: 'Resumen', category: 'print', basePrice: 15, tags: ['direct'] },
+      { id: 'p-2', name: 'Otro', description: 'Otra descripción', shortDescription: 'Otra línea', category: 'textil', basePrice: null },
+    ],
+    editableCatalogCategories: [{ key: 'print', label: 'Impresión', description: 'Categoría', route: '#/catalogo/print' }],
+    catalogMock: { marker: 'preserve' },
+  }
+
+  assert.deepEqual(getCmsZonePayload(original, 'catalog-section:products'), [
+    { name: 'Producto', description: 'Descripción', shortDescription: 'Resumen' },
+    { name: 'Otro', description: 'Otra descripción', shortDescription: 'Otra línea' },
+  ])
+
+  const updated = mergeCmsZonePayload(original, 'catalog-section:products', [
+    { name: 'Producto revisado', description: 'Copy actualizado', shortDescription: 'Resumen corto', category: 'hacked', basePrice: 0 },
+    { name: 'Otro', description: 'Otra descripción', shortDescription: 'Otra línea' },
+  ])
+  assert.deepEqual(updated.editableCatalogProducts[0], {
+    ...original.editableCatalogProducts[0],
+    name: 'Producto revisado',
+    description: 'Copy actualizado',
+    shortDescription: 'Resumen corto',
+  })
+  assert.deepEqual(updated.editableCatalogCategories, original.editableCatalogCategories)
+  assert.deepEqual(updated.catalogMock, original.catalogMock)
+})

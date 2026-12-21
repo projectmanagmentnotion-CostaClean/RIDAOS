@@ -75,6 +75,14 @@ export const siteMap: EditableZone[] = [
     type: 'data',
   },
   {
+    id: 'CATALOG_PRODUCTS',
+    label: 'Productos del catalogo',
+    description: 'Nombre y copy editorial de los productos. Los campos comerciales siguen gestionados por sus reglas y opciones.',
+    filePath: 'src/catalog/products.ts',
+    editableContentPath: 'src/catalog/products.ts',
+    type: 'commerce',
+  },
+  {
     id: 'DTF_CONFIGURATOR',
     label: 'Configurador DTF',
     description: 'Campos, ayudas, presets, mensajes y textos del flujo DTF.',

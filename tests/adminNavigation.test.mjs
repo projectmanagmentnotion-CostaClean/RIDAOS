@@ -32,7 +32,7 @@ test('only existing routes are links; unfinished areas are explicitly planned te
   assert.ok(planned.every(({ href }) => href === undefined))
   assert.ok(items.filter(({ href }) => href).every(({ status }) => status === 'demo' || status === 'local'))
   const products = items.find(({ label }) => label === 'Productos')
-  assert.equal(products?.href, '#/admin/content?zone=CATALOG_FILTERS')
+  assert.equal(products?.href, '#/admin/content?zone=CATALOG_PRODUCTS')
   assert.equal(products?.status, 'local')
 })
 

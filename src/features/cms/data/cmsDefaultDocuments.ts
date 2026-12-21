@@ -104,7 +104,11 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
     description: 'Productos, categorias y destacados del catalogo editable.',
     sourcePath: CMS_DOCUMENT_SOURCE_PATHS.catalogData,
     type: 'commerce',
-    zoneIds: ['CATALOG_GRID', 'CATALOG_FILTERS', 'CART_RECOMMENDATIONS'],
+    zoneIds: ['CATALOG_GRID', 'CATALOG_FILTERS', 'CATALOG_PRODUCTS', 'CART_RECOMMENDATIONS'],
+    zonePayloadKeys: {
+      CATALOG_FILTERS: 'catalog-section:categories',
+      CATALOG_PRODUCTS: 'catalog-section:products',
+    },
     payload: {
       catalogMock,
       editableCatalogProducts,

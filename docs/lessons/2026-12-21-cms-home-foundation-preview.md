@@ -2,16 +2,16 @@
 
 ## What changed
 
-Home foundation panel copy, CTA labels, and quick-link labels now read from the existing browser-local CMS draft. Route keys remain application-owned.
+An initial preview helper targeted `FoundationSection`, but the current compact Home does not mount that legacy component. The helper and zone registration were removed; routes and current Home structure remain unchanged.
 
 ## Evidence
 
-The full project suite passed 220/220; lint, TypeScript/Vite build and `git diff --check` passed. Commit `a140250` was deployed to the existing protected Preview (`dpl_224qrG6pcm35nfCbXknHhv7pJNxt`), and authenticated `vercel curl` returned the compiled app shell. No remote service or Production setting changed. Rendered-browser review remains pending.
+The earlier resolver tests/build and archive deployment succeeded, but did not prove the helper was mounted on the current Home. A rendered runtime audit found that it was not. The follow-up removes the inactive code and CMS mapping; corrected-source verification passed 215/215 tests, lint, TypeScript/Vite build and diff check. No remote service or Production setting changed.
 
 ## Learning
 
-No framework-wide lesson is proposed. When a draft can edit link labels, consumers should match labels to known route keys and never take destinations from draft text.
+No framework-wide lesson is proposed. When a draft can edit link labels, consumers should match labels to known route keys, and runtime verification must confirm the consuming component is mounted.
 
 ## Follow-up
 
-Verify the foundation panel after authenticated browser access is available. Keep browser-local drafts distinct from shared CMS publication and DDF 1.1.0 until reviewed.
+Keep the inactive foundation zone out of the CMS until the product owner chooses to restore it within the compact Home design.

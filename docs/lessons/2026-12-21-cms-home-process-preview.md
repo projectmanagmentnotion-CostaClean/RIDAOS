@@ -2,11 +2,11 @@
 
 ## What changed
 
-The Home process zone now reads its heading and eyebrow from the existing local CMS draft. The process-step content and behavior remain application-owned.
+The current compact Home's inline process heading now reads its eyebrow and title from the existing browser-local CMS draft. The process steps continue to use application-owned content, and the zone points to the mounted Home page.
 
 ## Evidence
 
-The full project suite passed 217/217; lint, TypeScript/Vite build and `git diff --check` passed. Commit `3a2371e` was deployed to the existing protected Preview (`dpl_2tZA5o8Fm1Tre2Z1kF87EyiS7Wwe`), and authenticated `vercel curl` returned the compiled app shell. No remote service or Production setting changed. Rendered-browser review remains pending.
+The route-to-component audit confirmed `Home` does not mount the legacy `ProcessSection`; the corrected active Home block now consumes the draft. Corrected-source verification passed 215/215 tests, lint, TypeScript/Vite build and `git diff --check`. The source change awaits deployment to protected Preview; no remote service or Production setting changed.
 
 ## Learning
 
@@ -14,4 +14,4 @@ No framework-wide lesson is proposed. A zone should expose the same editorial sc
 
 ## Follow-up
 
-Verify the process heading after authenticated browser access is available. Keep browser-local drafts distinct from shared CMS publication and DDF 1.1.0 until reviewed.
+Verify a draft title edit on the mounted Home without overwriting existing owner drafts. Keep browser-local drafts distinct from shared CMS publication and DDF 1.1.0 until reviewed.

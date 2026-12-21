@@ -71,8 +71,8 @@ export const homeFoundationContent = {
 }
 
 export const homeProcessContent = {
-  eyebrow: 'Como funciona',
-  title: 'Del archivo al pedido sin rodeos.',
+  eyebrow: 'Un proceso claro',
+  title: 'De la idea al siguiente paso.',
 }
 
 export const homeEditorialContent = {

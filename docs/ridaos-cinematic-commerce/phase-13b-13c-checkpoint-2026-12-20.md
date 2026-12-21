@@ -135,46 +135,30 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 
 ## Resume update — Home metrics editorial preview
 
-- `HOME_METRICS` now previews labels and explanatory notes from the existing browser-local CMS draft. The metric values remain application-owned, including the displayed DTI price, and cannot be changed through this draft projection.
-- Focused source regression tests cover copy edits, malformed/oversized values, ignored extra entries, and preservation of metric values.
-- Verification: `npm test` 214/214 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS. This follow-up has not yet been deployed; the protected Preview above contains the preceding Home services change.
-- No shared CMS persistence or backend scope was added. Existing Release NO-GO gates remain open.
-- Source commit: `2f0dec7` (`feat(cms): preview home metric copy`). Latest protected Preview is `dpl_AA3bqhVvCoVaBUpE4m2dT5A9gSXQ`, URL [Ridaos protected Preview](https://ridaos-e2u7pk3y1-projectmanagmentnotion-costacleans-projects.vercel.app/), `READY`, `environment=preview`, `productionUrl=null`, protected by `vercel_authentication`. Authenticated `vercel curl` returned the compiled app shell. Browser-rendered review and public protection status remain unverified due the pending authenticated integrated-browser session.
-- No changes to aliases, SSO rules, remote environment variables, domains, Production, `main`, or backend services. Deployment used a direct archive from the reviewed local commit; no push or merge was performed.
+The initial implementation changed an unused `MetricsSection` component. A later source-to-runtime audit established that the current compact `Home` page does not mount it. Its CMS zone and helper were removed from the active editor surface and code; no user-visible metric edit was delivered. Earlier test and deployment records prove the archive existed, but not a rendered Home behavior change.
 
 ## Resume update — Home process heading preview
 
-- `HOME_PROCESS` now reads its eyebrow and title from the existing browser-local CMS draft. The process steps continue to use their existing application content.
-- Focused regression tests verify the two editorial fields, malformed/oversized fallback, and retention of fallback-only properties.
-- Verification on local source: 217/217 tests PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
-- This change is committed locally but not yet deployed. Shared persistence, publication, and the rest of the Phase 13 authorization and release gates remain open.
-- Source commit: `3a2371e` (`feat(cms): preview home process headings`). Latest Preview deployment: `dpl_2tZA5o8Fm1Tre2Z1kF87EyiS7Wwe`, [Ridaos protected Preview](https://ridaos-2hzvdlvbp-projectmanagmentnotion-costacleans-projects.vercel.app/), `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated `vercel curl` returned the compiled app shell. This does not verify rendered browser behavior or anonymous protection state; integrated browser auth is still pending.
-- No aliases, SSO rules, remote variables, domains, Production, `main`, or backend services were changed. The deployment used the committed source archive without push or merge.
+The earlier implementation targeted an unused `ProcessSection`; the current Home had a separate inline process block. The correction below connects that active compact block to `HOME_PROCESS` and points the site map at `src/pages/Home.tsx`.
 
 ## Resume update — Home foundation editorial preview
 
-- `HOME_FOUNDATION` now reads its panel copy, CTA labels, quick-link heading and link labels from the existing local CMS draft. Destinations stay mapped to the approved application route keys.
-- Focused regression tests verify copy edits, malformed/oversized fallback, preservation of route keys and rejection of an injected draft destination.
-- Local verification: `npm test` 220/220 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
-- This change is committed locally and awaits the protected Preview deployment. It does not create shared persistence or change any backend/provider scope.
-- Source commit `a140250` (`feat(cms): preview home foundation copy`) is deployed as `dpl_224qrG6pcm35nfCbXknHhv7pJNxt`, [Ridaos protected Preview](https://ridaos-ncgrj2yrv-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`; authenticated `vercel curl` returned the compiled app shell. Browser-rendered review and anonymous protection status remain unverified pending integrated-browser sign-in.
-- No alias, SSO, remote variable, domain, Production, `main`, or backend configuration changed; direct archive deployment only.
+The initial implementation changed an unused `FoundationSection`, which the current compact Home does not mount. Its CMS registration, helper and tests have been removed from the active editor/code surface; there was no user-visible foundation edit in the current Home.
 
 ## Resume update — Home trust heading preview
 
-- `HOME_TRUST` now previews only its eyebrow and heading from the existing browser-local CMS draft. The trust grid, including its proof/items, remains application-owned and cannot be replaced by draft payload data.
-- Focused regression tests verify allowed heading edits, malformed/oversized fallback, and retention of application trust content.
-- Local verification: `npm test` 223/223 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
-- This change is committed locally and awaits protected Preview deployment. Existing shared CMS, owner browser-authentication and release gates remain open.
-- Source commit `4fac5ab` (`feat(cms): preview home trust heading`) is deployed as `dpl_9L2TfP5YA1m5RiKwmSNhRyqLQKQv`, [Ridaos protected Preview](https://ridaos-1o2v3hg8b-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`; authenticated `vercel curl` returned the compiled app shell. Rendered-browser review and anonymous protection status remain unverified pending integrated-browser sign-in.
-- No alias, SSO, remote variables, domain, Production, `main`, or backend configuration changed; direct archive deployment only.
+The initial implementation changed an unused `TrustSection`. The current Home does not mount it, so its CMS registration, helper and tests have been removed from the active editor/code surface. No trust proof or customer claims were introduced.
 
 ## Resume update — Home editorial and preparation previews
 
-- `HOME_EDITORIAL` now previews its two section titles, and `HOME_PREPARATION` previews its upload/trust block headings. SEO body copy, DTI entry, file guidance, trust statements and other component content stay application-owned.
-- Focused regression tests verify title-only projection, preservation of fixed content and safe fallback.
-- Local verification: `npm test` 226/226 PASS; lint PASS; TypeScript/Vite build PASS (1,949 modules); `git diff --check` PASS.
-- Changes are committed locally and await protected Preview deployment. Existing CMS persistence and Phase 13 authorization/release gates remain open.
-- Source commit `b85169e` (`feat(cms): preview home editorial headings`) is deployed as `dpl_44TDSKVeWEF5huY3Q83xY7jaPm4o`, [Ridaos protected Preview](https://ridaos-hwqnnjsv6-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication`; authenticated `vercel curl` returned the compiled app shell. Chrome also rendered the Home successfully at an observed 512×925 CSS viewport; hero, services and process headings were visible and no console errors were recorded. No CMS draft was edited. This is a focused Home check, not full responsive or accessibility certification; anonymous protection behavior remains unverified.
-- No alias, SSO, remote variables, domain, Production, `main`, or backend configuration changed; direct archive deployment only.
+The initial implementation changed unused `EditorialSection` and `PreparationSection` components, which are not mounted by the current compact Home. Their CMS registrations, helpers and tests have been removed from the active editor/code surface. The Chrome observation proves the active hero, services and inline process block rendered; it does not prove those dormant sections.
+
+## Runtime alignment correction — current compact Home
+
+- Cross-checking the live Home DOM against component source found that `src/pages/Home.tsx` mounts only `HeroSection`, `HomeServicesSection`, and its inline process block. Several older section components remained in the CMS index despite not being mounted.
+- Removed the misleading editable-zone entries and draft payload keys for those dormant sections. Kept their legacy content/components intact where unrelated code still references them; no old section was reintroduced, preserving the compact current Home.
+- The active inline process block now consumes the browser-local `homeProcessContent` draft and is registered as `HOME_PROCESS` against `src/pages/Home.tsx`. Active Home zones are Home hero, Home services and Home process.
+- The site map now contains 109 active editable-zone entries, down from the transient 116 count recorded before the route audit. Seven dormant Home zones were removed from the editor registry; legacy source files and defaults are otherwise preserved.
+- This correction follows a rendered 512×925 Chrome observation: hero, services and process headings were present, document width 497 px was below viewport width 512 px, and the console had no errors. It remains a focused render check only, not full responsive/accessibility certification.
+- Corrected-source verification: `npm test` 215/215 PASS, focused CMS/Home tests pass, lint PASS, TypeScript/Vite build PASS (1,950 modules), and `git diff --check` PASS. Deploy the corrected source archive only to protected Preview after committing. Release remains NO-GO under the broader Phase 13 gates.
 

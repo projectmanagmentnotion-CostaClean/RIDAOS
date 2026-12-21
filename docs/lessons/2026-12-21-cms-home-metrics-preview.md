@@ -2,16 +2,16 @@
 
 ## What changed
 
-Home metrics now read draft labels and notes through the existing local CMS preview. Their values remain owned by the application, so copy editing cannot change price or factual numbers.
+An initial preview helper was added to `MetricsSection`, but a later runtime audit confirmed that the compact current Home does not mount this legacy component. The helper and CMS registration were removed, so this work did not deliver an active Home feature.
 
 ## Evidence
 
-The full project suite passed 214/214; lint, TypeScript/Vite build and `git diff --check` passed. The source commit `2f0dec7` was deployed to the existing protected Preview (`dpl_AA3bqhVvCoVaBUpE4m2dT5A9gSXQ`), and authenticated `vercel curl` returned the compiled app shell. No remote service or Production setting changed. Rendered-browser review remains pending.
+The earlier helper tests and build passed, but they verified a pure function and an unused component. Later rendered Home inspection showed only hero, services and the inline process block. The correction removes the unused code/zone; corrected-source verification passed 215/215 tests, lint, TypeScript/Vite build and diff check. No remote service or Production setting changed.
 
 ## Learning
 
-No framework-wide lesson is proposed. CMS preview projections should allowlist fields individually when a content object mixes editorial copy with prices or other commercial facts.
+No framework-wide lesson is proposed. A component-level unit test does not prove a CMS field appears in the live route; verify the route-to-component tree before claiming delivery.
 
 ## Follow-up
 
-Deploy only to the existing protected Preview after committing, then verify the Home summary with authenticated browser access. Keep local draft behavior distinct from shared CMS publication and DDF 1.1.0 until reviewed.
+Keep the inactive metrics zone out of the editor until the product owner chooses to mount that section in the compact Home design.

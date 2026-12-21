@@ -2,16 +2,16 @@
 
 ## What changed
 
-Home trust heading copy now reads from the browser-local CMS draft. Trust grid items remain application-owned to avoid draft content being mistaken for customer proof.
+An initial preview helper targeted `TrustSection`, but the current compact Home does not mount that legacy component. Its helper and zone registration were removed, and no trust proof or customer claims were created.
 
 ## Evidence
 
-The full project suite passed 223/223; lint, TypeScript/Vite build and `git diff --check` passed. Commit `4fac5ab` was deployed to the existing protected Preview (`dpl_9L2TfP5YA1m5RiKwmSNhRyqLQKQv`), and authenticated `vercel curl` returned the compiled app shell. No remote service or Production setting changed. Rendered-browser review remains pending.
+The earlier pure resolver tests and deployment did not establish that the component was mounted in the current Home. Runtime audit found it was not. The correction removes the unused code and CMS zone; corrected-source verification passed 215/215 tests, lint, TypeScript/Vite build and diff check. No remote service or Production setting changed.
 
 ## Learning
 
-No framework-wide lesson is proposed. Content that can be interpreted as customer proof or a certification should remain outside editable draft payloads unless its source and approval workflow are defined.
+No framework-wide lesson is proposed. Content that can be interpreted as customer proof or a certification needs an approved source, and runtime verification must follow the actual route tree.
 
 ## Follow-up
 
-Verify the trust heading after authenticated browser access is available. Keep browser-local drafts distinct from shared CMS publication and DDF 1.1.0 until reviewed.
+Keep this inactive section out of the CMS until it is restored to the compact Home under an explicit design decision.

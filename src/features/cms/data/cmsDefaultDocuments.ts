@@ -13,13 +13,8 @@ import { dtfPageContent } from '../../../content/dtfContent'
 import { faqContent } from '../../../content/faqContent'
 import { footerContent } from '../../../content/footerContent'
 import {
-  homeEditorialContent,
-  homeFoundationContent,
   homeHeroContent,
-  homeMetricsContent,
-  homePreparationContent,
   homeProcessContent,
-  homeTrustContent,
   homeServicesContent,
 } from '../../../content/homeContent'
 import { navigationContent } from '../../../content/navigationContent'
@@ -35,12 +30,7 @@ import type { CmsDocumentDefinition } from '../types/cms'
 
 const homeContentPayload = {
   homeHeroContent,
-  homeMetricsContent,
-  homeFoundationContent,
   homeProcessContent,
-  homeEditorialContent,
-  homePreparationContent,
-  homeTrustContent,
   homeServicesContent,
 }
 
@@ -66,28 +56,18 @@ export const cmsDefaultDocuments: CmsDocumentDefinition[] = [
   {
     id: 'home-content',
     label: 'Contenido de home',
-    description: 'Hero, metricas, foundation, proceso y bloques de confianza de la home.',
+    description: 'Hero, servicios y encabezado del proceso de la página principal.',
     sourcePath: CMS_DOCUMENT_SOURCE_PATHS.homeContent,
     type: 'section',
     zonePayloadKeys: {
       HOME_HERO: 'homeHeroContent',
       HOME_SERVICES: 'homeServicesContent',
-      HOME_METRICS: 'homeMetricsContent',
-      HOME_FOUNDATION: 'homeFoundationContent',
       HOME_PROCESS: 'homeProcessContent',
-      HOME_EDITORIAL: 'homeEditorialContent',
-      HOME_PREPARATION: 'homePreparationContent',
-      HOME_TRUST: 'homeTrustContent',
     },
     zoneIds: [
       'HOME_HERO',
       'HOME_SERVICES',
-      'HOME_METRICS',
-      'HOME_FOUNDATION',
       'HOME_PROCESS',
-      'HOME_EDITORIAL',
-      'HOME_PREPARATION',
-      'HOME_TRUST',
     ],
     payload: homeContentPayload,
   },

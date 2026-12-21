@@ -2,6 +2,9 @@ import PageShell from '../components/PageShell'
 import HomeServicesSection from '../features/home/HomeServicesSection'
 import HeroSection from '../sections/home/HeroSection'
 import { getPublicCtaHref } from '../lib/navigation'
+import { homeProcessContent } from '../content/homeContent'
+import { useCmsPreviewDocument } from '../features/cms-preview'
+import { resolveHomeProcessPreview } from '../sections/home/resolveHomeProcessPreview.mjs'
 
 const steps = [
   { number: '01', title: 'Elige una línea', copy: 'Productos configurables y proyectos a medida tienen rutas distintas.' },
@@ -10,14 +13,21 @@ const steps = [
 ]
 
 function Home() {
+  const previewProcess = useCmsPreviewDocument(
+    'src/content/homeContent.ts',
+    homeProcessContent,
+    (document: { homeProcessContent?: typeof homeProcessContent }) => document.homeProcessContent,
+  )
+  const processContent = resolveHomeProcessPreview(homeProcessContent, previewProcess)
+
   return (
     <PageShell className="hero-page premium-page home-page home-commerce-page">
       <HeroSection />
       <HomeServicesSection />
       <section aria-labelledby="home-path-title" className="home-path content-section">
-        <div className="home-path__heading">
-          <p className="home-services__eyebrow">Un proceso claro</p>
-          <h2 id="home-path-title">De la idea al siguiente paso.</h2>
+        <div aria-labelledby="home-path-title" className="home-path__heading" data-zone="HOME_PROCESS">
+          <p className="home-services__eyebrow">{processContent.eyebrow}</p>
+          <h2 id="home-path-title">{processContent.title}</h2>
         </div>
         <ol className="home-path__steps">
           {steps.map((step) => (

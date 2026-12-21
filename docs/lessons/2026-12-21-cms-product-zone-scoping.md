@@ -15,3 +15,10 @@ A shared content document can still present a section-specific editor. Verify bo
 ## Follow-up
 
 For any future draft-render check, use a fresh isolated browser profile and verify the corresponding storefront result. Keep general QA, shared persistence, security roles and full release gates separate.
+
+## CMS backup import hardening
+
+- Local backup import now caps files at 5 MB, validates snapshot and record dates, rejects duplicate document paths and limits snapshots to 200 records. Unknown document paths now reject the whole import instead of being silently dropped before replacing the browser-local override set.
+- Product specification values remain catalog-derived and outside the editorial document. This prevents a content draft from changing purchase mode, pricing mode, upload requirements or technical review state.
+- Verification: 220/220 tests PASS, lint PASS, TypeScript/Vite build PASS, `git diff --check` PASS. No persistent Preview deployment or remote service was changed for this local validation fix.
+- Reusable lesson: import validation should fail before replacing state; silently filtering unrecognized records can turn a syntactically valid backup into an incomplete restore.

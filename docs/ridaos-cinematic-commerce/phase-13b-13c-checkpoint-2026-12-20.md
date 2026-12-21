@@ -176,3 +176,10 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - This change is local and reversible. No quote, order, customer, authentication, payment, or provider data was edited. No remote app settings, Production, `main`, DNS, Stripe, Supabase, or Brevo changed. DDF adoption remains pinned at 1.1.0. Phase 13 and RC remain open/NO-GO.
 - Governance recheck against the master DDF repository: `VERSION` is 1.4.0, but its changelog labels 1.3.0 as stable and 1.4.0 as a candidate. The roadmap now reflects that distinction; the project's 1.1.0 adoption was not changed. The copied local framework tree at 1.2.0 is behind the master and was not treated as authoritative.
 
+## Local CMS import hardening — 2026-12-21
+
+- Browser-local JSON backup import rejects files over 5 MB, malformed dates, duplicate document paths and snapshots over 200 records. Unknown document paths reject the whole import instead of being silently filtered while replacing local overrides.
+- Product specifications remain derived from catalog/options, so the editorial CMS does not control purchase mode, price mode, file requirements or technical review state.
+- Verification: 220/220 tests, lint, TypeScript/Vite build and `git diff --check` PASS. The protected Preview was not redeployed because this is a local backup validation fix; no external service or Production state changed.
+- Phase 13 remains open and RC remains NO-GO. Shared CMS persistence/auth and general QA remain blocked on the separately authorized non-DTI QA project and data scope described above.
+

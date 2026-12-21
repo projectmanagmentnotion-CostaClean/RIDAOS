@@ -3,6 +3,7 @@ import type { CmsDocument, CmsDocumentType, CmsHistoryRevision, CmsSnapshot, Cms
 import { mockContentRepository } from '../services/mockContentRepository'
 import { cloneCmsPayload, stringifyCmsPayload } from '../utils/cmsSerialization'
 import { getCmsZonePayload, mergeCmsZonePayload } from '../utils/cmsZonePayload.mjs'
+import { CMS_SNAPSHOT_MAX_BYTES } from '../utils/cmsValidation.mjs'
 
 type DraftState = {
   sourcePath: string | null
@@ -278,6 +279,9 @@ export function useContentStudio(): UseContentStudioState {
 
   const importSnapshot = useCallback(
     async (file: File) => {
+      if (file.size > CMS_SNAPSHOT_MAX_BYTES) {
+        throw new Error('El respaldo supera el límite de 5 MB.')
+      }
       const raw = await file.text()
       const parsed = JSON.parse(raw) as CmsSnapshot
       await mockContentRepository.importSnapshot(parsed)

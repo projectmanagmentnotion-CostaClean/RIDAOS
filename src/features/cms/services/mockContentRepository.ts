@@ -4,7 +4,7 @@ import { CMS_MOCK_STORAGE_EVENT, CMS_MOCK_STORAGE_KEY } from './cmsStorageConsta
 import type { ContentRepository } from './contentRepository'
 import type { CmsDocument, CmsHistoryRevision, CmsSnapshot, CmsZoneStatus, CmsZoneView } from '../types/cms'
 import { cloneCmsPayload } from '../utils/cmsSerialization'
-import { isCmsSnapshot } from '../utils/cmsValidation'
+import { isCmsSnapshot } from '../utils/cmsValidation.mjs'
 import { appendCmsHistory } from '../utils/cmsHistory.mjs'
 
 export { CMS_MOCK_STORAGE_EVENT }
@@ -223,10 +223,13 @@ export class MockContentRepository implements ContentRepository {
       throw new Error('Invalid CMS snapshot.')
     }
 
-    const validRecords = snapshot.records.filter((record) => record.sourcePath in defaultDocumentsMap)
+    const invalidRecord = snapshot.records.find((record) => !(record.sourcePath in defaultDocumentsMap))
+    if (invalidRecord) {
+      throw new Error(`Unknown CMS document in backup: ${invalidRecord.sourcePath}`)
+    }
 
     const overrides = Object.fromEntries(
-      validRecords.map((record) => [
+      snapshot.records.map((record) => [
         record.sourcePath,
         {
           sourcePath: record.sourcePath,

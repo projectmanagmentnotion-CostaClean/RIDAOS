@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials, stripeEventIdForMode, stripeRequestModeMatches } from '../supabase/functions/_shared/stripeMode.mjs'
 
-test('request mode must match server mode before creating a PaymentIntent', () => {
+test('request mode matcher rejects cross-mode requests', () => {
   assert.equal(stripeRequestModeMatches('test', 'test'), true)
   assert.equal(stripeRequestModeMatches('live', 'live'), true)
   assert.equal(stripeRequestModeMatches('test', 'live'), false)

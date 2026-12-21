@@ -1,9 +1,17 @@
 import { getPublicCtaHref } from '../../lib/navigation'
 import { handleSectionAnchor } from '../../lib/sectionAnchors.mjs'
+import { homeHeroContent } from '../../content/homeContent'
+import { useCmsPreviewDocument } from '../../features/cms-preview'
 import './homeEditorialHero.css'
 
 /** Static editorial still keeps the message and both conversion paths visible at first paint. */
 function HeroSection() {
+  const heroContent = useCmsPreviewDocument(
+    'src/content/homeContent.ts',
+    homeHeroContent,
+    (document: { homeHeroContent?: typeof homeHeroContent }) => document.homeHeroContent,
+  )
+
   return (
     <section aria-labelledby="home-hero-title" className="home-editorial-hero" data-zone="HOME_HERO">
       <picture className="home-editorial-hero__picture">
@@ -21,12 +29,12 @@ function HeroSection() {
       </picture>
       <div aria-hidden="true" className="home-editorial-hero__shade" />
       <div className="home-editorial-hero__content">
-        <p className="home-editorial-hero__eyebrow">Impresión · rotulación · diseño</p>
-        <h1 id="home-hero-title">Ideas que toman forma.<br /><span>Marcas que se hacen ver.</span></h1>
-        <p className="home-editorial-hero__intro">DTI por metro, productos gráficos y proyectos de rotulación. Elige una compra directa o cuéntanos qué necesitas.</p>
+        <p className="home-editorial-hero__eyebrow">{heroContent.fallbackEyebrow}</p>
+        <h1 id="home-hero-title">{heroContent.titleLineOne}<br /><span>{heroContent.titleLineTwo}</span></h1>
+        <p className="home-editorial-hero__intro">{heroContent.fallbackDescription}</p>
         <div className="home-editorial-hero__actions">
-          <a className="cinema-button cinema-button--primary" href={getPublicCtaHref('catalogo')}>Ver catálogo <span aria-hidden="true">↗</span></a>
-          <a className="cinema-button cinema-button--quiet" href={getPublicCtaHref('presupuesto')}>Solicitar presupuesto</a>
+          <a className="cinema-button cinema-button--primary" href={getPublicCtaHref('catalogo')}>{heroContent.primaryCtaLabel} <span aria-hidden="true">↗</span></a>
+          <a className="cinema-button cinema-button--quiet" href={getPublicCtaHref('presupuesto')}>{heroContent.secondaryCtaLabel}</a>
         </div>
         <a className="home-editorial-hero__dti-link" href="#/producto/dti-por-metro">Comprar DTI Innuro por metro <span aria-hidden="true">↗</span></a>
         <span className="home-editorial-hero__caption">Concepto visual provisional · no representa un trabajo realizado por Ridaos</span>

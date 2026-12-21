@@ -109,6 +109,13 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - Verification on the updated local source: `npm test` 208/208 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,948 modules); `git diff --check` PASS. No rendered browser check is claimed for this un-deployed follow-up.
 - Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables and customer data remain untouched.
 
+## Resume update — Home hero CMS preview
+
+- `HOME_HERO` now consumes its browser-local CMS draft for two title lines, eyebrow, supporting description and both CTA labels. The CTA destinations and hero image remain fixed by the public application. The Home hero defaults moved into its existing content object so the editor can change them without adding another data store.
+- Verification on the updated local source: 208/208 tests PASS, lint PASS, TypeScript/Vite build PASS (1,948 modules), and `git diff --check` PASS.
+- This source change is not yet included in the deployed Preview. Browser rendering remains unverified until the owner completes Vercel sign-in in the integrated browser.
+- No changes to Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables or customer data.
+
 ## Latest protected Preview — product page editorial drafts
 
 - Commit `029919f97606cbcfbd102c8233afa47f7e1512d5` was deployed to the existing Ridaos project as `dpl_2ejqJt2WbBXvKTX8aKmHtriD9gcW`, URL [Ridaos protected Preview](https://ridaos-6kgq6j5b7-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, and `vercel_authentication` protection.

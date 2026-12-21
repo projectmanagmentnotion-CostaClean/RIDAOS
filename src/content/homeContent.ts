@@ -1,4 +1,6 @@
 export const homeHeroContent = {
+  titleLineOne: 'Ideas que toman forma.',
+  titleLineTwo: 'Marcas que se hacen ver.',
   fallbackEyebrow: 'Impresión, rotulación y diseño para negocios',
   fallbackDescription:
     'Desde impresión textil por metro hasta rotulación y diseño gráfico, encuentra el servicio adecuado para llevar tu idea a producción.',

@@ -183,3 +183,9 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - Verification: 220/220 tests, lint, TypeScript/Vite build and `git diff --check` PASS. The protected Preview was not redeployed because this is a local backup validation fix; no external service or Production state changed.
 - Phase 13 remains open and RC remains NO-GO. Shared CMS persistence/auth and general QA remain blocked on the separately authorized non-DTI QA project and data scope described above.
 
+## Web Control Center mobile navigation — 2026-12-21
+
+- The mobile menu trigger is labelled for the full panel, and Escape closes the inline sidebar and returns focus to the trigger.
+- Verification: 221/221 tests, lint, TypeScript/Vite build and `git diff --check` PASS. Source commit and protected Preview render check to follow.
+- No backend or business-data behavior changed. Phase 13 and RC remain open/NO-GO.
+

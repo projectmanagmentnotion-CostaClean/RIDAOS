@@ -11,6 +11,14 @@ test('admin shell discloses its local sample-data boundary', async () => {
   assert.doesNotMatch(source, /Datos de trabajo activos/)
 })
 
+test('mobile admin navigation can be closed with Escape and returns focus to its trigger', async () => {
+  const source = await readFile(new URL('../src/admin/layouts/AdminShell.tsx', import.meta.url), 'utf8')
+
+  assert.match(source, /aria-label="Secciones del panel"/)
+  assert.match(source, /event\.key !== 'Escape'/)
+  assert.match(source, /closeMobileSidebar\(\)[\s\S]*?menuButtonRef\.current\?\.focus\(\)/)
+})
+
 test('CMS copy distinguishes browser-local drafts and review from publication', async () => {
   const source = await readFile(new URL('../src/admin/pages/ContentStudioPage.tsx', import.meta.url), 'utf8')
 

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useAdminUiStore } from '../store/useAdminUiStore'
 import { ADMIN_HOME, ADMIN_NAVIGATION, isAdminNavigationItemActive } from '../navigation/adminNavigation.mjs'
 
@@ -13,7 +13,21 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
   const mobileSidebarOpen = useAdminUiStore((state) => state.mobileSidebarOpen)
   const toggleMobileSidebar = useAdminUiStore((state) => state.toggleMobileSidebar)
   const closeMobileSidebar = useAdminUiStore((state) => state.closeMobileSidebar)
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null)
   const currentHash = typeof window !== 'undefined' ? window.location.hash : '#/admin'
+
+  useEffect(() => {
+    if (!mobileSidebarOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      closeMobileSidebar()
+      menuButtonRef.current?.focus()
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [closeMobileSidebar, mobileSidebarOpen])
 
   return (
     <div className="admin-shell">
@@ -85,9 +99,10 @@ function AdminShell({ title, description, hasDtiWorkspace = false, children }: A
             </div>
           </div>
           <button
+            ref={menuButtonRef}
             aria-controls="admin-sidebar"
             aria-expanded={mobileSidebarOpen}
-            aria-label="Secciones de operaciones"
+            aria-label="Secciones del panel"
             className="action-button action-button-muted admin-menu-button"
             onClick={toggleMobileSidebar}
             type="button"

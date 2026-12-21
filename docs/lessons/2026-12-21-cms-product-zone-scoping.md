@@ -22,3 +22,8 @@ For any future draft-render check, use a fresh isolated browser profile and veri
 - Product specification values remain catalog-derived and outside the editorial document. This prevents a content draft from changing purchase mode, pricing mode, upload requirements or technical review state.
 - Verification: 220/220 tests PASS, lint PASS, TypeScript/Vite build PASS, `git diff --check` PASS. No persistent Preview deployment or remote service was changed for this local validation fix.
 - Reusable lesson: import validation should fail before replacing state; silently filtering unrecognized records can turn a syntactically valid backup into an incomplete restore.
+
+## Web Control Center mobile navigation
+
+- The mobile panel trigger now names the whole panel accurately, closes the expanded inline navigation on Escape, and returns keyboard focus to its trigger. The sidebar remains in normal document flow on mobile, so it does not introduce a modal focus trap or block the page.
+- Verification: 221/221 tests PASS, lint PASS, TypeScript/Vite build PASS, and `git diff --check` PASS. Protected Preview review is pending for this source update.

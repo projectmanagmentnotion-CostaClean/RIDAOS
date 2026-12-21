@@ -1,6 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials, stripeEventIdForMode } from '../supabase/functions/_shared/stripeMode.mjs'
+import { isStripeAttemptForMode, isStripeEventForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeCredentials, stripeEventIdForMode, stripeRequestModeMatches } from '../supabase/functions/_shared/stripeMode.mjs'
+
+test('request mode must match server mode before creating a PaymentIntent', () => {
+  assert.equal(stripeRequestModeMatches('test', 'test'), true)
+  assert.equal(stripeRequestModeMatches('live', 'live'), true)
+  assert.equal(stripeRequestModeMatches('test', 'live'), false)
+  assert.equal(stripeRequestModeMatches('live', 'test'), false)
+  assert.equal(stripeRequestModeMatches('production', 'live'), false)
+})
 
 test('defaults the legacy configuration to TEST and requires test-prefixed keys', () => {
   assert.equal(normalizeStripeMode(undefined), 'test')

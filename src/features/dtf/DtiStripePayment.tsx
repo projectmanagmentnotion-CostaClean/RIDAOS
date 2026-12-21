@@ -68,7 +68,7 @@ export function DtiStripePayment({ orderId, orderToken }: { orderId: string; ord
     if (!canRequestDtiPaymentIntent({ paymentRequested, modeConfigured: dtiStripePaymentConfigured(), mode: mode ?? undefined })) return
     void (async () => {
       try {
-        const response = await callDtiFunction<{ clientSecret?: string; paymentConfirmationPending?: boolean; mode?: 'test' | 'live' }>('dti-payment-intent', { orderId }, { orderToken })
+        const response = await callDtiFunction<{ clientSecret?: string; paymentConfirmationPending?: boolean; mode?: 'test' | 'live' }>('dti-payment-intent', { orderId, mode }, { orderToken })
         if (response.mode !== mode) throw new Error('El modo de pago del servidor no coincide con esta página.')
         if (response.paymentConfirmationPending) { setConfirmationPending(true); setMessage('El pago está pendiente de confirmación del webhook de Stripe.'); return }
         if (!response.clientSecret) throw new Error('Stripe no devolvió una sesión de pago de prueba.')

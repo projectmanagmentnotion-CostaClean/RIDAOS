@@ -54,6 +54,10 @@ export function isStripeEventForMode(event, mode) {
   return Boolean(event && (mode === 'test' || mode === 'live') && event.livemode === (mode === 'live'))
 }
 
+export function stripeRequestModeMatches(expectedMode, serverMode) {
+  return (serverMode === 'test' || serverMode === 'live') && expectedMode === serverMode
+}
+
 export function stripeEventIdForMode(eventId, mode) {
   if (typeof eventId !== 'string' || !eventId || (mode !== 'test' && mode !== 'live')) throw new Error('stripe_event_identity_invalid')
   return mode === 'live' ? `live:${eventId}` : eventId

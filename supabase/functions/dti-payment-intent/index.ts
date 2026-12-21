@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0'
 import { checkDtiPaymentEligibility, sha256Hex, dtiCorsHeaders, dtiCorsOriginsForProject } from '../_shared/dtiCommerce.mjs'
-import { isStripeAttemptForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeSecretKey } from '../_shared/stripeMode.mjs'
+import { isStripeAttemptForMode, isStripeIntentForMode, normalizeStripeMode, resolveStripeSecretKey, stripeRequestModeMatches } from '../_shared/stripeMode.mjs'
 
 const cors = (request: Request) => dtiCorsHeaders(request, dtiCorsOriginsForProject(Deno.env.get('DTI_ALLOWED_ORIGIN') ?? '', Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('DTI_ALLOWED_ORIGIN_EXTRA') ?? ''), 'authorization, apikey, content-type, x-dti-order-token', 'POST, OPTIONS')
 const reply = (request: Request, body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...Object.fromEntries(cors(request)), 'content-type': 'application/json', 'cache-control': 'no-store' } })
@@ -41,7 +41,8 @@ Deno.serve(async (request) => {
       return reply(request, { error: code }, 503)
     }
     if (!url || !key) return reply(request, { error: 'payment_service_unavailable' }, 503)
-    const { orderId } = await request.json()
+    const { orderId, mode: expectedMode } = await request.json()
+    if (!stripeRequestModeMatches(expectedMode, mode)) return reply(request, { error: 'stripe_mode_mismatch' }, 409)
     if (typeof orderId !== 'string' || !/^[0-9a-f-]{36}$/i.test(orderId)) return reply(request, { error: 'invalid_order' }, 400)
     const admin = createClient(url, key, { auth: { persistSession: false } })
     const authorization = request.headers.get('authorization')

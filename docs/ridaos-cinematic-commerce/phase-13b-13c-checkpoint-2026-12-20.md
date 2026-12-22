@@ -21,7 +21,13 @@ Total output lines: 288
 
 - The authenticated Supabase SQL Editor is open on verified Ridaos Web QA ref `hwkkuhsbizcqsakxahyk` (Healthy, Free Nano, Paris). Read-only results confirm the content/catalog editor update policies are already present with the expected admin/editor role checks.
 - The five planned foreign-key indexes are absent. The local migration was narrowed to those indexes only. No RLS, grant, data, user or function changes are needed for this follow-up.
-- The owner has not yet confirmed applying those five indexes. No SQL mutation was run. DTI QA/Production and the separate Ridaos Web QA settings remain unchanged.
+- At this checkpoint, the owner had not yet confirmed applying the indexes; that status was resolved in the following update below.
+
+## Resume update — five Web QA indexes applied · 2026-12-22
+
+- The owner explicitly approved the index-only operation. Applied the local transaction through the SQL Editor while the dashboard URL and project header identified `Ridaos Web QA` (`hwkkuhsbizcqsakxahyk`). The transaction returned success; a subsequent `pg_indexes` query returned all five exact indexes on their intended `web_*` tables.
+- No RLS, grants, functions, tables, users or data rows changed. No Ridaos DTI QA/Production project was opened or modified. Supabase's migration history still says “No migrations” because this was executed in SQL Editor; preserve the local migration script as the reproducible source.
+- Advisor shows five “Unused Index” INFO notices for these newly created indexes on unused QA tables. It shows no matching security findings. Recheck index use after real QA query traffic; do not remove them solely on the initial zero-scan observation.
 
 ## Resume update — CMS navigation with non-menu zones · 2026-12-22
 

@@ -1,5 +1,6 @@
 const WEB_QA_SESSION_KEY = 'ridaos:web-qa-auth:v1'
 const EXPECTED_WEB_QA_URL = 'https://hwkkuhsbizcqsakxahyk.supabase.co'
+import { isSharedCmsHostAllowed } from '../../config/resolveCmsMode.mjs'
 
 export type WebQaSession = {
   access_token: string
@@ -27,7 +28,11 @@ function getEnvironment(): WebQaEnvironment {
 
 export function isWebQaConfigured() {
   const { url, anonKey } = getEnvironment()
-  return Boolean(url === EXPECTED_WEB_QA_URL && anonKey)
+  return Boolean(isSharedCmsHostAllowed(currentHostname()) && url === EXPECTED_WEB_QA_URL && anonKey)
+}
+
+function currentHostname() {
+  return typeof window === 'undefined' ? undefined : window.location.hostname
 }
 
 export function getWebQaAccessToken(): string | null {
@@ -57,7 +62,7 @@ export function saveWebQaSession(session: unknown) {
 
 export async function webQaAuthRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const { url, anonKey } = getEnvironment()
-  if (url !== EXPECTED_WEB_QA_URL || !anonKey) throw new Error('Falta la configuración aislada de Supabase Web QA para esta Preview.')
+  if (!isSharedCmsHostAllowed(currentHostname()) || url !== EXPECTED_WEB_QA_URL || !anonKey) throw new Error('La configuración de Supabase Web QA no está disponible en este host de Preview.')
   const headers = new Headers(init.headers)
   headers.set('apikey', anonKey)
   headers.set('authorization', `Bearer ${anonKey}`)
@@ -78,8 +83,8 @@ export function clearWebQaSession() {
 
 export async function webQaRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const { url, anonKey } = getEnvironment()
-  if (url !== EXPECTED_WEB_QA_URL || !anonKey) {
-    throw new Error('Falta la configuración aislada de Supabase Web QA para esta Preview.')
+  if (!isSharedCmsHostAllowed(currentHostname()) || url !== EXPECTED_WEB_QA_URL || !anonKey) {
+    throw new Error('La configuración de Supabase Web QA no está disponible en este host de Preview.')
   }
 
   const accessToken = getWebQaAccessToken()

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { resolveWebQaAppRole } from '../src/infrastructure/supabase/resolveWebQaAppRole.mjs'
-import { resolveCmsMode } from '../src/config/resolveCmsMode.mjs'
+import { isSharedCmsHostAllowed, resolveCmsMode } from '../src/config/resolveCmsMode.mjs'
 
 const runtime = readFileSync(new URL('../src/config/runtime.ts', import.meta.url), 'utf8')
 const client = readFileSync(new URL('../src/infrastructure/supabase/webQaRestClient.ts', import.meta.url), 'utf8')
@@ -28,11 +28,14 @@ test('shared Web QA CMS is limited to the exact protected Preview alias and loca
   assert.equal(resolveCmsMode('shared', 'ridaosprint.com'), 'local')
   assert.equal(resolveCmsMode('shared', 'ridaos-unknown.vercel.app'), 'local')
   assert.equal(resolveCmsMode('local', 'ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app'), 'local')
+  assert.equal(isSharedCmsHostAllowed('ridaosprint.com'), false)
+  assert.equal(isSharedCmsHostAllowed('ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app'), true)
 })
 
 test('Web QA REST adapter rejects targets outside the dedicated Ridaos Web QA project', () => {
   assert.match(client, /EXPECTED_WEB_QA_URL = 'https:\/\/hwkkuhsbizcqsakxahyk\.supabase\.co'/)
   assert.match(client, /url !== EXPECTED_WEB_QA_URL/)
+  assert.match(client, /isSharedCmsHostAllowed\(currentHostname\(\)\)/)
   assert.doesNotMatch(client, /service[_-]?role|VITE_SUPABASE_URL/)
 })
 

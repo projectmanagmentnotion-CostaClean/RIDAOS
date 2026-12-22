@@ -20,6 +20,10 @@ Moved Web QA role resolution into a pure helper and added direct tests for custo
 
 Shared CMS mode now requires both the explicit `VITE_RIDAOS_CMS_MODE=shared` setting and an exact allowed host: the stable protected Ridaos Preview alias or localhost/127.0.0.1. A Production/custom domain or any other Vercel alias stays in local mode even if the setting is accidentally copied. Verification: full suite 252/252 PASS; lint and TypeScript/Vite build (1,964 modules) PASS; diff check PASS. No environment variable or remote deployment was changed.
 
+## Resume update — Phase 13L Web QA request boundary · 2026-12-22
+
+The shared QA REST/Auth client now repeats the exact-host check before every request, not just when resolving the application mode. This prevents a future caller outside the CMS from reaching the isolated QA project on a public or unrelated host. Verification: full suite 252/252 PASS; lint and TypeScript/Vite build (1,964 modules) PASS; diff check PASS. No Preview or database change.
+
 ## Resume update — Phase 13E actual QA state · 2026-12-22
 
 The separate Free organization and `Ridaos Web QA` project are healthy in Paris (`eu-west-3`, ref `hwkkuhsbizcqsakxahyk`). The minimal schema was applied through the authenticated SQL Editor. Catalog verification found five RLS-enabled tables, 16 policies, three `SECURITY INVOKER` helper functions and two active content audit triggers. Supabase Advisor's overlapping SELECT policies and public execution of `rls_auto_enable()` were corrected; these findings disappeared. Five foreign-key indexes are included in the local schema file but remain unapplied because Supabase MCP migration calls for the new org returned permission denied. Do not claim advisor/index clearance until those indexes are applied and rechecked.

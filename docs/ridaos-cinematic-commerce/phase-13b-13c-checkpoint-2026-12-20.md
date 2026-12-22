@@ -3,6 +3,14 @@ Total output lines: 288
 
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Phase 13 integration · 2026-12-22
+
+- Current integrated branch: `feat/ridaos-phase-13-webqa-integration`; checkpoint commit before this note: `b9b2382514cfccd9fb30e5b1d74c9efffecc0bb2`.
+- Phase 12B and latest Phase 01 work were merged in a separate local worktree; both original branches are preserved. Integrated verification already recorded: 255/255 tests, lint, TypeScript/Vite build and diff check PASS.
+- External blockers remain unchanged: Supabase MCP cannot access the new Ridaos Web QA org to apply/verify the index follow-up; Brevo key `ridaos-quote-preview-qa` is deactivated; branch-scoped Preview variables and a current branch-bound deployment are absent. No external mutation was attempted in this continuation.
+- Phase 13 remains open. Do not mark shared CMS/Auth/customer flows live until the protected branch Preview and QA accounts pass authenticated RLS checks. Direct checkout stays DTI-only; generic quote drafts remain local; no new payment or ERP source was introduced. RC is NO-GO.
+- No changes to Production, `main`, DNS, Stripe LIVE, DTI QA/Production or remote Brevo/Supabase configuration.
+
 ## Resume update — CMS navigation with non-menu zones · 2026-12-22
 
 - Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.

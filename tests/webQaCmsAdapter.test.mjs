@@ -65,4 +65,6 @@ test('QA customer area scopes profile and existing DTI order links to the signed
   assert.match(accountPage, /No se muestran estados, importes ni archivos aquí/)
   assert.match(accountPage, /!sharedQaEnabled \? \(/)
   assert.match(accountPage, /ÁREA CLIENTE · DTI/)
+  assert.match(accountPage, /accountState === 'signed-out' \|\| accountState === 'denied'/)
+  assert.match(accountPage, /iniciar sesión con una cuenta de cliente QA/)
 })

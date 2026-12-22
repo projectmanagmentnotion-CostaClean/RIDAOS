@@ -8,6 +8,10 @@ The Web Control Center now reflects the verified QA state: the separate Free pro
 
 When shared Web QA mode is enabled, the customer page now shows only its QA account/profile and linked-order-reference experience; the separate legacy DTI guest tracker stays available when shared mode is off. This prevents a second DTI-only empty-state from appearing under the QA account. Verification: full suite 250/250 PASS, lint PASS, TypeScript/Vite build PASS (1,962 modules), and diff check PASS. Still no Preview configuration or live account test; no remote service or Production setting changed.
 
+## Resume update — Phase 13I customer QA sign-in recovery · 2026-12-22
+
+An account with a non-customer role now receives the same role-denial explanation and can retry the sign-in form without a page reload. No self-registration or password recovery was added because account creation and delivery policy are still unconfigured. Full suite 250/250 PASS; lint, TypeScript/Vite build (1,962 modules) and diff check PASS. No Preview deployment or remote change.
+
 ## Resume update — Phase 13E actual QA state · 2026-12-22
 
 The separate Free organization and `Ridaos Web QA` project are healthy in Paris (`eu-west-3`, ref `hwkkuhsbizcqsakxahyk`). The minimal schema was applied through the authenticated SQL Editor. Catalog verification found five RLS-enabled tables, 16 policies, three `SECURITY INVOKER` helper functions and two active content audit triggers. Supabase Advisor's overlapping SELECT policies and public execution of `rls_auto_enable()` were corrected; these findings disappeared. Five foreign-key indexes are included in the local schema file but remain unapplied because Supabase MCP migration calls for the new org returned permission denied. Do not claim advisor/index clearance until those indexes are applied and rechecked.

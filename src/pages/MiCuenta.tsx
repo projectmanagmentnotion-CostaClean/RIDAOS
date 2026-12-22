@@ -117,14 +117,14 @@ function MiCuenta() {
           <h1 id="web-qa-account-title">Tu cuenta Ridaos</h1>
           <p>Esta experiencia de QA usa perfiles personales y enlaces de pedidos con acceso propio. Los pedidos y pagos siguen perteneciendo a su sistema de origen.</p>
           {accountState === 'loading' ? <p role="status">Comprobando sesión…</p> : null}
-          {accountState === 'signed-out' ? (
+          {accountState === 'denied' ? <p role="alert">Esta cuenta no tiene el rol de cliente autorizado en Ridaos Web QA. Puedes iniciar sesión con una cuenta de cliente QA.</p> : null}
+          {accountState === 'signed-out' || accountState === 'denied' ? (
             <form className="cms-auth-gate__form" onSubmit={(event) => void handleSignIn(event)}>
               <label>Correo de la cuenta QA<input autoComplete="username" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} /></label>
               <label>Contraseña<input autoComplete="current-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} /></label>
               <button className="action-button" disabled={busy} type="submit">{busy ? 'Conectando…' : 'Iniciar sesión'}</button>
             </form>
           ) : null}
-          {accountState === 'denied' ? <p role="alert">Esta cuenta no tiene el rol de cliente autorizado en Ridaos Web QA.</p> : null}
           {accountState === 'customer' ? (
             <div className="admin-two-column">
               <form className="content-card" onSubmit={(event) => void handleSaveProfile(event)}>

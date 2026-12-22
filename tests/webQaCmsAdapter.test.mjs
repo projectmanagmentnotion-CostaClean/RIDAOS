@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { resolveWebQaAppRole } from '../src/infrastructure/supabase/resolveWebQaAppRole.mjs'
+import { resolveCmsMode } from '../src/config/resolveCmsMode.mjs'
 
 const runtime = readFileSync(new URL('../src/config/runtime.ts', import.meta.url), 'utf8')
 const client = readFileSync(new URL('../src/infrastructure/supabase/webQaRestClient.ts', import.meta.url), 'utf8')
@@ -16,8 +17,17 @@ const accountPage = readFileSync(new URL('../src/pages/MiCuenta.tsx', import.met
 
 test('shared CMS remains disabled by default and can only be enabled explicitly', () => {
   assert.match(runtime, /VITE_RIDAOS_CMS_MODE/)
-  assert.match(runtime, /return value === 'shared' \? 'shared' : 'local'/)
+  assert.match(runtime, /resolveCmsMode\(env\.VITE_RIDAOS_CMS_MODE/)
   assert.match(hook, /runtimeConfig\.cmsMode === 'shared'/)
+})
+
+test('shared Web QA CMS is limited to the exact protected Preview alias and localhost', () => {
+  assert.equal(resolveCmsMode('shared', 'ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app'), 'shared')
+  assert.equal(resolveCmsMode('shared', 'localhost'), 'shared')
+  assert.equal(resolveCmsMode('shared', '127.0.0.1'), 'shared')
+  assert.equal(resolveCmsMode('shared', 'ridaosprint.com'), 'local')
+  assert.equal(resolveCmsMode('shared', 'ridaos-unknown.vercel.app'), 'local')
+  assert.equal(resolveCmsMode('local', 'ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app'), 'local')
 })
 
 test('Web QA REST adapter rejects targets outside the dedicated Ridaos Web QA project', () => {

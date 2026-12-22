@@ -1,4 +1,4 @@
-export const adminControlAreas = [
+const baseAreas = [
   {
     title: 'Proyecto de datos QA',
     status: 'Aislado · Free',
@@ -38,3 +38,35 @@ export const adminControlAreas = [
     kind: 'notice',
   },
 ]
+
+export function getAdminControlAreas({ sharedWebQaConfigured = false } = {}) {
+  if (!sharedWebQaConfigured) return baseAreas
+
+  return baseAreas.map((area) => {
+    if (area.title === 'Proyecto de datos QA') {
+      return {
+        ...area,
+        status: 'Preview configurada · Free',
+        detail: 'Ridaos Web QA está provisionado en París y el modo compartido tiene URL y clave pública configuradas para el alias QA. La migración de índices y la prueba real de RLS siguen pendientes.',
+        action: 'Abrir CMS compartido',
+      }
+    }
+    if (area.title === 'Contenidos') {
+      return {
+        ...area,
+        status: 'CMS compartido configurado',
+        detail: 'Esta Preview usa la conexión compartida de Ridaos Web QA. Inicia sesión con un rol editorial para probar lectura y borradores; la publicación todavía no se ha verificado en red.',
+      }
+    }
+    if (area.title === 'Área del cliente') {
+      return {
+        ...area,
+        status: 'Preview configurada · sin usuarios',
+        detail: 'El perfil y las referencias DTI están preparados en el esquema QA. Aún faltan cuentas de prueba autorizadas y una verificación de propiedad de datos con sesión real.',
+      }
+    }
+    return area
+  })
+}
+
+export const adminControlAreas = getAdminControlAreas()

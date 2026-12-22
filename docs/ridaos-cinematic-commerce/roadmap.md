@@ -2,7 +2,7 @@
 
 ## Resume update — Phase 13R branch integration checkpoint · 2026-12-22
 
-Fetched the current `origin/feat/ridaos-cinematic-commerce-phase-01` at `a38de2d46056c2de8b4da4d93b277e288c53a2ac`. It and the Phase 12B worktree share ancestor `ebb6849`; remote had 5 unique commits and Phase 12B had 18. A separate local branch `feat/ridaos-phase-13-webqa-integration` was created from the remote tip and the Phase 12B branch was merged there. Both original branch refs remain unchanged; merge resolution affected only roadmap/retrospective wording. The integrated worktree passed 255/255 tests, lint, TypeScript/Vite build (1,964 modules) and `git diff --check`. No push or deployment.
+Fetched the current `origin/feat/ridaos-cinematic-commerce-phase-01` at `a38de2d46056c2de8b4da4d93b277e288c53a2ac`. It and the Phase 12B worktree share ancestor `ebb6849`; remote had 5 unique commits and Phase 12B had 18. A separate local branch `feat/ridaos-phase-13-webqa-integration` was created from the remote tip and the Phase 12B branch was merged there (`b14268e`); a follow-up documentation line-ending cleanup is `a18b320`. Both original branch refs remain unchanged; merge resolution affected only roadmap/retrospective wording. The integrated worktree passed 255/255 tests, lint, TypeScript/Vite build (1,964 modules) and `git show --check`. No push or deployment.
 
 ## Resume update — Phase 13Q current Preview and connector reachability · 2026-12-22
 

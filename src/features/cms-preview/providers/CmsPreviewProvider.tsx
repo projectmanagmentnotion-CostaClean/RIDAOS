@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { CMS_MOCK_STORAGE_EVENT } from '../../cms/services/cmsStorageConstants'
 import type { CmsPreviewContextValue } from '../types/cmsPreview'
 import { CmsPreviewContext } from './CmsPreviewContext'
+import { runtimeConfig } from '../../../config/runtime'
+import { webQaRequest } from '../../../infrastructure/supabase/webQaRestClient'
 import {
   CMS_PREVIEW_EVENT,
   getCmsPreviewEnabledFromEnvironment,
@@ -16,11 +18,19 @@ type CmsPreviewProviderProps = {
 }
 
 export function CmsPreviewProvider({ children }: CmsPreviewProviderProps) {
+  const sharedMode = runtimeConfig.cmsMode === 'shared'
   const [enabled, setEnabledState] = useState(() => getCmsPreviewEnabledFromEnvironment())
-  const [documents, setDocuments] = useState<Record<string, unknown>>(() =>
-    getCmsPreviewEnabledFromEnvironment() ? readCmsPreviewOverrideMap() : {},
+  const [localDocuments, setLocalDocuments] = useState<Record<string, unknown>>(() =>
+    !sharedMode && getCmsPreviewEnabledFromStorage() ? readCmsPreviewOverrideMap() : {},
   )
+  const [publishedDocuments, setPublishedDocuments] = useState<Record<string, unknown>>({})
   const [isHydrated, setIsHydrated] = useState(() => typeof window !== 'undefined')
+
+  const handleStorageUpdate = useCallback(() => {
+    const localEnabled = !sharedMode && getCmsPreviewEnabledFromStorage()
+    setEnabledState(sharedMode || localEnabled)
+    setLocalDocuments(localEnabled ? readCmsPreviewOverrideMap() : {})
+  }, [sharedMode])
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -29,18 +39,22 @@ export function CmsPreviewProvider({ children }: CmsPreviewProviderProps) {
 
     syncCmsPreviewFlagFromQuery()
 
-    const hydrate = () => {
-      const nextEnabled = getCmsPreviewEnabledFromStorage()
+    const hydrateLocal = () => {
+      const localEnabled = !sharedMode && getCmsPreviewEnabledFromStorage()
+      const nextEnabled = sharedMode || localEnabled
       setEnabledState(nextEnabled)
-      setDocuments(nextEnabled ? readCmsPreviewOverrideMap() : {})
+      setLocalDocuments(localEnabled ? readCmsPreviewOverrideMap() : {})
       setIsHydrated(true)
     }
 
-    const handleStorageUpdate = () => {
-      hydrate()
+    hydrateLocal()
+    if (sharedMode) {
+      const params = new URLSearchParams({ select: 'source_path,payload', status: 'eq.published', order: 'source_path.asc' })
+      void webQaRequest<Array<{ source_path: string; payload: unknown }>>(`/rest/v1/web_content_documents?${params}`)
+        .then((rows) => setPublishedDocuments(Object.fromEntries(rows.map((row) => [row.source_path, row.payload]))))
+        .catch(() => setPublishedDocuments({}))
     }
 
-    hydrate()
     window.addEventListener(CMS_PREVIEW_EVENT, handleStorageUpdate)
     window.addEventListener(CMS_MOCK_STORAGE_EVENT, handleStorageUpdate)
     window.addEventListener('storage', handleStorageUpdate)
@@ -50,13 +64,19 @@ export function CmsPreviewProvider({ children }: CmsPreviewProviderProps) {
       window.removeEventListener(CMS_MOCK_STORAGE_EVENT, handleStorageUpdate)
       window.removeEventListener('storage', handleStorageUpdate)
     }
-  }, [])
+  }, [handleStorageUpdate, sharedMode])
 
-  const setEnabled = (nextEnabled: boolean) => {
+  const setEnabled = useCallback((nextEnabled: boolean) => {
+    if (sharedMode) {
+      setEnabledState(true)
+      return
+    }
     setCmsPreviewEnabledInStorage(nextEnabled)
     setEnabledState(nextEnabled)
-    setDocuments(nextEnabled ? readCmsPreviewOverrideMap() : {})
-  }
+    setLocalDocuments(nextEnabled ? readCmsPreviewOverrideMap() : {})
+  }, [sharedMode])
+
+  const documents = useMemo(() => ({ ...publishedDocuments, ...localDocuments }), [localDocuments, publishedDocuments])
 
   const value = useMemo<CmsPreviewContextValue>(
     () => ({
@@ -65,7 +85,7 @@ export function CmsPreviewProvider({ children }: CmsPreviewProviderProps) {
       documents,
       isHydrated,
     }),
-    [documents, enabled, isHydrated],
+    [documents, enabled, isHydrated, setEnabled],
   )
 
   return <CmsPreviewContext.Provider value={value}>{children}</CmsPreviewContext.Provider>

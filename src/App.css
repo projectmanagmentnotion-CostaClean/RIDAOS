@@ -9659,3 +9659,31 @@ body.lenis {
   }
 }
 
+.cms-auth-gate {
+  width: min(100%, 38rem);
+  margin: clamp(1.5rem, 5vw, 4rem) auto;
+}
+
+.cms-auth-gate__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.cms-auth-gate__form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cms-auth-gate__form input {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border, #4a4b4c);
+  border-radius: 0.35rem;
+  color: inherit;
+  background: #171819;
+}
+
+.cms-auth-gate__error {
+  color: #ffb4a9;
+}

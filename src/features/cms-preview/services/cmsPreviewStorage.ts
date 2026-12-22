@@ -1,6 +1,7 @@
 import { CMS_MOCK_STORAGE_KEY } from '../../cms/services/cmsStorageConstants'
 import { CMS_DOCUMENT_SOURCE_PATHS } from '../../cms/data/cmsDocumentSourcePaths'
 import { parseCmsPreviewOverrideMap } from './cmsPreviewOverrideMap.mjs'
+import { runtimeConfig } from '../../../config/runtime'
 
 export const CMS_PREVIEW_FLAG_KEY = 'ridaosprint-cms-preview-enabled'
 export const CMS_PREVIEW_QUERY_KEY = 'cmsPreview'
@@ -63,6 +64,8 @@ export function getCmsPreviewEnabledFromEnvironment() {
   if (typeof window === 'undefined') {
     return false
   }
+
+  if (runtimeConfig.cmsMode === 'shared') return true
 
   const params = new URLSearchParams(window.location.search)
   const value = params.get(CMS_PREVIEW_QUERY_KEY)

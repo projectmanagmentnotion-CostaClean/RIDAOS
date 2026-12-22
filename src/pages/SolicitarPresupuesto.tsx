@@ -4,7 +4,7 @@ import CtaPanel from '../components/CtaPanel'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
 import { businessContact, getQuoteMailtoHref, getQuoteWhatsAppHref } from '../config/businessContact.mjs'
-import { localQuoteSubmissionAdapter, type QuoteSubmissionAdapter } from '../features/quotes/quoteSubmissionAdapter.mjs'
+import { clearLocalQuoteDraft, localQuoteSubmissionAdapter, readLocalQuoteDraft, type QuoteSubmissionAdapter } from '../features/quotes/quoteSubmissionAdapter.mjs'
 import { getQuoteServices } from '../lib/catalogSelectors'
 import type { ConfiguratorField } from '../types/product'
 
@@ -98,15 +98,20 @@ function getProjectDetailsFromLocationHash() {
 
 function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter }: { submissionAdapter?: QuoteSubmissionAdapter } = {}) {
   const serviceOptions = useMemo(() => getQuoteServices(), [])
-  const [form, setForm] = useState<QuoteForm>({
-    service: serviceOptions[0]?.key ?? '',
-    details: '',
-    width: '',
-    height: '',
-    fileName: '',
+  const [form, setForm] = useState<QuoteForm>(() => {
+    const saved = readLocalQuoteDraft()
+    const service = serviceOptions.some((option) => option.key === saved?.service) ? saved!.service : serviceOptions[0]?.key ?? ''
+    return {
+      service,
+      details: saved?.details ?? '',
+      width: saved?.width ?? '',
+      height: saved?.height ?? '',
+      fileName: saved?.fileName ?? '',
+    }
   })
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteForm, string>>>({})
-  const [submitted, setSubmitted] = useState(false)
+  const [submitted, setSubmitted] = useState(() => Boolean(readLocalQuoteDraft()))
+  const [saveError, setSaveError] = useState('')
 
   useEffect(() => {
     const applyHashService = () => {
@@ -134,6 +139,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
     setForm((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
     setSubmitted(false)
+    setSaveError('')
   }
 
   const handleSubmit = async () => {
@@ -150,21 +156,35 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
       return
     }
 
-    const result = await submissionAdapter.submit({
-      service: form.service,
-      details: form.details.trim(),
-      width: form.width.trim(),
-      height: form.height.trim(),
-      fileName: form.fileName,
-    })
-    setSubmitted(result.status === 'local-only')
+    setSaveError('')
+    try {
+      const result = await submissionAdapter.submit({
+        service: form.service,
+        details: form.details.trim(),
+        width: form.width.trim(),
+        height: form.height.trim(),
+        fileName: form.fileName,
+      })
+      setSubmitted(result.status === 'local-only')
+    } catch (error) {
+      setSubmitted(false)
+      setSaveError(error instanceof Error ? error.message : 'No se pudo guardar el borrador local.')
+    }
+  }
+
+  const handleClearDraft = () => {
+    clearLocalQuoteDraft()
+    setForm({ service: serviceOptions[0]?.key ?? '', details: '', width: '', height: '', fileName: '' })
+    setErrors({})
+    setSubmitted(false)
+    setSaveError('')
   }
 
   return (
     <PageShell className="quote-page premium-page">
       <SectionHeader
         className="premium-hero quote-hero"
-        description="Prepara y revisa un borrador local con los datos del proyecto. El formulario no recopila datos de contacto ni transmite la solicitud en esta versión."
+        description="Prepara un borrador que se guarda en este navegador. El formulario no recopila datos de contacto ni transmite la solicitud."
         eyebrow="Solicitud de presupuesto"
         hero
         title="Prepara un borrador de proyecto."
@@ -173,7 +193,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
       <div className="split-grid quote-layout" data-animate="reveal" data-scroll-section>
         <article className="content-card quote-form-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
           <SectionHeader eyebrow="Borrador local" title="Define el alcance del proyecto." />
-          <p className="inline-notice" role="note">El borrador se queda en este navegador. Al continuar por correo o WhatsApp se abrirá un mensaje preparado; tú confirmarás el envío. Los archivos no se transfieren: si hace falta, adjúntalos manualmente en la aplicación que elijas.</p>
+          <p className="inline-notice" role="note">El borrador se guarda en el almacenamiento local de este navegador hasta que lo borres. No se envían datos ni archivos a Ridaos. Al continuar por correo o WhatsApp se abrirá un mensaje preparado; tú confirmarás el envío y adjuntarás el archivo manualmente si hace falta.</p>
 
           <div aria-label="Selecciona el servicio para tu presupuesto" className="service-selector-grid" role="group">
             {serviceOptions.map((service) => (
@@ -203,10 +223,12 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
             ))}
 
             <div className="form-actions">
-              <button className="action-button" data-cursor="sales" onClick={handleSubmit} type="button">
-                Validar borrador local
+              <button className="action-button" data-cursor="sales" onClick={() => void handleSubmit()} type="button">
+                Guardar borrador local
               </button>
+              <button className="card-link" onClick={handleClearDraft} type="button">Borrar borrador local</button>
             </div>
+            {saveError ? <p className="inline-notice" role="alert">{saveError}</p> : null}
           </div>
         </article>
 
@@ -239,7 +261,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
               </div>
               <div className="summary-row summary-row-total">
                 <span>Estado</span>
-                <strong>{submitted ? 'Borrador validado · no enviado' : 'Simulación local · no enviado'}</strong>
+                <strong>{submitted ? 'Guardado en este navegador · no enviado' : 'Borrador local · no enviado'}</strong>
               </div>
             </div>
           </article>
@@ -253,7 +275,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
                 </>
               }
               className="content-card quote-success-panel"
-              description="Se abrirá la aplicación que elijas con el resumen preparado. Revisa el contenido y confirma el envío allí; la web no envía ni guarda el presupuesto."
+              description="El resumen está guardado en este navegador. Se abrirá la aplicación que elijas con el mensaje preparado; revisa el contenido y confirma el envío allí."
               label="Borrador local"
               title="Elige cómo quieres continuar."
             />

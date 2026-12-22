@@ -13,3 +13,8 @@ export type QuoteSubmissionAdapter = Readonly<{
 }>
 
 export const localQuoteSubmissionAdapter: QuoteSubmissionAdapter
+
+export type SavedLocalQuoteDraft = Readonly<QuoteSubmissionPayload & { savedAt: string }>
+export function readLocalQuoteDraft(storage?: Pick<Storage, 'getItem' | 'removeItem'>): SavedLocalQuoteDraft | null
+export function saveLocalQuoteDraft(draft: QuoteSubmissionPayload, storage?: Pick<Storage, 'setItem'>): SavedLocalQuoteDraft
+export function clearLocalQuoteDraft(storage?: Pick<Storage, 'removeItem'>): boolean

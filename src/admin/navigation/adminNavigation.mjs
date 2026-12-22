@@ -61,8 +61,22 @@ export function isAdminNavigationItemActive(href, currentHash) {
     return [...targetParams].every(([key, value]) => currentParams.get(key) === value)
   }
 
-  // The unfiltered Content Studio destination is active only when no specific zone is selected.
-  if (targetRoute === '#/admin/content' && currentParams.has('zone')) return false
+  // Keep the generic Content Studio link active for CMS zones that have no
+  // dedicated destination in the admin navigation (for example CATALOG_FILTERS).
+  if (targetRoute === '#/admin/content' && targetParams.size === 0) {
+    const hasSpecificDestination = ADMIN_NAVIGATION
+      .flatMap(({ items }) => items)
+      .some(({ href: candidateHref }) => {
+        if (!candidateHref || candidateHref === href) return false
+        const [candidateRoute, candidateQuery = ''] = candidateHref.split('?')
+        if (candidateRoute !== targetRoute) return false
+        const candidateParams = new URLSearchParams(candidateQuery)
+        return candidateParams.size > 0
+          && [...candidateParams].every(([key, value]) => currentParams.get(key) === value)
+      })
+
+    if (hasSpecificDestination) return false
+  }
 
   return true
 }

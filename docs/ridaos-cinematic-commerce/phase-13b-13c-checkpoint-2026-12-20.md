@@ -1,5 +1,12 @@
 # Phase 13B / 13C local checkpoint
 
+## Resume update — CMS navigation with non-menu zones · 2026-12-22
+
+- Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.
+- Added regression assertions for `CATALOG_FILTERS` and another unmatched zone. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), `git diff --check` PASS.
+- This change is on `feat/ridaos-phase-12b-automotive-carousel`; deployment and authenticated Preview rendering are still pending. No email probe was run because the branch-scoped Brevo key previously returned 401 and the owner must rotate it. No Production, `main`, DNS, Stripe, Supabase or Brevo configuration changed.
+- Phase 13 remains open and RC remains NO-GO: shared CMS publication, general checkout and customer accounts/Auth/RLS are not complete.
+
 ## Resume update — Include the guarded Brevo QA route · 2026-12-22
 
 - Removed the `.vercelignore` entry that excluded `api/qa/` from future deployments. The existing no-delivery endpoint stays gated on Preview environment, exact Git branch and exact Preview host; POST also requires same-origin and the fixed QA acknowledgment. Its adapter is configured for Brevo drop mode and a `.invalid` recipient.

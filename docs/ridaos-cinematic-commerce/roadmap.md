@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — CMS navigation fallback and current Preview · 2026-12-22
+
+The generic Contenidos link now stays current for CMS zones that have no dedicated sidebar destination, including `CATALOG_FILTERS`; matching Products, Services and SEO destinations retain precedence. Local source trace: `0589d5d`; equivalent branch commits: `3b37dd58367f43d79b8c2d1e1a24afa6f340ec78` and `73cd96f151852b516197ab33ecd71b175ed8d004`. Full suite 237/237, lint, TypeScript/Vite build (1,959 modules), and diff check passed. The protected stable alias currently targets READY deployment `dpl_BrM4c6DVsRFvyvmrr5JtHETqYUqp` from branch `feat/ridaos-cinematic-commerce-phase-01`; authenticated browser review at `#/admin/content?zone=CATALOG_FILTERS` showed Contenidos as the current navigation item. Vercel project read-only settings show `live=false` and SSO enabled for all non-custom domains. The general Preview rows for `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` remain removed; branch-scoped rows are preserved. No Brevo probe was repeated after the prior 401. Phase 13 remains open and RC NO-GO: shared CMS persistence/publication, general checkout and customer accounts/auth/RLS are still incomplete. No Production, `main`, DNS, Stripe, Supabase or Brevo changes.
+
 ## Resume update — Include the guarded Brevo QA route · 2026-12-22
 
 Removed the `.vercelignore` exclusion for `api/qa/`, which had removed the already-authorized no-delivery probe from new deployment archives. The probe still requires `VERCEL_ENV=preview`, exact Git branch and exact stable Preview host; POST also requires exact same-origin and the fixed QA acknowledgment, and the shared adapter remains hardwired to Brevo drop mode with a `.invalid` recipient. Added a regression proving that a deployment with no authorized branch returns 404; the archive config test now asserts the probe is not excluded. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. No deployment or external request was made. Existing Preview still lacks this source change and remains 404; a branch-bound deployment is still required. No Production or external system change.
@@ -176,3 +180,4 @@ A clean Vercel CLI archive deployment from local source commit `c4479643b889e9ff
 ### Phase 13B focused interaction check — 2026-12-18
 
 The newest protected Preview was checked in authenticated Chrome: the React Aria dashboard tabs changed active panels using `ArrowRight`, and the TanStack-backed semantic orders table sorted its five simulation rows when `PEDIDO` was activated. The panel clearly identifies demo data. This is a focused interaction check; real browser zoom, screen-reader operation, complex-surface contrast and full keyboard certification remain open. No real operational data was connected.
+

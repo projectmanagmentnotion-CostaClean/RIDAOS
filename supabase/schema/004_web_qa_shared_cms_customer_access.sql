@@ -1,4 +1,6 @@
--- RIDAOS Web QA only — reviewed schema draft; NOT applied to any project.
+-- RIDAOS Web QA schema applied only to the isolated Free project
+-- `hwkkuhsbizcqsakxahyk` through its authenticated SQL Editor. The indexes
+-- below are a follow-up pending an authorized migration channel.
 -- Does not replace DTI order/payment tables or the existing business system.
 -- Prices, stock, payment state, fulfilment and invoices remain authoritative in
 -- their existing systems. Customer order links are written by trusted server
@@ -8,6 +10,7 @@ create or replace function public.ridaos_web_has_staff_role(required_role text)
 returns boolean
 language sql
 stable
+security invoker
 set search_path = ''
 as $$
   select coalesce(
@@ -76,6 +79,69 @@ create table public.web_customer_order_links (
   unique (customer_user_id, source_system, source_order_ref)
 );
 
+-- Index foreign-key columns used for joins and cascades; PostgreSQL does not
+-- create these automatically. Keep customer ownership index from the table's
+-- primary/query design and index staff/revision references explicitly.
+create index if not exists web_content_documents_updated_by_idx
+  on public.web_content_documents(updated_by);
+create index if not exists web_content_revisions_document_id_idx
+  on public.web_content_revisions(document_id);
+create index if not exists web_content_revisions_changed_by_idx
+  on public.web_content_revisions(changed_by);
+create index if not exists web_catalog_entries_updated_by_idx
+  on public.web_catalog_entries(updated_by);
+create index if not exists web_customer_order_links_customer_user_id_idx
+  on public.web_customer_order_links(customer_user_id);
+
+create or replace function public.ridaos_web_content_set_audit_fields()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.revision := 1;
+  else
+    new.revision := old.revision + 1;
+  end if;
+
+  new.updated_by := auth.uid();
+  new.updated_at := now();
+  if new.status = 'published' then
+    new.published_at := coalesce(new.published_at, now());
+  else
+    new.published_at := null;
+  end if;
+  return new;
+end;
+$$;
+
+create or replace function public.ridaos_web_content_append_revision()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  insert into public.web_content_revisions (document_id, revision, payload, status, changed_by)
+  values (new.id, new.revision, new.payload, new.status, auth.uid());
+  return null;
+end;
+$$;
+
+revoke all on function public.ridaos_web_content_set_audit_fields() from public, anon;
+revoke all on function public.ridaos_web_content_append_revision() from public, anon;
+grant execute on function public.ridaos_web_content_set_audit_fields() to authenticated, service_role;
+grant execute on function public.ridaos_web_content_append_revision() to authenticated, service_role;
+
+create trigger web_content_set_audit_fields
+  before insert or update on public.web_content_documents
+  for each row execute function public.ridaos_web_content_set_audit_fields();
+create trigger web_content_append_revision
+  after insert or update on public.web_content_documents
+  for each row execute function public.ridaos_web_content_append_revision();
+
 alter table public.web_customer_profiles enable row level security;
 alter table public.web_content_documents enable row level security;
 alter table public.web_content_revisions enable row level security;
@@ -94,6 +160,9 @@ grant select, insert on table public.web_content_revisions to authenticated;
 grant select, insert, update, delete on table public.web_catalog_entries to authenticated;
 grant select on table public.web_customer_order_links to authenticated;
 grant select on table public.web_content_documents, public.web_catalog_entries to anon;
+grant all on table public.web_customer_profiles, public.web_content_documents,
+  public.web_content_revisions, public.web_catalog_entries,
+  public.web_customer_order_links to service_role;
 
 create policy web_customer_profile_read_own
   on public.web_customer_profiles for select to authenticated
@@ -107,16 +176,23 @@ create policy web_customer_profile_update_own
   with check ((select auth.uid()) = user_id);
 
 create policy web_content_read_published
-  on public.web_content_documents for select to anon, authenticated
+  on public.web_content_documents for select to anon
   using (status = 'published');
-create policy web_content_staff_read_drafts
+create policy web_content_authenticated_read
   on public.web_content_documents for select to authenticated
-  using (public.ridaos_web_has_staff_role('content_editor') or public.ridaos_web_has_staff_role('admin'));
+  using (
+    status = 'published'
+    or public.ridaos_web_has_staff_role('content_editor')
+    or public.ridaos_web_has_staff_role('admin')
+  );
 create policy web_content_staff_insert_drafts
   on public.web_content_documents for insert to authenticated
   with check (
-    (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
-    or public.ridaos_web_has_staff_role('admin')
+    updated_by = (select auth.uid())
+    and (
+      (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
+      or public.ridaos_web_has_staff_role('admin')
+    )
   );
 create policy web_content_staff_update_drafts
   on public.web_content_documents for update to authenticated
@@ -125,8 +201,11 @@ create policy web_content_staff_update_drafts
     or public.ridaos_web_has_staff_role('admin')
   )
   with check (
-    (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
-    or public.ridaos_web_has_staff_role('admin')
+    updated_by = (select auth.uid())
+    and (
+      (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
+      or public.ridaos_web_has_staff_role('admin')
+    )
   );
 create policy web_content_admin_delete
   on public.web_content_documents for delete to authenticated
@@ -137,19 +216,29 @@ create policy web_content_revisions_staff_read
   using (public.ridaos_web_has_staff_role('content_editor') or public.ridaos_web_has_staff_role('admin'));
 create policy web_content_revisions_staff_insert
   on public.web_content_revisions for insert to authenticated
-  with check (public.ridaos_web_has_staff_role('content_editor') or public.ridaos_web_has_staff_role('admin'));
+  with check (
+    changed_by = (select auth.uid())
+    and (public.ridaos_web_has_staff_role('content_editor') or public.ridaos_web_has_staff_role('admin'))
+  );
 
 create policy web_catalog_read_published
-  on public.web_catalog_entries for select to anon, authenticated
+  on public.web_catalog_entries for select to anon
   using (status = 'published');
-create policy web_catalog_staff_read_all
+create policy web_catalog_authenticated_read
   on public.web_catalog_entries for select to authenticated
-  using (public.ridaos_web_has_staff_role('content_editor') or public.ridaos_web_has_staff_role('admin'));
+  using (
+    status = 'published'
+    or public.ridaos_web_has_staff_role('content_editor')
+    or public.ridaos_web_has_staff_role('admin')
+  );
 create policy web_catalog_staff_insert_drafts
   on public.web_catalog_entries for insert to authenticated
   with check (
-    (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
-    or public.ridaos_web_has_staff_role('admin')
+    updated_by = (select auth.uid())
+    and (
+      (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
+      or public.ridaos_web_has_staff_role('admin')
+    )
   );
 create policy web_catalog_staff_update_drafts
   on public.web_catalog_entries for update to authenticated
@@ -158,8 +247,11 @@ create policy web_catalog_staff_update_drafts
     or public.ridaos_web_has_staff_role('admin')
   )
   with check (
-    (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
-    or public.ridaos_web_has_staff_role('admin')
+    updated_by = (select auth.uid())
+    and (
+      (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
+      or public.ridaos_web_has_staff_role('admin')
+    )
   );
 create policy web_catalog_admin_delete
   on public.web_catalog_entries for delete to authenticated
@@ -168,6 +260,11 @@ create policy web_catalog_admin_delete
 create policy web_customer_order_links_read_own
   on public.web_customer_order_links for select to authenticated
   using ((select auth.uid()) = customer_user_id);
+
+-- Supabase created this SECURITY DEFINER event-trigger function because the
+-- project default enables RLS automatically. It is not a Data API RPC. Keep
+-- the event trigger installed but remove caller EXECUTE on its public RPC.
+revoke all on function public.rls_auto_enable() from public, anon, authenticated;
 
 comment on table public.web_customer_profiles is 'QA customer profile keyed to Supabase Auth; deliberately stores minimal display data.';
 comment on table public.web_content_documents is 'Shared CMS documents. Only published documents are public; editor role is sourced from trusted JWT app_metadata.';

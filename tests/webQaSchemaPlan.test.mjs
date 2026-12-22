@@ -11,8 +11,8 @@ const tables = [
   'web_customer_order_links',
 ]
 
-test('Web QA schema draft enables RLS and revokes direct defaults on every table', () => {
-  assert.match(schema, /NOT applied to any project/i)
+test('Web QA schema snapshot enables RLS and revokes direct defaults on every table', () => {
+  assert.match(schema, /applied only to the isolated Free project/i)
   for (const table of tables) {
     assert.match(schema, new RegExp(`alter table public\\.${table} enable row level security`, 'i'))
     assert.match(schema, new RegExp(`revoke all on table public\\.${table} from anon, authenticated`, 'i'))
@@ -32,7 +32,26 @@ test('staff authority comes from trusted app_metadata and editors cannot publish
   assert.match(schema, /status = 'draft' and public\.ridaos_web_has_staff_role\('content_editor'\)/i)
   assert.match(schema, /web_content_admin_delete[\s\S]*?ridaos_web_has_staff_role\('admin'\)/i)
   assert.match(schema, /using \([\s\S]*?\)\s+with check \([\s\S]*?\)/i)
-  assert.doesNotMatch(schema, /security\s+definer/i)
+  const staffRoleFunction = schema.match(/create or replace function public\.ridaos_web_has_staff_role[\s\S]*?\$\$;/i)?.[0]
+  assert.ok(staffRoleFunction)
+  assert.match(staffRoleFunction, /security invoker/i)
+  assert.doesNotMatch(staffRoleFunction, /security definer/i)
+})
+
+test('CMS edits set trusted actor fields and append an immutable revision automatically', () => {
+  assert.match(schema, /before insert or update on public\.web_content_documents[\s\S]*?ridaos_web_content_set_audit_fields/i)
+  assert.match(schema, /after insert or update on public\.web_content_documents[\s\S]*?ridaos_web_content_append_revision/i)
+  assert.match(schema, /new\.updated_by := auth\.uid\(\)/i)
+  assert.match(schema, /insert into public\.web_content_revisions[\s\S]*?new\.revision, new\.payload, new\.status, auth\.uid\(\)/i)
+  assert.match(schema, /changed_by = \(select auth\.uid\(\)\)/i)
+})
+
+test('public reads and staff reads do not overlap, and the automatic RLS definer is not an RPC', () => {
+  assert.match(schema, /web_content_read_published[\s\S]*?for select to anon/i)
+  assert.match(schema, /web_content_authenticated_read[\s\S]*?for select to authenticated[\s\S]*?status = 'published'/i)
+  assert.match(schema, /web_catalog_read_published[\s\S]*?for select to anon/i)
+  assert.match(schema, /web_catalog_authenticated_read[\s\S]*?for select to authenticated[\s\S]*?status = 'published'/i)
+  assert.match(schema, /revoke all on function public\.rls_auto_enable\(\) from public, anon, authenticated/i)
 })
 
 test('catalog metadata cannot become a duplicate pricing, payment, stock or ERP system', () => {

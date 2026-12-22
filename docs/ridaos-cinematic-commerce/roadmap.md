@@ -1,5 +1,11 @@
 # Master roadmap
 
+## Resume update — Phase 13E actual QA state · 2026-12-22
+
+The separate Free organization and `Ridaos Web QA` project are healthy in Paris (`eu-west-3`, ref `hwkkuhsbizcqsakxahyk`). The minimal schema was applied through the authenticated SQL Editor. Catalog verification found five RLS-enabled tables, 16 policies, three `SECURITY INVOKER` helper functions and two active content audit triggers. Supabase Advisor's overlapping SELECT policies and public execution of `rls_auto_enable()` were corrected; these findings disappeared. Five foreign-key indexes are included in the local schema file but remain unapplied because Supabase MCP migration calls for the new org returned permission denied. Do not claim advisor/index clearance until those indexes are applied and rechecked.
+
+CMS persistence is provisioned at schema level only: the app remains local-storage based, no authenticated Preview connection, customer Auth flow, ecommerce checkout or order linkage has been implemented. Existing business system remains authoritative; this schema contains editorial catalog metadata and owner-scoped references only. The DTI projects, Production, `main`, DNS, Stripe LIVE and Brevo were unchanged. Brevo remains blocked because the only observed Preview key is deactivated; no new credential or email was used. Continue with local app integration independently, and request only the required secret handoff for a sandbox probe.
+
 ## Resume update — Phase 13E: dedicated Web QA and minimal schema draft · 2026-12-22
 
 Created a separate Supabase Free organization named **Ridaos Web QA** and project of the same name. The authenticated dashboard shows the project `Healthy`, Nano compute, and the West EU (Paris) region. Project creation used the Free plan; API access remains enabled, automatic grants for new public tables are disabled, and RLS-on-new-tables is enabled. Ridaos DTI QA/Production and the SARIBA organization were not used or changed. The new project was verified in the dashboard; the Supabase connector currently returns a permission error for `get_project` on this separately created organization, so migrations, SQL execution and advisors cannot yet be run through that connector.

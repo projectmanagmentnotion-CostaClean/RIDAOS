@@ -1,11 +1,152 @@
+import { useEffect, useState, type FormEvent } from 'react'
 import { publicRoutes } from '../lib/navigation'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
+import { runtimeConfig } from '../config/runtime'
+import { supabaseAuthRepository } from '../infrastructure/supabase/auth.supabaseRepository'
+import { webQaCustomerRepository, type WebQaCustomerOrderLink, type WebQaCustomerProfile } from '../infrastructure/supabase/webQaCustomerRepository'
+
+type AccountState = 'loading' | 'signed-out' | 'customer' | 'denied'
 
 function MiCuenta() {
   const dti = useDtiGuestOrder()
+  const sharedQaEnabled = runtimeConfig.cmsMode === 'shared'
+  const [accountState, setAccountState] = useState<AccountState>('loading')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [profile, setProfile] = useState<WebQaCustomerProfile | null>(null)
+  const [displayName, setDisplayName] = useState('')
+  const [orders, setOrders] = useState<WebQaCustomerOrderLink[]>([])
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+
+  const loadAccount = async (userId: string) => {
+    let customerProfile = await webQaCustomerRepository.getProfile(userId)
+    if (!customerProfile) {
+      try {
+        customerProfile = await webQaCustomerRepository.createProfile(userId)
+      } catch {
+        customerProfile = await webQaCustomerRepository.getProfile(userId)
+        if (!customerProfile) throw new Error('No se pudo preparar el perfil de esta cuenta en Web QA.')
+      }
+    }
+    const linkedOrders = await webQaCustomerRepository.getLinkedOrders(userId)
+    setProfile(customerProfile)
+    setDisplayName(customerProfile.display_name ?? '')
+    setOrders(linkedOrders)
+  }
+
+  useEffect(() => {
+    if (!sharedQaEnabled) return
+    let active = true
+    void supabaseAuthRepository.getSession().then(async (session) => {
+      if (!active) return
+      if (session.status === 'anonymous') {
+        setAccountState('signed-out')
+        return
+      }
+      if (session.user.role !== 'customer') {
+        await supabaseAuthRepository.signOut()
+        if (active) setAccountState('denied')
+        return
+      }
+      await loadAccount(session.user.id)
+      if (active) setAccountState('customer')
+    }).catch(() => {
+      if (active) {
+        setAccountState('signed-out')
+        setMessage('No se pudo cargar la cuenta de Web QA. Comprueba la red y vuelve a intentarlo.')
+      }
+    })
+    return () => { active = false }
+  }, [sharedQaEnabled])
+
+  const handleSignIn = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setBusy(true)
+    setMessage('')
+    try {
+      const session = await supabaseAuthRepository.signInWithPassword({ email: email.trim(), password })
+      setPassword('')
+      if (session.status !== 'authenticated' || session.user.role !== 'customer') {
+        await supabaseAuthRepository.signOut()
+        setAccountState('denied')
+        return
+      }
+      await loadAccount(session.user.id)
+      setAccountState('customer')
+      setMessage('Sesión iniciada en la Preview de QA.')
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'No se pudo iniciar sesión.')
+    } finally {
+      setPassword('')
+      setBusy(false)
+    }
+  }
+
+  const handleSaveProfile = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const session = await supabaseAuthRepository.getSession()
+    if (session.status !== 'authenticated' || session.user.role !== 'customer') return
+    setBusy(true)
+    setMessage('')
+    try {
+      const updated = await webQaCustomerRepository.updateProfile(session.user.id, displayName)
+      setProfile(updated)
+      setMessage('Perfil guardado en Supabase Web QA.')
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'No se pudo guardar el perfil.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleSignOut = async () => {
+    await supabaseAuthRepository.signOut()
+    setProfile(null)
+    setOrders([])
+    setPassword('')
+    setAccountState('signed-out')
+    setMessage('Sesión cerrada.')
+  }
 
   return (
     <section className="page account-page premium-page">
+      {sharedQaEnabled ? (
+        <article className="content-card account-notice-card" aria-labelledby="web-qa-account-title">
+          <p className="eyebrow">ÁREA PERSONAL · PREVIEW QA</p>
+          <h1 id="web-qa-account-title">Tu cuenta Ridaos</h1>
+          <p>Esta experiencia de QA usa perfiles personales y enlaces de pedidos con acceso propio. Los pedidos y pagos siguen perteneciendo a su sistema de origen.</p>
+          {accountState === 'loading' ? <p role="status">Comprobando sesión…</p> : null}
+          {accountState === 'signed-out' ? (
+            <form className="cms-auth-gate__form" onSubmit={(event) => void handleSignIn(event)}>
+              <label>Correo de la cuenta QA<input autoComplete="username" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} /></label>
+              <label>Contraseña<input autoComplete="current-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} /></label>
+              <button className="action-button" disabled={busy} type="submit">{busy ? 'Conectando…' : 'Iniciar sesión'}</button>
+            </form>
+          ) : null}
+          {accountState === 'denied' ? <p role="alert">Esta cuenta no tiene el rol de cliente autorizado en Ridaos Web QA.</p> : null}
+          {accountState === 'customer' ? (
+            <div className="admin-two-column">
+              <form className="content-card" onSubmit={(event) => void handleSaveProfile(event)}>
+                <h2>Datos de cuenta</h2>
+                <label>Nombre para mostrar<input autoComplete="name" maxLength={120} onChange={(event) => setDisplayName(event.target.value)} value={displayName} /></label>
+                <p className="section-label">{profile?.locale ?? 'es-ES'} · perfil guardado en QA</p>
+                <button className="action-button" disabled={busy} type="submit">Guardar perfil</button>
+              </form>
+              <article className="content-card">
+                <h2>Pedidos vinculados</h2>
+                <p>Solo aparecen referencias vinculadas por el sistema autorizado. No se muestran estados, importes ni archivos aquí.</p>
+                {orders.length ? (
+                  <ul className="hint-list">{orders.map((order) => <li key={`${order.source_order_ref}-${order.linked_at}`}>DTI · {order.source_order_ref}</li>)}</ul>
+                ) : <p>Aún no hay referencias asociadas a esta cuenta QA.</p>}
+              </article>
+              <button className="action-button action-button-muted" onClick={() => void handleSignOut()} type="button">Cerrar sesión</button>
+            </div>
+          ) : null}
+          {message ? <p role="status" aria-live="polite">{message}</p> : null}
+        </article>
+      ) : null}
+
       <div className="page-hero account-hero">
         <p className="eyebrow">ÁREA CLIENTE · DTI</p>
         <h1>Consulta tu pedido DTI Innuro.</h1>

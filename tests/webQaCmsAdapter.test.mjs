@@ -10,6 +10,8 @@ const preview = readFileSync(new URL('../src/features/cms-preview/providers/CmsP
 const auth = readFileSync(new URL('../src/infrastructure/supabase/auth.supabaseRepository.ts', import.meta.url), 'utf8')
 const contentStudio = readFileSync(new URL('../src/admin/pages/ContentStudioPage.tsx', import.meta.url), 'utf8')
 const migration = readFileSync(new URL('../supabase/migrations/20261222_web_qa_cms_permissions_and_fk_indexes.sql', import.meta.url), 'utf8')
+const customerRepo = readFileSync(new URL('../src/infrastructure/supabase/webQaCustomerRepository.ts', import.meta.url), 'utf8')
+const accountPage = readFileSync(new URL('../src/pages/MiCuenta.tsx', import.meta.url), 'utf8')
 
 test('shared CMS remains disabled by default and can only be enabled explicitly', () => {
   assert.match(runtime, /VITE_RIDAOS_CMS_MODE/)
@@ -52,4 +54,13 @@ test('follow-up QA migration lets editors save drafts but leaves publication adm
   assert.match(migration, /with check \([\s\S]*?status = 'draft' and public\.ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?public\.ridaos_web_has_staff_role\('admin'\)/i)
   assert.equal((migration.match(/create index if not exists/g) ?? []).length, 5)
   assert.doesNotMatch(migration, /drop table|delete from/i)
+})
+
+test('QA customer area scopes profile and existing DTI order links to the signed-in customer', () => {
+  assert.match(customerRepo, /user_id: `eq\.\$\{userId\}`/)
+  assert.match(customerRepo, /customer_user_id: `eq\.\$\{userId\}`/)
+  assert.match(customerRepo, /source_system: 'eq\.dti'/)
+  assert.doesNotMatch(customerRepo, /web_customer_order_links[\s\S]*?method: 'POST'/)
+  assert.match(accountPage, /session\.user\.role !== 'customer'/)
+  assert.match(accountPage, /No se muestran estados, importes ni archivos aquí/)
 })

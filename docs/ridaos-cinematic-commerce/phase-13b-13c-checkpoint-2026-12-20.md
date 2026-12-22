@@ -1,12 +1,13 @@
 # Phase 13B / 13C local checkpoint
 
-## Resume update — catalog category draft preview · 2026-12-21
+## Resume update — catalog category draft preview · 2026-12-22
 
 - Connected the existing `CATALOG_FILTERS` local CMS draft fields (`label`, `description`) to the seven public catalog family cards. Category keys map explicitly to families; shared `papeleria` updates both descriptions while preserving “Tarjetas de visita” and “Flyers personalizados” as separate titles. Routes and other family fields are not editable through this adapter.
 - Added focused tests for matching, preserving commercial/navigation fields, shared-category titles, malformed drafts and absent drafts.
 - Verification: `npm test` 236/236 PASS; lint PASS; TypeScript/Vite build PASS (1,959 modules); `git diff --check` PASS.
-- Attempted rendered local review at `http://127.0.0.1:5188/#/catalogo`; the integrated browser and local HTTP request could not reach the Preview server. No visual result is claimed, and no new hosted Preview deployment has been made.
-- A Vercel CLI read/deployment preflight could not resolve `api.vercel.com` (`network_error`); no deployment was started. Retry only after network access is restored.
+- Source commit `32f9c11e22a3213de407b496244abcf3ea5fef01` was deployed by clean archive to Vercel Preview deployment `dpl_8oCJz5iY5Uam8Qpxn8iw7BB2m9K3`, READY with `environment=preview`, `productionUrl=null`, and Vercel Authentication. The existing stable alias `ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app` points to the new deployment. No DNS, environment-variable, SSO or Production setting was changed.
+- Authenticated browser verification on the stable alias: the local CMS `CATALOG_FILTERS` zone displayed its eight editable category rows; a synthetic local DTI label/description draft saved successfully and appeared in the DTI family card with the existing route; shared Papelería copy updated both Cards/Flyers descriptions while retaining both titles. Reset the zone to base, disabled local preview, verified zero overrides, and reloaded the base catalog. The catalog and CMS tabs are left open on the stable alias. Screenshot review covered the narrow mobile viewport; broader responsive/accessibility acceptance is not claimed.
+- Archive dry-run: one compressed source archive, 15,355,818 bytes; `.env.local`, `.git`, test files, local build output, browser profiles, and `/api/qa/brevo-sandbox-probe.mjs` excluded. No credentials were read or uploaded.
 - No changes to remote settings or services, Production, `main`, DNS, Stripe, Supabase, Brevo, secrets or customer data. Phase 13 remains open and RC remains NO-GO. Manual Brevo action remains: owner replaces only `QUOTE_EMAIL_API_KEY` in Vercel Preview scoped to `feat/ridaos-cinematic-commerce-phase-01`; the MCP key is separate.
 
 Date: 2026-12-20

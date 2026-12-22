@@ -17,6 +17,12 @@ Total output lines: 288
 - Verification: 257/257 tests, lint, TypeScript/Vite build (1,964 modules) and `git diff --check` PASS. Browser review of this exact build could not run because the integrated Chrome timed out connecting to the local preview server; do not claim rendered verification.
 - No external state changed. The new source is local to `feat/ridaos-phase-13-webqa-integration` and has not been pushed or deployed.
 
+## Resume update — Web QA schema readback · 2026-12-22
+
+- The authenticated Supabase SQL Editor is open on verified Ridaos Web QA ref `hwkkuhsbizcqsakxahyk` (Healthy, Free Nano, Paris). Read-only results confirm the content/catalog editor update policies are already present with the expected admin/editor role checks.
+- The five planned foreign-key indexes are absent. The local migration was narrowed to those indexes only. No RLS, grant, data, user or function changes are needed for this follow-up.
+- The owner has not yet confirmed applying those five indexes. No SQL mutation was run. DTI QA/Production and the separate Ridaos Web QA settings remain unchanged.
+
 ## Resume update — CMS navigation with non-menu zones · 2026-12-22
 
 - Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.

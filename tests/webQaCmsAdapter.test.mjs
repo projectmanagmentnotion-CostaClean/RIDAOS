@@ -11,7 +11,8 @@ const hook = readFileSync(new URL('../src/features/cms/hooks/useContentStudio.ts
 const preview = readFileSync(new URL('../src/features/cms-preview/providers/CmsPreviewProvider.tsx', import.meta.url), 'utf8')
 const auth = readFileSync(new URL('../src/infrastructure/supabase/auth.supabaseRepository.ts', import.meta.url), 'utf8')
 const contentStudio = readFileSync(new URL('../src/admin/pages/ContentStudioPage.tsx', import.meta.url), 'utf8')
-const migration = readFileSync(new URL('../supabase/migrations/20261222_web_qa_cms_permissions_and_fk_indexes.sql', import.meta.url), 'utf8')
+const migration = readFileSync(new URL('../supabase/migrations/20261222_web_qa_foreign_key_indexes.sql', import.meta.url), 'utf8')
+const webQaSchema = readFileSync(new URL('../supabase/schema/004_web_qa_shared_cms_customer_access.sql', import.meta.url), 'utf8')
 const customerRepo = readFileSync(new URL('../src/infrastructure/supabase/webQaCustomerRepository.ts', import.meta.url), 'utf8')
 const accountPage = readFileSync(new URL('../src/pages/MiCuenta.tsx', import.meta.url), 'utf8')
 
@@ -91,11 +92,15 @@ test('Web QA role resolver accepts only recognized signed app_metadata roles', (
   assert.equal(resolveWebQaAppRole([]), 'guest')
 })
 
-test('follow-up QA migration lets editors save drafts but leaves publication admin-only', () => {
-  assert.match(migration, /using \([\s\S]*?ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?ridaos_web_has_staff_role\('admin'\)/i)
-  assert.match(migration, /with check \([\s\S]*?status = 'draft' and public\.ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?public\.ridaos_web_has_staff_role\('admin'\)/i)
+test('verified Web QA schema keeps shared editorial update rules in the base schema', () => {
+  assert.match(webQaSchema, /using \([\s\S]*?ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?ridaos_web_has_staff_role\('admin'\)/i)
+  assert.match(webQaSchema, /with check \([\s\S]*?status = 'draft' and public\.ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?public\.ridaos_web_has_staff_role\('admin'\)/i)
+})
+
+test('Web QA follow-up migration adds only the five missing foreign-key indexes', () => {
+  assert.match(migration, /-- add only the five missing foreign-key indexes/i)
   assert.equal((migration.match(/create index if not exists/g) ?? []).length, 5)
-  assert.doesNotMatch(migration, /drop table|delete from/i)
+  assert.doesNotMatch(migration, /drop policy|create policy|grant |revoke |drop table|delete from/i)
 })
 
 test('QA customer area scopes profile and existing DTI order links to the signed-in customer', () => {

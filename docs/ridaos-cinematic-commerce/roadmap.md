@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — Admin section navigation · 2026-12-22
+
+Fixed the Web Control Center navigation state for CMS destinations sharing one route. Products, Services and SEO now match their explicit `zone` query parameter; the generic Content link is not marked current while a specific zone is selected. Added regression coverage for all three zones, mismatches, the unfiltered editor and a service zone with an additional search parameter. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. A local render check was blocked: the browser timed out at `127.0.0.1:5188` and the local HTTP check did not receive a response. The protected hosted Preview was not redeployed; this source branch differs from the secret-bound branch and the QA probe route is excluded from archive deployment. No Production or external system change.
+
 ## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
 
 Phase 13 implementation status was rechecked against the owner's full Phase 13 brief. Phase 13B currently has a truthful shell, route grouping, functional local editors, filters and sample operations; the Content Studio remains browser-local. CMS publication, general ecommerce checkout, customer accounts and server-enforced roles/RLS are not complete. Existing DTI safeguards and prior DTI QA evidence remain scoped to DTI and do not certify the current Preview. Local code work must keep sample data labelled and must not extend DTI QA into a general backend.

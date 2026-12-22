@@ -1,5 +1,12 @@
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Admin section navigation · 2026-12-22
+
+- `isAdminNavigationItemActive` now accounts for the CMS `zone` query parameter. Products, Services and SEO links no longer all appear to be the current page; the generic editor link is current only when no zone is selected.
+- Added a focused regression test covering matching and mismatched zones, the unfiltered Content Studio, and an additional search parameter. The focused test passed 5/5; full suite passed 237/237; lint and TypeScript/Vite build passed (1,959 modules); `git diff --check` passed.
+- Visual verification was attempted but is not claimed: the local browser timed out at `127.0.0.1:5188`, and a local HTTP request did not receive a response. The hosted Preview was not redeployed; current source is on `feat/ridaos-phase-12b-automotive-carousel`, whereas the quote QA credentials/route are scoped to a different branch and the route is excluded from archive deployments.
+- No changes to Production, `main`, DNS, Stripe, Supabase or Brevo. Full Phase 13 and RC remain open/NO-GO.
+
 ## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
 
 - Rechecked the complete Phase 13 owner brief against current source and the 13B/13C checkpoint. The admin shell, navigation, local CMS editing/preview and explicit demo states exist. Shared CMS publication, general checkout/Stripe Payment Element, customer accounts and general server-enforced Auth/RLS/roles/MFA are not implemented. Do not mark the Phase 13 objective or RC complete.

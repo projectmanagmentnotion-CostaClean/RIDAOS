@@ -46,7 +46,23 @@ export const ADMIN_NAVIGATION = [
 export const ADMIN_HOME = { label: 'Inicio', href: '#/admin', status: 'demo' }
 
 export function isAdminNavigationItemActive(href, currentHash) {
-  const route = String(currentHash ?? '').split('?')[0]
+  const [targetRoute, targetQuery = ''] = String(href ?? '').split('?')
+  const [route, currentQuery = ''] = String(currentHash ?? '').split('?')
+
   if (href === '#/admin') return route === href
-  return route === href || route.startsWith(`${href}/`)
+
+  const routeMatches = route === targetRoute || route.startsWith(`${targetRoute}/`)
+  if (!routeMatches) return false
+
+  const targetParams = new URLSearchParams(targetQuery)
+  const currentParams = new URLSearchParams(currentQuery)
+
+  if (targetParams.size > 0) {
+    return [...targetParams].every(([key, value]) => currentParams.get(key) === value)
+  }
+
+  // The unfiltered Content Studio destination is active only when no specific zone is selected.
+  if (targetRoute === '#/admin/content' && currentParams.has('zone')) return false
+
+  return true
 }

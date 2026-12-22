@@ -19,3 +19,7 @@ No new transferable learning. Existing project guidance already requires branch/
 ## Aplicabilidad, riesgos y propuesta
 
 This checkpoint applies only to the current Ridaos Preview configuration. Do not infer branch deployment readiness from deletion of project-level variables: branch-bound deployment provenance and the source-guarded QA route must still be verified. No update or PR to the master Digital Development Framework is proposed.
+
+## Seguimiento de Phase 13B
+
+La navegación del CMS comparte una ruta para Productos, Servicios y SEO; considerar solo la ruta hacía que varios enlaces se anunciaran como página actual. El estado ahora compara los parámetros de zona y tiene regresiones para rutas coincidentes y distintas. Suite completa 237/237, lint y build pasan. La inspección renderizada local no se completó porque Chrome y la petición HTTP local agotaron el tiempo de espera; la Preview protegida no se redeployó. Sin lección adicional transferible.

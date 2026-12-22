@@ -41,8 +41,8 @@ function AdminControlCenterPage() {
           <p className="section-label">SIGUIENTE PASO DE IMPLEMENTACIÓN</p>
           <h2 id="control-center-next-title">{sharedWebQaConfigured ? 'Validar las cuentas QA y la lectura editorial' : 'Activar la conexión compartida de Web QA'}</h2>
           <p>{sharedWebQaConfigured
-            ? 'La configuración de la Preview está lista para el alias QA. Faltan la migración de índices, las cuentas editoriales y de cliente, y una prueba de sesión con RLS. DTI continúa aislado.'
-            : 'El proyecto independiente y su esquema base están preparados. Para revisar el CMS compartido y las cuentas de prueba desde la Preview, faltan una migración de índices y variables limitadas a esta rama. DTI continúa aislado.'}</p>
+            ? 'La conexión está configurada para el alias QA. Faltan cuentas editoriales y de cliente, y pruebas de sesión con lectura, borradores, publicación y propiedad RLS. DTI continúa aislado.'
+            : 'El proyecto independiente, las reglas RLS y los índices están preparados. Para revisar CMS y cuentas desde la Preview, faltan variables limitadas a una rama protegida y sus cuentas QA. DTI continúa aislado.'}</p>
         </div>
         <a className="action-button action-link-button" href="#/admin/content">Continuar con contenidos</a>
       </section>

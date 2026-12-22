@@ -2,7 +2,7 @@ const baseAreas = [
   {
     title: 'Proyecto de datos QA',
     status: 'Aislado · Free',
-    detail: 'Ridaos Web QA está provisionado en París y el esquema base ya está aplicado. La Preview aún no está conectada: faltan una migración de índices y variables exclusivas para la rama QA.',
+    detail: 'Ridaos Web QA está provisionado en París; el esquema, las reglas RLS y los índices están preparados. La Preview aún no conecta con este proyecto: faltan variables exclusivas para una rama protegida y cuentas de prueba autorizadas.',
     href: '#/admin/content',
     action: 'Continuar edición local',
     kind: 'notice',
@@ -10,7 +10,7 @@ const baseAreas = [
   {
     title: 'Ecommerce',
     status: 'Borrador local · DTI-only',
-    detail: 'La compra directa sigue reservada a DTI. Los presupuestos de otros servicios se preparan en el navegador y todavía no se guardan ni se envían.',
+    detail: 'La compra directa sigue reservada a DTI. Los presupuestos de otros servicios se guardan en este navegador; no se transmiten ni crean pedidos.',
     href: '#/solicitar-presupuesto',
     action: 'Abrir borrador de presupuesto',
     kind: 'notice',
@@ -47,7 +47,7 @@ export function getAdminControlAreas({ sharedWebQaConfigured = false } = {}) {
       return {
         ...area,
         status: 'Preview configurada · Free',
-        detail: 'Ridaos Web QA está provisionado en París y el modo compartido tiene URL y clave pública configuradas para el alias QA. La migración de índices y la prueba real de RLS siguen pendientes.',
+        detail: 'Ridaos Web QA está provisionado en París; el esquema y los índices están aplicados. La Preview tiene URL y clave pública para el alias QA, pero falta verificar una sesión autenticada y RLS con cuentas de prueba.',
         action: 'Abrir CMS compartido',
       }
     }

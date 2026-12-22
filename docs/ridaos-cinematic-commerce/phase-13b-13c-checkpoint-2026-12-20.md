@@ -29,6 +29,11 @@ Total output lines: 288
 - No RLS, grants, functions, tables, users or data rows changed. No Ridaos DTI QA/Production project was opened or modified. Supabase's migration history still says “No migrations” because this was executed in SQL Editor; preserve the local migration script as the reproducible source.
 - Advisor shows five “Unused Index” INFO notices for these newly created indexes on unused QA tables. It shows no matching security findings. Recheck index use after real QA query traffic; do not remove them solely on the initial zero-scan observation.
 
+## Resume update — Control Center status copy · 2026-12-22
+
+- The QA, Ecommerce and next-step cards now reflect the current state: base schema and indexes are applied, Preview variables/users remain pending, and quote drafts persist locally without transmission. Focused Control Center/quote tests 5/5 PASS; lint and TypeScript/Vite build PASS.
+- No Preview redeployment or remote change was made. Do not describe the shared CMS or customer area as active until authenticated RLS sessions are tested.
+
 ## Resume update — CMS navigation with non-menu zones · 2026-12-22
 
 - Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.

@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — Phase 13Q current Preview and connector reachability · 2026-12-22
+
+Read-only checks confirmed that Vercel has no environment variables scoped to `feat/ridaos-phase-12b-automotive-carousel`; the latest deployment listed for that branch is READY at commit `9338ea8037d45aef53ee50a832030edb083a2f15`, so the two newer local CMS commits are not in Preview. General Vercel env inventory shows only entries scoped to other branches; no values were decrypted. Supabase MCP accounts list the user's personal org and SARIBA, but not the Ridaos Web QA project shown in the authenticated browser. Brevo's authenticated API-key page shows the current Ridaos QA key as deactivated. These checks do not modify any remote service. Next remote gates: owner handoff for a replacement Brevo credential and an authorized route to apply/verify the QA-only CMS migration and configure the exact protected Preview branch.
+
 ## Resume update — Phase 13P CMS repository status accuracy · 2026-12-22
 
 The CMS status panel now matches the active mode: shared QA names the Supabase Web QA repository and states that publication is confined to QA; local mode says remote synchronization is inactive. Added a focused regression assertion. Verification: full suite 255/255 PASS, lint PASS, TypeScript/Vite build PASS (1,964 modules), diff check PASS. No Preview environment values or remote services changed.

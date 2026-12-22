@@ -12,6 +12,10 @@ When shared Web QA mode is enabled, the customer page now shows only its QA acco
 
 An account with a non-customer role now receives the same role-denial explanation and can retry the sign-in form without a page reload. No self-registration or password recovery was added because account creation and delivery policy are still unconfigured. Full suite 250/250 PASS; lint, TypeScript/Vite build (1,962 modules) and diff check PASS. No Preview deployment or remote change.
 
+## Resume update — Phase 13J runtime role-claim coverage · 2026-12-22
+
+Moved Web QA role resolution into a pure helper and added direct tests for customer/admin claims, precedence, unknown roles, malformed arrays/maps and missing metadata. The auth repository passes only Supabase's `app_metadata` value into this helper; no user-controlled metadata path is present. Verification: full suite 251/251 PASS; lint and TypeScript/Vite build (1,963 modules) PASS; diff check PASS. Preview and remote project state remain unchanged.
+
 ## Resume update — Phase 13E actual QA state · 2026-12-22
 
 The separate Free organization and `Ridaos Web QA` project are healthy in Paris (`eu-west-3`, ref `hwkkuhsbizcqsakxahyk`). The minimal schema was applied through the authenticated SQL Editor. Catalog verification found five RLS-enabled tables, 16 policies, three `SECURITY INVOKER` helper functions and two active content audit triggers. Supabase Advisor's overlapping SELECT policies and public execution of `rls_auto_enable()` were corrected; these findings disappeared. Five foreign-key indexes are included in the local schema file but remain unapplied because Supabase MCP migration calls for the new org returned permission denied. Do not claim advisor/index clearance until those indexes are applied and rechecked.

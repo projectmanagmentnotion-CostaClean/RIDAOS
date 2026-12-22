@@ -1,6 +1,7 @@
 import type { AuthRepository } from '../../domain/auth/auth.repository'
 import type { AppRole } from '../../domain/auth/roles'
 import type { AuthSession, SignInInput } from '../../domain/auth/auth.types'
+import { resolveWebQaAppRole } from './resolveWebQaAppRole.mjs'
 import {
   clearWebQaSession,
   getWebQaStoredSession,
@@ -13,16 +14,7 @@ import {
 const anonymous: AuthSession = { status: 'anonymous', user: null }
 
 function safeRole(session: WebQaSession): AppRole {
-  const raw = session.user.app_metadata?.ridaos_web_roles
-  const roles = Array.isArray(raw) ? raw.filter((role): role is string => typeof role === 'string') : []
-  const roleMap = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {}
-  const has = (role: string) => roles.includes(role) || roleMap[role] === true
-  if (has('super_admin')) return 'super_admin'
-  if (has('admin')) return 'admin'
-  if (has('designer')) return 'designer'
-  if (has('production')) return 'production'
-  if (has('customer')) return 'customer'
-  return 'guest'
+  return resolveWebQaAppRole(session.user.app_metadata)
 }
 
 async function currentSession(): Promise<WebQaSession | null> {

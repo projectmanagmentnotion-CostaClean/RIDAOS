@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { resolveWebQaAppRole } from '../src/infrastructure/supabase/resolveWebQaAppRole.mjs'
 
 const runtime = readFileSync(new URL('../src/config/runtime.ts', import.meta.url), 'utf8')
 const client = readFileSync(new URL('../src/infrastructure/supabase/webQaRestClient.ts', import.meta.url), 'utf8')
@@ -45,8 +46,21 @@ test('CMS sign-in requires trusted app_metadata roles and never promotes user me
   assert.match(contentStudio, /roles\.includes\('content_editor'\) \|\| roles\.includes\('admin'\)/)
   assert.match(contentStudio, /roles\.includes\('admin'\)/)
   assert.match(contentStudio, /Publicar en Preview/)
-  assert.match(auth, /user\.app_metadata\?\.ridaos_web_roles/)
+  assert.match(auth, /resolveWebQaAppRole\(session\.user\.app_metadata\)/)
   assert.doesNotMatch(auth, /user_metadata|VITE_WEB_QA_SUPABASE_SERVICE/i)
+})
+
+test('Web QA role resolver accepts only recognized signed app_metadata roles', () => {
+  const roleResolver = readFileSync(new URL('../src/infrastructure/supabase/resolveWebQaAppRole.mjs', import.meta.url), 'utf8')
+  assert.match(roleResolver, /appMetadata\.ridaos_web_roles/)
+  assert.doesNotMatch(roleResolver, /user_metadata/)
+  assert.equal(resolveWebQaAppRole({ ridaos_web_roles: ['customer'] }), 'customer')
+  assert.equal(resolveWebQaAppRole({ ridaos_web_roles: { admin: true } }), 'admin')
+  assert.equal(resolveWebQaAppRole({ ridaos_web_roles: ['customer', 'admin'] }), 'admin')
+  assert.equal(resolveWebQaAppRole({ ridaos_web_roles: ['owner', 1, null] }), 'guest')
+  assert.equal(resolveWebQaAppRole({ ridaos_web_roles: { customer: 'true' } }), 'guest')
+  assert.equal(resolveWebQaAppRole(null), 'guest')
+  assert.equal(resolveWebQaAppRole([]), 'guest')
 })
 
 test('follow-up QA migration lets editors save drafts but leaves publication admin-only', () => {

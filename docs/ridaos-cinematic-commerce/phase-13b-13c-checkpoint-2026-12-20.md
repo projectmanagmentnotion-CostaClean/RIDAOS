@@ -4,7 +4,7 @@
 
 - Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.
 - Added regression assertions for `CATALOG_FILTERS` and another unmatched zone. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), `git diff --check` PASS.
-- This change is on `feat/ridaos-phase-12b-automotive-carousel`; deployment and authenticated Preview rendering are still pending. No email probe was run because the branch-scoped Brevo key previously returned 401 and the owner must rotate it. No Production, `main`, DNS, Stripe, Supabase or Brevo configuration changed.
+- The local trace is commit `0589d5d`; the equivalent source and test changes were applied as fast-forward branch commits `3b37dd58367f43d79b8c2d1e1a24afa6f340ec78` and `73cd96f151852b516197ab33ecd71b175ed8d004` on `feat/ridaos-cinematic-commerce-phase-01` after the shell could not resolve GitHub. Preview deployment `dpl_5nxPhhu31VHXHrnSJPvKBPkCPBnN` reached READY and the stable alias was assigned to it. Authenticated browser verification at `#/admin/content?zone=CATALOG_FILTERS` showed “Contenidos” as the current navigation item. No email probe was run because the branch-scoped Brevo key previously returned 401 and remains owner-rotated-only. No Production, `main`, DNS, Stripe, Supabase or Brevo configuration changed.
 - Phase 13 remains open and RC remains NO-GO: shared CMS publication, general checkout and customer accounts/Auth/RLS are not complete.
 
 ## Resume update — Include the guarded Brevo QA route · 2026-12-22

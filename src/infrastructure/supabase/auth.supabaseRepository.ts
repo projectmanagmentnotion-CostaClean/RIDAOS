@@ -2,6 +2,7 @@ import type { AuthRepository } from '../../domain/auth/auth.repository'
 import type { AppRole } from '../../domain/auth/roles'
 import type { AuthSession, SignInInput } from '../../domain/auth/auth.types'
 import { resolveWebQaAppRole } from './resolveWebQaAppRole.mjs'
+import { shouldClearWebQaSession } from './webQaAuthErrors.mjs'
 import { withWebQaSessionExpiry } from './webQaSessionExpiry.mjs'
 import {
   clearWebQaSession,
@@ -31,8 +32,8 @@ async function currentSession(): Promise<WebQaSession | null> {
       if (!next?.access_token || !next.refresh_token || !next.user?.id) throw new Error('Supabase Web QA devolvió una sesión incompleta.')
       saveWebQaSession(next)
       return next
-    } catch {
-      clearWebQaSession()
+    } catch (error) {
+      if (shouldClearWebQaSession(error)) clearWebQaSession()
       return null
     }
   }
@@ -41,8 +42,8 @@ async function currentSession(): Promise<WebQaSession | null> {
     const next = { ...stored, user }
     saveWebQaSession(next)
     return next
-  } catch {
-    clearWebQaSession()
+  } catch (error) {
+    if (shouldClearWebQaSession(error)) clearWebQaSession()
     return null
   }
 }

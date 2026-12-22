@@ -16,6 +16,10 @@ Corrected the project, ecommerce and next-step cards: Web QA schema/RLS/indexes 
 
 The Web QA Auth repository now uses the absolute expiry or `expires_in` returned by Supabase for sign-in and refresh sessions, validates that the response contains the required token/user fields, and retains a one-hour compatibility fallback only when expiry metadata is absent. Full local suite: 262/262 PASS; lint and TypeScript/Vite build (1,965 modules) PASS. No credentials, remote session, QA account or Preview setting was used or changed.
 
+## Resume update — Web QA auth outage recovery · 2026-12-22
+
+Web QA auth now preserves a stored session after network errors, rate limits and provider 5xx responses so a later retry remains possible. It clears the session only for definitive invalid-credential statuses. Full suite: 263/263 PASS; lint and TypeScript/Vite build (1,966 modules) PASS. No Preview deployment or Supabase session was used.
+
 ## Resume update — Phase 13Q current Preview and connector reachability · 2026-12-22
 
 Read-only checks confirmed that Vercel has no environment variables scoped to `feat/ridaos-phase-12b-automotive-carousel`; the latest deployment listed for that branch is READY at commit `9338ea8037d45aef53ee50a832030edb083a2f15`, so the two newer local CMS commits are not in Preview. General Vercel env inventory shows only entries scoped to other branches; no values were decrypted. Supabase MCP accounts list the user's personal org and SARIBA, but not the Ridaos Web QA project shown in the authenticated browser. Brevo's authenticated API-key page shows the current Ridaos QA key as deactivated. These checks do not modify any remote service. Next remote gates: owner handoff for a replacement Brevo credential and an authorized route to apply/verify the QA-only CMS migration and configure the exact protected Preview branch.

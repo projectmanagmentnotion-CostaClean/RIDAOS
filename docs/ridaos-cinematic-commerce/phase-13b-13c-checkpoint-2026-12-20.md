@@ -39,6 +39,11 @@ Total output lines: 288
 - Sign-in and refresh now derive session expiry from Supabase `expires_at` or `expires_in`, validate required token/user fields before storing a response, and use a compatibility default only when provider expiry metadata is absent.
 - Verification: full suite 262/262 PASS, lint PASS, TypeScript/Vite build PASS (1,965 modules), `git diff --check` PASS. No remote session or Preview configuration changed; authenticated RLS still requires QA accounts and a protected deployment.
 
+## Resume update — Web QA auth outage recovery · 2026-12-22
+
+- Temporary transport failures, rate limits and provider errors no longer erase a stored Web QA session. Only definitive credential errors (400/401/403) clear it; REST auth errors share the typed status model.
+- Verification: full suite 263/263 PASS, lint PASS, TypeScript/Vite build PASS (1,966 modules), `git diff --check` PASS. Remote access still requires Preview variables and QA accounts; no remote configuration changed.
+
 ## Resume update — CMS navigation with non-menu zones · 2026-12-22
 
 - Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.

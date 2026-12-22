@@ -1,6 +1,7 @@
 const WEB_QA_SESSION_KEY = 'ridaos:web-qa-auth:v1'
 const EXPECTED_WEB_QA_URL = 'https://hwkkuhsbizcqsakxahyk.supabase.co'
 import { isSharedCmsHostAllowed } from '../../config/resolveCmsMode.mjs'
+import { WebQaAuthError, WebQaTransportError } from './webQaAuthErrors.mjs'
 
 export type WebQaSession = {
   access_token: string
@@ -9,14 +10,9 @@ export type WebQaSession = {
   user: { id: string; email?: string; app_metadata?: Record<string, unknown> }
 }
 
-export class WebQaRestError extends Error {
-  readonly status: number
-
+export class WebQaRestError extends WebQaAuthError {
   constructor(status: number) {
-    super(status === 401 || status === 403
-      ? 'Supabase Web QA no autorizó la acción. Inicia sesión con una cuenta habilitada y revisa sus permisos.'
-      : `Supabase Web QA respondió con un error (${status}).`)
-    this.status = status
+    super(status)
     this.name = 'WebQaRestError'
   }
 }
@@ -83,9 +79,9 @@ export async function webQaAuthRequest<T>(path: string, init: RequestInit = {}):
   try {
     response = await fetch(`${url}${path}`, { ...init, headers })
   } catch {
-    throw new Error('No se pudo conectar con Supabase Web QA. Comprueba la red y vuelve a intentarlo.')
+    throw new WebQaTransportError()
   }
-  if (!response.ok) throw new Error('Supabase Web QA no pudo completar la autenticación. Comprueba los datos y la configuración de acceso.')
+  if (!response.ok) throw new WebQaAuthError(response.status)
   return await response.json() as T
 }
 
@@ -109,7 +105,7 @@ export async function webQaRequest<T>(path: string, init: RequestInit = {}): Pro
   try {
     response = await fetch(`${url}${path}`, { ...init, headers })
   } catch {
-    throw new Error('No se pudo conectar con Supabase Web QA. Comprueba la red y vuelve a intentarlo.')
+    throw new WebQaTransportError()
   }
   if (!response.ok) {
     throw new WebQaRestError(response.status)

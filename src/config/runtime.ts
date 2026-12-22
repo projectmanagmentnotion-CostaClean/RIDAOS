@@ -2,12 +2,14 @@ export type DataMode = 'mock' | 'supabase'
 export type AuthMode = 'none' | 'supabase'
 export type PaymentsMode = 'disabled' | 'stripe'
 export type AdminMode = 'mock' | 'supabase'
+export type CmsMode = 'local' | 'shared'
 
 type RuntimeConfig = {
   dataMode: DataMode
   authMode: AuthMode
   paymentsMode: PaymentsMode
   adminMode: AdminMode
+  cmsMode: CmsMode
 }
 
 const env = import.meta.env as ImportMetaEnv & {
@@ -15,6 +17,7 @@ const env = import.meta.env as ImportMetaEnv & {
   VITE_RIDAOS_AUTH_MODE?: string
   VITE_RIDAOS_PAYMENTS_MODE?: string
   VITE_RIDAOS_ADMIN_MODE?: string
+  VITE_RIDAOS_CMS_MODE?: string
 }
 
 function resolveDataMode(value: string | undefined): DataMode {
@@ -33,9 +36,14 @@ function resolveAdminMode(value: string | undefined): AdminMode {
   return value === 'supabase' ? 'supabase' : 'mock'
 }
 
+function resolveCmsMode(value: string | undefined): CmsMode {
+  return value === 'shared' ? 'shared' : 'local'
+}
+
 export const runtimeConfig: RuntimeConfig = {
   dataMode: resolveDataMode(env.VITE_RIDAOS_DATA_MODE),
   authMode: resolveAuthMode(env.VITE_RIDAOS_AUTH_MODE),
   paymentsMode: resolvePaymentsMode(env.VITE_RIDAOS_PAYMENTS_MODE),
   adminMode: resolveAdminMode(env.VITE_RIDAOS_ADMIN_MODE),
+  cmsMode: resolveCmsMode(env.VITE_RIDAOS_CMS_MODE),
 }

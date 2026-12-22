@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import AdminFilterBar from '../components/AdminFilterBar'
 import AdminSearchInput from '../components/AdminSearchInput'
 import AdminSection from '../components/AdminSection'
@@ -18,6 +18,9 @@ import AdminApprovalChainsPanel from '../../features/admin-accounts/components/A
 import { approvalChainBlueprints } from '../../features/admin-accounts/mock/adminAccountsMockData'
 import { useCmsPreview } from '../../features/cms-preview'
 import { useLiveToast } from '../../features/live-feedback'
+import { runtimeConfig } from '../../config/runtime'
+import { supabaseAuthRepository } from '../../infrastructure/supabase/auth.supabaseRepository'
+import { getWebQaStoredSession } from '../../infrastructure/supabase/webQaRestClient'
 
 const filterOptions: Array<{ value: CmsDocumentType | 'all'; label: string }> = [
   { value: 'all', label: 'Todo' },
@@ -36,6 +39,7 @@ const filterOptions: Array<{ value: CmsDocumentType | 'all'; label: string }> = 
  * Visual component: src/admin/pages/ContentStudioPage.tsx
  */
 function ContentStudioPage() {
+  const sharedMode = runtimeConfig.cmsMode === 'shared'
   const { enabled: previewEnabled, setEnabled: setPreviewEnabled } = useCmsPreview()
   const { confirm, error: toastError, success } = useLiveToast()
   const {
@@ -53,12 +57,14 @@ function ContentStudioPage() {
     statusMessage,
     isLoading,
     hasUnsavedChanges,
+    reload,
     setSearch,
     setFilter,
     setSelectedZoneId,
     setDraftPayload,
     setRawJson,
     saveDocument,
+    publishDocument,
     resetDocument,
     restoreDocumentRevision,
     resetAll,
@@ -69,17 +75,122 @@ function ContentStudioPage() {
 
   const importRef = useRef<HTMLInputElement | null>(null)
   const [localError, setLocalError] = useState('')
+  const [qaAuthState, setQaAuthState] = useState<'loading' | 'anonymous' | 'allowed' | 'denied'>('loading')
+  const [qaEmail, setQaEmail] = useState('')
+  const [qaPassword, setQaPassword] = useState('')
+  const [qaAuthError, setQaAuthError] = useState('')
+  const [qaAuthBusy, setQaAuthBusy] = useState(false)
+
+  const hasCmsPermission = () => {
+    const rawRoles = getWebQaStoredSession()?.user.app_metadata?.ridaos_web_roles
+    const roles = Array.isArray(rawRoles) ? rawRoles : typeof rawRoles === 'string' ? [rawRoles] : []
+    const roleMap = rawRoles && typeof rawRoles === 'object' && !Array.isArray(rawRoles) ? rawRoles as Record<string, unknown> : {}
+    return roles.includes('content_editor') || roles.includes('admin') || roleMap.content_editor === true || roleMap.admin === true
+  }
+  const canPublishSharedCms = () => {
+    const rawRoles = getWebQaStoredSession()?.user.app_metadata?.ridaos_web_roles
+    const roles = Array.isArray(rawRoles) ? rawRoles : typeof rawRoles === 'string' ? [rawRoles] : []
+    const roleMap = rawRoles && typeof rawRoles === 'object' && !Array.isArray(rawRoles) ? rawRoles as Record<string, unknown> : {}
+    return roles.includes('admin') || roleMap.admin === true
+  }
+
+  useEffect(() => {
+    if (!sharedMode) return
+    let active = true
+    void supabaseAuthRepository.getSession().then(async (session) => {
+      if (!active) return
+      if (session.status === 'anonymous') {
+        setQaAuthState('anonymous')
+        return
+      }
+      if (!hasCmsPermission()) {
+        await supabaseAuthRepository.signOut()
+        if (active) setQaAuthState('denied')
+        return
+      }
+      setQaAuthState('allowed')
+      await reload().catch((error: unknown) => setLocalError(error instanceof Error ? error.message : 'No se pudo cargar el CMS compartido.'))
+    }).catch((error: unknown) => {
+      if (active) {
+        setQaAuthState('anonymous')
+        setQaAuthError(error instanceof Error ? error.message : 'No se pudo consultar la sesión de QA.')
+      }
+    })
+    return () => { active = false }
+  }, [reload, sharedMode])
+
+  const handleQaSignIn = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setQaAuthBusy(true)
+    setQaAuthError('')
+    try {
+      const session = await supabaseAuthRepository.signInWithPassword({ email: qaEmail, password: qaPassword })
+      if (session.status !== 'authenticated' || !hasCmsPermission()) {
+        await supabaseAuthRepository.signOut()
+        setQaAuthState('denied')
+        return
+      }
+      setQaAuthState('allowed')
+      await reload()
+    } catch (error) {
+      setQaAuthError(error instanceof Error ? error.message : 'No se pudo iniciar sesión en Web QA.')
+    } finally {
+      setQaPassword('')
+      setQaAuthBusy(false)
+    }
+  }
+
+  const handleQaSignOut = async () => {
+    await supabaseAuthRepository.signOut()
+    setQaAuthState('anonymous')
+    setQaPassword('')
+  }
 
   const modifiedZones = useMemo(() => allZones.filter((zone) => zone.status === 'modified').length, [allZones])
+
+  if (sharedMode && qaAuthState !== 'allowed') {
+    return (
+      <AdminShell description="Acceso de edición al CMS compartido de Ridaos Web QA." title="Estudio de contenido">
+        <section className="content-card cms-auth-gate" aria-labelledby="cms-qa-auth-title">
+          <p className="section-label">Ridaos Web QA · permisos por Supabase</p>
+          <h2 id="cms-qa-auth-title">{qaAuthState === 'denied' ? 'Esta cuenta no puede editar contenido' : 'Inicia sesión para editar borradores'}</h2>
+          <p>La edición requiere una cuenta autorizada como editora o administradora en el proyecto Web QA. Los permisos se comprueban de nuevo en la base de datos.</p>
+          {qaAuthState === 'loading' ? <p role="status">Comprobando sesión…</p> : null}
+          {qaAuthState === 'anonymous' ? (
+            <form className="cms-auth-gate__form" onSubmit={(event) => void handleQaSignIn(event)}>
+              <label>Correo de la cuenta QA<input autoComplete="username" onChange={(event) => setQaEmail(event.target.value)} required type="email" value={qaEmail} /></label>
+              <label>Contraseña<input autoComplete="current-password" onChange={(event) => setQaPassword(event.target.value)} required type="password" value={qaPassword} /></label>
+              <button className="action-button" disabled={qaAuthBusy} type="submit">{qaAuthBusy ? 'Conectando…' : 'Iniciar sesión'}</button>
+            </form>
+          ) : null}
+          {qaAuthState === 'denied' ? <button className="action-button action-button-muted" onClick={() => setQaAuthState('anonymous')} type="button">Usar otra cuenta</button> : null}
+          {qaAuthError ? <p role="alert" className="cms-auth-gate__error">{qaAuthError}</p> : null}
+          {localError ? <p role="alert" className="cms-auth-gate__error">{localError}</p> : null}
+        </section>
+      </AdminShell>
+    )
+  }
 
   const handleSave = async () => {
     setLocalError('')
     try {
       await saveDocument()
-      success('Cambios guardados', 'La copia local ya refleja la ultima version del contenido.')
+      success('Borrador guardado', sharedMode ? 'El borrador quedó guardado en Supabase Web QA. Aún requiere publicación.' : 'La copia local ya refleja la última versión del contenido.')
     } catch (error) {
       setLocalError(error instanceof Error ? error.message : 'No se pudo guardar el documento.')
       toastError('No se pudo guardar', 'Revisa el contenido antes de intentarlo otra vez.')
+    }
+  }
+
+  const handlePublish = async () => {
+    if (!sharedMode || !canPublishSharedCms() || hasUnsavedChanges) return
+    setLocalError('')
+    try {
+      await publishDocument()
+      success('Contenido publicado', 'La Preview protegida ya puede leer esta versión. Production no cambia.')
+    } catch (error) {
+      setLocalError(error instanceof Error ? error.message : 'No se pudo publicar el documento en Preview.')
+      toastError('No se pudo publicar', 'Supabase Web QA rechazó la publicación o no está configurado.')
     }
   }
 
@@ -106,14 +217,14 @@ function ContentStudioPage() {
     setLocalError('')
     confirm({
       title: 'Reiniciar el estudio',
-      description: 'Se eliminaran todos los overrides guardados en este entorno local.',
+      description: sharedMode ? 'Se crearán borradores con el contenido base para cada documento modificado. No se publicará ningún cambio.' : 'Se eliminarán todos los overrides guardados en este entorno local.',
       cancelLabel: 'Cancelar',
       confirm: { label: 'Reiniciar todo', intent: 'danger' },
       intent: 'danger',
       onConfirm: async () => {
         try {
           await resetAll()
-          success('Estudio reiniciado', 'Los cambios locales se han limpiado.')
+          success('Estudio reiniciado', sharedMode ? 'Los documentos modificados volvieron al contenido base como borradores de QA.' : 'Los cambios locales se han limpiado.')
         } catch (error) {
           setLocalError(error instanceof Error ? error.message : 'No se pudo reiniciar la copia local.')
         }
@@ -123,8 +234,8 @@ function ContentStudioPage() {
 
   const handleRestoreRevision = (revisionId: string, updatedAt: string) => {
     confirm({
-      title: 'Restaurar versión local',
-      description: `Se aplicará la versión guardada el ${new Date(updatedAt).toLocaleString('es-ES')}. La revisión actual seguirá en el historial de este navegador.`,
+      title: sharedMode ? 'Restaurar borrador de QA' : 'Restaurar versión local',
+      description: sharedMode ? `Se guardará como borrador una copia de la versión del ${new Date(updatedAt).toLocaleString('es-ES')}.` : `Se aplicará la versión guardada el ${new Date(updatedAt).toLocaleString('es-ES')}. La revisión actual seguirá en el historial de este navegador.`,
       cancelLabel: 'Cancelar',
       confirm: { label: 'Restaurar versión', intent: 'default' },
       intent: 'default',
@@ -132,7 +243,7 @@ function ContentStudioPage() {
         setLocalError('')
         try {
           await restoreDocumentRevision(revisionId)
-          success('Versión restaurada', 'La revisión se aplicó al borrador local de este navegador.')
+          success('Versión restaurada', sharedMode ? 'La revisión se guardó como borrador compartido de QA.' : 'La revisión se aplicó al borrador local de este navegador.')
         } catch (error) {
           setLocalError(error instanceof Error ? error.message : 'No se pudo restaurar la versión local.')
         }
@@ -144,7 +255,7 @@ function ContentStudioPage() {
     setLocalError('')
     try {
       await exportSnapshot()
-      success('Respaldo exportado', 'Ya tienes una copia local del estado actual del estudio.')
+      success('Respaldo exportado', sharedMode ? 'Ya tienes un archivo local con los borradores compartidos de QA.' : 'Ya tienes una copia local del estado actual del estudio.')
     } catch (error) {
       setLocalError(error instanceof Error ? error.message : 'No se pudo exportar el respaldo.')
     }
@@ -181,17 +292,30 @@ function ContentStudioPage() {
 
   return (
     <AdminShell
-      description="Editor interno de contenido para revisar zonas, pricing, catalogo, motion y contenido desde una copia local."
+      description={sharedMode ? 'CMS compartido de Preview conectado al proyecto aislado Ridaos Web QA.' : 'Editor interno de contenido para revisar zonas, pricing, catalogo, motion y contenido desde una copia local.'}
       title="Estudio de contenido"
     >
       <CmsStudioSummary modifiedZones={modifiedZones} totalDocuments={documents.length} totalZones={allZones.length} />
 
       <div className="admin-overview-strip cms-studio-strip">
         <article className="content-card admin-overview-card cms-studio-banner">
-          <p className="section-label">Borrador local de este navegador</p>
-          <h3>Los cambios se guardan en este navegador; no se publican.</h3>
-          <p>Los borradores se conservan en el almacenamiento local de este navegador. No se sincronizan con un servidor ni cambian el sitio publicado.</p>
-          <div className="catalog-card-actions cms-preview-actions">
+          {sharedMode ? (
+            <>
+              <p className="section-label">Borrador compartido · Ridaos Web QA</p>
+              <h3>El sitio solo lee documentos publicados; guardar crea un borrador.</h3>
+              <p>Las revisiones compartidas quedan en Supabase QA y se filtran mediante RLS. Las cuentas editoras guardan borradores; solo una cuenta administradora puede publicar en Preview.</p>
+              <div className="catalog-card-actions cms-preview-actions">
+                <span className="status-badge status-info">Sesión QA · {getWebQaStoredSession()?.user.email ?? 'activa'}</span>
+                <a className="action-button action-link-button" href="?cmsPreview=1#/">Revisar contenido publicado</a>
+                <button className="action-button action-button-muted" onClick={() => void handleQaSignOut()} type="button">Cerrar sesión QA</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="section-label">Borrador local de este navegador</p>
+              <h3>Los cambios se guardan en este navegador; no se publican.</h3>
+              <p>Los borradores se conservan en el almacenamiento local de este navegador. No se sincronizan con un servidor ni cambian el sitio publicado.</p>
+              <div className="catalog-card-actions cms-preview-actions">
             <span className={`status-badge ${previewEnabled ? 'status-info' : 'status-muted'}`}>
               Vista previa local {previewEnabled ? 'activa' : 'inactiva'}
             </span>
@@ -219,11 +343,13 @@ function ContentStudioPage() {
               Revisar home con borradores
             </a>
           </div>
+            </>
+          )}
         </article>
         <article className="content-card admin-overview-card cms-studio-banner">
-          <p className="section-label">Siguiente capa</p>
-          <h3>Contrato listo para una capa de contenido conectada.</h3>
-          <p>La UI trabaja contra un repositorio desacoplado, no contra componentes ni archivos fuente.</p>
+          <p className="section-label">{sharedMode ? 'Límite de alcance' : 'Siguiente capa'}</p>
+          <h3>{sharedMode ? 'El CMS no controla precios ni pagos.' : 'Contrato listo para una capa de contenido conectada.'}</h3>
+          <p>{sharedMode ? 'Catálogo editorial y textos comparten borradores. Precios, stock y pedidos siguen en sus sistemas existentes; DTI conserva su backend independiente.' : 'La UI trabaja contra un repositorio desacoplado, no contra componentes ni archivos fuente.'}</p>
         </article>
       </div>
 
@@ -242,7 +368,7 @@ function ContentStudioPage() {
             <input accept="application/json" aria-label="Importar contenido JSON" className="sr-only" onChange={handleImportChange} ref={importRef} type="file" />
           </div>
         }
-        description="Edita borradores locales, busca por zona y guarda o exporta una copia de este navegador."
+        description={sharedMode ? 'Edita borradores compartidos de QA, busca por zona y revisa el historial común.' : 'Edita borradores locales, busca por zona y guarda o exporta una copia de este navegador.'}
         title="Zonas editables"
       >
         <AdminFilterBar>
@@ -276,8 +402,13 @@ function ContentStudioPage() {
             selectedDocument ? (
               <div className="catalog-card-actions">
                 <button className="action-button" disabled={!hasUnsavedChanges} onClick={handleSave} type="button">
-                  Guardar cambios
+                  {sharedMode ? 'Guardar borrador' : 'Guardar cambios'}
                 </button>
+                {sharedMode && canPublishSharedCms() ? (
+                  <button className="action-button" disabled={hasUnsavedChanges} onClick={() => void handlePublish()} type="button">
+                    Publicar en Preview
+                  </button>
+                ) : null}
                 <button className="action-button action-button-muted" onClick={handleReset} type="button">
                   Restablecer documento
                 </button>
@@ -306,7 +437,7 @@ function ContentStudioPage() {
                   </div>
                   <div>
                     <p className="section-label">Estado</p>
-                    <strong>{selectedZone.status === 'modified' ? 'Editado localmente' : 'Version base'}</strong>
+                    <strong>{selectedZone.status === 'modified' ? (sharedMode ? 'Borrador QA' : 'Editado localmente') : 'Version base'}</strong>
                   </div>
                   <div>
                     <p className="section-label">Actualizado</p>
@@ -341,9 +472,9 @@ function ContentStudioPage() {
               </article>
 
               <details className="cms-json-advanced cms-revision-history">
-                <summary>Historial local · {documentHistory.length} versiones</summary>
+                <summary>{sharedMode ? 'Historial compartido QA' : 'Historial local'} · {documentHistory.length} versiones</summary>
                 <article className="content-card cms-revision-history__body">
-                  <p>Las versiones se guardan solo en este navegador (máximo 20 por documento). No son un historial compartido.</p>
+                  <p>{sharedMode ? 'Las versiones se guardan en Supabase Web QA y están sujetas a RLS.' : 'Las versiones se guardan solo en este navegador (máximo 20 por documento). No son un historial compartido.'}</p>
                   {documentHistory.length === 0 ? (
                     <p>Aún no hay versiones guardadas para este documento.</p>
                   ) : (

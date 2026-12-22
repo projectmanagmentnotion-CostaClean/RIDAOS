@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+
+const runtime = readFileSync(new URL('../src/config/runtime.ts', import.meta.url), 'utf8')
+const client = readFileSync(new URL('../src/infrastructure/supabase/webQaRestClient.ts', import.meta.url), 'utf8')
+const repository = readFileSync(new URL('../src/features/cms/services/futureSupabaseContentRepository.ts', import.meta.url), 'utf8')
+const hook = readFileSync(new URL('../src/features/cms/hooks/useContentStudio.ts', import.meta.url), 'utf8')
+const preview = readFileSync(new URL('../src/features/cms-preview/providers/CmsPreviewProvider.tsx', import.meta.url), 'utf8')
+const auth = readFileSync(new URL('../src/infrastructure/supabase/auth.supabaseRepository.ts', import.meta.url), 'utf8')
+const contentStudio = readFileSync(new URL('../src/admin/pages/ContentStudioPage.tsx', import.meta.url), 'utf8')
+const migration = readFileSync(new URL('../supabase/migrations/20261222_web_qa_cms_permissions_and_fk_indexes.sql', import.meta.url), 'utf8')
+
+test('shared CMS remains disabled by default and can only be enabled explicitly', () => {
+  assert.match(runtime, /VITE_RIDAOS_CMS_MODE/)
+  assert.match(runtime, /return value === 'shared' \? 'shared' : 'local'/)
+  assert.match(hook, /runtimeConfig\.cmsMode === 'shared'/)
+})
+
+test('Web QA REST adapter rejects targets outside the dedicated Ridaos Web QA project', () => {
+  assert.match(client, /EXPECTED_WEB_QA_URL = 'https:\/\/hwkkuhsbizcqsakxahyk\.supabase\.co'/)
+  assert.match(client, /url !== EXPECTED_WEB_QA_URL/)
+  assert.doesNotMatch(client, /service[_-]?role|VITE_SUPABASE_URL/)
+})
+
+test('shared CMS reads through RLS and saves drafts through the guarded document table', () => {
+  assert.match(repository, /web_content_documents\?/)
+  assert.match(repository, /on_conflict: 'source_path'/)
+  assert.match(repository, /status: 'draft'/)
+  assert.match(repository, /web_content_revisions\?/)
+  assert.match(repository, /async publishDocument[\s\S]*?status: 'published'/)
+  assert.doesNotMatch(repository, /web_orders|stripe|service[_-]?role/i)
+})
+
+test('public page hydration can read published CMS content but never asks for drafts', () => {
+  assert.match(preview, /status: 'eq\.published'/)
+  assert.match(preview, /web_content_documents\?/)
+  assert.doesNotMatch(preview, /status: 'eq\.draft'/)
+})
+
+test('CMS sign-in requires trusted app_metadata roles and never promotes user metadata', () => {
+  assert.match(contentStudio, /user\.app_metadata\?\.ridaos_web_roles/)
+  assert.match(contentStudio, /roles\.includes\('content_editor'\) \|\| roles\.includes\('admin'\)/)
+  assert.match(contentStudio, /roles\.includes\('admin'\)/)
+  assert.match(contentStudio, /Publicar en Preview/)
+  assert.match(auth, /user\.app_metadata\?\.ridaos_web_roles/)
+  assert.doesNotMatch(auth, /user_metadata|VITE_WEB_QA_SUPABASE_SERVICE/i)
+})
+
+test('follow-up QA migration lets editors save drafts but leaves publication admin-only', () => {
+  assert.match(migration, /using \([\s\S]*?ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?ridaos_web_has_staff_role\('admin'\)/i)
+  assert.match(migration, /with check \([\s\S]*?status = 'draft' and public\.ridaos_web_has_staff_role\('content_editor'\)[\s\S]*?public\.ridaos_web_has_staff_role\('admin'\)/i)
+  assert.equal((migration.match(/create index if not exists/g) ?? []).length, 5)
+  assert.doesNotMatch(migration, /drop table|delete from/i)
+})

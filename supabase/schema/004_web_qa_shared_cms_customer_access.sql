@@ -1,6 +1,7 @@
 -- RIDAOS Web QA schema applied only to the isolated Free project
--- `hwkkuhsbizcqsakxahyk` through its authenticated SQL Editor. The indexes
--- below are a follow-up pending an authorized migration channel.
+-- `hwkkuhsbizcqsakxahyk` through its authenticated SQL Editor. Indexes and
+-- the editor update-policy correction are follow-up items in the additive
+-- migration `20261222_web_qa_cms_permissions_and_fk_indexes.sql`.
 -- Does not replace DTI order/payment tables or the existing business system.
 -- Prices, stock, payment state, fulfilment and invoices remain authoritative in
 -- their existing systems. Customer order links are written by trusted server
@@ -197,7 +198,7 @@ create policy web_content_staff_insert_drafts
 create policy web_content_staff_update_drafts
   on public.web_content_documents for update to authenticated
   using (
-    (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
+    public.ridaos_web_has_staff_role('content_editor')
     or public.ridaos_web_has_staff_role('admin')
   )
   with check (
@@ -243,7 +244,7 @@ create policy web_catalog_staff_insert_drafts
 create policy web_catalog_staff_update_drafts
   on public.web_catalog_entries for update to authenticated
   using (
-    (status = 'draft' and public.ridaos_web_has_staff_role('content_editor'))
+    public.ridaos_web_has_staff_role('content_editor')
     or public.ridaos_web_has_staff_role('admin')
   )
   with check (

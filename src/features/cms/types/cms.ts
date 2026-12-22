@@ -49,6 +49,7 @@ export type CmsRepository = {
   getDocumentBySourcePath: (sourcePath: string) => Promise<CmsDocument | null>
   getDocumentHistory: (sourcePath: string) => Promise<CmsHistoryRevision[]>
   saveDocument: (sourcePath: string, payload: unknown) => Promise<CmsDocument>
+  publishDocument: (sourcePath: string, payload: unknown) => Promise<CmsDocument>
   resetDocument: (sourcePath: string) => Promise<CmsDocument>
   restoreDocumentRevision: (sourcePath: string, revisionId: string) => Promise<CmsDocument>
   resetAll: () => Promise<void>

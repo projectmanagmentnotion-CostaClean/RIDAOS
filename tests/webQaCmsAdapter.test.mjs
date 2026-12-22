@@ -21,6 +21,12 @@ test('shared CMS remains disabled by default and can only be enabled explicitly'
   assert.match(hook, /runtimeConfig\.cmsMode === 'shared'/)
 })
 
+test('CMS status panel identifies the shared QA repository when shared mode is active', () => {
+  assert.match(contentStudio, /sharedMode \? 'Repositorio compartido' : 'Repositorio activo'/)
+  assert.match(contentStudio, /sharedMode \? 'Supabase Web QA' : 'Repositorio local de contenido'/)
+  assert.match(contentStudio, /sharedMode \? 'Sin Production' : 'Inactiva'/)
+})
+
 test('shared Web QA CMS is limited to the exact protected Preview alias and localhost', () => {
   assert.equal(resolveCmsMode('shared', 'ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app'), 'shared')
   assert.equal(resolveCmsMode('shared', 'localhost'), 'shared')

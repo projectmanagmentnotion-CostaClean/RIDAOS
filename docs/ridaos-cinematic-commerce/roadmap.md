@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — Phase 13P CMS repository status accuracy · 2026-12-22
+
+The CMS status panel now matches the active mode: shared QA names the Supabase Web QA repository and states that publication is confined to QA; local mode says remote synchronization is inactive. Added a focused regression assertion. Verification: full suite 255/255 PASS, lint PASS, TypeScript/Vite build PASS (1,964 modules), diff check PASS. No Preview environment values or remote services changed.
+
 ## Resume update — Phase 13O shared CMS conflict protection · 2026-12-22
 
 Shared CMS writes now use optimistic concurrency: updates are conditional on the `updated_at` version loaded by the editor, and first saves use a non-upsert insert so a concurrent creation cannot be silently replaced. Save, publish, reset, restore and import paths carry the expected version. A stale write returns a safe conflict; the editor reloads the remote baseline while retaining the user's local draft for review. Verification: full suite 254/254 PASS, lint PASS, TypeScript/Vite build PASS (1,964 modules), diff check PASS. This is local implementation evidence only; Preview variables, live Supabase permissions and two-editor network behavior remain unverified. No remote service or Production setting changed.

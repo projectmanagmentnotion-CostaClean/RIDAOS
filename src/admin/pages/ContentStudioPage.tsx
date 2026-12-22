@@ -517,20 +517,20 @@ function ContentStudioPage() {
           <div className="admin-list-card cms-status-stack">
             <article className="admin-list-row">
               <div>
-                <strong>Repositorio activo</strong>
-                <p>Repositorio local de contenido</p>
+                <strong>{sharedMode ? 'Repositorio compartido' : 'Repositorio activo'}</strong>
+                <p>{sharedMode ? 'Supabase Web QA' : 'Repositorio local de contenido'}</p>
               </div>
               <div className="admin-list-row-meta">
-                <span className="status-badge status-info">Local</span>
+                <span className="status-badge status-info">{sharedMode ? 'QA compartido' : 'Local'}</span>
               </div>
             </article>
             <article className="admin-list-row">
               <div>
-                <strong>Contrato futuro</strong>
-                <p>Repositorio conectado futuro</p>
+                <strong>{sharedMode ? 'Límite de publicación' : 'Sincronización remota'}</strong>
+                <p>{sharedMode ? 'Los cambios publicados aquí se limitan a QA.' : 'No está disponible en este modo local.'}</p>
               </div>
               <div className="admin-list-row-meta">
-                <span className="status-badge status-muted">Reservado</span>
+                <span className={`status-badge ${sharedMode ? 'status-warning' : 'status-muted'}`}>{sharedMode ? 'Sin Production' : 'Inactiva'}</span>
               </div>
             </article>
             <article className="admin-list-row">

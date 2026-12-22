@@ -1,5 +1,14 @@
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
+
+- Rechecked the complete Phase 13 owner brief against current source and the 13B/13C checkpoint. The admin shell, navigation, local CMS editing/preview and explicit demo states exist. Shared CMS publication, general checkout/Stripe Payment Element, customer accounts and general server-enforced Auth/RLS/roles/MFA are not implemented. Do not mark the Phase 13 objective or RC complete.
+- After explicit owner approval, removed only the project-level Preview-wide `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` rows in the Vercel UI. Reloaded the settings page and verified neither has a general row; entries scoped to `feat/ridaos-cinematic-commerce-phase-01` and the separate DTI candidate branch remain. No values were revealed, changed, copied or redeployed.
+- Current stable deployment remains an archive without a Git source branch; `/api/qa/` is excluded and the guarded Brevo QA endpoint returns 404. No sandbox request or email was sent. The guard was not weakened.
+- Scope blockers: rotate only the Ridaos-branch transactional API key through Vercel (never chat), use a protected branch-bound Preview that includes the QA probe, then perform at most the already-authorized no-delivery probe. General CMS/customer/commerce integrations need a separate non-DTI QA project and approved Auth/RLS/data model. Privacy/consent and provider readiness still gate quote delivery. Production, `main`, DNS, Stripe, Supabase and Brevo were not changed.
+- DDF local adoption remains 1.1.0; the project lesson script is absent, so a local retrospective was recorded using `framework/FEEDBACK.md`. No transferable lesson or master-framework PR is proposed.
+- Starting source HEAD was `d0c3f5c968c8994009dff7e03c3aa5624e4b9a05`; this checkpoint update is documentation-only and is committed separately. No app build or test rerun was needed because no source or test files changed.
+
 ## Resume update — catalog category draft preview · 2026-12-22
 
 - Connected the existing `CATALOG_FILTERS` local CMS draft fields (`label`, `description`) to the seven public catalog family cards. Category keys map explicitly to families; shared `papeleria` updates both descriptions while preserving “Tarjetas de visita” and “Flyers personalizados” as separate titles. Routes and other family fields are not editable through this adapter.

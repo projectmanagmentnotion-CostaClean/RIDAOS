@@ -1,8 +1,16 @@
 # Master roadmap
 
+## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
+
+Phase 13 implementation status was rechecked against the owner's full Phase 13 brief. Phase 13B currently has a truthful shell, route grouping, functional local editors, filters and sample operations; the Content Studio remains browser-local. CMS publication, general ecommerce checkout, customer accounts and server-enforced roles/RLS are not complete. Existing DTI safeguards and prior DTI QA evidence remain scoped to DTI and do not certify the current Preview. Local code work must keep sample data labelled and must not extend DTI QA into a general backend.
+
+Following the owner's approval, only the two project-level Preview-wide rows `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` were removed in Vercel. The Vercel Environment Variables page was reloaded and shows no general row for either name; branch-scoped entries, including the Ridaos Phase 13 branch entries and the separate DTI candidate branch entries, remain. No values were revealed, edited, copied or redeployed. The QA probe still returns 404 on the current archive deployment because its source branch is absent and `/api/qa/` is excluded; do not weaken its source guard. No email was sent. Production, `main`, DNS, Stripe, Supabase and Brevo were not changed.
+
+Release remains NO-GO. To resume safely: use a branch-bound protected Preview with the existing QA probe included; have the owner rotate the branch-scoped transactional key through Vercel without sharing it in chat; resolve approved privacy/consent and provider readiness; and establish a separately authorized general QA/Auth/RLS boundary before any shared CMS, accounts or non-DTI commerce integration. No new development-framework lesson is proposed from this check; local retrospective records the scope and secret-isolation evidence.
+
 ## Resume update — Brevo Preview scope and QA route · 2026-12-22
 
-Read-only Vercel inventory shows `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` both have Preview-wide entries as well as branch-scoped entries. Their branch-scoped metadata comments set 22/12/2026 as the expiry date; the last authorized sandbox probe returned provider HTTP 401, and no credential value was read. The new archive deployment has no Git branch binding, and `.vercelignore` excludes `api/qa/`; an authenticated GET to the stable alias's Brevo probe therefore returns 404. No sandbox request, environment change, or email was made. Do not retry until the owner rotates only the intended branch key and an authorized branch-bound Preview can include the protected probe. Owner review is required for the existing Preview-wide key scopes; no env rows were removed or widened. Phase 13 remains open and RC NO-GO.
+Earlier read-only Vercel inventory showed Preview-wide rows for both names in addition to branch-scoped entries. This snapshot was superseded by the 2026-12-22 authorized removal recorded above. The branch metadata comments then showed 22/12/2026 expiry; the previous sandbox probe returned provider HTTP 401 and no credential value was read. The archive has no Git branch binding, and `.vercelignore` excludes `api/qa/`; an authenticated GET to the stable alias's Brevo probe returned 404. No sandbox request or email was made. Phase 13 remains open and RC NO-GO.
 
 ## Resume update — catalog category draft preview · 2026-12-21
 

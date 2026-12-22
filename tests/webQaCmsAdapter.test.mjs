@@ -63,4 +63,6 @@ test('QA customer area scopes profile and existing DTI order links to the signed
   assert.doesNotMatch(customerRepo, /web_customer_order_links[\s\S]*?method: 'POST'/)
   assert.match(accountPage, /session\.user\.role !== 'customer'/)
   assert.match(accountPage, /No se muestran estados, importes ni archivos aquí/)
+  assert.match(accountPage, /!sharedQaEnabled \? \(/)
+  assert.match(accountPage, /ÁREA CLIENTE · DTI/)
 })

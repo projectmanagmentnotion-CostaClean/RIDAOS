@@ -1,5 +1,13 @@
 export const adminControlAreas = [
   {
+    title: 'Proyecto de datos QA',
+    status: 'Aislado · Free',
+    detail: 'Ridaos Web QA está provisionado en París. El esquema y la conexión aún no están activos; los cambios del CMS siguen guardándose en este navegador.',
+    href: '#/admin/content',
+    action: 'Continuar edición local',
+    kind: 'notice',
+  },
+  {
     title: 'Ecommerce',
     status: 'Alcance limitado',
     detail: 'La compra directa sigue reservada a DTI. Los demás servicios mantienen el flujo de presupuesto.',
@@ -10,7 +18,7 @@ export const adminControlAreas = [
   {
     title: 'Contenidos',
     status: 'Borradores locales',
-    detail: 'El editor permite revisar contenido y guardar borradores en este navegador. No publica cambios.',
+    detail: 'El editor permite revisar contenido y guardar borradores en este navegador. El esquema de QA está en validación y todavía no publica ni sincroniza cambios.',
     href: '#/admin/content',
     action: 'Abrir editor de contenido',
     kind: 'ready',

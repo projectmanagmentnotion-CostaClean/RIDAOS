@@ -34,8 +34,8 @@ function AdminControlCenterPage() {
       <section aria-labelledby="control-center-next-title" className="admin-control-next">
         <div>
           <p className="section-label">SIGUIENTE PASO DE IMPLEMENTACIÓN</p>
-          <h2 id="control-center-next-title">Validar CMS y cuentas en QA dedicado</h2>
-          <p>Ridaos Web QA ya está provisionado en una organización Free independiente. El proyecto DTI sigue aislado; el CMS local no se sincroniza hasta validar y conectar el esquema y la autenticación.</p>
+          <h2 id="control-center-next-title">Activar la conexión compartida de Web QA</h2>
+          <p>El proyecto independiente y su esquema base están preparados. Para revisar el CMS compartido y las cuentas de prueba desde la Preview, faltan una migración de índices y variables limitadas a esta rama. DTI continúa aislado.</p>
         </div>
         <a className="action-button action-link-button" href="#/admin/content">Continuar con contenidos</a>
       </section>

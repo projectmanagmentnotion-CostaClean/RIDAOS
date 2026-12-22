@@ -2,7 +2,7 @@ export const adminControlAreas = [
   {
     title: 'Proyecto de datos QA',
     status: 'Aislado · Free',
-    detail: 'Ridaos Web QA está provisionado en París. El esquema y la conexión aún no están activos; los cambios del CMS siguen guardándose en este navegador.',
+    detail: 'Ridaos Web QA está provisionado en París y el esquema base ya está aplicado. La Preview aún no está conectada: faltan una migración de índices y variables exclusivas para la rama QA.',
     href: '#/admin/content',
     action: 'Continuar edición local',
     kind: 'notice',
@@ -18,15 +18,15 @@ export const adminControlAreas = [
   {
     title: 'Contenidos',
     status: 'Borradores locales',
-    detail: 'El editor permite revisar contenido y guardar borradores en este navegador. El esquema de QA está en validación y todavía no publica ni sincroniza cambios.',
+    detail: 'El editor compartido y los permisos están implementados. Hasta configurar la Preview QA, los borradores siguen guardándose en este navegador y no se publican ni sincronizan.',
     href: '#/admin/content',
     action: 'Abrir editor de contenido',
     kind: 'ready',
   },
   {
     title: 'Área del cliente',
-    status: 'Conexión pendiente',
-    detail: 'La autenticación, los pedidos y los presupuestos todavía no comparten una cuenta de cliente.',
+    status: 'QA preparado · sin usuarios',
+    detail: 'El perfil y las referencias de pedidos ya están conectados al esquema aislado. Falta configurar la Preview QA y provisionar cuentas de prueba autorizadas; no se muestran datos de pedidos ni se crean pedidos desde aquí.',
     kind: 'pending',
   },
   {

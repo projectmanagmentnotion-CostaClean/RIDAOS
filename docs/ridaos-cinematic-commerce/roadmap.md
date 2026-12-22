@@ -24,6 +24,10 @@ Shared CMS mode now requires both the explicit `VITE_RIDAOS_CMS_MODE=shared` set
 
 The shared QA REST/Auth client now repeats the exact-host check before every request, not just when resolving the application mode. This prevents a future caller outside the CMS from reaching the isolated QA project on a public or unrelated host. Verification: full suite 252/252 PASS; lint and TypeScript/Vite build (1,964 modules) PASS; diff check PASS. No Preview or database change.
 
+## Resume update — Phase 13M quote-state disclosure · 2026-12-22
+
+The Web Control Center no longer describes the general quote path as an active intake flow. It now says non-DTI quotes remain browser-local drafts that are neither persisted nor sent, while direct purchase remains DTI-only. The dashboard links to the draft form. Verification: full suite 252/252 PASS; lint, TypeScript/Vite build (1,964 modules) and diff check PASS. No service state changed.
+
 ## Resume update — Phase 13E actual QA state · 2026-12-22
 
 The separate Free organization and `Ridaos Web QA` project are healthy in Paris (`eu-west-3`, ref `hwkkuhsbizcqsakxahyk`). The minimal schema was applied through the authenticated SQL Editor. Catalog verification found five RLS-enabled tables, 16 policies, three `SECURITY INVOKER` helper functions and two active content audit triggers. Supabase Advisor's overlapping SELECT policies and public execution of `rls_auto_enable()` were corrected; these findings disappeared. Five foreign-key indexes are included in the local schema file but remain unapplied because Supabase MCP migration calls for the new org returned permission denied. Do not claim advisor/index clearance until those indexes are applied and rechecked.

@@ -9,10 +9,10 @@ export const adminControlAreas = [
   },
   {
     title: 'Ecommerce',
-    status: 'Alcance limitado',
-    detail: 'La compra directa sigue reservada a DTI. Los demás servicios mantienen el flujo de presupuesto.',
-    href: '#/admin/orders',
-    action: 'Ver pedidos de muestra',
+    status: 'Borrador local · DTI-only',
+    detail: 'La compra directa sigue reservada a DTI. Los presupuestos de otros servicios se preparan en el navegador y todavía no se guardan ni se envían.',
+    href: '#/solicitar-presupuesto',
+    action: 'Abrir borrador de presupuesto',
     kind: 'notice',
   },
   {

@@ -237,7 +237,7 @@ export function useContentStudio(): UseContentStudioState {
       return
     }
 
-    const saved = await contentRepository.saveDocument(selectedDocument.sourcePath, effectiveDraft.payload)
+    const saved = await contentRepository.saveDocument(selectedDocument.sourcePath, effectiveDraft.payload, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => (document.sourcePath === saved.sourcePath ? saved : document)))
     const nextZones = await contentRepository.getZones()
     setAllZones(nextZones)
@@ -248,7 +248,7 @@ export function useContentStudio(): UseContentStudioState {
 
   const publishDocument = useCallback(async () => {
     if (!selectedDocument) return
-    const published = await contentRepository.publishDocument(selectedDocument.sourcePath, effectiveDraft.payload)
+    const published = await contentRepository.publishDocument(selectedDocument.sourcePath, effectiveDraft.payload, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => document.sourcePath === published.sourcePath ? published : document))
     setAllZones(await contentRepository.getZones())
     setDraftState(buildDraftFromDocument(published))
@@ -261,7 +261,7 @@ export function useContentStudio(): UseContentStudioState {
       return
     }
 
-    const reset = await contentRepository.resetDocument(selectedDocument.sourcePath)
+    const reset = await contentRepository.resetDocument(selectedDocument.sourcePath, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => (document.sourcePath === reset.sourcePath ? reset : document)))
     const nextZones = await contentRepository.getZones()
     setAllZones(nextZones)
@@ -272,7 +272,7 @@ export function useContentStudio(): UseContentStudioState {
 
   const restoreDocumentRevision = useCallback(async (revisionId: string) => {
     if (!selectedDocument) return
-    const restored = await contentRepository.restoreDocumentRevision(selectedDocument.sourcePath, revisionId)
+    const restored = await contentRepository.restoreDocumentRevision(selectedDocument.sourcePath, revisionId, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => (document.sourcePath === restored.sourcePath ? restored : document)))
     setAllZones(await contentRepository.getZones())
     setDocumentHistoryState({ sourcePath: restored.sourcePath, revisions: await contentRepository.getDocumentHistory(restored.sourcePath) })

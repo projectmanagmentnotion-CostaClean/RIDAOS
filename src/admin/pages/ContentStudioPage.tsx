@@ -21,6 +21,7 @@ import { useLiveToast } from '../../features/live-feedback'
 import { runtimeConfig } from '../../config/runtime'
 import { supabaseAuthRepository } from '../../infrastructure/supabase/auth.supabaseRepository'
 import { getWebQaStoredSession } from '../../infrastructure/supabase/webQaRestClient'
+import { CmsDocumentConflictError } from '../../features/cms/services/futureSupabaseContentRepository'
 
 const filterOptions: Array<{ value: CmsDocumentType | 'all'; label: string }> = [
   { value: 'all', label: 'Todo' },
@@ -92,6 +93,12 @@ function ContentStudioPage() {
     const roles = Array.isArray(rawRoles) ? rawRoles : typeof rawRoles === 'string' ? [rawRoles] : []
     const roleMap = rawRoles && typeof rawRoles === 'object' && !Array.isArray(rawRoles) ? rawRoles as Record<string, unknown> : {}
     return roles.includes('admin') || roleMap.admin === true
+  }
+
+  const refreshAfterCmsConflict = async (error: unknown) => {
+    if (!(error instanceof CmsDocumentConflictError)) return false
+    await reload().catch(() => undefined)
+    return true
   }
 
   useEffect(() => {
@@ -177,8 +184,9 @@ function ContentStudioPage() {
       await saveDocument()
       success('Borrador guardado', sharedMode ? 'El borrador quedó guardado en Supabase Web QA. Aún requiere publicación.' : 'La copia local ya refleja la última versión del contenido.')
     } catch (error) {
+      const conflicted = await refreshAfterCmsConflict(error)
       setLocalError(error instanceof Error ? error.message : 'No se pudo guardar el documento.')
-      toastError('No se pudo guardar', 'Revisa el contenido antes de intentarlo otra vez.')
+      toastError(conflicted ? 'Documento actualizado por otra sesión' : 'No se pudo guardar', conflicted ? 'Tus ediciones locales se conservaron. Revisa la versión actual antes de volver a guardar.' : 'Revisa el contenido antes de intentarlo otra vez.')
     }
   }
 
@@ -189,8 +197,9 @@ function ContentStudioPage() {
       await publishDocument()
       success('Contenido publicado', 'La Preview protegida ya puede leer esta versión. Production no cambia.')
     } catch (error) {
+      const conflicted = await refreshAfterCmsConflict(error)
       setLocalError(error instanceof Error ? error.message : 'No se pudo publicar el documento en Preview.')
-      toastError('No se pudo publicar', 'Supabase Web QA rechazó la publicación o no está configurado.')
+      toastError(conflicted ? 'Documento actualizado por otra sesión' : 'No se pudo publicar', conflicted ? 'Tus ediciones locales se conservaron. Revisa la versión actual antes de volver a publicar.' : 'Supabase Web QA rechazó la publicación o no está configurado.')
     }
   }
 
@@ -207,6 +216,7 @@ function ContentStudioPage() {
           await resetDocument()
           success('Documento restablecido', 'La zona vuelve a su version base local.')
         } catch (error) {
+          await refreshAfterCmsConflict(error)
           setLocalError(error instanceof Error ? error.message : 'No se pudo resetear el documento.')
         }
       },
@@ -226,6 +236,7 @@ function ContentStudioPage() {
           await resetAll()
           success('Estudio reiniciado', sharedMode ? 'Los documentos modificados volvieron al contenido base como borradores de QA.' : 'Los cambios locales se han limpiado.')
         } catch (error) {
+          await refreshAfterCmsConflict(error)
           setLocalError(error instanceof Error ? error.message : 'No se pudo reiniciar la copia local.')
         }
       },
@@ -245,6 +256,7 @@ function ContentStudioPage() {
           await restoreDocumentRevision(revisionId)
           success('Versión restaurada', sharedMode ? 'La revisión se guardó como borrador compartido de QA.' : 'La revisión se aplicó al borrador local de este navegador.')
         } catch (error) {
+          await refreshAfterCmsConflict(error)
           setLocalError(error instanceof Error ? error.message : 'No se pudo restaurar la versión local.')
         }
       },
@@ -284,6 +296,7 @@ function ContentStudioPage() {
       await importSnapshot(file)
       success('Respaldo importado', 'El estudio ya refleja el contenido del archivo cargado.')
     } catch (error) {
+      await refreshAfterCmsConflict(error)
       setLocalError(error instanceof Error ? error.message : 'No se pudo importar el respaldo.')
     } finally {
       event.target.value = ''

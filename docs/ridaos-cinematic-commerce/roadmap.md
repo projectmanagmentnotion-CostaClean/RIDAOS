@@ -1,5 +1,9 @@
 # Master roadmap
 
+## Resume update — Phase 13O shared CMS conflict protection · 2026-12-22
+
+Shared CMS writes now use optimistic concurrency: updates are conditional on the `updated_at` version loaded by the editor, and first saves use a non-upsert insert so a concurrent creation cannot be silently replaced. Save, publish, reset, restore and import paths carry the expected version. A stale write returns a safe conflict; the editor reloads the remote baseline while retaining the user's local draft for review. Verification: full suite 254/254 PASS, lint PASS, TypeScript/Vite build PASS (1,964 modules), diff check PASS. This is local implementation evidence only; Preview variables, live Supabase permissions and two-editor network behavior remain unverified. No remote service or Production setting changed.
+
 ## Resume update — Phase 13G Control Center status correction · 2026-12-22
 
 The Web Control Center now reflects the verified QA state: the separate Free project and base schema are applied, while Preview branch configuration and the additive FK-index migration remain pending. The CMS shared adapter and customer profile/order-reference screen exist behind the explicit shared-QA mode; they are not live in Preview and no customer account has been provisioned. General ecommerce checkout and Brevo delivery remain incomplete. Verification after this copy-only correction: `npm test` 250/250 PASS, `npm run lint` PASS, `npm run build` (TypeScript + Vite, 1,962 modules) PASS, `git diff --check` PASS. No remote changes or deployment were made. Current source commit before this correction: `9c29c5216635b113c3306f01156bfe0b77297caf`.

@@ -9,6 +9,18 @@ export type WebQaSession = {
   user: { id: string; email?: string; app_metadata?: Record<string, unknown> }
 }
 
+export class WebQaRestError extends Error {
+  readonly status: number
+
+  constructor(status: number) {
+    super(status === 401 || status === 403
+      ? 'Supabase Web QA no autorizó la acción. Inicia sesión con una cuenta habilitada y revisa sus permisos.'
+      : `Supabase Web QA respondió con un error (${status}).`)
+    this.status = status
+    this.name = 'WebQaRestError'
+  }
+}
+
 type WebQaEnvironment = {
   url?: string
   anonKey?: string
@@ -100,10 +112,7 @@ export async function webQaRequest<T>(path: string, init: RequestInit = {}): Pro
     throw new Error('No se pudo conectar con Supabase Web QA. Comprueba la red y vuelve a intentarlo.')
   }
   if (!response.ok) {
-    const message = response.status === 401 || response.status === 403
-      ? 'Supabase Web QA no autorizó la acción. Inicia sesión con una cuenta habilitada y revisa sus permisos.'
-      : `Supabase Web QA respondió con un error (${response.status}).`
-    throw new Error(message)
+    throw new WebQaRestError(response.status)
   }
   if (response.status === 204) return undefined as T
   return await response.json() as T

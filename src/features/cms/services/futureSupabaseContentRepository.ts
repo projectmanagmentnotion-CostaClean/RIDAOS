@@ -4,7 +4,7 @@ import type { ContentRepository } from './contentRepository'
 import type { CmsDocument, CmsHistoryRevision, CmsSnapshot, CmsZoneStatus, CmsZoneView } from '../types/cms'
 import { cloneCmsPayload, stringifyCmsPayload } from '../utils/cmsSerialization'
 import { isCmsSnapshot } from '../utils/cmsValidation.mjs'
-import { webQaRequest } from '../../../infrastructure/supabase/webQaRestClient'
+import { webQaRequest, WebQaRestError } from '../../../infrastructure/supabase/webQaRestClient'
 
 type ContentRow = {
   id: string
@@ -23,6 +23,21 @@ type RevisionRow = {
 
 const defaultsByPath = new Map(cmsDefaultDocuments.map((document) => [document.sourcePath, document]))
 const changed = (baseline: unknown, current: unknown) => stringifyCmsPayload(baseline) !== stringifyCmsPayload(current)
+
+export class CmsDocumentConflictError extends Error {
+  constructor() {
+    super('Otra sesión guardó una versión más reciente. Este cambio no se guardó; se conservarán tus ediciones locales mientras revisas la versión actual.')
+    this.name = 'CmsDocumentConflictError'
+  }
+}
+
+function versionedDocumentParams(sourcePath: string, expectedUpdatedAt: string) {
+  return new URLSearchParams({
+    source_path: `eq.${sourcePath}`,
+    updated_at: `eq.${expectedUpdatedAt}`,
+    select: 'id,source_path,document_type,payload,status,updated_at',
+  })
+}
 
 function parseDocument(row: ContentRow): CmsDocument | null {
   const baseline = defaultsByPath.get(row.source_path)
@@ -80,50 +95,72 @@ export class FutureSupabaseContentRepository implements ContentRepository {
     return rows.map((row) => ({ id: row.id, updatedAt: row.created_at, payload: cloneCmsPayload(row.payload) })).reverse()
   }
 
-  async saveDocument(sourcePath: string, payload: unknown): Promise<CmsDocument> {
+  async saveDocument(sourcePath: string, payload: unknown, expectedUpdatedAt?: string | null): Promise<CmsDocument> {
     const baseline = defaultsByPath.get(sourcePath)
     if (!baseline) throw new Error(`Unknown CMS source path: ${sourcePath}`)
-    const params = new URLSearchParams({ on_conflict: 'source_path', select: 'id,source_path,document_type,payload,status,updated_at' })
-    const saved = await webQaRequest<ContentRow[]>(`/rest/v1/web_content_documents?${params}`, {
-      method: 'POST',
-      headers: { prefer: 'resolution=merge-duplicates,return=representation' },
-      body: JSON.stringify({ source_path: sourcePath, document_type: baseline.type, payload, status: 'draft' }),
-    })
-    const result = Array.isArray(saved) && saved[0] ? parseDocument(saved[0]) : null
+    if (expectedUpdatedAt === undefined) throw new Error('Falta la versión base del documento CMS de Web QA.')
+    const isNew = expectedUpdatedAt === null
+    const params = isNew
+      ? new URLSearchParams({ select: 'id,source_path,document_type,payload,status,updated_at' })
+      : versionedDocumentParams(sourcePath, expectedUpdatedAt)
+    let saved: ContentRow[]
+    try {
+      saved = await webQaRequest<ContentRow[]>(`/rest/v1/web_content_documents?${params}`, {
+        method: isNew ? 'POST' : 'PATCH',
+        headers: { prefer: 'return=representation' },
+        body: JSON.stringify({ ...(isNew ? { source_path: sourcePath } : {}), document_type: baseline.type, payload, status: 'draft' }),
+      })
+    } catch (error) {
+      if (error instanceof WebQaRestError && error.status === 409) throw new CmsDocumentConflictError()
+      throw error
+    }
+    if (!Array.isArray(saved) || !saved[0]) throw new CmsDocumentConflictError()
+    const result = parseDocument(saved[0])
     if (!result) throw new Error('Supabase Web QA no devolvió el documento guardado.')
     return result
   }
 
-  async publishDocument(sourcePath: string, payload: unknown): Promise<CmsDocument> {
+  async publishDocument(sourcePath: string, payload: unknown, expectedUpdatedAt?: string | null): Promise<CmsDocument> {
     const baseline = defaultsByPath.get(sourcePath)
     if (!baseline) throw new Error(`Unknown CMS source path: ${sourcePath}`)
-    const params = new URLSearchParams({ on_conflict: 'source_path', select: 'id,source_path,document_type,payload,status,updated_at' })
-    const published = await webQaRequest<ContentRow[]>(`/rest/v1/web_content_documents?${params}`, {
-      method: 'POST',
-      headers: { prefer: 'resolution=merge-duplicates,return=representation' },
-      body: JSON.stringify({ source_path: sourcePath, document_type: baseline.type, payload, status: 'published' }),
-    })
-    const result = Array.isArray(published) && published[0] ? parseDocument(published[0]) : null
+    if (expectedUpdatedAt === undefined) throw new Error('Falta la versión base del documento CMS de Web QA.')
+    const isNew = expectedUpdatedAt === null
+    const params = isNew
+      ? new URLSearchParams({ select: 'id,source_path,document_type,payload,status,updated_at' })
+      : versionedDocumentParams(sourcePath, expectedUpdatedAt)
+    let published: ContentRow[]
+    try {
+      published = await webQaRequest<ContentRow[]>(`/rest/v1/web_content_documents?${params}`, {
+        method: isNew ? 'POST' : 'PATCH',
+        headers: { prefer: 'return=representation' },
+        body: JSON.stringify({ ...(isNew ? { source_path: sourcePath } : {}), document_type: baseline.type, payload, status: 'published' }),
+      })
+    } catch (error) {
+      if (error instanceof WebQaRestError && error.status === 409) throw new CmsDocumentConflictError()
+      throw error
+    }
+    if (!Array.isArray(published) || !published[0]) throw new CmsDocumentConflictError()
+    const result = parseDocument(published[0])
     if (!result) throw new Error('Supabase Web QA no devolvió el documento publicado.')
     return result
   }
 
-  async resetDocument(sourcePath: string): Promise<CmsDocument> {
+  async resetDocument(sourcePath: string, expectedUpdatedAt?: string | null): Promise<CmsDocument> {
     const baseline = defaultsByPath.get(sourcePath)
     if (!baseline) throw new Error(`Unknown CMS source path: ${sourcePath}`)
-    return this.saveDocument(sourcePath, cloneCmsPayload(baseline.payload))
+    return this.saveDocument(sourcePath, cloneCmsPayload(baseline.payload), expectedUpdatedAt)
   }
 
-  async restoreDocumentRevision(sourcePath: string, revisionId: string): Promise<CmsDocument> {
+  async restoreDocumentRevision(sourcePath: string, revisionId: string, expectedUpdatedAt?: string | null): Promise<CmsDocument> {
     const revision = (await this.getDocumentHistory(sourcePath)).find((item) => item.id === revisionId)
     if (!revision) throw new Error('La revisión ya no está disponible en Supabase Web QA.')
-    return this.saveDocument(sourcePath, revision.payload)
+    return this.saveDocument(sourcePath, revision.payload, expectedUpdatedAt)
   }
 
   async resetAll(): Promise<void> {
     const documents = await this.getDocuments()
     for (const document of documents.filter((item) => item.isModified)) {
-      await this.resetDocument(document.sourcePath)
+      await this.resetDocument(document.sourcePath, document.updatedAt)
     }
   }
 
@@ -142,7 +179,11 @@ export class FutureSupabaseContentRepository implements ContentRepository {
     if (!isCmsSnapshot(snapshot)) throw new Error('Copia de seguridad CMS no válida.')
     const invalid = snapshot.records.find((record) => !defaultsByPath.has(record.sourcePath))
     if (invalid) throw new Error(`Unknown CMS document in backup: ${invalid.sourcePath}`)
-    for (const record of snapshot.records) await this.saveDocument(record.sourcePath, record.payload)
+    const currentByPath = new Map((await this.getDocuments()).map((document) => [document.sourcePath, document]))
+    for (const record of snapshot.records) {
+      const current = currentByPath.get(record.sourcePath)
+      await this.saveDocument(record.sourcePath, record.payload, current?.updatedAt ?? null)
+    }
   }
 }
 

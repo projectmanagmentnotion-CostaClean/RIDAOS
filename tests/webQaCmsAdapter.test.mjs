@@ -41,11 +41,20 @@ test('Web QA REST adapter rejects targets outside the dedicated Ridaos Web QA pr
 
 test('shared CMS reads through RLS and saves drafts through the guarded document table', () => {
   assert.match(repository, /web_content_documents\?/)
-  assert.match(repository, /on_conflict: 'source_path'/)
+  assert.match(repository, /method: isNew \? 'POST' : 'PATCH'/)
+  assert.match(repository, /updated_at: `eq\.\$\{expectedUpdatedAt\}`/)
+  assert.match(repository, /class CmsDocumentConflictError/)
+  assert.doesNotMatch(repository, /on_conflict: 'source_path'/)
   assert.match(repository, /status: 'draft'/)
   assert.match(repository, /web_content_revisions\?/)
   assert.match(repository, /async publishDocument[\s\S]*?status: 'published'/)
   assert.doesNotMatch(repository, /web_orders|stripe|service[_-]?role/i)
+})
+
+test('CMS surfaces a stale edit and refreshes the remote baseline without replacing the local draft', () => {
+  assert.match(hook, /selectedDocument\.updatedAt\)/)
+  assert.match(contentStudio, /refreshAfterCmsConflict/)
+  assert.match(contentStudio, /Tus ediciones locales se conservaron/)
 })
 
 test('public page hydration can read published CMS content but never asks for drafts', () => {

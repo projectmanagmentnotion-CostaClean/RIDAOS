@@ -59,6 +59,8 @@ test('content zone navigation activates only the selected product, service, or S
   assert.equal(isAdminNavigationItemActive(services, '#/admin/content?zone=CATALOG_PRODUCTS'), false)
   assert.equal(isAdminNavigationItemActive(seo, '#/admin/content?zone=CATALOG_PRODUCTS'), false)
   assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content?zone=CATALOG_PRODUCTS'), false)
+  assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content?zone=CATALOG_FILTERS'), true)
+  assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content?zone=UNKNOWN_ZONE'), true)
   assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content'), true)
   assert.equal(isAdminNavigationItemActive(services, '#/admin/content?zone=SERVICE_EDITORIALS&search=wrapping'), true)
 })
@@ -71,3 +73,4 @@ test('the legacy operations sample stays available without occupying Control Cen
   assert.equal(isAdminNavigationItemActive('#/admin', '#/admin/operations'), false)
   assert.equal(isAdminNavigationItemActive('#/admin/operations', '#/admin/operations'), true)
 })
+

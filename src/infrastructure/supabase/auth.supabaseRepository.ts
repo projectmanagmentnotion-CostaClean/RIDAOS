@@ -2,6 +2,7 @@ import type { AuthRepository } from '../../domain/auth/auth.repository'
 import type { AppRole } from '../../domain/auth/roles'
 import type { AuthSession, SignInInput } from '../../domain/auth/auth.types'
 import { resolveWebQaAppRole } from './resolveWebQaAppRole.mjs'
+import { withWebQaSessionExpiry } from './webQaSessionExpiry.mjs'
 import {
   clearWebQaSession,
   getWebQaStoredSession,
@@ -26,7 +27,8 @@ async function currentSession(): Promise<WebQaSession | null> {
         method: 'POST',
         body: JSON.stringify({ refresh_token: stored.refresh_token }),
       })
-      const next: WebQaSession = { ...refreshed, expires_at: Math.floor(Date.now() / 1000) + 3600 }
+      const next = withWebQaSessionExpiry(refreshed) as WebQaSession
+      if (!next?.access_token || !next.refresh_token || !next.user?.id) throw new Error('Supabase Web QA devolvió una sesión incompleta.')
       saveWebQaSession(next)
       return next
     } catch {
@@ -72,10 +74,8 @@ export const supabaseAuthRepository: AuthRepository = {
       method: 'POST',
       body: JSON.stringify({ email: input.email.trim(), password: input.password }),
     })
-    const session: WebQaSession = {
-      ...response,
-      expires_at: Math.floor(Date.now() / 1000) + 3600,
-    }
+    const session = withWebQaSessionExpiry(response) as WebQaSession
+    if (!session?.access_token || !session.refresh_token || !session.user?.id) throw new Error('Supabase Web QA devolvió una sesión incompleta.')
     saveWebQaSession(session)
     return toAuthSession(session)
   },

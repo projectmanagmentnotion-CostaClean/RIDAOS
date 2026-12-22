@@ -1,10 +1,16 @@
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Include the guarded Brevo QA route · 2026-12-22
+
+- Removed the `.vercelignore` entry that excluded `api/qa/` from future deployments. The existing no-delivery endpoint stays gated on Preview environment, exact Git branch and exact Preview host; POST also requires same-origin and the fixed QA acknowledgment. Its adapter is configured for Brevo drop mode and a `.invalid` recipient.
+- Added test coverage that absence of the authorized Git branch produces 404; the Vercel archive-ignore test asserts that the guarded endpoint is not excluded. Focused endpoint/routing tests: 7/7 PASS. Full suite: 237/237 PASS; lint PASS; TypeScript/Vite build PASS (1,959 modules); `git diff --check` PASS.
+- The already deployed archive has not changed and still returns 404. The code is on `feat/ridaos-phase-12b-automotive-carousel`, not the QA-key branch. No sandbox request, email, deploy, Production or external service mutation occurred. A protected deployment from the authorized branch and replacement of its expired/rejected transactional key remain necessary before the single no-delivery probe.
+
 ## Resume update — Admin section navigation · 2026-12-22
 
 - `isAdminNavigationItemActive` now accounts for the CMS `zone` query parameter. Products, Services and SEO links no longer all appear to be the current page; the generic editor link is current only when no zone is selected.
 - Added a focused regression test covering matching and mismatched zones, the unfiltered Content Studio, and an additional search parameter. The focused test passed 5/5; full suite passed 237/237; lint and TypeScript/Vite build passed (1,959 modules); `git diff --check` passed.
-- Visual verification was attempted but is not claimed: the local browser timed out at `127.0.0.1:5188`, and a local HTTP request did not receive a response. The hosted Preview was not redeployed; current source is on `feat/ridaos-phase-12b-automotive-carousel`, whereas the quote QA credentials/route are scoped to a different branch and the route is excluded from archive deployments.
+- Visual verification was attempted but is not claimed: the local browser timed out at `127.0.0.1:5188`, and a local HTTP request did not receive a response. The hosted Preview was not redeployed; current source is on `feat/ridaos-phase-12b-automotive-carousel`, whereas quote QA credentials/route are scoped to a different branch.
 - No changes to Production, `main`, DNS, Stripe, Supabase or Brevo. Full Phase 13 and RC remain open/NO-GO.
 
 ## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22

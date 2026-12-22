@@ -50,6 +50,7 @@ test('sandbox probe page is available only on the protected Preview alias and br
   for (const overrides of [
     { VERCEL_ENV: 'production' },
     { VERCEL_GIT_COMMIT_REF: 'main' },
+    { VERCEL_GIT_COMMIT_REF: undefined },
   ]) {
     const denied = response()
     await createBrevoSandboxProbeHandler({ env: configuredEnv(overrides) })(request('GET'), denied)

@@ -23,3 +23,7 @@ This checkpoint applies only to the current Ridaos Preview configuration. Do not
 ## Seguimiento de Phase 13B
 
 La navegación del CMS comparte una ruta para Productos, Servicios y SEO; considerar solo la ruta hacía que varios enlaces se anunciaran como página actual. El estado ahora compara los parámetros de zona y tiene regresiones para rutas coincidentes y distintas. Suite completa 237/237, lint y build pasan. La inspección renderizada local no se completó porque Chrome y la petición HTTP local agotaron el tiempo de espera; la Preview protegida no se redeployó. Sin lección adicional transferible.
+
+## Seguimiento de endpoint QA
+
+El empaquetado excluía una sonda sintética que ya tenía guardas exactas de entorno, rama, host y origen. Se retiró solo esa exclusión; una nueva regresión exige rechazo 404 si no hay rama autorizada. El endpoint ahora se incluirá en futuros despliegues fuente, mientras que el despliegue archivo existente sigue sin actualizarse. No se repitió la petición al proveedor. Suite 237/237, lint y build pasan; no hay aprendizaje adicional transferible.

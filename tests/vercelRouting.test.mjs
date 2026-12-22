@@ -42,4 +42,5 @@ test('direct Preview archives exclude local builds, environment files, private Q
   for (const excluded of ['/dist', '.env', '.env.*', '.git/', 'node_modules/', 'qa-artifacts/', 'qa-backups/']) {
     assert.ok(deployIgnore.split(/\r?\n/).includes(excluded), `expected .vercelignore to exclude ${excluded}`)
   }
+  assert.equal(deployIgnore.split(/\r?\n/).includes('api/qa/'), false, 'the guarded no-delivery probe must ship with the authorized Preview')
 })

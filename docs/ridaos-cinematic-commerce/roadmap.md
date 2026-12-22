@@ -1,8 +1,12 @@
 # Master roadmap
 
+## Resume update — Include the guarded Brevo QA route · 2026-12-22
+
+Removed the `.vercelignore` exclusion for `api/qa/`, which had removed the already-authorized no-delivery probe from new deployment archives. The probe still requires `VERCEL_ENV=preview`, exact Git branch and exact stable Preview host; POST also requires exact same-origin and the fixed QA acknowledgment, and the shared adapter remains hardwired to Brevo drop mode with a `.invalid` recipient. Added a regression proving that a deployment with no authorized branch returns 404; the archive config test now asserts the probe is not excluded. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. No deployment or external request was made. Existing Preview still lacks this source change and remains 404; a branch-bound deployment is still required. No Production or external system change.
+
 ## Resume update — Admin section navigation · 2026-12-22
 
-Fixed the Web Control Center navigation state for CMS destinations sharing one route. Products, Services and SEO now match their explicit `zone` query parameter; the generic Content link is not marked current while a specific zone is selected. Added regression coverage for all three zones, mismatches, the unfiltered editor and a service zone with an additional search parameter. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. A local render check was blocked: the browser timed out at `127.0.0.1:5188` and the local HTTP check did not receive a response. The protected hosted Preview was not redeployed; this source branch differs from the secret-bound branch and the QA probe route is excluded from archive deployment. No Production or external system change.
+Fixed the Web Control Center navigation state for CMS destinations sharing one route. Products, Services and SEO now match their explicit `zone` query parameter; the generic Content link is not marked current while a specific zone is selected. Added regression coverage for all three zones, mismatches, the unfiltered editor and a service zone with an additional search parameter. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. A local render check was blocked: the browser timed out at `127.0.0.1:5188` and the local HTTP check did not receive a response. The protected hosted Preview was not redeployed; this source branch differs from the secret-bound branch, so the latest code is not yet rendered there. No Production or external system change.
 
 ## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
 

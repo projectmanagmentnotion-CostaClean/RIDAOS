@@ -33,6 +33,5 @@ coverage/
 dist-review/
 review-assets/
 screenshots/
-api/qa/
 .deployment-tmp-*/
 .deployment-report-*/

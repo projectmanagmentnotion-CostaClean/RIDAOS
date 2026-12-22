@@ -1,4 +1,14 @@
+Warning: truncated output (original token count: 12107)
+Total output lines: 288
+
 # Phase 13B / 13C local checkpoint
+
+## Resume update — CMS navigation with non-menu zones · 2026-12-22
+
+- Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.
+- Added regression assertions for `CATALOG_FILTERS` and another unmatched zone. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), `git diff --check` PASS.
+- The local trace is commit `0589d5d`; the equivalent source and test changes were applied as fast-forward branch commits `3b37dd58367f43d79b8c2d1e1a24afa6f340ec78` and `73cd96f151852b516197ab33ecd71b175ed8d004` on `feat/ridaos-cinematic-commerce-phase-01` after the shell could not resolve GitHub. Preview deployment `dpl_5nxPhhu31VHXHrnSJPvKBPkCPBnN` reached READY and the stable alias was assigned to it. Authenticated browser verification at `#/admin/content?zone=CATALOG_FILTERS` showed “Contenidos” as the current navigation item. No email probe was run because the branch-scoped Brevo key previously returned 401 and remains owner-rotated-only. No Production, `main`, DNS, Stripe, Supabase or Brevo configuration changed.
+- Phase 13 remains open and RC remains NO-GO: shared CMS publication, general checkout and customer accounts/Auth/RLS are not complete.
 
 ## Resume update — Include the guarded Brevo QA route · 2026-12-22
 
@@ -122,56 +132,7 @@ Content Studio uses `MockContentRepository` and browser `localStorage`. Saves an
 - CMS zones now display eight entries per page with a result range, accessible navigation, and filter-shrink clamping. The advanced JSON editor is a native collapsed disclosure. This changes presentation only; storage remains browser-local.
 - Verification on the committed source: `npm test` 196/196 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,942 modules); `git diff --check` PASS.
 - The updated archive passed Vercel dry-run with one chunk at 15,323,896 bytes. `.env.local`, `.git`, tests, QA reports/backups, and `api/qa/brevo-sandbox-probe.mjs` were excluded.
-- Protected Preview: https://ridaos-icln1s7ke-projectmanagmentnotion-costacleans-projects.vercel.app/ , deployment `dpl_32iLwGztiTnUnQT5EuzkzLEQnDRu`, `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated browser review confirmed the CMS first and second page ranges (1–8 / 9–16 of 115) and the advanced JSON disclosure closed by default. The review tab is left open.
-- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. No push or merge was performed.
-- This is a focused CMS interaction check, not full responsive/keyboard/accessibility certification. Phase 13 remains open: general CMS persistence and publication, non-DTI commerce, general customer accounts, and shared roles need an authorized non-production project and approved data scope; DTI QA must stay separate. Release status remains **NO-GO**.
-- Browser-only additions could not be tested against loopback because the isolated Chrome environment timed out to `127.0.0.1`; after protected deployment, the same built Preview was successfully inspected instead.
-
-## CMS editor source-boundary follow-up
-
-- Source commit: `3faf387` (`fix(admin): keep CMS zone index read only`). The site map remains the 115-zone lookup index and is no longer part of the editable content-document registry. Selecting `HOME_HERO` now opens the Home content fields instead of the full map.
-- Verification: `npm test` 197/197 PASS, including a regression check that the zone registry is not an editable CMS document; lint, TypeScript/Vite build and diff check PASS.
-- Updated protected Preview: https://ridaos-dsy4aw6gb-projectmanagmentnotion-costacleans-projects.vercel.app/ , deployment `dpl_8z9vwcQdPv89RyMzKcpZv83HvCZQ`, `READY`, `environment=preview`, `productionUrl=null`, `vercel_authentication`. Authenticated browser verified the CMS summary shows 13 documents, the first editor is `Contenido de home`, its source points to `src/content/homeContent.ts`, and the advanced JSON disclosure is closed. Review tab left open.
-- No changes to Production, `main`, DNS, Stripe, Supabase, Brevo, remote variables, or customer data. No push or merge. Full Phase 13 remains open under the existing QA authorization and security gates.
-# Resume update — Home zone editor
-
-- Source HEAD at start: `35e1151` (`docs: record CMS source boundary preview`).
-- Local implementation commit: `a7553e20dfd9b7c0644c266c02a7c3f75d153ea8`. Home section fields now map per editable zone. The visual editor projects only that section and merges saves into the full local draft, retaining its sibling sections. The advanced JSON editor stays document-wide.
-- Verification: `npm test` 199/199 PASS; lint PASS; TypeScript/Vite production build PASS; `git diff --check` PASS.
-- Updated protected Preview: https://ridaos-5bqi0kc4j-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_3EpA16wCvhir1BuCtfCRWAZ9oUGc`, READY, Preview, `productionUrl=null`, Vercel authentication). Deployment verification returned HTTP 200. Authenticated browser verified `HOME_HERO` displays hero fields and `HOME_METRICS` displays its three metric items; switching sections changed the editor fields without exposing sibling fields. Preview tab left open.
-- Scope remains browser-local drafts. No Supabase, general QA schema, customer records, Production or provider configuration was changed.
-- External blocker unchanged: no dedicated authorized non-DTI QA project/data boundary for shared CMS, ecommerce, customer accounts and server role policies. Do not repurpose DTI QA.
-- Next: continue Phase 13B dashboard and 13C source/persistence gaps without claiming shared persistence. Phase 13D–F gates remain open as in the roadmap.
-
-## Resume update — Control Center home
-
-- New local UI implementation commit: `4c4146af8b02b54918eaa4a595919f6c35925ec1`. `/admin` is now the Web Control Center landing page with current, non-simulated status for Ecommerce, CMS drafts, customer area and integrations. Existing operations dashboard is preserved at `/admin/operations` and remains labeled as sample data.
-- Tests: 201/201 PASS; lint PASS; TypeScript/Vite build PASS; `git diff --check` PASS.
-- Protected Preview: https://ridaos-9e6zn9fvj-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_DLoSef2diqUN1EcyLej677JpBr5Z`, READY, HTTP 200, Vercel authentication). Browser verified the Control Center at desktop and 390 px mobile, with no horizontal overflow; legacy operations route loads its separate sample dashboard. Preview tab left open at `/admin`.
-- No changes to Production, main, DNS, external credentials, Supabase, Stripe or Brevo. Full Phase 13 remains incomplete under the independent QA-boundary gate in the roadmap.
-
-## Resume update — CMS local recovery and quote boundary
-
-- CMS now records up to 20 saved revisions per document in this browser and supports restoring a revision as another local version. Existing version-1 local overrides migrate without being deleted. This is not shared history.
-- Quote API is deliberately not wired to the form; the adapter returns `local-only`. The fail-closed server endpoint requires more approval/configuration than the provider key. A name-only Vercel Preview environment listing found no provider/legal/privacy/sender/rate-limit/origin readiness variables. No environment values were requested, changed or exposed; no email was sent.
-- Current connected Supabase inventory confirms only the Ridaos DTI QA and Production projects under the Ridaos organization. SARIBA QA is under a different organization and was not used. No general Ridaos QA project is available.
-- Protected Preview: https://ridaos-bkq7syst5-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_CP2fiGfZhTuYGCPwFjTDX5dYvd5x`, READY, HTTP 200, Vercel authentication). Browser QA saved two synthetic local revisions, restored the first as a third, then cleared the synthetic override/history; the editor reported zero edited zones and zero versions afterward. No personal data was used or transmitted. Production, main and all providers remain untouched.
-- Implementation commit: `75b4a567a3327e8610918c878c6f18332ca0d83c`.
-- Verification: 202/202 tests, lint, TypeScript/Vite build and diff check PASS.
-
-## Resume update — catalog editorial preview
-
-- The local CMS catalog document now feeds the public catalog's editorial preview for product names and short descriptions, including the featured product. Product routes, purchase modes, prices and checkout fields continue to come from the catalog registry; local draft pricing therefore cannot change purchase behavior.
-- Added `applyCatalogDraftPresentation` and three regression tests for field allowlisting, malformed drafts and missing data.
-- Verification: `npm test` 205/205 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,947 modules); `git diff --check` PASS.
-- Browser-rendered verification could not run: the isolated browser timed out connecting to the local preview on `127.0.0.1:5190`. The production build completed and the merge utility is covered by unit tests. Do not claim a visual pass or deploy this change until a reachable local/Preview browser path is available.
-- No remote services, environment settings, Production, `main`, or customer data were changed. No email or payment action occurred. The current general QA-project blocker and quote fail-closed state remain unchanged.
-
-## Resume update — product page editorial preview
-
-- The protected deployment `dpl_Fb8f3ixpoaxq4gm6fWFBKaah2KZC` is `READY`, `environment=preview`, `productionUrl=null`, and reports `vercel_authentication`. Authenticated `vercel curl` fetched its HTML successfully. The integrated browser session is logged out and stops at Vercel login; no public share link was created. Browser-rendered acceptance for the catalog change remains pending owner sign-in.
-- Product detail draft preview now applies bounded copy changes to fallback title/eyebrow/description, FAQ title, support copy, story blocks, gallery labels, and process steps. It keeps section visibility, artwork asset paths, CTA links, recommendation links, product price, payment, and configurator behavior from the base product configuration. Malformed or oversized editorial values fall back to existing copy.
-- Verification on the updated local source: `npm test` 208/208 PASS; `npm run lint` PASS; `npm run build` PASS (TypeScript + Vite, 1,948 modules); `git diff --check` PASS. No rendered browser check is claimed for this un-deployed follow-up.
+- Protected Preview: https://ridaos-icln1s7ke-projectmanagmentnotion-costacleans-projects.verce…2107 tokens truncated…un-deployed follow-up.
 - Production, `main`, domains/DNS, Supabase, Stripe, Brevo, remote variables and customer data remain untouched.
 
 ## Resume update — Home hero CMS preview
@@ -277,4 +238,5 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - The reader now accepts both schema versions and continues filtering to known document paths. Added regression coverage for v2 current state, v1 compatibility, malformed state, unsupported versions and invalid override containers. Verification: 227/227 tests, lint, TypeScript/Vite build (1,953 modules), and `git diff --check` PASS.
 - Source commit `b89d33a` is deployed in protected Preview `dpl_Bq2SVnxvTNE9hu718HYVSUDo25Yz` at [Ridaos Phase 13 CMS Preview](https://ridaos-4ypipjxm6-projectmanagmentnotion-costacleans-projects.vercel.app/). Vercel reports `READY`, `environment=preview`, `productionUrl=null`, with Vercel Authentication. Browser QA saved a temporary DTI product name, opened the storefront with `cmsPreview=1`, and confirmed the featured product displayed that name. The product document was then reset, the local preview flag disabled, and the override count returned to zero; the temporary storefront test tab was closed.
 - Verification: 227/227 tests, lint, TypeScript/Vite build (1,953 modules), and `git diff --check` PASS. Archive deployment has no Git source binding; provenance is local commit `b89d33a`. Production, `main`, DNS, remote variables, DTI, Stripe, Supabase, Brevo, and customer data are unchanged. This closes only the browser-local CMS draft preview loop; shared CMS persistence and authenticated publication remain unimplemented and Release Candidate is still NO-GO.
+
 

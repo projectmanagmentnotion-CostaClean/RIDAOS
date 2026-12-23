@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { getContentByEntryId } from '../../../../catalog/content/contentSelectors'
 import { getCatalogPricingResult } from '../../../../lib/catalogPricingAdapter'
 import { createCatalogCartItem } from '../../../../lib/catalogCartAdapter'
-import { addToCart } from '../../../../lib/cart'
+import { createQuoteCartDraft } from '../../../../catalog/adapters/quoteCartAdapter.mjs'
+import { addQuoteDraftToCart, addToCart } from '../../../../lib/cart'
 import { createInitialConfig, getRequiredFieldErrors, updateConfigValue, type ConfigState } from '../../../../lib/configuratorState'
 import { getProductById, getProductsByCategory } from '../../../../lib/products'
 import type { CatalogCategoryKey } from '../../../../types/product'
@@ -158,6 +159,18 @@ export function useProductDetailState(
     info('Configuracion preparada', 'Ya puedes pedir una propuesta con las opciones que acabas de elegir.')
   }
 
+  const handleAddQuoteToCart = () => {
+    if (!selectedProduct || !displayEntry || (selectedProduct.category === 'dtf' && selectedProduct.purchaseMode === 'direct')) return
+
+    const nextErrors = getRequiredFieldErrors(displayEntry, config)
+    setFieldErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    addQuoteDraftToCart(createQuoteCartDraft(displayEntry, config))
+    setMessage(`${displayEntry.name} se añadió a tu solicitud. El precio se confirma mediante presupuesto.`)
+    success('Añadido a tu solicitud', `${displayEntry.name} ya aparece en tu carrito, sin precio ni pago.`)
+  }
+
   return {
     pageConfig,
     products,
@@ -178,6 +191,7 @@ export function useProductDetailState(
     handleConfigChange,
     handleFileChange,
     handlePrimaryAction,
+    handleAddQuoteToCart,
     isDirectFlow: selectedProduct?.category === 'dtf' && selectedProduct.purchaseMode === 'direct',
     purchaseMode: selectedProduct?.purchaseMode ?? 'quote',
     pricingMode: selectedProduct?.pricingMode ?? 'quote',

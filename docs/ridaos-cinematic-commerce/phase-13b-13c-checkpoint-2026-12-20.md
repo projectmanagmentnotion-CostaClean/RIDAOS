@@ -1,13 +1,49 @@
 # Phase 13B / 13C local checkpoint
 
-## Resume update — catalog category draft preview · 2026-12-21
+## Resume update — CMS navigation with non-menu zones · 2026-12-22
+
+- Fixed the generic Content Studio navigation state so it remains current for valid CMS zones that have no dedicated sidebar link, including `CATALOG_FILTERS` and unknown future zones. Dedicated Products, Services and SEO destinations continue to take precedence when their exact query values match.
+- Added regression assertions for `CATALOG_FILTERS` and another unmatched zone. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), `git diff --check` PASS.
+- The local trace is commit `0589d5d`; the equivalent source and test changes were applied as fast-forward branch commits `3b37dd58367f43d79b8c2d1e1a24afa6f340ec78` and `73cd96f151852b516197ab33ecd71b175ed8d004` on `feat/ridaos-cinematic-commerce-phase-01` after the shell could not resolve GitHub. Preview deployment `dpl_5nxPhhu31VHXHrnSJPvKBPkCPBnN` reached READY and the stable alias was assigned to it. Authenticated browser verification at `#/admin/content?zone=CATALOG_FILTERS` showed “Contenidos” as the current navigation item. No email probe was run because the branch-scoped Brevo key previously returned 401 and remains owner-rotated-only. No Production, `main`, DNS, Stripe, Supabase or Brevo configuration changed.
+- Phase 13 remains open and RC remains NO-GO: shared CMS publication, general checkout and customer accounts/Auth/RLS are not complete.
+
+## Resume update — Include the guarded Brevo QA route · 2026-12-22
+
+- Removed the `.vercelignore` entry that excluded `api/qa/` from future deployments. The existing no-delivery endpoint stays gated on Preview environment, exact Git branch and exact Preview host; POST also requires same-origin and the fixed QA acknowledgment. Its adapter is configured for Brevo drop mode and a `.invalid` recipient.
+- Added test coverage that absence of the authorized Git branch produces 404; the Vercel archive-ignore test asserts that the guarded endpoint is not excluded. Focused endpoint/routing tests: 7/7 PASS. Full suite: 237/237 PASS; lint PASS; TypeScript/Vite build PASS (1,959 modules); `git diff --check` PASS.
+- The already deployed archive has not changed and still returns 404. The code is on `feat/ridaos-phase-12b-automotive-carousel`, not the QA-key branch. No sandbox request, email, deploy, Production or external service mutation occurred. A protected deployment from the authorized branch and replacement of its expired/rejected transactional key remain necessary before the single no-delivery probe.
+
+## Resume update — Admin section navigation · 2026-12-22
+
+- `isAdminNavigationItemActive` now accounts for the CMS `zone` query parameter. Products, Services and SEO links no longer all appear to be the current page; the generic editor link is current only when no zone is selected.
+- Added a focused regression test covering matching and mismatched zones, the unfiltered Content Studio, and an additional search parameter. The focused test passed 5/5; full suite passed 237/237; lint and TypeScript/Vite build passed (1,959 modules); `git diff --check` passed.
+- Visual verification was attempted but is not claimed: the local browser timed out at `127.0.0.1:5188`, and a local HTTP request did not receive a response. The hosted Preview was not redeployed; current source is on `feat/ridaos-phase-12b-automotive-carousel`, whereas quote QA credentials/route are scoped to a different branch.
+- No changes to Production, `main`, DNS, Stripe, Supabase or Brevo. Full Phase 13 and RC remain open/NO-GO.
+
+## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
+
+- Rechecked the complete Phase 13 owner brief against current source and the 13B/13C checkpoint. The admin shell, navigation, local CMS editing/preview and explicit demo states exist. Shared CMS publication, general checkout/Stripe Payment Element, customer accounts and general server-enforced Auth/RLS/roles/MFA are not implemented. Do not mark the Phase 13 objective or RC complete.
+- After explicit owner approval, removed only the project-level Preview-wide `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` rows in the Vercel UI. Reloaded the settings page and verified neither has a general row; entries scoped to `feat/ridaos-cinematic-commerce-phase-01` and the separate DTI candidate branch remain. No values were revealed, changed, copied or redeployed.
+- Current stable deployment remains an archive without a Git source branch; `/api/qa/` is excluded and the guarded Brevo QA endpoint returns 404. No sandbox request or email was sent. The guard was not weakened.
+- Scope blockers: rotate only the Ridaos-branch transactional API key through Vercel (never chat), use a protected branch-bound Preview that includes the QA probe, then perform at most the already-authorized no-delivery probe. General CMS/customer/commerce integrations need a separate non-DTI QA project and approved Auth/RLS/data model. Privacy/consent and provider readiness still gate quote delivery. Production, `main`, DNS, Stripe, Supabase and Brevo were not changed.
+- DDF local adoption remains 1.1.0; the project lesson script is absent, so a local retrospective was recorded using `framework/FEEDBACK.md`. No transferable lesson or master-framework PR is proposed.
+- Starting source HEAD was `d0c3f5c968c8994009dff7e03c3aa5624e4b9a05`; this checkpoint update is documentation-only and is committed separately. No app build or test rerun was needed because no source or test files changed.
+
+## Resume update — catalog category draft preview · 2026-12-22
 
 - Connected the existing `CATALOG_FILTERS` local CMS draft fields (`label`, `description`) to the seven public catalog family cards. Category keys map explicitly to families; shared `papeleria` updates both descriptions while preserving “Tarjetas de visita” and “Flyers personalizados” as separate titles. Routes and other family fields are not editable through this adapter.
 - Added focused tests for matching, preserving commercial/navigation fields, shared-category titles, malformed drafts and absent drafts.
 - Verification: `npm test` 236/236 PASS; lint PASS; TypeScript/Vite build PASS (1,959 modules); `git diff --check` PASS.
-- Attempted rendered local review at `http://127.0.0.1:5188/#/catalogo`; the integrated browser and local HTTP request could not reach the Preview server. No visual result is claimed, and no new hosted Preview deployment has been made.
-- A Vercel CLI read/deployment preflight could not resolve `api.vercel.com` (`network_error`); no deployment was started. Retry only after network access is restored.
-- No changes to remote settings or services, Production, `main`, DNS, Stripe, Supabase, Brevo, secrets or customer data. Phase 13 remains open and RC remains NO-GO. Manual Brevo action remains: owner replaces only `QUOTE_EMAIL_API_KEY` in Vercel Preview scoped to `feat/ridaos-cinematic-commerce-phase-01`; the MCP key is separate.
+- Source commit `32f9c11e22a3213de407b496244abcf3ea5fef01` was deployed by clean archive to Vercel Preview deployment `dpl_8oCJz5iY5Uam8Qpxn8iw7BB2m9K3`, READY with `environment=preview`, `productionUrl=null`, and Vercel Authentication. The existing stable alias `ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app` points to the new deployment. No DNS, environment-variable, SSO or Production setting was changed.
+- Authenticated browser verification on the stable alias: the local CMS `CATALOG_FILTERS` zone displayed its eight editable category rows; a synthetic local DTI label/description draft saved successfully and appeared in the DTI family card with the existing route; shared Papelería copy updated both Cards/Flyers descriptions while retaining both titles. Reset the zone to base, disabled local preview, verified zero overrides, and reloaded the base catalog. The catalog and CMS tabs are left open on the stable alias. Screenshot review covered the narrow mobile viewport; broader responsive/accessibility acceptance is not claimed.
+- Archive dry-run: one compressed source archive, 15,355,818 bytes; `.env.local`, `.git`, test files, local build output, browser profiles, and `/api/qa/brevo-sandbox-probe.mjs` excluded. No credentials were read or uploaded.
+- No environment-variable or backend-service settings were changed; the stable Preview alias update is recorded above. Production, `main`, DNS, Stripe, Supabase, Brevo credentials and customer data remain untouched. Phase 13 remains open and RC remains NO-GO. Manual Brevo action remains: owner replaces only the intended branch-scoped `QUOTE_EMAIL_API_KEY`; the MCP key is separate.
+
+## Resume update — Brevo Preview scope and QA route · 2026-12-22
+
+- Read-only Vercel environment listing (without decrypting values) confirms both `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` currently have Preview-wide entries and separate branch-scoped entries. The metadata for the Ridaos branch entries says `Expires 22/12/2026`; the last authorized sandbox attempt previously returned provider 401. No values were read or changed.
+- Current archive deployment `dpl_8oCJz5iY5Uam8Qpxn8iw7BB2m9K3` has no Git source branch. `.vercelignore` excludes `api/qa/`, and an authenticated GET to `/api/qa/brevo-sandbox-probe` on the stable alias returned `404 NOT_FOUND`. The route itself requires `VERCEL_GIT_COMMIT_REF=feat/ridaos-cinematic-commerce-phase-01`, exact stable host and `VERCEL_ENV=preview`; do not weaken that guard to fit an archive deployment.
+- No Brevo request or email was sent. Before one sandbox retry, the owner must rotate the intended short-lived `QUOTE_EMAIL_API_KEY` for the specified branch, review/remove the pre-existing Preview-wide entry without affecting branch-specific rows, and provide/use a branch-bound protected deployment that contains the QA probe route. `QUOTE_EMAIL_API_KEY_MCP` remains reserved and unused. Production, `main`, DNS, remote variables and customer data are unchanged.
 
 Date: 2026-12-20
 

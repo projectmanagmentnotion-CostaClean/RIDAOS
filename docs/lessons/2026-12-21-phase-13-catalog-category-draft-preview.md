@@ -16,7 +16,8 @@ Added an explicit category-to-family mapping and a small adapter that applies on
 
 - Added focused tests for unique mapping, shared category title preservation, route and field preservation, malformed data, and missing drafts.
 - `npm test`: 236/236 PASS; lint PASS; TypeScript/Vite build PASS (1,959 modules); `git diff --check` PASS.
-- Rendered review was attempted against the compiled local Preview at port 5188, but the integrated browser and local HTTP request could not reach it. No visual acceptance is claimed; deployment and rendered verification remain pending.
+- Source commit `32f9c11e22a3213de407b496244abcf3ea5fef01` was deployed to protected Preview `dpl_8oCJz5iY5Uam8Qpxn8iw7BB2m9K3`, READY with `productionUrl=null`; the stable protected alias was updated to that deployment. Authenticated browser round-trip on the stable alias verified the synthetic DTI title/description and unchanged route, and distinct Cards/Flyers titles with shared Papelería description. The local category document was reset and local preview deactivated; zero overrides remained. A narrow viewport screenshot was reviewed, but this is not full responsive acceptance.
+- Deployment archive dry-run excluded `.env.local`, `.git`, tests, browser profiles and the QA Brevo probe. No Vercel environment variable or Production setting changed.
 
 ## Aprendizaje y transferibilidad
 
@@ -24,7 +25,7 @@ An editorial field can be considered connected only when a live, mounted public 
 
 ## Riesgos / trabajo pendiente
 
-The live rendered category round-trip and protected Preview deployment remain unverified. Shared CMS persistence and publication are still out of scope for this local browser-storage draft adapter. Existing Phase 13 security, ecommerce, customer-area and release gates remain open.
+Shared CMS persistence and publication are still out of scope for this local browser-storage draft adapter. Full responsive/accessibility acceptance and existing Phase 13 security, ecommerce, customer-area and release gates remain open.
 
 ## Propuesta al estándar maestro
 

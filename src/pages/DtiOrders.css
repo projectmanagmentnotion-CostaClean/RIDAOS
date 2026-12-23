@@ -32,6 +32,10 @@
 .dti-order-actions .action-button,
 .dti-order-error .action-button,
 .dti-back-link { min-height: 48px; }
+.dti-order-repeat { display: grid; justify-items: start; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--dti-line); }
+.dti-order-repeat p { max-width: 62ch; margin: 0; color: var(--dti-muted); font-size: .82rem; line-height: 1.5; }
+.dti-order-repeat .action-button { min-height: 46px; }
+.dti-order-repeat .card-link { margin-top: 2px; }
 .dti-order-skeleton { display: grid; gap: 12px; margin: 22px 0 6px; }
 .dti-order-skeleton span { display: block; height: 17px; border-radius: 8px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.11), rgba(255,255,255,.04)); background-size: 200% 100%; animation: dti-order-shimmer 1.4s ease-in-out infinite; }
 .dti-order-skeleton span:nth-child(2) { width: 78%; }

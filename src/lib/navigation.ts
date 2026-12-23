@@ -162,8 +162,8 @@ export function getQuoteHref(service?: QuoteServiceKey | string) {
   return `${normalizeHashRoute(publicRoutes.presupuesto)}?service=${service}`
 }
 
-export function getConfiguredQuoteHref(service: QuoteServiceKey | string, brief: string) {
-  const query = new URLSearchParams({ service, brief })
+export function getQuoteDraftHref(service: QuoteServiceKey | string, draftId: string) {
+  const query = new URLSearchParams({ service, draft: draftId })
   return `${publicRoutes.presupuesto}?${query.toString()}`
 }
 

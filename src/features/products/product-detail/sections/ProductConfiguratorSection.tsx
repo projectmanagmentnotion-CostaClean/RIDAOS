@@ -9,6 +9,7 @@ import { useLiveToast } from '../../../live-feedback'
 import { ProductConfiguratorVisualFields } from '../components/ProductConfiguratorVisualFields'
 import type { ProductSupportSection } from '../types/productExperience.types'
 import { CommercialDetailDisclosure } from '../layouts/CommercialDetailDisclosure'
+import { StickerLabPreview } from '../components/StickerLabPreview'
 
 type ProductConfiguratorSectionProps = {
   entry: CatalogEntry
@@ -164,6 +165,10 @@ export function ProductConfiguratorSection({
           onChange={handleFieldChange}
           onFileChange={onFileChange}
         />
+
+        {entry.id === 'pegatina-sin-laminar' || entry.id === 'pegatina-laminada' ? (
+          <StickerLabPreview config={config} file={selectedFile} />
+        ) : null}
 
         {contextualGuidance.length ? (
           <article className="content-card product-config-guidance">

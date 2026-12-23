@@ -50,6 +50,21 @@ test('nested order detail routes keep their parent navigation item active', () =
   assert.equal(isAdminNavigationItemActive('#/admin/orders', '#/admin/content'), false)
 })
 
+test('content zone navigation activates only the selected product, service, or SEO destination', () => {
+  const products = '#/admin/content?zone=CATALOG_PRODUCTS'
+  const services = '#/admin/content?zone=SERVICE_EDITORIALS'
+  const seo = '#/admin/content?zone=SEO_META'
+
+  assert.equal(isAdminNavigationItemActive(products, '#/admin/content?zone=CATALOG_PRODUCTS'), true)
+  assert.equal(isAdminNavigationItemActive(services, '#/admin/content?zone=CATALOG_PRODUCTS'), false)
+  assert.equal(isAdminNavigationItemActive(seo, '#/admin/content?zone=CATALOG_PRODUCTS'), false)
+  assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content?zone=CATALOG_PRODUCTS'), false)
+  assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content?zone=CATALOG_FILTERS'), true)
+  assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content?zone=UNKNOWN_ZONE'), true)
+  assert.equal(isAdminNavigationItemActive('#/admin/content', '#/admin/content'), true)
+  assert.equal(isAdminNavigationItemActive(services, '#/admin/content?zone=SERVICE_EDITORIALS&search=wrapping'), true)
+})
+
 test('the legacy operations sample stays available without occupying Control Center home', () => {
   const operations = ADMIN_NAVIGATION.flatMap(({ items }) => items).find(({ href }) => href === '#/admin/operations')
 

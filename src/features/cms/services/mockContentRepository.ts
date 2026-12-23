@@ -152,6 +152,10 @@ export class MockContentRepository implements ContentRepository {
     }
   }
 
+  async publishDocument(): Promise<CmsDocument> {
+    throw new Error('La publicación compartida solo está disponible con el CMS de Ridaos Web QA.')
+  }
+
   async resetDocument(sourcePath: string): Promise<CmsDocument> {
     const document = defaultDocumentsMap[sourcePath]
 

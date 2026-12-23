@@ -1,4 +1,5 @@
 import { useCartStore } from '../store/useCartStore'
+import type { QuoteCartDraft } from '../features/cart/types/cart.types'
 import type { CartItem } from '../types/ecommerce'
 
 export function getCart(): CartItem[] {
@@ -9,6 +10,11 @@ export function addToCart(item: CartItem): CartItem[] {
   const store = useCartStore.getState()
   store.addItem(item)
   return useCartStore.getState().items
+}
+
+export function addQuoteDraftToCart(draft: QuoteCartDraft): QuoteCartDraft[] {
+  useCartStore.getState().addQuoteDraft(draft)
+  return useCartStore.getState().quoteDrafts
 }
 
 export function removeFromCart(id: string): CartItem[] {

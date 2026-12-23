@@ -46,7 +46,37 @@ export const ADMIN_NAVIGATION = [
 export const ADMIN_HOME = { label: 'Inicio', href: '#/admin', status: 'demo' }
 
 export function isAdminNavigationItemActive(href, currentHash) {
-  const route = String(currentHash ?? '').split('?')[0]
+  const [targetRoute, targetQuery = ''] = String(href ?? '').split('?')
+  const [route, currentQuery = ''] = String(currentHash ?? '').split('?')
+
   if (href === '#/admin') return route === href
-  return route === href || route.startsWith(`${href}/`)
+
+  const routeMatches = route === targetRoute || route.startsWith(`${targetRoute}/`)
+  if (!routeMatches) return false
+
+  const targetParams = new URLSearchParams(targetQuery)
+  const currentParams = new URLSearchParams(currentQuery)
+
+  if (targetParams.size > 0) {
+    return [...targetParams].every(([key, value]) => currentParams.get(key) === value)
+  }
+
+  // Keep the generic Content Studio link active for CMS zones that have no
+  // dedicated destination in the admin navigation (for example CATALOG_FILTERS).
+  if (targetRoute === '#/admin/content' && targetParams.size === 0) {
+    const hasSpecificDestination = ADMIN_NAVIGATION
+      .flatMap(({ items }) => items)
+      .some(({ href: candidateHref }) => {
+        if (!candidateHref || candidateHref === href) return false
+        const [candidateRoute, candidateQuery = ''] = candidateHref.split('?')
+        if (candidateRoute !== targetRoute) return false
+        const candidateParams = new URLSearchParams(candidateQuery)
+        return candidateParams.size > 0
+          && [...candidateParams].every(([key, value]) => currentParams.get(key) === value)
+      })
+
+    if (hasSpecificDestination) return false
+  }
+
+  return true
 }

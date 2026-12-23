@@ -1,0 +1,157 @@
+.sticker-lab-preview {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.15rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+}
+
+.sticker-lab-preview__heading,
+.sticker-lab-preview__layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sticker-lab-preview__heading h3 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.sticker-lab-preview__status,
+.sticker-lab-preview__kiss-label {
+  flex: none;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(78, 221, 193, 0.3);
+  border-radius: 999px;
+  color: #a7f0dc;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.sticker-lab-preview__stage {
+  position: relative;
+  display: grid;
+  flex: 1 1 52%;
+  min-height: 12rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background-color: #222629;
+  background-image: radial-gradient(ellipse at 50% 50%, rgba(86, 97, 101, 0.25), transparent 68%);
+}
+
+.sticker-lab-preview__stage--transparent {
+  background-color: #222629;
+  background-image: linear-gradient(45deg, #303537 25%, transparent 25%), linear-gradient(-45deg, #303537 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #303537 75%), linear-gradient(-45deg, transparent 75%, #303537 75%);
+  background-position: 0 0, 0 0.5rem, 0.5rem -0.5rem, -0.5rem 0;
+  background-size: 1rem 1rem;
+}
+
+.sticker-lab-art {
+  position: relative;
+  display: grid;
+  width: min(58%, 15rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  border: 0.55rem solid #f5f3ed;
+  border-radius: 0.35rem;
+  background: #f5f3ed;
+  box-shadow: 0 0.9rem 2rem rgba(0, 0, 0, 0.43), 0 0.2rem 0.6rem rgba(0, 0, 0, 0.36);
+  transform: rotate(-5deg);
+}
+
+.sticker-lab-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sticker-lab-art--rectangular { aspect-ratio: 1.5; }
+.sticker-lab-art--circle { border-radius: 50%; }
+.sticker-lab-art--oval { aspect-ratio: 1.5; border-radius: 50%; }
+.sticker-lab-art--custom,
+.sticker-lab-art--full-cut { clip-path: polygon(18% 5%, 77% 2%, 96% 28%, 88% 77%, 64% 96%, 13% 88%, 3% 35%); }
+.sticker-lab-art--kiss-cut { outline: 1px dashed rgba(255, 255, 255, 0.72); outline-offset: 0.42rem; }
+.sticker-lab-art--finish-gloss img,
+.sticker-lab-art--finish-outdoor-protect img { filter: saturate(1.05) contrast(1.02); }
+.sticker-lab-art--finish-matte { box-shadow: 0 0.9rem 2rem rgba(0, 0, 0, 0.43); }
+.sticker-lab-art--finish-premium-clear { background: rgba(240, 248, 255, 0.72); }
+
+.sticker-lab-art__placeholder {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  color: #293034;
+  text-align: center;
+}
+
+.sticker-lab-art__placeholder span {
+  font: 800 2.5rem/1 Georgia, serif;
+}
+
+.sticker-lab-art__placeholder small {
+  max-width: 9rem;
+  font-size: 0.64rem;
+}
+
+.sticker-lab-art__cutline {
+  position: absolute;
+  inset: -0.25rem;
+  border: 1px dashed rgba(35, 40, 42, 0.72);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sticker-lab-art--custom .sticker-lab-art__cutline,
+.sticker-lab-art--full-cut .sticker-lab-art__cutline { display: none; }
+
+.sticker-lab-preview__details {
+  display: grid;
+  flex: 1 1 42%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.sticker-lab-preview__details div {
+  min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.sticker-lab-preview__details dt {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.68rem;
+}
+
+.sticker-lab-preview__details dd {
+  margin: 0.22rem 0 0;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.sticker-lab-preview__file { grid-column: 1 / -1; }
+
+.sticker-lab-preview__note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.67);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .sticker-lab-preview__heading { align-items: flex-start; }
+  .sticker-lab-preview__layout { flex-direction: column; align-items: stretch; }
+  .sticker-lab-preview__stage { min-height: 10.5rem; }
+  .sticker-lab-art { width: min(48%, 12rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-lab-art { transform: none; }
+}

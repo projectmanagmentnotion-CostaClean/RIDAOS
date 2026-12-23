@@ -1,7 +1,14 @@
+import { useState } from 'react'
 import { publicRoutes } from '../lib/navigation'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
 import { usePublicationPolicy } from '../config/publicationContext'
+import { getProductById } from '../lib/products'
+import { createInitialConfig } from '../lib/configuratorState'
+import { getCatalogPricingResult } from '../lib/catalogPricingAdapter'
+import { createCatalogCartItem } from '../lib/catalogCartAdapter'
+import { useCartStore } from '../store/useCartStore'
+import { getRepeatableDtiMeters } from '../features/dtf/repeatDtiConfig.mjs'
 import './DtiOrders.css'
 
 const formatCurrency = (value: number) =>
@@ -21,6 +28,36 @@ function MisPedidos() {
   const publicationPolicy = usePublicationPolicy()
   const dtiOnly = publicationPolicy.dtiOnlyMode
   const dti = useDtiGuestOrder()
+  const [repeatMessage, setRepeatMessage] = useState('')
+  const cartItemCount = useCartStore((state) => state.items.length)
+
+  const repeatDtiConfiguration = () => {
+    const previousMeters = getRepeatableDtiMeters(dti.order?.order)
+    const entry = getProductById('dtf-metro')
+    if (!entry || previousMeters === null) return
+    if (useCartStore.getState().items.length > 0) {
+      setRepeatMessage('Tu carrito ya contiene una compra. Termínala o retira sus líneas antes de preparar otra configuración DTI.')
+      return
+    }
+
+    const config = createInitialConfig(entry)
+    config.meters = String(previousMeters)
+    const pricing = getCatalogPricingResult(entry, config)
+    if (!pricing?.canAddToCart) {
+      setRepeatMessage('No se pudo preparar esta configuración. Puedes empezar de nuevo desde DTI Innuro.')
+      return
+    }
+
+    useCartStore.getState().addItem(createCatalogCartItem(entry, config, pricing, {
+      fileName: 'Sin archivo adjunto',
+      fileType: 'application/octet-stream',
+      fileSize: 0,
+      formatLabel: 'Por confirmar',
+      notes: '',
+      productHref: entry.route,
+    }))
+    setRepeatMessage('Configuración añadida. Para un pedido nuevo tendrás que adjuntar y aceptar otra vez el archivo.')
+  }
 
   return (
     <section className={`page account-page dti-orders-page${dtiOnly ? ' dti-only-orders' : ''}`}>
@@ -56,6 +93,13 @@ function MisPedidos() {
           <button className="action-button action-button-muted" disabled={dti.loading} onClick={() => void dti.refresh()} type="button">{dti.loading ? 'Actualizando…' : dti.error ? 'Reintentar consulta' : 'Actualizar estado'}</button>
           <a className="action-button action-link-button" href={publicRoutes.detallePedido}>Ver detalle</a>
         </div>
+        {dti.order && dti.order.order.status !== 'cancelled' ? <div className="dti-order-repeat">
+          <button className="action-button action-button-muted" disabled={dti.loading || cartItemCount > 0} onClick={repeatDtiConfiguration} type="button">Repetir configuración</button>
+          <p>Solo se recuperan los metros. No se copia el archivo, la aceptación, el pago ni el estado del pedido anterior.</p>
+          {repeatMessage ? <p role="status" aria-live="polite">{repeatMessage}</p> : null}
+          {cartItemCount > 0 && !repeatMessage ? <p>Vacía el carrito actual antes de repetir una configuración DTI.</p> : null}
+          {repeatMessage.startsWith('Configuración añadida.') ? <a className="card-link" href={publicRoutes.carrito}>Revisar el carrito</a> : null}
+        </div> : null}
       </article> : null}
 
       {!dti.access ? <div className="dti-orders-empty"><span aria-hidden="true">—</span><h2>No hay pedidos vinculados</h2><p>El seguimiento de invitado solo muestra pedidos asociados a esta sesión de navegador.</p><p>Si cambiaste de dispositivo o borraste los datos de sesión, usa el acceso original del pedido.</p><a className="action-button action-link-button" href={publicRoutes.dtf}>Ir a DTI Innuro</a></div> : null}

@@ -1,7 +1,12 @@
 import AdminShell from '../layouts/AdminShell'
-import { adminControlAreas } from './adminControlAreas.mjs'
+import { getAdminControlAreas } from './adminControlAreas.mjs'
+import { runtimeConfig } from '../../config/runtime'
+import { isWebQaConfigured } from '../../infrastructure/supabase/webQaRestClient'
 
 function AdminControlCenterPage() {
+  const sharedWebQaConfigured = runtimeConfig.cmsMode === 'shared' && isWebQaConfigured()
+  const areas = getAdminControlAreas({ sharedWebQaConfigured })
+
   return (
     <AdminShell
       description="Estado actual de las áreas de comercio, contenido e integraciones de Ridaos."
@@ -17,7 +22,7 @@ function AdminControlCenterPage() {
       </section>
 
       <section aria-label="Áreas del Web Control Center" className="admin-control-grid">
-        {adminControlAreas.map((area) => (
+        {areas.map((area) => (
           <article className="content-card admin-control-card" key={area.title}>
             <div className="admin-control-card-head">
               <h2>{area.title}</h2>
@@ -34,8 +39,10 @@ function AdminControlCenterPage() {
       <section aria-labelledby="control-center-next-title" className="admin-control-next">
         <div>
           <p className="section-label">SIGUIENTE PASO DE IMPLEMENTACIÓN</p>
-          <h2 id="control-center-next-title">Conectar contenido y cuentas en QA dedicado</h2>
-          <p>El CMS compartido y el área personal requieren un proyecto no productivo propio. El proyecto QA de DTI permanece aislado.</p>
+          <h2 id="control-center-next-title">{sharedWebQaConfigured ? 'Validar las cuentas QA y la lectura editorial' : 'Activar la conexión compartida de Web QA'}</h2>
+          <p>{sharedWebQaConfigured
+            ? 'La configuración de la Preview está lista para el alias QA. Faltan la migración de índices, las cuentas editoriales y de cliente, y una prueba de sesión con RLS. DTI continúa aislado.'
+            : 'El proyecto independiente y su esquema base están preparados. Para revisar el CMS compartido y las cuentas de prueba desde la Preview, faltan una migración de índices y variables limitadas a esta rama. DTI continúa aislado.'}</p>
         </div>
         <a className="action-button action-link-button" href="#/admin/content">Continuar con contenidos</a>
       </section>

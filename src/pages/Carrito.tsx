@@ -3,10 +3,11 @@ import { footerContent, pricingContent } from '../content'
 import { CartLineItem } from '../features/cart/components/CartLineItem'
 import { CartRecommendations } from '../features/cart/components/CartRecommendations'
 import { CartSummaryPanel } from '../features/cart/components/CartSummaryPanel'
+import { QuoteCartDraftLineItem } from '../features/cart/components/QuoteCartDraftLineItem'
 import { useCartSummary } from '../features/cart/hooks/useCartSummary'
 import { useLiveToast } from '../features/live-feedback'
 import { initStorefrontRevealAnimations } from '../features/motion/revealAnimations'
-import { getContinueShoppingHref, publicRoutes } from '../lib/navigation'
+import { getContinueShoppingHref, getQuoteDraftHref, publicRoutes } from '../lib/navigation'
 import { useCartStore } from '../store/useCartStore'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
@@ -30,8 +31,10 @@ function Carrito() {
   const continueShoppingLabel = dtiOnly ? 'Volver a DTI Innuro' : pricingContent.cart.continueShoppingLabel
   const pageRef = useRef<HTMLElement | null>(null)
   const items = useCartStore((state) => state.items)
+  const quoteDrafts = useCartStore((state) => state.quoteDrafts)
   const couponCode = useCartStore((state) => state.couponCode)
   const removeItem = useCartStore((state) => state.removeItem)
+  const removeQuoteDraft = useCartStore((state) => state.removeQuoteDraft)
   const clearCart = useCartStore((state) => state.clearCart)
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity)
   const setCouponCode = useCartStore((state) => state.setCouponCode)
@@ -48,6 +51,8 @@ function Carrito() {
   const pendingArtworkItems = items.filter(
     (item) => item.artwork.acceptance?.acceptanceRequired && !item.artwork.acceptance.clientAccepted && !item.artwork.acceptance.designerHelpRequested,
   )
+  const hasItems = items.length > 0 || quoteDrafts.length > 0
+  const displayedCount = summary.lineCount + quoteDrafts.length
 
   useEffect(() => {
     const root = pageRef.current
@@ -81,7 +86,7 @@ function Carrito() {
   }
 
   const handleClearCart = () => {
-    if (items.length === 0) {
+    if (!hasItems) {
       return
     }
 
@@ -123,14 +128,14 @@ function Carrito() {
           <div className="premium-panel-header">
             <div>
               <p className="section-label">{dtiOnly ? 'Línea DTI' : 'Items'}</p>
-              <h2>{dtiOnly ? 'DTI Innuro listo para revisar.' : 'Lineas listas para revisar y confirmar.'}</h2>
+          <h2>{dtiOnly ? 'DTI Innuro listo para revisar.' : 'Productos y proyectos en una sola vista.'}</h2>
             </div>
             <span className="premium-caption">
-              {dtiOnly ? `${summary.itemCount} línea · ${dtiMeters || '—'} m configurados` : `${summary.lineCount} unidades en el pedido`}
+              {dtiOnly && items.length === 1 ? `${summary.itemCount} línea · ${dtiMeters || '—'} m configurados` : `${displayedCount} elemento(s) · ${quoteDrafts.length} presupuesto(s) a medida`}
             </span>
           </div>
 
-          {items.length === 0 ? (
+          {!hasItems ? (
             <div className="empty-state premium-empty-state">
               <p>{pricingContent.cart.emptyState}</p>
               <a className="card-link" href={continueShoppingHref}>
@@ -152,6 +157,16 @@ function Carrito() {
                   onRemove={() => handleRemoveItem(item.id)}
                 />
               ))}
+              {quoteDrafts.map((draft) => (
+                <QuoteCartDraftLineItem
+                  draft={draft}
+                  key={draft.id}
+                  onRemove={() => {
+                    removeQuoteDraft(draft.id)
+                    info('Proyecto retirado', `${draft.productName} salió de tu solicitud.`, 1800)
+                  }}
+                />
+              ))}
             </div>
           )}
           {dtiOnly && items.length > 0 ? <div className="dti-cart-timeline" aria-label="Plazo estimado de preparación">
@@ -162,7 +177,7 @@ function Carrito() {
         </article>
 
         <div className="summary-stack" data-animate="reveal">
-          <CartSummaryPanel
+          {items.length > 0 ? <CartSummaryPanel
             couponDraft={couponDraft}
             formatCurrency={formatCurrency}
             onCouponApply={handleApplyCoupon}
@@ -170,13 +185,30 @@ function Carrito() {
             onShippingChange={setShippingMethod}
             summary={summary}
             dtiPresentation={dtiOnly}
-          />
+          /> : quoteDrafts.length > 0 ? <article className="content-card quote-cart-summary" aria-live="polite">
+            <p className="section-label">Presupuesto a medida</p>
+            <h2>El precio se confirma con Ridaos.</h2>
+            <p>{quoteDrafts.length} proyecto(s) guardado(s) en este navegador. No hay importe ni envío calculado para estas líneas.</p>
+          </article> : <CartSummaryPanel
+            couponDraft={couponDraft}
+            formatCurrency={formatCurrency}
+            onCouponApply={handleApplyCoupon}
+            onCouponDraftChange={setCouponDraft}
+            onShippingChange={setShippingMethod}
+            summary={summary}
+            dtiPresentation={dtiOnly}
+          />}
+          {items.length > 0 && quoteDrafts.length > 0 ? <p className="inline-notice quote-cart-summary__notice">Los presupuestos a medida se conservan en este carrito, pero no se incluyen en el total DTI ni pasan al checkout de pago.</p> : null}
 
           <article className="content-card premium-cart-cta" data-animate="panel" data-cursor-zone="conversion">
             <p className="section-label">Siguiente paso</p>
-            <h3>{dtiOnly ? 'Archivo, revisión y pago siguen siendo pasos distintos.' : 'Confirma tu pedido sin perder contexto.'}</h3>
+              <h3>{quoteDrafts.length > 0 ? 'Compra directa y presupuesto mantienen pasos separados.' : dtiOnly ? 'Archivo, revisión y pago siguen siendo pasos distintos.' : 'Confirma tu pedido sin perder contexto.'}</h3>
             <ul className="hint-list">
-              {dtiOnly ? <>
+                {items.length === 0 && quoteDrafts.length > 0 ? <>
+                  <li>El resumen conserva las opciones en este navegador; no se ha enviado al equipo.</li>
+                  <li>El coste y el plazo se confirmarán en un presupuesto.</li>
+                  <li>Los archivos no se guardan en la solicitud; adjúntalos al abrir el formulario.</li>
+                </> : dtiOnly ? <>
                 <li>PNG y PDF pasan validación técnica en servidor antes de impresión directa.</li>
                 <li>AI, PSD, SVG y CDR requieren revisión profesional antes de aprobar producción.</li>
                 <li>La preparación del taller y el transporte mantienen plazos separados.</li>
@@ -195,7 +227,7 @@ function Carrito() {
             <div className="form-actions">
               <button
                 className="action-button action-button-muted"
-                disabled={items.length === 0}
+                disabled={!hasItems}
                 onClick={handleClearCart}
                 type="button"
               >
@@ -208,18 +240,20 @@ function Carrito() {
               >
                 {dtiOnly ? 'Seguir con DTI Innuro' : pricingContent.cart.keepShoppingLabel}
               </a>
-              <a
-                className={`action-button action-link-button${items.length === 0 ? ' is-disabled' : ''}`}
+              {items.length > 0 ? <a
+                className="action-button action-link-button"
                 data-cursor="sales"
-                onClick={() => {
-                  if (items.length > 0) {
-                    success('Resumen preparado', 'Pasas al checkout con tu configuracion y entrega activas.', 1800)
-                  }
-                }}
-                href={items.length === 0 ? publicRoutes.carrito : publicRoutes.checkout}
+                onClick={() => success('Resumen preparado', 'La compra directa DTI sigue al checkout separado.', 1800)}
+                href={publicRoutes.checkout}
               >
-                {dtiOnly ? 'Continuar al checkout' : pricingContent.cart.checkoutLabel}
-              </a>
+                {dtiOnly ? 'Continuar con DTI' : pricingContent.cart.checkoutLabel}
+              </a> : quoteDrafts.length > 0 ? <a
+                className="action-button action-link-button"
+                data-cursor="sales"
+                href={getQuoteDraftHref(quoteDrafts[0].serviceKey, quoteDrafts[0].id)}
+              >
+                Preparar presupuesto
+              </a> : <span className="action-button action-link-button is-disabled" aria-disabled="true">El carrito está vacío</span>}
             </div>
           </article>
         </div>

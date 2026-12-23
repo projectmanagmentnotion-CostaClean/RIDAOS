@@ -2,6 +2,16 @@ import type { CartItem } from '../../../types/ecommerce'
 
 export type ShippingMethodId = 'pickup' | 'standard' | 'express'
 
+/** Local, quote-first product configuration. It has no price and is not an order. */
+export type QuoteCartDraft = {
+  id: string
+  productName: string
+  serviceKey: string
+  productHref: string
+  selectedOptions: string[]
+  addedAt: string
+}
+
 export type CartCoupon = {
   code: string
   label: string

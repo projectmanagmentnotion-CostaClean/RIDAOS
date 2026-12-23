@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react'
 import PageShell from '../../components/PageShell'
 import { businessContact } from '../../config/businessContact.mjs'
-import { getQuoteHref, publicRoutes } from '../../lib/navigation'
+import { addQuoteDraftToCart } from '../../lib/cart'
+import { getQuoteDraftHref, publicRoutes } from '../../lib/navigation'
 import { responsivePilot } from '../../lib/responsivePilot'
 import { ppfConceptSources } from '../../lib/responsivePpf'
 import { StorefrontComparison, WrappingComparison } from './WrappingComparison'
 import { PpfCoverageOverlay } from './PpfCoverageOverlay'
 import './serviceEditorial.css'
 import { useCmsPreviewDocument } from '../cms-preview'
+import { createEditorialQuoteDraft } from '../quotes/editorialQuoteDraft.mjs'
 import { serviceEditorials, type EditorialServiceKey } from '../../content/serviceEditorials'
 
 const relatedServices: Record<EditorialServiceKey, { label: string; href: string }[]> = {
@@ -19,18 +21,31 @@ const relatedServices: Record<EditorialServiceKey, { label: string; href: string
   'diseno-grafico': [{ label: 'Pegatinas', href: publicRoutes.productoPegatinas }, { label: 'Lonas y cartelería', href: publicRoutes.lonasCarteleria }],
 }
 
-function quoteWithSelection(service: string, selection: string | null) {
-  const href = getQuoteHref(service)
-  if (!selection) return href
-  return `${href}&brief=${encodeURIComponent(selection)}`
-}
-
 export function ServiceEditorialPage({ service }: { service: EditorialServiceKey }) {
   const previewDocument = useCmsPreviewDocument('src/content/serviceEditorials.ts', { serviceEditorials })
   const content = previewDocument.serviceEditorials[service] ?? serviceEditorials[service]
   const [selected, setSelected] = useState<string | null>(null)
   const [conceptView, setConceptView] = useState<'base' | 'proposal'>('proposal')
-  const quoteHref = useMemo(() => quoteWithSelection(content.service, selected), [content.service, selected])
+  const serviceRoute = {
+    wrapping: publicRoutes.wrapping,
+    ppf: publicRoutes.ppf,
+    'rotulacion-comercial': publicRoutes.rotulacionComercial,
+    escaparates: publicRoutes.escaparates,
+    'lonas-carteleria': publicRoutes.lonasCarteleria,
+    'diseno-grafico': publicRoutes.disenoGrafico,
+  }[service]
+  const quoteDraft = useMemo(() => createEditorialQuoteDraft({
+    service: content.service,
+    productName: content.title,
+    productHref: serviceRoute,
+    decisionLabel: content.decisionLabel,
+    selection: selected,
+    choices: content.decisions.map((decision) => decision.label),
+  }), [content.service, content.title, content.decisionLabel, content.decisions, selected, serviceRoute])
+  const quoteHref = quoteDraft ? getQuoteDraftHref(quoteDraft.serviceKey, quoteDraft.id) : publicRoutes.presupuesto
+  const prepareQuote = () => {
+    if (quoteDraft) addQuoteDraftToCart(quoteDraft)
+  }
 
   return (
     <PageShell className={`service-editorial-page service-editorial-page--${content.composition}`}>
@@ -39,7 +54,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
           <p className="service-editorial-hero__eyebrow">{content.eyebrow}</p>
           <h1>{content.title}</h1>
           <p className="service-editorial-hero__intro">{content.description}</p>
-          <a className="cinema-button cinema-button--primary" href={quoteHref}>{content.cta} <span aria-hidden="true">↗</span></a>
+          <a className="cinema-button cinema-button--primary" href={quoteHref} onClick={prepareQuote}>{content.cta} <span aria-hidden="true">↗</span></a>
           <div className="service-editorial-hero__terms">
             <p className="service-editorial-hero__note">Precio, alcance y plazo se confirman al revisar el proyecto.</p>
             <p className="service-editorial-hero__note">Diseño gráfico · {businessContact.graphicDesignRate}, previa aceptación.</p>
@@ -97,7 +112,7 @@ export function ServiceEditorialPage({ service }: { service: EditorialServiceKey
 
       <section className="service-editorial-close">
         <div><p className="home-services__eyebrow">Siguiente paso</p><h2>Preparamos una propuesta con el alcance claro.</h2></div>
-        <a className="cinema-button cinema-button--primary" href={quoteHref}>{content.cta} <span aria-hidden="true">↗</span></a>
+        <a className="cinema-button cinema-button--primary" href={quoteHref} onClick={prepareQuote}>{content.cta} <span aria-hidden="true">↗</span></a>
       </section>
       <nav aria-label="Servicios relacionados" className="service-editorial-related">
         <p>Explorar también</p>

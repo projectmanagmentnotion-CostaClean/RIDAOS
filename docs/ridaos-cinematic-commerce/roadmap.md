@@ -1,8 +1,100 @@
 # Master roadmap
 
+## Resume update — Phase 13Q current Preview and connector reachability · 2026-12-22
+
+Read-only checks confirmed that Vercel has no environment variables scoped to `feat/ridaos-phase-12b-automotive-carousel`; the latest deployment listed for that branch is READY at commit `9338ea8037d45aef53ee50a832030edb083a2f15`, so the two newer local CMS commits are not in Preview. General Vercel env inventory shows only entries scoped to other branches; no values were decrypted. Supabase MCP accounts list the user's personal org and SARIBA, but not the Ridaos Web QA project shown in the authenticated browser. Brevo's authenticated API-key page shows the current Ridaos QA key as deactivated. These checks do not modify any remote service. Next remote gates: owner handoff for a replacement Brevo credential and an authorized route to apply/verify the QA-only CMS migration and configure the exact protected Preview branch.
+
+## Resume update — Phase 13P CMS repository status accuracy · 2026-12-22
+
+The CMS status panel now matches the active mode: shared QA names the Supabase Web QA repository and states that publication is confined to QA; local mode says remote synchronization is inactive. Added a focused regression assertion. Verification: full suite 255/255 PASS, lint PASS, TypeScript/Vite build PASS (1,964 modules), diff check PASS. No Preview environment values or remote services changed.
+
+## Resume update — Phase 13O shared CMS conflict protection · 2026-12-22
+
+Shared CMS writes now use optimistic concurrency: updates are conditional on the `updated_at` version loaded by the editor, and first saves use a non-upsert insert so a concurrent creation cannot be silently replaced. Save, publish, reset, restore and import paths carry the expected version. A stale write returns a safe conflict; the editor reloads the remote baseline while retaining the user's local draft for review. Verification: full suite 254/254 PASS, lint PASS, TypeScript/Vite build PASS (1,964 modules), diff check PASS. This is local implementation evidence only; Preview variables, live Supabase permissions and two-editor network behavior remain unverified. No remote service or Production setting changed.
+
+## Resume update — Phase 13G Control Center status correction · 2026-12-22
+
+The Web Control Center now reflects the verified QA state: the separate Free project and base schema are applied, while Preview branch configuration and the additive FK-index migration remain pending. The CMS shared adapter and customer profile/order-reference screen exist behind the explicit shared-QA mode; they are not live in Preview and no customer account has been provisioned. General ecommerce checkout and Brevo delivery remain incomplete. Verification after this copy-only correction: `npm test` 250/250 PASS, `npm run lint` PASS, `npm run build` (TypeScript + Vite, 1,962 modules) PASS, `git diff --check` PASS. No remote changes or deployment were made. Current source commit before this correction: `9c29c5216635b113c3306f01156bfe0b77297caf`.
+
+## Resume update — Phase 13H customer-area route separation · 2026-12-22
+
+When shared Web QA mode is enabled, the customer page now shows only its QA account/profile and linked-order-reference experience; the separate legacy DTI guest tracker stays available when shared mode is off. This prevents a second DTI-only empty-state from appearing under the QA account. Verification: full suite 250/250 PASS, lint PASS, TypeScript/Vite build PASS (1,962 modules), and diff check PASS. Still no Preview configuration or live account test; no remote service or Production setting changed.
+
+## Resume update — Phase 13I customer QA sign-in recovery · 2026-12-22
+
+An account with a non-customer role now receives the same role-denial explanation and can retry the sign-in form without a page reload. No self-registration or password recovery was added because account creation and delivery policy are still unconfigured. Full suite 250/250 PASS; lint, TypeScript/Vite build (1,962 modules) and diff check PASS. No Preview deployment or remote change.
+
+## Resume update — Phase 13J runtime role-claim coverage · 2026-12-22
+
+Moved Web QA role resolution into a pure helper and added direct tests for customer/admin claims, precedence, unknown roles, malformed arrays/maps and missing metadata. The auth repository passes only Supabase's `app_metadata` value into this helper; no user-controlled metadata path is present. Verification: full suite 251/251 PASS; lint and TypeScript/Vite build (1,963 modules) PASS; diff check PASS. Preview and remote project state remain unchanged.
+
+## Resume update — Phase 13K Web QA host guard · 2026-12-22
+
+Shared CMS mode now requires both the explicit `VITE_RIDAOS_CMS_MODE=shared` setting and an exact allowed host: the stable protected Ridaos Preview alias or localhost/127.0.0.1. A Production/custom domain or any other Vercel alias stays in local mode even if the setting is accidentally copied. Verification: full suite 252/252 PASS; lint and TypeScript/Vite build (1,964 modules) PASS; diff check PASS. No environment variable or remote deployment was changed.
+
+## Resume update — Phase 13L Web QA request boundary · 2026-12-22
+
+The shared QA REST/Auth client now repeats the exact-host check before every request, not just when resolving the application mode. This prevents a future caller outside the CMS from reaching the isolated QA project on a public or unrelated host. Verification: full suite 252/252 PASS; lint and TypeScript/Vite build (1,964 modules) PASS; diff check PASS. No Preview or database change.
+
+## Resume update — Phase 13M quote-state disclosure · 2026-12-22
+
+The Web Control Center no longer describes the general quote path as an active intake flow. It now says non-DTI quotes remain browser-local drafts that are neither persisted nor sent, while direct purchase remains DTI-only. The dashboard links to the draft form. Verification: full suite 252/252 PASS; lint, TypeScript/Vite build (1,964 modules) and diff check PASS. No service state changed.
+
+## Resume update — Phase 13N configuration-aware Control Center · 2026-12-22
+
+The dashboard derives its QA, CMS and customer-area badges from the actual gated `runtimeConfig.cmsMode` and `isWebQaConfigured()` values. It distinguishes missing Preview configuration from configured variables and still calls out unverified RLS/publication and absent test users; it does not claim that a network session has passed. Verification: full suite 253/253 PASS; lint, TypeScript/Vite build (1,964 modules) and diff check PASS. No Preview environment values or remote services changed.
+
+## Resume update — Phase 13E actual QA state · 2026-12-22
+
+The separate Free organization and `Ridaos Web QA` project are healthy in Paris (`eu-west-3`, ref `hwkkuhsbizcqsakxahyk`). The minimal schema was applied through the authenticated SQL Editor. Catalog verification found five RLS-enabled tables, 16 policies, three `SECURITY INVOKER` helper functions and two active content audit triggers. Supabase Advisor's overlapping SELECT policies and public execution of `rls_auto_enable()` were corrected; these findings disappeared. Five foreign-key indexes are included in the local schema file but remain unapplied because Supabase MCP migration calls for the new org returned permission denied. Do not claim advisor/index clearance until those indexes are applied and rechecked.
+
+The schema remains isolated from DTI and the existing business system: it contains editorial catalog metadata and owner-scoped references only. The DTI projects, Production, `main`, DNS, Stripe LIVE and Brevo were unchanged. Brevo remains blocked because the only observed Preview key is deactivated; no new credential or email was used.
+
+## Resume update — Phase 13F shared CMS bridge · 2026-12-22
+
+The local application now has a dormant shared CMS path: a PostgREST/Auth client pinned to the dedicated Web QA project, password sign-in with session refresh, session-scoped token storage, `app_metadata`-only editor/admin gating, shared revision reads and draft saves, plus public-page hydration filtered to `status=published`. Administrators can publish from the CMS UI; editors can only save drafts. `VITE_RIDAOS_CMS_MODE` defaults to `local`, so this code does not change current Preview behavior. The QA host is hard-pinned; the client has no service-role key path. Full suite: 249/249 PASS; focused Web QA tests: 12/12 PASS; lint and TypeScript/Vite build pass.
+
+This is not yet a live shared CMS: the protected Preview has not received the exact project URL/anon key/mode variables, no QA editor/admin user is provisioned, and remote policy/index migration `supabase/migrations/20261222_web_qa_cms_permissions_and_fk_indexes.sql` is unapplied because Supabase MCP denies migration access. Use that migration only on Ridaos Web QA; it lets editors turn a published record into a draft while preserving admin-only publication and adds the FK indexes. A QA-only publish action exists for an `admin` claim, but has not been exercised against an authenticated Preview. No deployment, Production/main/DNS/Stripe/Brevo change occurred.
+
+## Resume update — Phase 13G customer area foundation · 2026-12-22
+
+In shared QA mode, `MiCuenta` now offers password sign-in for an authenticated `customer` claim, owner-scoped profile read/create/update, and a view of already-linked DTI order references. The client cannot create order links and does not display order state, price or artwork; those remain in the DTI source system. The existing DTI guest-access journey remains in place. Focused CMS/customer QA: 13/13, lint and TypeScript/Vite build pass; no live customer account was provisioned or exercised. General catalog checkout/payment, customer self-registration/recovery, production-grade account service, and Preview environment setup remain incomplete.
+
+## Resume update — Phase 13E: dedicated Web QA and minimal schema draft · 2026-12-22
+
+Created a separate Supabase Free organization named **Ridaos Web QA** and project of the same name. The authenticated dashboard shows the project `Healthy`, Nano compute, and the West EU (Paris) region. Project creation used the Free plan; API access remains enabled, automatic grants for new public tables are disabled, and RLS-on-new-tables is enabled. Ridaos DTI QA/Production and the SARIBA organization were not used or changed. The new project was verified in the dashboard; the Supabase connector currently returns a permission error for `get_project` on this separately created organization, so migrations, SQL execution and advisors cannot yet be run through that connector.
+
+Added `supabase/schema/004_web_qa_shared_cms_customer_access.sql` as a **local review draft only**. It defines minimal customer profiles, shared CMS documents and append-only revisions, editorial catalog metadata without pricing/inventory, and user-scoped pointers to existing DTI orders. It does not create a second order/payment/ERP system. Every table has RLS and explicit grants; customer/profile access is owner-scoped; staff roles are read from trusted JWT `app_metadata`; editors can keep drafts while only admins can publish/delete. Static regression tests cover these boundaries, but they do not prove PostgreSQL execution or live RLS behavior.
+
+The Web Control Center now reports the dedicated Free QA project as provisioned while clearly stating that content persistence, Auth and the customer area are not connected. The CMS editor remains browser-local until the project schema and Auth/RLS are validated and an authenticated Preview connection is configured. **Not yet done:** remote schema application, advisor checks, Auth delivery configuration, shared CMS adapter, order-identity proof, generalized checkout, or Brevo key rotation. The authenticated Brevo page shows the existing Ridaos Preview key is deactivated and restricted; no credential was generated or exposed. Do not retry the sandbox with that key. No email was sent. No Production, `main`, DNS, Stripe LIVE or DTI database was modified.
+
+## Resume update — CMS navigation fallback and current Preview · 2026-12-22
+
+The generic Contenidos link now stays current for CMS zones that have no dedicated sidebar destination, including `CATALOG_FILTERS`; matching Products, Services and SEO destinations retain precedence. Local source trace: `0589d5d`; equivalent branch commits: `3b37dd58367f43d79b8c2d1e1a24afa6f340ec78` and `73cd96f151852b516197ab33ecd71b175ed8d004`. Full suite 237/237, lint, TypeScript/Vite build (1,959 modules), and diff check passed. The protected stable alias currently targets READY deployment `dpl_BrM4c6DVsRFvyvmrr5JtHETqYUqp` from branch `feat/ridaos-cinematic-commerce-phase-01`; authenticated browser review at `#/admin/content?zone=CATALOG_FILTERS` showed Contenidos as the current navigation item. Vercel project read-only settings show `live=false` and SSO enabled for all non-custom domains. The general Preview rows for `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` remain removed; branch-scoped rows are preserved. No Brevo probe was repeated after the prior 401. Phase 13 remains open and RC NO-GO: shared CMS persistence/publication, general checkout and customer accounts/auth/RLS are still incomplete. No Production, `main`, DNS, Stripe, Supabase or Brevo changes.
+
+## Resume update — Include the guarded Brevo QA route · 2026-12-22
+
+Removed the `.vercelignore` exclusion for `api/qa/`, which had removed the already-authorized no-delivery probe from new deployment archives. The probe still requires `VERCEL_ENV=preview`, exact Git branch and exact stable Preview host; POST also requires exact same-origin and the fixed QA acknowledgment, and the shared adapter remains hardwired to Brevo drop mode with a `.invalid` recipient. Added a regression proving that a deployment with no authorized branch returns 404; the archive config test now asserts the probe is not excluded. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. No deployment or external request was made. Existing Preview still lacks this source change and remains 404; a branch-bound deployment is still required. No Production or external system change.
+
+## Resume update — Admin section navigation · 2026-12-22
+
+Fixed the Web Control Center navigation state for CMS destinations sharing one route. Products, Services and SEO now match their explicit `zone` query parameter; the generic Content link is not marked current while a specific zone is selected. Added regression coverage for all three zones, mismatches, the unfiltered editor and a service zone with an additional search parameter. Verification: full suite 237/237 PASS, lint PASS, TypeScript/Vite build PASS (1,959 modules), and `git diff --check` PASS. A local render check was blocked: the browser timed out at `127.0.0.1:5188` and the local HTTP check did not receive a response. The protected hosted Preview was not redeployed; this source branch differs from the secret-bound branch, so the latest code is not yet rendered there. No Production or external system change.
+
+## Resume update — Phase 13 scope and Preview secret isolation · 2026-12-22
+
+Phase 13 implementation status was rechecked against the owner's full Phase 13 brief. Phase 13B currently has a truthful shell, route grouping, functional local editors, filters and sample operations; the Content Studio remains browser-local. CMS publication, general ecommerce checkout, customer accounts and server-enforced roles/RLS are not complete. Existing DTI safeguards and prior DTI QA evidence remain scoped to DTI and do not certify the current Preview. Local code work must keep sample data labelled and must not extend DTI QA into a general backend.
+
+Following the owner's approval, only the two project-level Preview-wide rows `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` were removed in Vercel. The Vercel Environment Variables page was reloaded and shows no general row for either name; branch-scoped entries, including the Ridaos Phase 13 branch entries and the separate DTI candidate branch entries, remain. No values were revealed, edited, copied or redeployed. The QA probe still returns 404 on the current archive deployment because its source branch is absent and `/api/qa/` is excluded; do not weaken its source guard. No email was sent. Production, `main`, DNS, Stripe, Supabase and Brevo were not changed.
+
+Release remains NO-GO. To resume safely: use a branch-bound protected Preview with the existing QA probe included; have the owner rotate the branch-scoped transactional key through Vercel without sharing it in chat; resolve approved privacy/consent and provider readiness; and establish a separately authorized general QA/Auth/RLS boundary before any shared CMS, accounts or non-DTI commerce integration. No new development-framework lesson is proposed from this check; local retrospective records the scope and secret-isolation evidence.
+
+## Resume update — Brevo Preview scope and QA route · 2026-12-22
+
+Earlier read-only Vercel inventory showed Preview-wide rows for both names in addition to branch-scoped entries. This snapshot was superseded by the 2026-12-22 authorized removal recorded above. The branch metadata comments then showed 22/12/2026 expiry; the previous sandbox probe returned provider HTTP 401 and no credential value was read. The archive has no Git branch binding, and `.vercelignore` excludes `api/qa/`; an authenticated GET to the stable alias's Brevo probe returned 404. No sandbox request or email was made. Phase 13 remains open and RC NO-GO.
+
 ## Resume update — catalog category draft preview · 2026-12-21
 
-The existing local CMS category drafts now feed the matching storefront family cards: an unambiguous category label may update the card title and its description updates the mapped family descriptions. Shared categories such as Papelería retain the distinct Tarjetas/Flyers titles. Only editorial label/description are applied; family routes, imagery, commercial behavior and product data remain app-owned. Verification: 236/236 tests, lint, TypeScript/Vite build (1,959 modules) and `git diff --check` PASS. A local Preview server started, but the integrated browser and HTTP client could not reach its loopback port. The Vercel CLI also could not resolve `api.vercel.com`, so no hosted deployment was created; rendered QA and the Preview update remain pending. No remote system, Preview settings, Production, `main`, DNS, payment provider, customer data or secrets were changed. Phase 13 remains open; RC remains NO-GO.
+The existing local CMS category drafts now feed the matching storefront family cards: an unambiguous category label may update the card title and its description updates the mapped family descriptions. Shared categories such as Papelería retain the distinct Tarjetas/Flyers titles. Only editorial label/description are applied; family routes, imagery, commercial behavior and product data remain app-owned. Verification: 236/236 tests, lint, TypeScript/Vite build (1,959 modules) and `git diff --check` PASS. Protected Preview deployment `dpl_8oCJz5iY5Uam8Qpxn8iw7BB2m9K3` is READY at [Ridaos stable private Preview](https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/), with Vercel Authentication. The existing stable Preview alias now points to this deployment. Authenticated browser QA on that exact alias edited a synthetic local DTI category, saw the new title and description in the public family card with its original route, and confirmed the distinct Cards/Flyers titles. The CMS document was reset to base, local preview disabled, and the override count returned to zero. A screenshot review was completed in a narrow mobile viewport; this is a focused category rendering check, not full responsive acceptance. Archive dry-run excluded `.env.local`, `.git`, tests, browser profiles and the QA Brevo probe. Phase 13 remains open; RC remains NO-GO. Production, `main`, DNS, payment provider, customer data, environment variables and secrets were not changed.
 
 ## Resume update — Services and route SEO drafts · 2026-12-21
 
@@ -97,62 +189,203 @@ The public shell now avoids loading the CMS editor's default-document data. Focu
 
 ### Phase 13B isolated browser follow-up — 2026-12-18
 
-Three fresh unthrottled Chromium runs per route/viewport (Home, DTI, vans, Admin, Orders at 390/1440 px) completed 30 checks against compiled `dist`: zero confirmed Axe violations, overflow, broken images, console/page errors, or failed requests. Contrast remains incomplete for human review; the check is not full-site certification. Local unthrottled LCP medians were 408/408/408/72/376 ms at 390 px and 524/452/436/392/120 ms at 1440 px in that route order; report these only as browser-local lab observations, not standardized Lighthouse or field metrics. The established Lighthouse mobile baseline remains Home 96, vans 84 (LCP 4.5 s), DTI 95. Native 200% zoom and complex-surface contrast remain open; see the resume checkpoint for method and limits.
+Three fresh unthrottled Chromium runs per route/viewport (Home, DTI, vans, Admin…55085 tokens truncated…idth: auto;
+  margin-top: 3px;
+  accent-color: #18d8df;
+}
 
-### Phase 13A exit criteria
+.dti-staff-events {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(245, 241, 235, 0.84);
+}
 
-The comparison matrix and ADR in [Phase 13A dashboard architecture](phase-13a-dashboard-architecture.md) remain historical evidence. Its CRM, finance, inventory, employee and advanced-production proposals are superseded for forward planning by the scope reset above. Existing implementations remain preserved while their dependencies and security are audited.
+.dti-staff-events ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+}
 
-La [Preview de revisión de Phase 11B](https://ridaos-crnu3wh7a-projectmanagmentnotion-costacleans-projects.vercel.app/#/portafolio) figura READY con protección SSO. El [checkpoint](phase-11b-checkpoint.md) recoge los pendientes de fotografía y aprobación.
+.dti-staff-events li {
+  display: grid;
+  gap: 3px;
+}
 
-## Phase 11B · Reutilización visual
+.dti-staff-events li span,
+.dti-staff-events li small,
+.dti-staff-muted {
+  color: rgba(245, 241, 235, 0.66);
+}
 
-La [revisión automotriz](phase-11b-automotive-reuse.md) recupera doce resultados y mantiene el showroom local separado del configurador. Los derechos de los doce diseños están confirmados para Preview privada. La privacidad y fidelidad requieren aprobación individual. La publicación en Production sigue sin autorizarse.
+.dti-staff-buttons .action-button,
+.dti-staff-artwork .action-button,
+.dti-staff-artwork .action-link-button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
-| Step | Owner | Deliverable | Gate |
-| --- | --- | --- | --- |
-| 0. Audit/governance | Coordinator + all role reviewers | This phase-one baseline, branch, roles, risks, decisions | Scope and base verified |
-| A. Stitch concepts | Design Director + UX Specialist | Existing 22 desktop/mobile concept families | Completed; Industrial Cinema approved |
-| B. Figma system | Design Director + UX Specialist | Tokens, components/states, responsive layouts, journeys, prototype | Master and 44 frames assembled; complete screenshot acceptance pending |
-| C. Motion | Design Director + Motion Design Specialist | Sixteen page/service storyboards, timings, static fallbacks, reduced-motion behavior | Motion is implemented in shared/page CSS and GSAP sequences where they add value; the 4×4 van selector has a labeled conceptual transition. See the Phase 08 checkpoint and Phase 09 retrospective. Original-photo crossfades and matched before/after experiences remain asset-dependent; full route/state motion acceptance is not claimed. |
-| D. Phase 05 implementation | Frontend Architect + role reviewers | Home/service discovery, six editorial quote-first routes, local quote/contact draft, van selector, SEO/sitemap updates | Implemented locally in part; contact endpoint, authorized assets and service facts remain owner gates |
-| E. QA | Visual QA Engineer + UX Specialist | Browser route matrix, responsive and interaction checks, regression, asset inventory | 22 routes structurally checked at 320/1440 px; preceding seven-width sweep recorded. Van 16-state quote handoff and mobile menu keyboard interaction now checked live. Full Figma render, E2E, WCAG 2.2 AA, 200% zoom, lab and field performance acceptance remain open |
-| 06A. Release-candidate readiness | Design Director + Frontend + Performance | Truthful public copy, final assets, commerce/contact acceptance, QA evidence and retrospective | Local review candidate only; not ready for RC until blockers in Phase 05C + 06A report close |
-| 06B. React stabilization | Frontend Architect + Visual QA Engineer | Reproduce and correct state-update loop; regression protection; repeated-route console check | Product artwork callback/context loop reproduced and fixed locally; two regression tests plus three browser SPA cycles across 22 families pass; current suite 136/136 |
-| 07A. Release-candidate evidence | Design Director + Motion + Accessibility + Performance | Unified 22-family quality matrix, production build QA, asset production guide, commerce/security audit and owner gates | 22-family matrix, 154 full-page captures, repeated SPA route loop, owner asset sheet and read-only DTI QA audit recorded. RC is not ready: approved media, full per-route zoom/contrast/assistive-technology acceptance, isolated DTI TEST transaction and owner facts remain open |
-| Release decision | Owner | Separate launch decision | Requires explicit publication authorization |
+@media (max-width: 640px) {
+  .dti-staff-order {
+    padding: 13px;
+  }
 
-## Sequence and dependencies
+  .dti-staff-order__head {
+    align-items: flex-start;
+  }
 
-Do not generate more general Stitch proposals; continue from the approved concepts. Protect DTI Performance Lab as the publication priority, preserve full catalog code/content, and keep the DTI-only policy unchanged. Do not implement payment, authentication, or quote/contact submission from static prototypes. Resolve asset, contact, review-source, and service-scope questions before claims or examples reach a public UI. Complete screenshot review and runtime browser QA before design acceptance or implementation.
-# Phase 11 — Cierre de experiencia visual
+  .dti-staff-buttons,
+  .dti-staff-buttons .action-button,
+  .dti-staff-artwork .action-button,
+  .dti-staff-artwork .action-link-button {
+    width: 100%;
+  }
 
-Implementación y comprobaciones en el [checkpoint](phase-11-checkpoint.md). La aprobación artística final depende de originales y derechos. La decisión de lanzamiento de Production permanece pendiente.\n
+  .dti-staff-toolbar {
+    align-items: flex-start;
+  }
+}
 
-### Phase 13B Preview follow-up — 2026-12-18
+.dti-help-faq {
+  display: grid;
+  gap: 10px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
 
-The new dashboard/table code is now available in protected Preview: https://ridaos-qxsli4be6-projectmanagmentnotion-costacleans-projects.vercel.app/ (`dpl_4koPBehdDsaVXJmdnZNJPtitAJPK`, READY, Vercel authentication enabled). Browser inspection confirmed the demo disclosure, working React Aria dashboard tabs, and a semantic sortable table over five sample orders. These remain illustrative only. Existing 189-test/lint/build/audit evidence applies to the deployed code package; browser verification is new. No field or standardized lab performance claims are added. RC remains not ready pending the existing gates in the checkpoint.
+.dti-help-faq__item {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(8, 10, 11, 0.56);
+}
 
-### Phase 13B high-zoom responsive follow-up — 2026-12-18
+.dti-help-faq__item summary {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  color: var(--ridaos-soft-white);
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
 
-Commit `e7bfb8406bcbb77bfe29740d218edd7c2bea043d` constrains the operations dashboard's mobile grid/flex panels and wraps long text, fixing the rendered overflow observed at Chrome's 200% zoom. The updated clean package passed the Vercel CLI dry-run (1,354 entries / 29,902,258 bytes / 145 ignored) and deployed with remote build to the existing protected Preview: [current Preview](https://ridaos-360lzxkpe-projectmanagmentnotion-costacleans-projects.vercel.app/) (`dpl_JDWwM362NpWCsiBCz5t77mQaaJAe`, READY, SSO protected). Chrome browser review at 320 CSS px confirmed the entire dashboard fits the viewport, document `scrollWidth` equals `clientWidth` (320), and React Aria tabs switch with mouse and ArrowRight. This validates the effective narrow reflow but is not a fresh native 200%-zoom capture. The existing authenticated Chrome tab is left on the updated dashboard.
+.dti-help-faq__item summary::-webkit-details-marker {
+  display: none;
+}
 
-Focused accessibility and performance follow-up: Axe 4.14.1 on the admin dashboard returned zero WCAG 2.0/2.1/2.2 A/AA violations, with 54 color-contrast nodes incomplete for manual review. A 242 CSS px viewport (narrower than the estimated width visible at 200% in the inspected Chrome window) showed `scrollWidth === clientWidth`; tabs still switched by ArrowRight, with no console errors. A warm-cache vehicle-route reload recorded 284.8 ms DOMContentLoaded, 398.9 ms load, and approximately 17.4 kB Resource Timing transfer across 56 entries. LCP remained unavailable; CLS entries and Long Task entries were zero, which does not certify standardized LCP/CLS/TBT. Playwright/Puppeteer/Lighthouse are absent locally, and npm registry DNS failed during the package audit request. Native zoom and remaining gradient/image contrast review are still open. Production and service state remain unchanged.
+.dti-help-faq__item summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  color: var(--ridaos-neon-green);
+  font-size: 1.4rem;
+  line-height: 1;
+}
 
-Static `dist` inventory for the same build: 531 files, including 8.95 MB JPG, 1.98 MB WebP, 1.35 MB JavaScript, 259 kB CSS and 62 kB WOFF2 (raw bytes; not route transfer). The lazy-loaded dashboard bundle is 117,020 B / 34,240 B gzip. Do not equate complete package weight with a user's first-view transfer.
+.dti-help-faq__item[open] {
+  border-color: rgba(217, 255, 0, 0.3);
+}
 
-### Phase 13C service content and SEO drafts — 2026-12-21
+.dti-help-faq__item[open] summary::after {
+  content: '−';
+}
 
-Source commit `522ecc49d162f6ed342dad784c91afea019bfde8` implements local draft editing for the six service pages' SEO titles and descriptions. Commit `9c301fcacc9f77e84257270a3b979e9da9928f86` shares 70/180 character bounds between editor and route resolver; oversized imported fields fall back independently to route defaults. Verification passed 233/233 tests, lint, TypeScript/Vite build and `git diff --check`. Updated Preview `dpl_CzstVBqytorYoR5YnnDqADERvb4x` is READY at [Ridaos Phase 13 CMS Preview](https://ridaos-ky98rs973-projectmanagmentnotion-costacleans-projects.vercel.app/), protected by Vercel Authentication, with `productionUrl=null`. Authenticated browser review confirmed all 12 input bounds, the prior Wrapping title/description draft round-trip, canonical preservation and clean reset. Server persistence, shared editorial workflows, real analytics, media library, general ecommerce/customer accounts and full RC acceptance remain open. No Production/main/DNS/integration changes occurred.
+.dti-help-faq__item summary:focus-visible {
+  outline: 2px solid var(--ridaos-cyan);
+  outline-offset: -3px;
+}
 
-### Phase 13D Brevo sandbox authentication — 2026-12-21
+.dti-help-faq__item > p {
+  margin: 0;
+  padding: 0 18px 18px;
+  color: rgba(244, 244, 241, 0.76);
+  line-height: 1.65;
+}
 
-Read-only Vercel Preview inventory showed both `QUOTE_EMAIL_API_KEY` and the separately reserved `QUOTE_EMAIL_API_KEY_MCP`; the QA route reads only the former. The authorized no-delivery probe on the exact stable Preview alias reached Brevo but returned provider HTTP 401 (application HTTP 502). It uses the fixed `X-Sib-Sandbox: drop` header and non-deliverable `dti-sandbox@example.invalid`; no email was delivered. Do not retry until the owner replaces only `QUOTE_EMAIL_API_KEY` for the authorized Preview branch. The client quote adapter remains local-only. Legal/privacy notice approval, sender readiness, shared general-QA rate limiting, consent version and exact quote origins remain missing; DTI QA cannot serve as the general quote store. No Vercel values were changed and Production remains DTI-only.
+@media (max-width: 640px) {
+  .dti-help-faq {
+    gap: 8px;
+    padding: 10px;
+    border-radius: 20px;
+  }
 
-### 2026-12-18 — direct archived Preview follow-up
+  .dti-help-faq__item summary {
+    min-height: 54px;
+    padding: 14px;
+  }
 
-A clean Vercel CLI archive deployment from local source commit `c4479643b889e9ff3cd8c694dc127eb04a435aba` is READY at https://ridaos-5xdmkpzcl-projectmanagmentnotion-costacleans-projects.vercel.app/ and protected by Vercel Authentication (unauthenticated HTTP redirects to SSO). The distribution manifest included 1,356 files / 29,903,504 bytes, the 24 approved vehicle WebPs and six required nested Supabase client modules; it excluded root Supabase migrations and environment/credential files. The first remote build failure exposed an overbroad ignore pattern; anchoring the rule to `/supabase/` fixed the package and the retry built successfully. No push, promotion, production change or remote environment change occurred. DTI variables remain scoped to an unrelated existing branch, so this source-less Preview is not DTI-certified. Code tests/build evidence (189 tests, lint, TypeScript/build, diff check) is inherited from the verified source commit; browser review covered Home, vans and DTI. RC remains NO-GO for DTI QA binding/certification, manual contrast, native 200% zoom, and standardized fresh LCP/CLS/TBT. No new transferable DDF lesson emerged; this was project-specific Vercel ignore-pattern behavior, already covered by deployment isolation and manifest review practices.
+  .dti-help-faq__item > p {
+    padding: 0 14px 16px;
+  }
+}
 
-### Phase 13B focused interaction check — 2026-12-18
+@media (max-width: 430px) {
+  .artwork-upload-flow__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-The newest protected Preview was checked in authenticated Chrome: the React Aria dashboard tabs changed active panels using `ArrowRight`, and the TanStack-backed semantic orders table sorted its five simulation rows when `PEDIDO` was activated. The panel clearly identifies demo data. This is a focused interaction check; real browser zoom, screen-reader operation, complex-surface contrast and full keyboard certification remain open. No real operational data was connected.
+  .artwork-upload-flow__step {
+    padding: 0.7rem;
+  }
+
+  .artwork-upload-flow__step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .artwork-upload-flow__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .artwork-upload-flow__step {
+    min-width: 0;
+    padding: 0.55rem;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .product-experience-layout--quote .product-summary-card__actions {
+    display: none;
+  }
+}
+
+.cms-auth-gate {
+  width: min(100%, 38rem);
+  margin: clamp(1.5rem, 5vw, 4rem) auto;
+}
+
+.cms-auth-gate__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.cms-auth-gate__form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cms-auth-gate__form input {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border, #4a4b4c);
+  border-radius: 0.35rem;
+  color: inherit;
+  background: #171819;
+}
+
+.cms-auth-gate__error {
+  color: #ffb4a9;
+}

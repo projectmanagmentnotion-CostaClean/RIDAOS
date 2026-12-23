@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { CmsDocument, CmsDocumentType, CmsHistoryRevision, CmsSnapshot, CmsZoneView } from '../types/cms'
 import { mockContentRepository } from '../services/mockContentRepository'
+import { futureSupabaseContentRepository } from '../services/futureSupabaseContentRepository'
+import { runtimeConfig } from '../../../config/runtime'
 import { cloneCmsPayload, stringifyCmsPayload } from '../utils/cmsSerialization'
 import { getCmsZonePayload, mergeCmsZonePayload } from '../utils/cmsZonePayload.mjs'
 import { CMS_SNAPSHOT_MAX_BYTES } from '../utils/cmsValidation.mjs'
@@ -11,6 +13,10 @@ type DraftState = {
   payload: unknown
   rawJson: string
 }
+
+const contentRepository = runtimeConfig.cmsMode === 'shared'
+  ? futureSupabaseContentRepository
+  : mockContentRepository
 
 type UseContentStudioState = {
   allZones: CmsZoneView[]
@@ -27,12 +33,14 @@ type UseContentStudioState = {
   statusMessage: string
   isLoading: boolean
   hasUnsavedChanges: boolean
+  reload: () => Promise<{ zones: CmsZoneView[]; documents: CmsDocument[] }>
   setSearch: (value: string) => void
   setFilter: (value: CmsDocumentType | 'all') => void
   setSelectedZoneId: (value: string) => void
   setDraftPayload: (value: unknown) => void
   setRawJson: (value: string) => void
   saveDocument: () => Promise<void>
+  publishDocument: () => Promise<void>
   resetDocument: () => Promise<void>
   restoreDocumentRevision: (revisionId: string) => Promise<void>
   resetAll: () => Promise<void>
@@ -43,8 +51,8 @@ type UseContentStudioState = {
 
 async function loadStudioState() {
   const [zones, documents] = await Promise.all([
-    mockContentRepository.getZones(),
-    mockContentRepository.getDocuments(),
+    contentRepository.getZones(),
+    contentRepository.getDocuments(),
   ])
 
   return { zones, documents }
@@ -68,7 +76,10 @@ function buildDraftFromDocument(document: CmsDocument | null): DraftState {
   }
 }
 
-const initialStudioState = await loadStudioState()
+const initialStudioState = await loadStudioState().catch(async () => ({
+  zones: await mockContentRepository.getZones(),
+  documents: await mockContentRepository.getDocuments(),
+}))
 const initialZoneId =
   getCmsRequestedZoneId(
     typeof window === 'undefined' ? '' : window.location.hash,
@@ -130,7 +141,7 @@ export function useContentStudio(): UseContentStudioState {
   useEffect(() => {
     if (!selectedDocument) return
     let active = true
-    void mockContentRepository.getDocumentHistory(selectedDocument.sourcePath).then((history) => {
+    void contentRepository.getDocumentHistory(selectedDocument.sourcePath).then((history) => {
       if (active) setDocumentHistoryState({ sourcePath: selectedDocument.sourcePath, revisions: history })
     })
     return () => { active = false }
@@ -226,13 +237,23 @@ export function useContentStudio(): UseContentStudioState {
       return
     }
 
-    const saved = await mockContentRepository.saveDocument(selectedDocument.sourcePath, effectiveDraft.payload)
+    const saved = await contentRepository.saveDocument(selectedDocument.sourcePath, effectiveDraft.payload, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => (document.sourcePath === saved.sourcePath ? saved : document)))
-    const nextZones = await mockContentRepository.getZones()
+    const nextZones = await contentRepository.getZones()
     setAllZones(nextZones)
     setDraftState(buildDraftFromDocument(saved))
-    setDocumentHistoryState({ sourcePath: saved.sourcePath, revisions: await mockContentRepository.getDocumentHistory(saved.sourcePath) })
+    setDocumentHistoryState({ sourcePath: saved.sourcePath, revisions: await contentRepository.getDocumentHistory(saved.sourcePath) })
     setStatusMessage(`Cambios guardados localmente para ${saved.label}.`)
+  }, [effectiveDraft.payload, selectedDocument])
+
+  const publishDocument = useCallback(async () => {
+    if (!selectedDocument) return
+    const published = await contentRepository.publishDocument(selectedDocument.sourcePath, effectiveDraft.payload, selectedDocument.updatedAt)
+    setDocuments((current) => current.map((document) => document.sourcePath === published.sourcePath ? published : document))
+    setAllZones(await contentRepository.getZones())
+    setDraftState(buildDraftFromDocument(published))
+    setDocumentHistoryState({ sourcePath: published.sourcePath, revisions: await contentRepository.getDocumentHistory(published.sourcePath) })
+    setStatusMessage('Contenido publicado en el entorno Preview de Ridaos Web QA.')
   }, [effectiveDraft.payload, selectedDocument])
 
   const resetDocument = useCallback(async () => {
@@ -240,27 +261,27 @@ export function useContentStudio(): UseContentStudioState {
       return
     }
 
-    const reset = await mockContentRepository.resetDocument(selectedDocument.sourcePath)
+    const reset = await contentRepository.resetDocument(selectedDocument.sourcePath, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => (document.sourcePath === reset.sourcePath ? reset : document)))
-    const nextZones = await mockContentRepository.getZones()
+    const nextZones = await contentRepository.getZones()
     setAllZones(nextZones)
     setDraftState(buildDraftFromDocument(reset))
-    setDocumentHistoryState({ sourcePath: reset.sourcePath, revisions: await mockContentRepository.getDocumentHistory(reset.sourcePath) })
+    setDocumentHistoryState({ sourcePath: reset.sourcePath, revisions: await contentRepository.getDocumentHistory(reset.sourcePath) })
     setStatusMessage(`Reset aplicado: ${reset.label} vuelve al default del repositorio.`)
   }, [selectedDocument])
 
   const restoreDocumentRevision = useCallback(async (revisionId: string) => {
     if (!selectedDocument) return
-    const restored = await mockContentRepository.restoreDocumentRevision(selectedDocument.sourcePath, revisionId)
+    const restored = await contentRepository.restoreDocumentRevision(selectedDocument.sourcePath, revisionId, selectedDocument.updatedAt)
     setDocuments((current) => current.map((document) => (document.sourcePath === restored.sourcePath ? restored : document)))
-    setAllZones(await mockContentRepository.getZones())
-    setDocumentHistoryState({ sourcePath: restored.sourcePath, revisions: await mockContentRepository.getDocumentHistory(restored.sourcePath) })
+    setAllZones(await contentRepository.getZones())
+    setDocumentHistoryState({ sourcePath: restored.sourcePath, revisions: await contentRepository.getDocumentHistory(restored.sourcePath) })
     setDraftState(buildDraftFromDocument(restored))
     setStatusMessage(`Versión local restaurada para ${restored.label}.`)
   }, [selectedDocument])
 
   const resetAll = useCallback(async () => {
-    await mockContentRepository.resetAll()
+    await contentRepository.resetAll()
     const nextState = await refresh()
     const firstZone = nextState.zones[0] ?? null
     const firstDocument = firstZone
@@ -272,7 +293,7 @@ export function useContentStudio(): UseContentStudioState {
   }, [refresh])
 
   const exportSnapshot = useCallback(async () => {
-    const snapshot = await mockContentRepository.exportSnapshot()
+    const snapshot = await contentRepository.exportSnapshot()
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
@@ -290,7 +311,7 @@ export function useContentStudio(): UseContentStudioState {
       }
       const raw = await file.text()
       const parsed = JSON.parse(raw) as CmsSnapshot
-      await mockContentRepository.importSnapshot(parsed)
+      await contentRepository.importSnapshot(parsed)
       const nextState = await refresh()
       const currentZone =
         activeZoneId && nextState.zones.some((zone) => zone.id === activeZoneId)
@@ -335,12 +356,14 @@ export function useContentStudio(): UseContentStudioState {
     statusMessage,
     isLoading: false,
     hasUnsavedChanges,
+    reload: refresh,
     setSearch,
     setFilter,
     setSelectedZoneId,
     setDraftPayload,
     setRawJson,
     saveDocument,
+    publishDocument,
     resetDocument,
     restoreDocumentRevision,
     resetAll,

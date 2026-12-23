@@ -6,6 +6,8 @@ import SectionHeader from '../components/SectionHeader'
 import { businessContact, getQuoteMailtoHref, getQuoteWhatsAppHref } from '../config/businessContact.mjs'
 import { localQuoteSubmissionAdapter, type QuoteSubmissionAdapter } from '../features/quotes/quoteSubmissionAdapter.mjs'
 import { getQuoteServices } from '../lib/catalogSelectors'
+import { getLocalQuoteDraftPrefill } from '../features/quotes/quoteDraftPrefill.mjs'
+import { useCartStore } from '../store/useCartStore'
 import type { ConfiguratorField } from '../types/product'
 
 type QuoteForm = {
@@ -89,10 +91,6 @@ function getVehicleDetailsFromLocationHash() {
 }
 
 function getProjectDetailsFromLocationHash() {
-  const hash = window.location.hash
-  const query = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : ''
-  const brief = new URLSearchParams(query).get('brief')
-  if (brief) return `Preferencia indicada: ${brief}. Confirmar el alcance y la viabilidad en la propuesta.`
   return getVehicleDetailsFromLocationHash()
 }
 
@@ -110,10 +108,11 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
 
   useEffect(() => {
     const applyHashService = () => {
+      const localDraft = getLocalQuoteDraftPrefill(window.location.hash, useCartStore.getState().quoteDrafts)
       setForm((current) => ({
         ...current,
-        service: getServiceFromLocationHash(serviceOptions),
-        details: current.details || getProjectDetailsFromLocationHash(),
+        service: normalizeServiceKey(localDraft?.service ?? getServiceFromLocationHash(serviceOptions), serviceOptions),
+        details: current.details || localDraft?.details || getProjectDetailsFromLocationHash(),
       }))
     }
 

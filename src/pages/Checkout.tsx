@@ -15,6 +15,7 @@ import { getOrderItemSummary } from '../lib/products'
 import { upsertCustomerProfile } from '../services/customerService'
 import { submitOrder } from '../services/orderService'
 import { useCartStore } from '../store/useCartStore'
+import { QuoteCartDraftLineItem } from '../features/cart/components/QuoteCartDraftLineItem'
 import { useUIStore } from '../store/useUIStore'
 import type { CartItem, CustomerData, SimulatedOrder } from '../types/ecommerce'
 import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripeTestConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
@@ -75,8 +76,10 @@ function Checkout() {
   const continueShoppingHref = publicationPolicy.dtiOnlyMode ? publicRoutes.dtf : getContinueShoppingHref()
   const pageRef = useRef<HTMLElement | null>(null)
   const cartItems = useCartStore((state) => state.items)
+  const quoteDrafts = useCartStore((state) => state.quoteDrafts)
   const cartShippingMethod = useCartStore((state) => state.shippingMethod)
-  const clearCart = useCartStore((state) => state.clearCart)
+  const clearOrderItems = useCartStore((state) => state.clearOrderItems)
+  const removeQuoteDraft = useCartStore((state) => state.removeQuoteDraft)
   const summary = useCartSummary()
   const [step, setStep] = useState<CheckoutStep>('review')
   const [selectedPayment, setSelectedPayment] = useState<PaymentMockId>(paymentMocks[0].id)
@@ -255,7 +258,7 @@ function Checkout() {
       })
 
       setConfirmation(order)
-      clearCart()
+      clearOrderItems()
       setErrors({})
       setCustomer({
         name: '',
@@ -320,6 +323,37 @@ function Checkout() {
     typeof dtiRemoteOrder?.order?.status === 'string' ? dtiRemoteOrder.order.status : undefined,
   )
 
+  if (cartItems.length === 0 && quoteDrafts.length > 0) {
+    return (
+      <section className="page checkout-quote-only-page" ref={pageRef}>
+        <div className="page-hero" data-animate="hero">
+          <p className="eyebrow">Solicitud de presupuesto</p>
+          <h1>Tus proyectos a medida no pasan por un checkout de pago.</h1>
+          <p>Revisa las opciones guardadas y abre el formulario local para preparar cada consulta. No se ha enviado nada.</p>
+        </div>
+        <div className="split-grid cart-layout checkout-layout--premium">
+          <article className="content-card">
+            <p className="section-label">Proyectos guardados</p>
+            <div className="cart-items">
+              {quoteDrafts.map((draft) => (
+                <QuoteCartDraftLineItem key={draft.id} draft={draft} onRemove={() => removeQuoteDraft(draft.id)} />
+              ))}
+            </div>
+          </article>
+          <aside className="content-card quote-cart-summary">
+            <p className="section-label">Precio y pago</p>
+            <h2>Se confirman mediante presupuesto.</h2>
+            <p>No hay importe estimado ni cobro para estos proyectos. DTI Innuro conserva su checkout separado.</p>
+            <div className="form-actions">
+              <a className="action-button action-link-button" href={publicRoutes.carrito}>Volver al carrito</a>
+              <a className="action-button action-button-muted action-link-button" href={continueShoppingHref}>Seguir explorando</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className={`page${dtiOnly ? ' dti-checkout-page' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
@@ -329,6 +363,7 @@ function Checkout() {
       </div>
 
       <p className="inline-notice" role="note">{dtiOnly ? 'Checkout DTI conectado al backend QA configurado. Stripe está limitado al modo TEST; no se procesan pagos reales.' : 'Entorno de prueba local: esta pantalla no envía pedidos reales ni realiza cobros. Los archivos no salen de este navegador.'}</p>
+      {quoteDrafts.length > 0 ? <p className="inline-notice" role="note">{quoteDrafts.length} presupuesto(s) a medida siguen guardados en el carrito y no se incluyen en este checkout DTI.</p> : null}
       {dtiStatus ? <p className="inline-notice" role="status">{dtiStatus}</p> : null}
 
       <div data-animate="reveal">
@@ -418,21 +453,7 @@ function Checkout() {
                 </label>
                 <label className="field-group" htmlFor="checkout-email">
                   <span className="field-label">Email</span>
-                  <input aria-describedby={errors.email ? 'checkout-email-error' : undefined} aria-invalid={Boolean(errors.email)} autoComplete="email" autoCapitalize="none" className="form-input" id="checkout-email" inputMode="email" name="email" onChange={handleFieldChange('email')} required type="email" value={customer.email} />
-                  {errors.email ? <span className="field-error" id="checkout-email-error" role="alert">{errors.email}</span> : null}
-                </label>
-                <label className="field-group" htmlFor="checkout-phone">
-                  <span className="field-label">Telefono</span>
-                  <input aria-describedby={errors.phone ? 'checkout-phone-error' : undefined} aria-invalid={Boolean(errors.phone)} autoComplete="tel" className="form-input" id="checkout-phone" inputMode="tel" name="tel" onChange={handleFieldChange('phone')} required type="tel" value={customer.phone} />
-                  {errors.phone ? <span className="field-error" id="checkout-phone-error" role="alert">{errors.phone}</span> : null}
-                </label>
-                {dtiOnly && cartShippingMethod !== 'pickup' ? <>
-                  <label className="field-group" htmlFor="dti-address"><span className="field-label">Dirección de envío</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="street-address" className="form-input" id="dti-address" name="street-address" required value={dtiAddress.line1} onChange={(event) => setDtiAddress((current) => ({ ...current, line1: event.target.value }))} /></label>
-                  <label className="field-group" htmlFor="dti-city"><span className="field-label">Municipio</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level2" className="form-input" id="dti-city" name="address-level2" required value={dtiAddress.city} onChange={(event) => setDtiAddress((current) => ({ ...current, city: event.target.value }))} /></label>
-                  <label className="field-group" htmlFor="dti-province"><span className="field-label">Provincia</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level1" className="form-input" id="dti-province" name="address-level1" required value={dtiAddress.province} onChange={(event) => setDtiAddress((current) => ({ ...current, province: event.target.value }))} /></label>
-                  <label className="field-group" htmlFor="dti-postal"><span className="field-label">Código postal peninsular</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="postal-code" className="form-input" inputMode="numeric" maxLength={5} id="dti-postal" name="postal-code" pattern="[0-9]{5}" required value={dtiAddress.postalCode} onChange={(event) => setDtiAddress((current) => ({ ...current, postalCode: event.target.value }))} /></label>
-                </> : null}
-                {errors.cart ? <p className="field-error" id="dti-delivery-error" role="alert">{errors.cart}</p> : null}
+                  <input aria-describedby={errors.email ? 'chec…799 tokens truncated…"field-error" id="dti-delivery-error" role="alert">{errors.cart}</p> : null}
                 {errors.artwork ? <p className="field-error">{errors.artwork}</p> : null}
                 <ul className="hint-list">
                   <li>Usamos estos datos para preparar la entrega y la confirmacion de la solicitud.</li>

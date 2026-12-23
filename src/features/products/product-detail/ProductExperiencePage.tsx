@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from 'react'
 import type { ArtworkPreviewSummary, ArtworkUploadFlowState } from '../../artwork-upload'
 import { resolveArtworkRuleForEntry } from '../../artwork-upload'
-import { getConfiguredQuoteHref, getContinueShoppingHref, getQuoteHref, publicRoutes } from '../../../lib/navigation'
+import { buildQuotePrefill } from '../../../catalog/adapters/quoteCartAdapter.mjs'
+import { getContinueShoppingHref, getQuoteHref, publicRoutes } from '../../../lib/navigation'
 import { resolveVisualAsset } from '../../../lib/visualAssets.mjs'
 import type { CatalogCategoryKey, ConfiguratorField } from '../../../types/product'
 import { ProductExperienceLayout } from './layouts/ProductExperienceLayout'
@@ -92,6 +93,7 @@ export function ProductExperiencePage({
     contentEyebrow,
     contentDescription,
     handleConfigChange,
+    handleAddQuoteToCart,
     handleFileChange,
     handlePrimaryAction,
     isDirectFlow,
@@ -144,13 +146,12 @@ export function ProductExperiencePage({
       .filter(Boolean) as Array<{ label: string; value: string }>
   }, [config, optionDefinition])
 
-  const configuredQuoteHref = getConfiguredQuoteHref(category,
-    [selectedProduct?.name, ...summaryItems.map((item) => `${item.label}: ${item.value}`)].filter(Boolean).join(' · '))
-
   if (!selectedProduct || !displayEntry) {
     return null
   }
 
+  const quotePrefill = buildQuotePrefill(displayEntry, config)
+  const configuredQuoteHref = getQuoteHref(quotePrefill.serviceKey)
   const artworkRuleKey = optionDefinition?.prepressRuleKey ?? resolveArtworkRuleForEntry(displayEntry)
   const artworkGateBlocked =
     Boolean(selectedFile) &&
@@ -177,7 +178,7 @@ export function ProductExperiencePage({
       : optionDefinition?.templateRuleKey
         ? publicRoutes.guia
         : publicRoutes.upload
-  const primaryActionLabel = isDirectFlow ? 'Anadir al carrito' : 'Solicitar presupuesto'
+  const primaryActionLabel = isDirectFlow ? 'Añadir al carrito' : 'Añadir a mi solicitud'
   const secondaryActionLabel = isDirectFlow ? 'Solicitar presupuesto' : 'Abrir formulario'
   const primaryActionDisabled = Boolean(isDirectFlow && (!estimate?.canAddToCart || artworkGateBlocked))
   const renderPrimaryActionButtons = () => (
@@ -187,7 +188,7 @@ export function ProductExperiencePage({
         disabled={primaryActionDisabled}
         onClick={() => isDirectFlow
           ? handlePrimaryAction(artworkState.summary, artworkState.acceptance)
-          : window.location.assign(configuredQuoteHref)}
+          : handleAddQuoteToCart()}
         type="button"
       >
         {primaryActionLabel}
@@ -299,6 +300,9 @@ export function ProductExperiencePage({
                 </>
               ) : (
                 <>
+                  <a className="card-link" href={publicRoutes.carrito}>
+                    Ver mi solicitud
+                  </a>
                   <a className="card-link" href={configuredQuoteHref}>
                     Abrir formulario
                   </a>

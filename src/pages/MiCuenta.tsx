@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { publicRoutes } from '../lib/navigation'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
+import { getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
 import { runtimeConfig } from '../config/runtime'
 import { supabaseAuthRepository } from '../infrastructure/supabase/auth.supabaseRepository'
 import { webQaCustomerRepository, type WebQaCustomerOrderLink, type WebQaCustomerProfile } from '../infrastructure/supabase/webQaCustomerRepository'
@@ -144,6 +145,34 @@ function MiCuenta() {
             </div>
           ) : null}
           {message ? <p role="status" aria-live="polite">{message}</p> : null}
+        </article>
+      ) : null}
+
+      {sharedQaEnabled ? (
+        <article className="content-card account-notice-card" aria-labelledby="dti-account-tracking-title" aria-live="polite">
+          <h2 id="dti-account-tracking-title">Seguimiento de tu pedido DTI</h2>
+          {dti.access ? (
+            <>
+              <p>Pedido vinculado a esta sesión: <strong>{dti.order?.order.id ?? dti.access.orderId}</strong></p>
+              <p role="status">{dti.order
+                ? getDtiStatusLabel(dti.order.order.status)
+                : dti.loading
+                  ? 'Consultando el estado del pedido…'
+                  : 'El estado todavía no está disponible.'}</p>
+              {dti.error ? <p role="alert">No se pudo actualizar: {dti.error}</p> : null}
+              <div className="dti-order-actions">
+                <button className="action-button action-button-muted" disabled={dti.loading} onClick={() => void dti.refresh()} type="button">
+                  {dti.loading ? 'Actualizando…' : 'Actualizar estado'}
+                </button>
+                <a className="action-button action-link-button" href={publicRoutes.misPedidos}>Ver seguimiento completo</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <p>No hay un pedido DTI vinculado a esta sesión. El seguimiento de invitado conserva su acceso por sesión; no depende del inicio de sesión del área personal.</p>
+              <a className="card-link" href={publicRoutes.dtf}>Abrir DTI Innuro</a>
+            </>
+          )}
         </article>
       ) : null}
 

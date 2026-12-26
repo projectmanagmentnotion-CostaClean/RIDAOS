@@ -1,7 +1,7 @@
 -- RIDAOS Web QA schema applied only to the isolated Free project
--- `hwkkuhsbizcqsakxahyk` through its authenticated SQL Editor. Indexes and
--- the editor update-policy correction are follow-up items in the additive
--- migration `20261222_web_qa_cms_permissions_and_fk_indexes.sql`.
+-- `hwkkuhsbizcqsakxahyk` through its authenticated SQL Editor. The additive
+-- migration `20261222_web_qa_cms_permissions_and_fk_indexes.sql` was applied
+-- there on 2026-12-26; its local rollback restores the prior editor policies.
 -- Does not replace DTI order/payment tables or the existing business system.
 -- Prices, stock, payment state, fulfilment and invoices remain authoritative in
 -- their existing systems. Customer order links are written by trusted server

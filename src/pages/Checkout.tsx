@@ -453,7 +453,21 @@ function Checkout() {
                 </label>
                 <label className="field-group" htmlFor="checkout-email">
                   <span className="field-label">Email</span>
-                  <input aria-describedby={errors.email ? 'chec…799 tokens truncated…"field-error" id="dti-delivery-error" role="alert">{errors.cart}</p> : null}
+                  <input aria-describedby={errors.email ? 'checkout-email-error' : undefined} aria-invalid={Boolean(errors.email)} autoComplete="email" autoCapitalize="none" className="form-input" id="checkout-email" inputMode="email" name="email" onChange={handleFieldChange('email')} required type="email" value={customer.email} />
+                  {errors.email ? <span className="field-error" id="checkout-email-error" role="alert">{errors.email}</span> : null}
+                </label>
+                <label className="field-group" htmlFor="checkout-phone">
+                  <span className="field-label">Telefono</span>
+                  <input aria-describedby={errors.phone ? 'checkout-phone-error' : undefined} aria-invalid={Boolean(errors.phone)} autoComplete="tel" className="form-input" id="checkout-phone" inputMode="tel" name="tel" onChange={handleFieldChange('phone')} required type="tel" value={customer.phone} />
+                  {errors.phone ? <span className="field-error" id="checkout-phone-error" role="alert">{errors.phone}</span> : null}
+                </label>
+                {dtiOnly && cartShippingMethod !== 'pickup' ? <>
+                  <label className="field-group" htmlFor="dti-address"><span className="field-label">Dirección de envío</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="street-address" className="form-input" id="dti-address" name="street-address" required value={dtiAddress.line1} onChange={(event) => setDtiAddress((current) => ({ ...current, line1: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-city"><span className="field-label">Municipio</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level2" className="form-input" id="dti-city" name="address-level2" required value={dtiAddress.city} onChange={(event) => setDtiAddress((current) => ({ ...current, city: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-province"><span className="field-label">Provincia</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level1" className="form-input" id="dti-province" name="address-level1" required value={dtiAddress.province} onChange={(event) => setDtiAddress((current) => ({ ...current, province: event.target.value }))} /></label>
+                  <label className="field-group" htmlFor="dti-postal"><span className="field-label">Código postal peninsular</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="postal-code" className="form-input" inputMode="numeric" maxLength={5} id="dti-postal" name="postal-code" pattern="[0-9]{5}" required value={dtiAddress.postalCode} onChange={(event) => setDtiAddress((current) => ({ ...current, postalCode: event.target.value }))} /></label>
+                </> : null}
+                {errors.cart ? <p className="field-error" id="dti-delivery-error" role="alert">{errors.cart}</p> : null}
                 {errors.artwork ? <p className="field-error">{errors.artwork}</p> : null}
                 <ul className="hint-list">
                   <li>Usamos estos datos para preparar la entrega y la confirmacion de la solicitud.</li>

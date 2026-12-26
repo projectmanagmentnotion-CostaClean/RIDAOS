@@ -5620,6 +5620,25 @@ body.lenis {
   font-size: 0.9rem;
 }
 
+.admin-email-preview {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--ops-border);
+  border-radius: 14px;
+  background: var(--ops-surface-muted);
+}
+
+.admin-email-preview > p {
+  margin: 0;
+}
+
+.admin-email-preview__preheader {
+  color: var(--ops-muted);
+  font-size: 0.9rem;
+}
+
 .admin-control-next {
   background: var(--ops-surface-muted);
 }

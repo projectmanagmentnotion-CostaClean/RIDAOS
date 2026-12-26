@@ -107,7 +107,8 @@ function Checkout() {
   )
   const dtiOnly = isDtiCart(cartItems)
   const invalidDtiCart = dtiOnly && !hasOnlyOneDtiLine(cartItems)
-  const dtiMeters = dtiOnly && cartItems.length === 1 ? Number(cartItems[0].configuration.meters) : 0
+  const dtiSingleLineCart = dtiOnly && !invalidDtiCart
+  const dtiMeters = dtiSingleLineCart ? Number(cartItems[0].configuration.meters) : 0
   const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
   const dtiCutoff = getDtiCutoffStatus()
   const dtiCutoffCopy = dtiCutoff.startsNextWorkingDay
@@ -339,7 +340,7 @@ function Checkout() {
         <CheckoutStepRail activeStep={step} steps={checkoutSteps} />
       </div>
 
-      {dtiOnly && cartItems.length > 0 ? <>
+      {dtiSingleLineCart && cartItems.length > 0 ? <>
         <div className="dti-checkout-summary-strip" aria-live="polite">
           <div><span>DTI INNURO</span><strong>{dtiMeters > 0 ? `${dtiMeters} m · 55 cm útil` : 'Metraje pendiente'}</strong></div>
           <div><span>TOTAL · IVA INCLUIDO</span><strong>{formatCurrency(activeSummary.total)}</strong></div>
@@ -547,7 +548,7 @@ function Checkout() {
               </div>}
               {uiError ? <p className="field-error">{uiError}</p> : null}
               {loading ? <p className="inline-notice">Registrando tu solicitud...</p> : null}
-              <CommercialNotice className="checkout-notice" items={dtiOnly ? dtiCheckoutNoticeItems : undefined} title="Resumen de cierre" />
+              <CommercialNotice className="checkout-notice" items={dtiSingleLineCart ? dtiCheckoutNoticeItems : undefined} title="Resumen de cierre" />
               <div className="summary-list compact-summary">
                 {cartItems.map((item) => (
                   <div className="summary-row" key={`artwork-${item.id}`}>

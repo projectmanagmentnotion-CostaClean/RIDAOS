@@ -1,16 +1,14 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { CartItem } from '../types/ecommerce'
-import { migrateLegacyDtiCartState } from '../features/cart/utils/migrateLegacyDtiCart.mjs'
+import { migrateCartStorageState } from '../features/cart/utils/cartStorageMigration.mjs'
 
 type CartStore = {
   items: CartItem[]
-  couponCode: string
   shippingMethod: string
   addItem: (item: CartItem) => void
   removeItem: (id: string) => void
   updateItemQuantity: (id: string, quantity: number) => void
-  setCouponCode: (code: string) => void
   setShippingMethod: (method: string) => void
   clearCart: () => void
   getTotal: () => number
@@ -20,7 +18,6 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
-      couponCode: '',
       shippingMethod: 'pickup',
       addItem: (item) =>
         set((state) => ({
@@ -41,9 +38,8 @@ export const useCartStore = create<CartStore>()(
               : item,
           ),
         })),
-      setCouponCode: (code) => set({ couponCode: code }),
       setShippingMethod: (method) => set({ shippingMethod: method }),
-      clearCart: () => set({ items: [], couponCode: '', shippingMethod: 'pickup' }),
+      clearCart: () => set({ items: [], shippingMethod: 'pickup' }),
       getTotal: () =>
         get().items.reduce(
           (sum, item) => sum + item.pricing.total * (item.lineQuantity ?? 1),
@@ -52,9 +48,8 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: 'ridaosprint-cart',
-      version: 2,
-      migrate: (persistedState, version) =>
-        version < 2 ? migrateLegacyDtiCartState(persistedState) : persistedState,
+      version: 3,
+      migrate: migrateCartStorageState,
       storage: createJSONStorage(() => localStorage),
     },
   ),

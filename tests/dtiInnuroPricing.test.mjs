@@ -8,6 +8,7 @@ import {
 } from '../src/config/pricing/dtiInnuroPricing.mjs'
 import { calculateCartGrossTotals } from '../src/features/cart/utils/cartGrossTotals.mjs'
 import { getCartShippingMethods, resolveCartShippingMethod } from '../src/features/cart/utils/cartShipping.mjs'
+import { migrateCartStorageState } from '../src/features/cart/utils/cartStorageMigration.mjs'
 import { migrateLegacyDtiCartState } from '../src/features/cart/utils/migrateLegacyDtiCart.mjs'
 import { buildCartSummary } from '../src/features/cart/utils/cartPricing.ts'
 
@@ -45,14 +46,13 @@ test('cart keeps DTI and peninsular delivery prices gross with VAT included', ()
   const totals = calculateCartGrossTotals(
     [{ pricing: { total: 15, vatIncluded: true } }],
     { price: 5, vatIncluded: true },
-    0,
   )
 
   assert.deepEqual(totals, { subtotal: 15, taxes: 3.47, total: 20 })
 })
 
 test('empty cart has zero products, shipping, VAT and total; one DTI meter totals 20 EUR with delivery', () => {
-  const empty = buildCartSummary({ items: [], shippingMethod: 'standard', couponCode: '' })
+  const empty = buildCartSummary({ items: [], shippingMethod: 'standard' })
   assert.deepEqual({ subtotal: empty.subtotal, shipping: empty.shipping.price, taxes: empty.taxes, total: empty.total }, {
     subtotal: 0, shipping: 0, taxes: 0, total: 0,
   })
@@ -64,18 +64,29 @@ test('empty cart has zero products, shipping, VAT and total; one DTI meter total
       pricing: { subtotal: 15, extras: 0, total: 15, vatIncluded: true },
     }],
     shippingMethod: 'standard',
-    couponCode: '',
   })
   assert.equal(oneMeter.subtotal, 15)
   assert.equal(oneMeter.shipping.price, 5)
   assert.equal(oneMeter.total, 20)
 })
 
+test('cart totals expose no unapproved or legacy coupon discount', () => {
+  const item = {
+    id: 'catalog-coupon-test', productType: 'print', productName: 'Producto de catálogo', lineQuantity: 1,
+    configuration: {}, artwork: { fileName: 'art.pdf' },
+    pricing: { subtotal: 100, extras: 0, total: 100, vatIncluded: false },
+  }
+  const summary = buildCartSummary({ items: [item], shippingMethod: 'pickup' })
+
+  assert.equal('coupon' in summary, false)
+  assert.equal('couponDiscount' in summary, false)
+  assert.equal(summary.total, 121)
+})
+
 test('cart still adds VAT to legacy exclusive items without charging VAT twice on delivery', () => {
   const totals = calculateCartGrossTotals(
     [{ pricing: { total: 100 } }],
     { price: 5, vatIncluded: true },
-    0,
   )
 
   assert.deepEqual(totals, { subtotal: 100, taxes: 21.87, total: 126 })
@@ -101,7 +112,7 @@ test('mixed baskets keep DTI shipping inclusive and preserve the other catalog s
     { productName: 'Vinilo por metro', pricing: { total: 100 } },
   ]
   const shipping = resolveCartShippingMethod('standard', items)
-  const totals = calculateCartGrossTotals(items, shipping, 0)
+  const totals = calculateCartGrossTotals(items, shipping)
 
   assert.equal(shipping.price, 11.9)
   assert.equal(shipping.includedPrice, 5)
@@ -123,7 +134,7 @@ test('persisted pre-V1.6 DTI carts migrate to current gross price and shipping r
   const migrated = migrateLegacyDtiCartState({ items: [legacyItem], shippingMethod: 'express' })
   const item = migrated.items[0]
   const shipping = resolveCartShippingMethod(migrated.shippingMethod, migrated.items)
-  const totals = calculateCartGrossTotals(migrated.items, shipping, 0)
+  const totals = calculateCartGrossTotals(migrated.items, shipping)
 
   assert.equal(item.productName, 'DTI Innuro por metro')
   assert.equal(item.pricing.total, 30)
@@ -137,4 +148,11 @@ test('persisted pre-V1.6 DTI carts migrate to current gross price and shipping r
   assert.equal(migrated.shippingMethod, 'standard')
   assert.equal(shipping.price, 5)
   assert.deepEqual(totals, { subtotal: 30, taxes: 6.07, total: 35 })
+})
+
+test('cart storage migration removes legacy coupon data while preserving the cart', () => {
+  const item = { id: 'preserved-item', productName: 'Producto guardado' }
+  const migrated = migrateCartStorageState({ items: [item], shippingMethod: 'standard', couponCode: 'RIDAOS10' }, 2)
+
+  assert.deepEqual(migrated, { items: [item], shippingMethod: 'standard' })
 })

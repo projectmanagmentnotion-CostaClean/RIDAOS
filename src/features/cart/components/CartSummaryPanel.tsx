@@ -4,9 +4,6 @@ import { getCartShippingMethods } from '../utils/cartPricing'
 type CartSummaryPanelProps = {
   summary: CartSummary
   formatCurrency: (value: number) => string
-  couponDraft: string
-  onCouponDraftChange: (value: string) => void
-  onCouponApply: () => void
   onShippingChange: (methodId: string) => void
   dtiPresentation?: boolean
 }
@@ -14,9 +11,6 @@ type CartSummaryPanelProps = {
 export function CartSummaryPanel({
   summary,
   formatCurrency,
-  couponDraft,
-  onCouponDraftChange,
-  onCouponApply,
   onShippingChange,
   dtiPresentation = false,
 }: CartSummaryPanelProps) {
@@ -50,12 +44,6 @@ export function CartSummaryPanel({
             <span>{dtiPresentation ? 'IVA incluido en producto y entrega' : vatAlreadyIncluded ? 'IVA incluido' : 'IVA incluido + adicional'}</span>
             <strong>{formatCurrency(summary.taxes)}</strong>
           </div>
-          <div className="summary-row">
-            <span>Cupon</span>
-            <strong>
-              {summary.coupon ? `- ${formatCurrency(summary.couponDiscount)}` : 'Sin aplicar'}
-            </strong>
-          </div>
           <div className="summary-row summary-row-total">
             <span>{dtiPresentation ? 'Total del pedido' : 'Total estimado'}</span>
             <strong>{formatCurrency(summary.total)}</strong>
@@ -88,25 +76,6 @@ export function CartSummaryPanel({
           )}
         </div>
 
-        {summary.items.length > 0 ? <div className="premium-cart-summary__group">
-          <p className="section-label">Cupon</p>
-          <div className="coupon-row">
-            <input
-              className="form-input"
-              onChange={(event) => onCouponDraftChange(event.target.value)}
-              placeholder="RIDAOS10 o MUESTRA5"
-              type="text"
-              value={couponDraft}
-            />
-            <button className="action-button action-button-muted" onClick={onCouponApply} type="button">
-              Aplicar
-            </button>
-          </div>
-          <p className="catalog-result-caption">
-            Aplicamos el codigo sobre este resumen para que puedas revisar el pedido con claridad.
-          </p>
-        </div> : null}
-
         <ul className="hint-list">
           <li>Los totales se actualizan al instante para que no pierdas contexto durante la compra.</li>
           {dtiPresentation ? <>
@@ -114,7 +83,7 @@ export function CartSummaryPanel({
             <li>El transporte se añade al tiempo de preparación del taller.</li>
           </> : <>
             <li>La urgencia del configurador se refleja en cada linea, no en un checkout opaco.</li>
-            <li>Entrega, impuestos y descuentos se mantienen visibles antes de confirmar la solicitud.</li>
+            <li>Entrega e impuestos se mantienen visibles antes de confirmar la solicitud.</li>
           </>}
         </ul>
       </article>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { footerContent, pricingContent } from '../content'
 import { CartLineItem } from '../features/cart/components/CartLineItem'
 import { CartRecommendations } from '../features/cart/components/CartRecommendations'
@@ -30,11 +30,9 @@ function Carrito() {
   const continueShoppingLabel = dtiOnly ? 'Volver a DTI Innuro' : pricingContent.cart.continueShoppingLabel
   const pageRef = useRef<HTMLElement | null>(null)
   const items = useCartStore((state) => state.items)
-  const couponCode = useCartStore((state) => state.couponCode)
   const removeItem = useCartStore((state) => state.removeItem)
   const clearCart = useCartStore((state) => state.clearCart)
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity)
-  const setCouponCode = useCartStore((state) => state.setCouponCode)
   const setShippingMethod = useCartStore((state) => state.setShippingMethod)
   const summary = useCartSummary()
   const dtiMeters = dtiOnly && items.length === 1 ? Number(items[0].configuration.meters) : 0
@@ -43,7 +41,6 @@ function Carrito() {
   const dtiCutoffCopy = dtiCutoff.startsNextWorkingDay
     ? 'Los pedidos recibidos ahora pasan al siguiente día laborable.'
     : 'Los pedidos antes de las 18:30 (Europe/Madrid) cuentan desde el mismo día laborable.'
-  const [couponDraft, setCouponDraft] = useState(couponCode)
   const { confirm, info, success, toast, warning } = useLiveToast()
   const pendingArtworkItems = items.filter(
     (item) => item.artwork.acceptance?.acceptanceRequired && !item.artwork.acceptance.clientAccepted && !item.artwork.acceptance.designerHelpRequested,
@@ -96,18 +93,6 @@ function Carrito() {
         warning('Carrito vaciado', dtiOnly ? 'Puedes configurar de nuevo tu pedido DTI Innuro.' : 'Puedes volver a empezar o recuperar productos desde el catalogo.', 3000)
       },
     })
-  }
-
-  const handleApplyCoupon = () => {
-    const normalizedCoupon = couponDraft.trim().toUpperCase()
-    setCouponCode(normalizedCoupon)
-
-    if (!normalizedCoupon) {
-      info('Cupon eliminado', 'El resumen vuelve a mostrarse sin descuentos manuales.', 2200)
-      return
-    }
-
-    success('Codigo aplicado', `Hemos guardado ${normalizedCoupon} en tu resumen actual.`, 2200)
   }
 
   return (
@@ -163,10 +148,7 @@ function Carrito() {
 
         <div className="summary-stack" data-animate="reveal">
           <CartSummaryPanel
-            couponDraft={couponDraft}
             formatCurrency={formatCurrency}
-            onCouponApply={handleApplyCoupon}
-            onCouponDraftChange={setCouponDraft}
             onShippingChange={setShippingMethod}
             summary={summary}
             dtiPresentation={dtiOnly}
@@ -181,7 +163,7 @@ function Carrito() {
                 <li>AI, PSD, SVG y CDR requieren revisión profesional antes de aprobar producción.</li>
                 <li>La preparación del taller y el transporte mantienen plazos separados.</li>
               </> : <>
-              <li>El checkout mantiene entrega, cupon y lectura del pedido sin rehacer tu configuracion.</li>
+              <li>El checkout mantiene entrega y lectura del pedido sin rehacer tu configuracion.</li>
               <li>La comprobacion tecnica sigue siendo el paso previo a cualquier produccion real.</li>
               <li>{footerContent.description}</li>
               </>}

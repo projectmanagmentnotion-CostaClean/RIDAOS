@@ -3,6 +3,12 @@ Total output lines: 288
 
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Phase 13 QA permissions and protected Preview · 2026-12-26
+
+- The owner approved and the authenticated SQL Editor applied the CMS permissions migration only to Ridaos Web QA (`hwkkuhsbizcqsakxahyk`). Editors may update published records as drafts; `WITH CHECK` still blocks editor publication, and admin rights remain as before. RLS stays enabled. No rows changed. The five indexes were already present. A rollback for the policy change is checked in under `supabase/rollback/20261222_web_qa_cms_permissions_and_fk_indexes.rollback.sql`; the indexes are intentionally retained by that rollback.
+- Integrated source is local commit `29204d8ad9b96ea695ad475d105bb5b1a09aa9fa` on `feat/ridaos-phase-13-webqa-integration`. The exact commit was pushed, with prior explicit authorization, to `feat/ridaos-cinematic-commerce-phase-01`. Vercel deployment `dpl_GKWiCwP19kwB43ZDdWAxsosPByjg` reached READY for that exact SHA. Project SSO protection is enabled for all deployments except custom domains. Authenticated Chrome rendered the Home page and exposed Catalog, DTI, rotulación, upload, quote and account routes; this is a focused smoke check, not full responsive or accessibility certification.
+- Build, focused ESLint and `git diff --check` passed on the source commit before push. Production and `main` were not changed. Brevo was not contacted; the owner still needs to replace only the branch-scoped `QUOTE_EMAIL_API_KEY` before the single authorized no-delivery probe. Web QA Preview variables/accounts, live authenticated RLS checks, legal approval and full commerce acceptance remain open. Phase 13 stays open; RC is NO-GO.
+
 ## Resume update — Phase 13 integration · 2026-12-22
 
 - Current integrated branch: `feat/ridaos-phase-13-webqa-integration`; checkpoint commit before this note: `b9b2382514cfccd9fb30e5b1d74c9efffecc0bb2`.

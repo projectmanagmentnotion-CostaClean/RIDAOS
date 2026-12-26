@@ -80,6 +80,7 @@ function getBuildHash() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), seoAssetsPlugin(), privateReviewAssets()],
+  build: { cssMinify: false },
   server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/review-assets/**', '**/*.local/**'] } },
   define: {
     __RIDAOS_BUILD_HASH__: JSON.stringify(getBuildHash()),

@@ -197,6 +197,12 @@ function MiCuenta() {
           </article>
         </>
       ) : null}
+
+      <article className="content-card account-notice-card" aria-labelledby="ridaos-club-preview-title">
+        <p className="eyebrow">RIDAOS CLUB · PREVIEW</p>
+        <h2 id="ridaos-club-preview-title">RIDAOS Club, en preparación</h2>
+        <p>La propuesta de fidelización aún no tiene condiciones aprobadas. Esta versión no ofrece inscripciones, puntos, descuentos ni ventajas económicas.</p>
+      </article>
     </section>
   )
 }

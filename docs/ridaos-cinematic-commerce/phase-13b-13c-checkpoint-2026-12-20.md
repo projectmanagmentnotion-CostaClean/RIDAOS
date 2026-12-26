@@ -12,6 +12,14 @@ Total output lines: 288
 - Last confirmed source publication remains commit `b6b963a865ffd4da0ac4a43391dc48b75becafc5`, deployment `dpl_DY2ZJ7HJHuy44QZwZND6Wi8UEvkv`, READY and SSO protected at `https://ridaos-oj66ehngc-projectmanagmentnotion-costacleans-projects.vercel.app/`. Recheck remote branch and deployment before publishing more changes.
 - The previously recorded verification is 270/270 tests, lint, TypeScript/Vite build and diff check PASS. No code changed in this pause, so no rerun was needed. Phase 13 and RC remain open/NO-GO. Production, `main`, DNS, Stripe LIVE and customer data are unchanged.
 
+## Pause checkpoint — 2026-12-26 (resume after review)
+
+- Current local HEAD before this docs-only update: `4546d3c6ca7e1cf4dbf5089738552472d630dd24`, branch `feat/ridaos-phase-13-webqa-integration`. Application source remains unchanged; do not rerun the previous 270-test/lint/build suite unless implementation changes.
+- Read-only checkout review found a DTI reload dead end: `src/pages/DTFPage.tsx` keeps the selected `File` in `src/features/dtf/dtiCheckout.ts`'s in-memory map while the cart persists its line in browser storage. The initial DTI review state in `src/pages/Checkout.tsx` has no file picker; it checks for the missing file before creating a backend order. A picker exists only in the retry section after an order already exists. On resume, add a pre-order reselect control for the existing cart item, keep the current server validation and customer acceptance steps, and test that the selected file is restored under the same item ID. Do not change backend or payment behavior.
+- DTI and Sticker Lab share the existing product/cart architecture; the Sticker Lab preview remains local/conceptual and does not imply technical validation. The general customer account/Google/OTP/Club work remains gated by provider configuration, legal approval, and avoiding invented loyalty terms.
+- Brevo/Vercel tabs remain open with the restricted key form prepared; the key has not been generated or saved. The owner action and branch-scoped target are in the prior pause checkpoint above. The no-delivery probe remains pending owner confirmation.
+- No code, external services, Preview, Production, `main`, DNS, payment, or email changed during this review. Phase 13 remains open and RC remains NO-GO.
+
 ## Resume update — Phase 13 QA permissions and protected Preview · 2026-12-26
 
 - The owner approved and the authenticated SQL Editor applied the CMS permissions migration only to Ridaos Web QA (`hwkkuhsbizcqsakxahyk`). Editors may update published records as drafts; `WITH CHECK` still blocks editor publication, and admin rights remain as before. RLS stays enabled. No rows changed. The five indexes were already present. A rollback for the policy change is checked in under `supabase/rollback/20261222_web_qa_cms_permissions_and_fk_indexes.rollback.sql`; the indexes are intentionally retained by that rollback.

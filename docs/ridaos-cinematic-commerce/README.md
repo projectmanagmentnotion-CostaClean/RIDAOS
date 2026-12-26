@@ -1,5 +1,13 @@
 # RIDAOS Cinematic Commerce — Phases 01–13B
 
+## Current resume pointer — Phase 13 commerce · 2026-12-26
+
+Resume in `RIDAOS-phase13-integration`, branch `feat/ridaos-phase-13-webqa-integration`, commit `e0393292f76acd0d73cc571f12a9292d6950bb15`. The latest local change adds an admin preview for three truthful transactional email drafts; 270 tests, lint, TypeScript/Vite build and diff check pass. It has not been published. The remote protected Preview branch `feat/ridaos-cinematic-commerce-phase-01` is at `0846c1651ade66d0a6d063f01299807eebc5a300`, while the local integration branch diverges from it after shared commit `29204d8`; inspect/reconcile this graph before any publication. Do not overwrite or force-update either branch.
+
+The CMS policy change is already applied and verified only in Ridaos Web QA (`hwkkuhsbizcqsakxahyk`); there is no need to rerun it. The only owner input for Brevo remains replacing `QUOTE_EMAIL_API_KEY` directly in Vercel Preview for `feat/ridaos-cinematic-commerce-phase-01` and confirming it was saved. `QUOTE_EMAIL_API_KEY_MCP` is reserved and must not be used. Then run one non-delivery sandbox probe only. No actual email, payment, Production, `main`, or DNS change is authorized by this checkpoint. RC remains NO-GO.
+
+Read-only Supabase dashboard review on 2026-12-26 confirmed the previously authorized shared quote rate-limit migrations are already present in the separate Ridaos DTI QA project (`uzldkpnenmfjfwqfkhre`); they were not reapplied. The project overview currently reports `Unhealthy`, so this does not certify RPC runtime. The public quote form remains a local draft with owner-controlled mail/WhatsApp handoff; no customer details are sent to the endpoint until privacy, consent, sender, Preview origin and provider gates are approved and configured.
+
 ## Current resume pointer — 2026-12-18
 
 Phase 12B local code is consolidated on `feat/ridaos-phase-12b-automotive-carousel` at `e167af2ef77fa10c9f3e9b595bc739161a012a89`; current HEAD `c8aa1905b6fc9258f23bdd7e92b874be6e1ec31a` is documentation-only. The latest protected Preview is [Ridaos Phase 12B Preview](https://ridaos-89msf3doi-projectmanagmentnotion-costacleans-projects.vercel.app/), deployment `dpl_ETGLv7QuHvYvbDzkby5QCzkHFLSZ`, READY. It was created by direct Vercel CLI archive upload to the existing `ridaos` project with remote Vite build, without GitHub push, `--prod`, promotion or production changes. Vercel does not associate this archive deployment with a Git SHA; source provenance is the local code commit above. Anonymous HTTP receives a 302 to Vercel SSO; an authenticated Chrome session rendered Home, vans (12 designs/16 configurator combinations) and DTI. Keep these Preview tabs open for owner review.

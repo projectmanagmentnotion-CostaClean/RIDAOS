@@ -1,5 +1,17 @@
 # Master roadmap
 
+## Resume update — Phase 13 transactional email drafts · 2026-12-26
+
+Added an admin-only preview for three truthful transactional email drafts: quote received, DTI order received, and confirmed payment. The preview uses synthetic sample data, escapes interpolated HTML, and has no provider connection or send action. Focused coverage checks the template claims and markup escaping. Verification: 270/270 tests, ESLint, TypeScript/Vite build (1,970 modules), and `git diff --check` PASS. This is local source only until the protected Preview is updated. Brevo remains gated on the owner replacing only `QUOTE_EMAIL_API_KEY` in the authorized Preview branch and confirming the change; no secret was read or used, and no mail was sent. Production, `main`, DNS, Stripe, Supabase settings, and live email remain unchanged. RC remains NO-GO.
+
+Read-only Supabase dashboard review confirmed the already authorized shared quote rate-limit migrations exist in Ridaos DTI QA (`uzldkpnenmfjfwqfkhre`); they were not reapplied. The project dashboard reports `Unhealthy`, so no RPC runtime success is claimed. The storefront quote form remains intentionally local-only until the missing privacy/version/consent, sender, rate-limit and origin gates are approved and configured.
+
+## Resume update — Phase 13 checkout truthfulness · 2026-12-26
+
+The universal cart no longer offers the unapproved `RIDAOS10` / `MUESTRA5` demo promotions. Coupon entry and discount rows were removed, the cart storage schema advances to v3 and drops the stale coupon field while preserving cart items, and gross totals no longer accept a coupon discount. Regression coverage confirms legacy persisted coupon data is removed without losing cart items, and totals no longer expose a coupon discount. Verification: 265/265 tests, full ESLint, TypeScript/Vite build (1,968 modules), and `git diff --check` PASS. This local build is not yet deployed to Preview; the integrated Chrome browser timed out on `127.0.0.1:5188`, so this change has no rendered-browser evidence yet. The DTI + Sticker Lab shared-cart separation remains unchanged, and DTI-only stays enforced.
+
+The owner-approved CMS policy migration is recorded as applied only in Ridaos Web QA; it is not repeated here. Brevo remains gated on owner entry of a replacement value into only `QUOTE_EMAIL_API_KEY` scoped to `feat/ridaos-cinematic-commerce-phase-01`; the visible Vercel variable still has its older `Added Dec 15` metadata. Google/OTP and shared account flows remain dependent on Preview-only Web QA environment setup. No Production, `main`, DNS, Stripe, Supabase settings, Brevo, email sends, or payments changed in this checkout correction. RC remains NO-GO.
+
 ## Resume update — Phase 13R branch integration checkpoint · 2026-12-22
 
 Fetched the current `origin/feat/ridaos-cinematic-commerce-phase-01` at `a38de2d46056c2de8b4da4d93b277e288c53a2ac`. It and the Phase 12B worktree share ancestor `ebb6849`; remote had 5 unique commits and Phase 12B had 18. A separate local branch `feat/ridaos-phase-13-webqa-integration` was created from the remote tip and the Phase 12B branch was merged there (`b14268e`); a follow-up documentation line-ending cleanup is `a18b320`. Both original branch refs remain unchanged; merge resolution affected only roadmap/retrospective wording. The integrated worktree passed 255/255 tests, lint, TypeScript/Vite build (1,964 modules) and `git show --check`. No push or deployment.

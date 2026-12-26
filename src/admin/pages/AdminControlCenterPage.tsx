@@ -2,6 +2,7 @@ import AdminShell from '../layouts/AdminShell'
 import { getAdminControlAreas } from './adminControlAreas.mjs'
 import { runtimeConfig } from '../../config/runtime'
 import { isWebQaConfigured } from '../../infrastructure/supabase/webQaRestClient'
+import { TransactionalEmailPreview } from '../components/TransactionalEmailPreview'
 
 function AdminControlCenterPage() {
   const sharedWebQaConfigured = runtimeConfig.cmsMode === 'shared' && isWebQaConfigured()
@@ -35,6 +36,8 @@ function AdminControlCenterPage() {
           </article>
         ))}
       </section>
+
+      <TransactionalEmailPreview />
 
       <section aria-labelledby="control-center-next-title" className="admin-control-next">
         <div>

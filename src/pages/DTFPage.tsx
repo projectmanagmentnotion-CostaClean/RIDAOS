@@ -6,6 +6,7 @@ import { publicRoutes } from '../lib/navigation'
 import { responsivePilot } from '../lib/responsivePilot'
 import { addToCart } from '../lib/cart'
 import { rememberDtiArtwork } from '../features/dtf/dtiCheckout'
+import { consumeDtiRepeatConfiguration } from '../features/dtf/dtiRepeatConfiguration.mjs'
 import { dtiArtworkCanEnterCart } from '../features/dtf/dtiArtworkGate.mjs'
 import { useCartStore } from '../store/useCartStore'
 import type { CartItem } from '../types/ecommerce'
@@ -39,12 +40,14 @@ function DTFPage() {
   const { error, success } = useLiveToast()
   const shippingMethod = useCartStore((state) => state.shippingMethod)
   const setShippingMethod = useCartStore((state) => state.setShippingMethod)
-  const [metersInput, setMetersInput] = useState('1')
+  const [repeatConfiguration] = useState(() => consumeDtiRepeatConfiguration())
+  const [metersInput, setMetersInput] = useState(() => String(repeatConfiguration?.meters ?? 1))
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [adaptationRequested, setAdaptationRequested] = useState(false)
   const [adaptationBrief, setAdaptationBrief] = useState('')
   const [adaptationConsentAccepted, setAdaptationConsentAccepted] = useState(false)
   const [addedToCart, setAddedToCart] = useState(false)
+  const repeatConfigurationRestored = Boolean(repeatConfiguration)
   const [artworkState, setArtworkState] = useState<{
     metadata: ArtworkUploadFlowState['metadata']
     summary: ArtworkPreviewSummary | null
@@ -89,6 +92,12 @@ function DTFPage() {
       return String(Number(nextMeters.toFixed(1)))
     })
   }
+
+  useEffect(() => {
+    if (repeatConfiguration) {
+      setShippingMethod(repeatConfiguration.shippingMethod)
+    }
+  }, [repeatConfiguration, setShippingMethod])
 
   useEffect(() => {
     const page = pageRef.current
@@ -185,6 +194,7 @@ function DTFPage() {
 
   return (
     <PageShell className="premium-page dti-innuro-page" ref={pageRef}>
+      {repeatConfigurationRestored ? <p className="inline-notice" role="status">Configuración anterior recuperada. Vuelve a subir el archivo para preparar el nuevo pedido; no hemos copiado el arte ni los datos personales.</p> : null}
       <section className="dti-hero" data-animate="hero">
         <div className="dti-hero__copy">
           <div className="dti-hero__eyebrow-row">

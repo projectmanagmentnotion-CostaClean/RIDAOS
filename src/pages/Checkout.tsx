@@ -628,10 +628,6 @@ function Checkout() {
                 <span>{vatAlreadyIncluded ? 'IVA incluido' : 'IVA incluido + adicional'}</span>
                 <strong>{formatCurrency(activeSummary.taxes)}</strong>
               </div>
-              <div className="summary-row">
-                <span>Cupon</span>
-                <strong>{activeSummary.coupon ? activeSummary.coupon.code : 'Sin cupon'}</strong>
-              </div>
               {dtiRemoteOrder?.adaptationQuote?.status === 'approved' ? <>
                 <div className="summary-row"><span>Adaptación aprobada · base</span><strong>{formatCurrency(Number(dtiRemoteOrder.adaptationQuote.net_cents) / 100)}</strong></div>
                 <div className="summary-row"><span>IVA de adaptación</span><strong>{formatCurrency(Number(dtiRemoteOrder.adaptationQuote.vat_cents) / 100)}</strong></div>
@@ -642,7 +638,7 @@ function Checkout() {
               </div>
             </div>}
             {cartItems.length > 0 ? <ul className="hint-list">
-              <li>El total mantiene entrega, impuestos y descuentos visibles antes de confirmar.</li>
+              <li>El total mantiene entrega e impuestos visibles antes de confirmar.</li>
               <li>La comprobacion inicial del archivo sigue separada para proteger medidas, formato y acabados.</li>
               <li>La prueba local conserva el resumen en este dispositivo; no se envía a Ridaos ni se cobra.</li>
             </ul> : null}

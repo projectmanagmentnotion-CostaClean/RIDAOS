@@ -2,14 +2,6 @@ import type { CartItem } from '../../../types/ecommerce'
 
 export type ShippingMethodId = 'pickup' | 'standard' | 'express'
 
-export type CartCoupon = {
-  code: string
-  label: string
-  kind: 'percent' | 'fixed'
-  value: number
-  minSubtotal?: number
-}
-
 export type ShippingMethod = {
   id: ShippingMethodId
   label: string
@@ -36,8 +28,6 @@ export type CartSummary = {
   lineCount: number
   subtotal: number
   shipping: ShippingMethod
-  coupon: CartCoupon | null
-  couponDiscount: number
   taxes: number
   total: number
 }

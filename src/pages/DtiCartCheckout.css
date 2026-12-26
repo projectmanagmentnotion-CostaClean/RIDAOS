@@ -101,7 +101,6 @@
 
 .dti-cart-page .shipping-option,
 .dti-checkout-page .shipping-option,
-.dti-cart-page .coupon-row .action-button,
 .dti-cart-page .form-actions .action-button,
 .dti-cart-page .form-actions .action-link-button,
 .dti-checkout-page .form-actions .action-button,
@@ -196,14 +195,12 @@
   overflow-wrap: anywhere;
 }
 
-.dti-checkout-page .configurator-form .form-input,
-.dti-cart-page .coupon-row .form-input {
+.dti-checkout-page .configurator-form .form-input {
   min-height: 50px;
   font-size: 16px;
 }
 
-.dti-checkout-page .configurator-form .form-input:focus-visible,
-.dti-cart-page .coupon-row .form-input:focus-visible {
+.dti-checkout-page .configurator-form .form-input:focus-visible {
   outline: 2px solid var(--ridaos-cyan, #1ad9e2);
   outline-offset: 2px;
 }

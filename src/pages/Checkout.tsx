@@ -106,6 +106,7 @@ function Checkout() {
     [cartItems, publicationPolicy],
   )
   const dtiOnly = isDtiCart(cartItems)
+  const invalidDtiCart = dtiOnly && !hasOnlyOneDtiLine(cartItems)
   const dtiMeters = dtiOnly && cartItems.length === 1 ? Number(cartItems[0].configuration.meters) : 0
   const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
   const dtiCutoff = getDtiCutoffStatus()
@@ -143,7 +144,10 @@ function Checkout() {
     ? getDtiCheckoutTotalCents(Number(dtiRemoteOrder.order.totalCents), Number(dtiRemoteOrder.order.productTotalCents), Number(dtiRemoteOrder.order.shippingTotalCents), dtiRemoteOrder.adaptationQuote)
     : null
 
-  const canAdvance = useMemo(() => cartItems.length > 0 && unpublishedCartItems.length === 0, [cartItems.length, unpublishedCartItems.length])
+  const canAdvance = useMemo(
+    () => cartItems.length > 0 && unpublishedCartItems.length === 0 && !invalidDtiCart,
+    [cartItems.length, invalidDtiCart, unpublishedCartItems.length],
+  )
 
   useEffect(() => {
     const root = pageRef.current
@@ -363,6 +367,12 @@ function Checkout() {
               ) : (
                 <>
                   {unpublishedCartItems.length > 0 ? <p className="inline-notice" role="alert">Esta tienda está publicando DTI. Elimina del carrito los productos que todavía no están disponibles antes de continuar.</p> : null}
+                  {invalidDtiCart ? (
+                    <p className="inline-notice" role="alert">
+                      El checkout de pruebas admite una sola línea DTI por pedido. Separa los demás productos antes de continuar.{' '}
+                      <a href={publicRoutes.carrito}>Editar el carrito</a>.
+                    </p>
+                  ) : null}
                   <div className="checkout-list">
                     {cartItems.map((item) => (
                       <div className="checkout-item" key={item.id}>

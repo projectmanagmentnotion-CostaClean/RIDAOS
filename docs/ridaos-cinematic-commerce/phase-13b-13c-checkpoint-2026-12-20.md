@@ -3,6 +3,15 @@ Total output lines: 288
 
 # Phase 13B / 13C local checkpoint
 
+## Pause checkpoint — 2026-12-26
+
+- Resume from local workspace `RIDAOS-phase13-integration`, branch `feat/ridaos-phase-13-webqa-integration`, commit `69f3fdd6bab253d207b4ffb7d4b89867f23646b8`. This pause made no application-source changes. The completed docs update is the only expected worktree change.
+- The CMS permissions migration for Ridaos Web QA (`hwkkuhsbizcqsakxahyk`) is already applied; the five indexes were already present. The user reconfirmed authorization to execute it, but there is no need to repeat a completed migration.
+- Brevo browser tab is open at API key creation with `RIDAOS-QUOTE-QA`, Restricted access, seven-day expiry and only the Transactional email permission selected. The key has not been generated. Vercel is open on the `ridaos` project Environment Variables page filtered to `QUOTE_EMAIL_API_KEY`; no value has been entered or saved. The owner needs to generate the key and paste it directly into the branch-scoped Preview row for `feat/ridaos-cinematic-commerce-phase-01`. Do not touch `QUOTE_EMAIL_API_KEY_MCP`.
+- After the owner confirms the branch-scoped save, run one no-delivery Brevo sandbox probe only. No emails or payments have been sent.
+- Last confirmed source publication remains commit `b6b963a865ffd4da0ac4a43391dc48b75becafc5`, deployment `dpl_DY2ZJ7HJHuy44QZwZND6Wi8UEvkv`, READY and SSO protected at `https://ridaos-oj66ehngc-projectmanagmentnotion-costacleans-projects.vercel.app/`. Recheck remote branch and deployment before publishing more changes.
+- The previously recorded verification is 270/270 tests, lint, TypeScript/Vite build and diff check PASS. No code changed in this pause, so no rerun was needed. Phase 13 and RC remain open/NO-GO. Production, `main`, DNS, Stripe LIVE and customer data are unchanged.
+
 ## Resume update — Phase 13 QA permissions and protected Preview · 2026-12-26
 
 - The owner approved and the authenticated SQL Editor applied the CMS permissions migration only to Ridaos Web QA (`hwkkuhsbizcqsakxahyk`). Editors may update published records as drafts; `WITH CHECK` still blocks editor publication, and admin rights remain as before. RLS stays enabled. No rows changed. The five indexes were already present. A rollback for the policy change is checked in under `supabase/rollback/20261222_web_qa_cms_permissions_and_fk_indexes.rollback.sql`; the indexes are intentionally retained by that rollback.

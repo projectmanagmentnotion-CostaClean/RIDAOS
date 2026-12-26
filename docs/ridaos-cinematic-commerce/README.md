@@ -2,7 +2,13 @@
 
 ## Current resume pointer — Phase 13 commerce · 2026-12-26
 
-Resume in `RIDAOS-phase13-integration`, branch `feat/ridaos-phase-13-webqa-integration`, commit `e0393292f76acd0d73cc571f12a9292d6950bb15`. The latest local change adds an admin preview for three truthful transactional email drafts; 270 tests, lint, TypeScript/Vite build and diff check pass. It has not been published. The remote protected Preview branch `feat/ridaos-cinematic-commerce-phase-01` is at `0846c1651ade66d0a6d063f01299807eebc5a300`, while the local integration branch diverges from it after shared commit `29204d8`; inspect/reconcile this graph before any publication. Do not overwrite or force-update either branch.
+Latest pause checkpoint: `phase-13b-13c-checkpoint-2026-12-20.md`, section “Pause checkpoint — 2026-12-26”. Local workspace is `RIDAOS-phase13-integration`, branch `feat/ridaos-phase-13-webqa-integration`, commit `69f3fdd6bab253d207b4ffb7d4b89867f23646b8`; working tree was clean before this documentation update. The latest source verification remains 270 tests, lint, TypeScript/Vite build and diff check PASS from the prior checkpoint. Do not repeat without code changes.
+
+The authorized CMS policy migration is already applied in Ridaos Web QA (`hwkkuhsbizcqsakxahyk`); the five indexes were already present. Do not rerun it. The protected Preview source branch was last confirmed at `b6b963a865ffd4da0ac4a43391dc48b75becafc5`, deployment `dpl_DY2ZJ7HJHuy44QZwZND6Wi8UEvkv` READY at `https://ridaos-oj66ehngc-projectmanagmentnotion-costacleans-projects.vercel.app/`. The remote branch and deployment should be rechecked before a new publication.
+
+Brevo and Vercel settings tabs are open. The Brevo form is prepared with restricted access, the name `RIDAOS-QUOTE-QA`, seven-day expiry, and only the Transactional email permission; no key has been generated. Vercel is filtered to `QUOTE_EMAIL_API_KEY`; replace only the row scoped to Preview branch `feat/ridaos-cinematic-commerce-phase-01`. The owner must create the key and paste it directly into Vercel. Never use or replace `QUOTE_EMAIL_API_KEY_MCP`. After the owner confirms the save, perform the single authorized no-delivery sandbox probe.
+
+Phase 13 remains open; RC remains NO-GO. Production, `main`, DNS, Stripe LIVE and customer data remain untouched. No email, payment, remote migration or source publication occurred during this pause.
 
 The CMS policy change is already applied and verified only in Ridaos Web QA (`hwkkuhsbizcqsakxahyk`); there is no need to rerun it. The only owner input for Brevo remains replacing `QUOTE_EMAIL_API_KEY` directly in Vercel Preview for `feat/ridaos-cinematic-commerce-phase-01` and confirming it was saved. `QUOTE_EMAIL_API_KEY_MCP` is reserved and must not be used. Then run one non-delivery sandbox probe only. No actual email, payment, Production, `main`, or DNS change is authorized by this checkpoint. RC remains NO-GO.
 

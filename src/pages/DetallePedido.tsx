@@ -3,6 +3,7 @@ import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptationQuoteCard'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { getDtiArtworkValidationLabel, getDtiArtworkValidationNotes, getDtiCheckoutTotalCents, getDtiConfirmedMilestones, getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
+import { saveDtiRepeatConfiguration } from '../features/dtf/dtiRepeatConfiguration.mjs'
 import './DtiOrders.css'
 
 const formatCurrency = (value: number) =>
@@ -98,6 +99,18 @@ function DetallePedido() {
           orderToken={dti.access?.token}
           onRefresh={dti.refresh}
         />
+        <article className="dti-detail-panel" aria-labelledby="repeat-dti-title">
+          <p className="dti-orders-kicker">Volver a configurar</p>
+          <h2 id="repeat-dti-title">¿Quieres preparar otro pedido parecido?</h2>
+          <p className="dti-muted-copy">Recuperamos el metraje y la modalidad de entrega. Tendrás que subir y revisar de nuevo el archivo; no se reutiliza el arte del pedido anterior.</p>
+          <a
+            className="action-button action-link-button"
+            href={publicRoutes.dtf}
+            onClick={() => saveDtiRepeatConfiguration({ meters: remoteOrder.meters, shippingMethod: remoteOrder.shippingMethod })}
+          >
+            Configurar DTI de nuevo
+          </a>
+        </article>
         {remoteOrder.adaptationRequested && remoteOrder.adaptationBrief ? <article className="dti-detail-panel dti-adaptation-request-info">
           <strong>Solicitud de adaptación registrada</strong>
           <p>{remoteOrder.adaptationBrief}</p>

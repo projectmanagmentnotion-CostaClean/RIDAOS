@@ -19,7 +19,7 @@ import { useUIStore } from '../store/useUIStore'
 import type { CartItem, CustomerData, SimulatedOrder } from '../types/ecommerce'
 import { callDtiFunction, dtiBackendConfigured, dtiIdempotencyKey, dtiOrderKey, dtiRecoveryKey, dtiStripeTestConfigured, finishDtiOrderAttempt, forgetDtiArtwork, getDtiArtwork, hasOnlyOneDtiLine, isDtiCart, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { DtiStripePayment } from '../features/dtf/DtiStripePayment'
-import { dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
+import { dtiArtworkRecoveryFileAllowed, dtiOrderCanRetryArtwork } from '../features/dtf/dtiArtworkGate.mjs'
 import { getDtiCheckoutTotalCents } from '../features/dtf/dtiOrderPresentation.mjs'
 import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptationQuoteCard'
 import type { DtiAdaptationQuote } from '../features/dtf/useDtiGuestOrder'
@@ -140,15 +140,32 @@ function Checkout() {
       return getDtiArtwork(orderAccess.itemId) ?? null
     } catch { return null }
   })
+  const [dtiRecoveryFileError, setDtiRecoveryFileError] = useState('')
   const [dtiRemoteOrder, setDtiRemoteOrder] = useState<DtiRemoteOrderResponse | null>(null)
   const dtiValidatedServerTotalCents = dtiRemoteOrder?.order
     ? getDtiCheckoutTotalCents(Number(dtiRemoteOrder.order.totalCents), Number(dtiRemoteOrder.order.productTotalCents), Number(dtiRemoteOrder.order.shippingTotalCents), dtiRemoteOrder.adaptationQuote)
     : null
 
+  const dtiAttachedArtworkFile = dtiSingleLineCart ? getDtiArtwork(cartItems[0].id) ?? null : null
+  const dtiArtworkAvailable = Boolean(dtiAttachedArtworkFile)
   const canAdvance = useMemo(
-    () => cartItems.length > 0 && unpublishedCartItems.length === 0 && !invalidDtiCart,
-    [cartItems.length, invalidDtiCart, unpublishedCartItems.length],
+    () => cartItems.length > 0 && unpublishedCartItems.length === 0 && !invalidDtiCart && (!dtiOnly || dtiArtworkAvailable),
+    [cartItems.length, dtiArtworkAvailable, dtiOnly, invalidDtiCart, unpublishedCartItems.length],
   )
+
+  const handleDtiRecoveryFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null
+    setDtiRecoveryFileError('')
+    if (!file || !dtiSingleLineCart) return
+    if (!dtiArtworkRecoveryFileAllowed(file)) {
+      setDtiRetryFile(null)
+      setDtiRecoveryFileError('Selecciona un archivo PNG, PDF, AI, PSD, SVG o CDR que no esté vacío.')
+      event.target.value = ''
+      return
+    }
+    rememberDtiArtwork(cartItems[0].id, file)
+    setDtiRetryFile(file)
+  }
 
   useEffect(() => {
     const root = pageRef.current
@@ -374,6 +391,24 @@ function Checkout() {
                       <a href={publicRoutes.carrito}>Editar el carrito</a>.
                     </p>
                   ) : null}
+                  {dtiSingleLineCart && !dtiArtworkAvailable ? (
+                    <div className="inline-notice dti-checkout-file-recovery" role="group" aria-labelledby="dti-checkout-file-recovery-title">
+                      <h3 id="dti-checkout-file-recovery-title">Vuelve a seleccionar tu archivo DTI</h3>
+                      <p>El archivo no se conserva al recargar el navegador. Selecciónalo de nuevo para esta línea; se enviará al backend QA al confirmar y la validación técnica seguirá siendo obligatoria antes del pago.</p>
+                      <label className="field-group" htmlFor="dti-checkout-file-recovery-input">
+                        <span>Archivo del diseño</span>
+                        <input
+                          accept=".png,.pdf,.ai,.psd,.svg,.cdr"
+                          className="form-input form-input-file"
+                          id="dti-checkout-file-recovery-input"
+                          onChange={handleDtiRecoveryFileChange}
+                          type="file"
+                        />
+                        <small>PNG, PDF, AI, PSD, SVG o CDR. La selección queda en memoria en esta sesión.</small>
+                      </label>
+                      {dtiRecoveryFileError ? <p className="field-error" role="alert">{dtiRecoveryFileError}</p> : null}
+                    </div>
+                  ) : null}
                   <div className="checkout-list">
                     {cartItems.map((item) => (
                       <div className="checkout-item" key={item.id}>
@@ -381,7 +416,7 @@ function Checkout() {
                           <h3>{item.productName}</h3>
                           <p>{getOrderItemSummary(item).join(' | ') || item.artwork.fileName}</p>
                           <p className="file-meta">
-                            Archivo: {item.artwork.fileName} | Estado: {formatArtworkAcceptanceStatus(item.artwork.acceptance)}
+                            Archivo: {item.productType === 'dtf' && dtiArtworkAvailable ? dtiAttachedArtworkFile?.name ?? item.artwork.fileName : item.artwork.fileName} | Estado: {item.productType === 'dtf' ? 'Verificación técnica en servidor antes del pago' : formatArtworkAcceptanceStatus(item.artwork.acceptance)}
                           </p>
                           {needsArtworkApproval(item) ? (
                             <p className="field-error">

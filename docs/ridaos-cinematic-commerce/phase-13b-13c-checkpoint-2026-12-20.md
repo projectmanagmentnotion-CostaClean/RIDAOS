@@ -3,6 +3,12 @@ Total output lines: 288
 
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Preview account variables · 2026-12-28
+
+- Added `VITE_RIDAOS_CMS_MODE=shared`, the fixed Ridaos Web QA URL, and its publishable Supabase key in Vercel as Preview variables scoped to `feat/ridaos-cinematic-commerce-phase-01`. The publishable key was transferred from the authenticated `Ridaos Web QA` dashboard to Vercel and was not written to chat, files, source, logs, or Git.
+- Vercel reported that a new deployment is required. The connected deployment API rejected `target=preview` as unsupported. Its only accepted equivalent was `staging`, and automatic approval rejected that because it targets a shared environment rather than the explicitly authorized protected Preview. No deployment was created; do not retry through a different path in this session.
+- The existing protected Preview is still deployment `dpl_2opejvJQn1Hnxu2FvyzWLEGjucxw` at source `60155f4f359077bb1c4fdf04bdac092101858e97`; it has not received the new account variables. Production and `main` remain untouched. Revisit deployment only after there is an explicitly accepted Preview-specific mechanism.
+
 ## Resume update — Phase 13 commerce continuation · 2026-12-28
 
 - Local source remains clean at `5d66510cab0b873170088de343faa8012511c0fe` on `feat/ridaos-phase-13-webqa-integration`. The protected Preview deployment `dpl_2opejvJQn1Hnxu2FvyzWLEGjucxw` is READY from `60155f4f359077bb1c4fdf04bdac092101858e97` on the authorized `feat/ridaos-cinematic-commerce-phase-01` branch.

@@ -74,11 +74,13 @@ function Checkout() {
   const publicationPolicy = usePublicationPolicy()
   const continueShoppingHref = publicationPolicy.dtiOnlyMode ? publicRoutes.dtf : getContinueShoppingHref()
   const pageRef = useRef<HTMLElement | null>(null)
+  const checkoutStepHeadingRef = useRef<HTMLHeadingElement | null>(null)
   const cartItems = useCartStore((state) => state.items)
   const cartShippingMethod = useCartStore((state) => state.shippingMethod)
   const clearCart = useCartStore((state) => state.clearCart)
   const summary = useCartSummary()
   const [step, setStep] = useState<CheckoutStep>('review')
+  const previousStep = useRef<CheckoutStep>('review')
   const [selectedPayment, setSelectedPayment] = useState<PaymentMockId>(paymentMocks[0].id)
   const [submittedSummary, setSubmittedSummary] = useState<CartSummary | null>(null)
   const [customer, setCustomer] = useState<CustomerData>({
@@ -178,6 +180,12 @@ function Checkout() {
     return () => context.revert()
   }, [])
 
+  useEffect(() => {
+    if (previousStep.current === step) return
+    previousStep.current = step
+    checkoutStepHeadingRef.current?.focus()
+  }, [step])
+
   const handleFieldChange =
     (field: keyof CustomerData) =>
     (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -214,6 +222,22 @@ function Checkout() {
 
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
+  }
+
+  const handleMobileCheckoutAdvance = () => {
+    if (step === 'review') {
+      if (!canAdvance) return
+      setStep('shipping')
+      info('Revision completada', 'Ahora confirma tus datos de entrega.', 1800)
+      return
+    }
+    if (step !== 'shipping') return
+    if (!validateCustomer()) {
+      error('Revisa tus datos', 'Completa los datos de contacto y entrega antes de continuar.')
+      return
+    }
+    setStep('payment')
+    info('Datos revisados', 'La solicitud ya puede pasar al paso de confirmacion.', 1800)
   }
 
   const handleSubmit = async () => {
@@ -343,7 +367,7 @@ function Checkout() {
   )
 
   return (
-    <section className={`page${dtiOnly ? ' dti-checkout-page' : ''}`} ref={pageRef}>
+    <section className={`page${dtiSingleLineCart ? ' dti-checkout-page' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
         <p className="eyebrow">{pricingContent.checkout.heroEyebrow}</p>
         <h1>{pricingContent.checkout.heroTitle}</h1>
@@ -374,7 +398,7 @@ function Checkout() {
           {step === 'review' ? (
             <>
               <p className="section-label">Revision final</p>
-              <h2>{pricingContent.checkout.reviewTitle}</h2>
+              <h2 ref={checkoutStepHeadingRef} tabIndex={-1}>{pricingContent.checkout.reviewTitle}</h2>
               {cartItems.length === 0 ? (
                 <div className="empty-state premium-empty-state">
                   <p>Tu carrito esta vacio. Anade productos antes de pasar a este paso.</p>
@@ -455,7 +479,7 @@ function Checkout() {
           {step === 'shipping' ? (
             <>
               <p className="section-label">Entrega</p>
-              <h2>{pricingContent.checkout.shippingTitle}</h2>
+              <h2 ref={checkoutStepHeadingRef} tabIndex={-1}>{pricingContent.checkout.shippingTitle}</h2>
               <div className="configurator-form">
                 <label className="field-group" htmlFor="checkout-name">
                   <span className="field-label">Nombre</span>
@@ -511,7 +535,7 @@ function Checkout() {
           {step === 'payment' ? (
             <>
               <p className="section-label">Confirmacion</p>
-              <h2>{pricingContent.checkout.paymentTitle}</h2>
+              <h2 ref={checkoutStepHeadingRef} tabIndex={-1}>{pricingContent.checkout.paymentTitle}</h2>
               {dtiOnly ? <>
                 <p className="inline-notice">{dtiBackendConfigured() ? 'Se registrará un pedido de prueba y se validará el archivo en servidor. La aceptación del cliente, revisión técnica y aprobación de presupuesto son estados separados.' : 'El pedido real de prueba no está disponible hasta configurar un proyecto Supabase QA aislado.'}</p>
                 {dtiOrderAccess ? <div className="content-card">
@@ -621,7 +645,7 @@ function Checkout() {
           {step === 'success' && confirmation ? (
             <>
               <p className="section-label">Confirmacion</p>
-              <h2>{pricingContent.checkout.successTitle}</h2>
+              <h2 ref={checkoutStepHeadingRef} tabIndex={-1}>{pricingContent.checkout.successTitle}</h2>
               <div className="summary-list">
                 <div className="summary-row">
                   <span>Solicitud</span>
@@ -689,6 +713,23 @@ function Checkout() {
           ) : null}
         </div>
       </div>
+      {dtiSingleLineCart && cartItems.length > 0 && (step === 'review' || step === 'shipping') ? (
+        <div className="dti-commerce-mobile-bar dti-checkout-mobile-bar" role="region" aria-label="Total DTI y avance del checkout">
+          <div className="dti-commerce-mobile-bar__amount">
+            <span>TOTAL · IVA INCLUIDO</span>
+            <strong>{formatCurrency(activeSummary.total)}</strong>
+          </div>
+          <button
+            className="dti-commerce-mobile-bar__action"
+            disabled={step === 'review' && !canAdvance}
+            onClick={handleMobileCheckoutAdvance}
+            type="button"
+          >
+            {step === 'review' ? 'Entrega' : 'Confirmar datos'} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      ) : null}
+
     </section>
   )
 }

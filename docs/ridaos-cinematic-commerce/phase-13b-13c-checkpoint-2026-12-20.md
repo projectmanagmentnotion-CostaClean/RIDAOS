@@ -353,3 +353,13 @@ The initial implementation changed unused `EditorialSection` and `PreparationSec
 - Release remains NO-GO pending the owner-managed Brevo key, branch-scoped Web QA Preview configuration, authorized QA accounts, real RLS/session verification, legal review, and remaining release acceptance gates.
 
 
+
+
+## Resume update — verified Phase 13 Preview and focused account checks · 2026-12-28
+
+- The authorized Preview branch contains the mobile DTI checkout action bar/focus change and account Club policy gate in commits `67e0bd20105ec071acecd1815041106921bfbdbc`, `6099d557d464bf6e7a1b7cc736f82a044f61e9d7`, and `d8b4023662c38e081ece885e363f5a4f502efaec`. Vercel deployment `dpl_7qEpACnDKyvqQUiJLjX9UX3VuqjU` is READY at the protected stable alias [Ridaos Preview](https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/).
+- Authenticated browser inspection rendered `#/mi-cuenta` and `#/checkout`. The account page shows QA sign-in, session-bound DTI tracking, and the commercial Preview's informational Club notice with no enrollment or benefits. Checkout shows an empty cart and no payable amount. No order, file, or customer data was created or submitted.
+- Focused regression verification: 20/20 tests passed across DTI guest-order access, publication policy, and shared Web QA/CMS/customer scoping. Earlier full-suite evidence remains 274/274 plus lint and build; no full suite was repeated because this continuation made no source changes.
+- Local integration branch `feat/ridaos-phase-13-webqa-integration` checkpoint commit: `476e073eca258a71c2d1f45dfb87a8471b3d6b0c`. This branch is divergent from the Preview branch, so only the authorized file changes and this additive checkpoint are published; its history is not force-pushed or substituted.
+- Brevo remains deferred by the owner. The visible key is treated as exposed and was not used. No sandbox mail probe or environment-variable change was made. Rotation and a single no-delivery probe remain pending a new key saved directly by the owner in Preview.
+- No Production, `main`, DNS, Supabase, Stripe, payment, or real-email change occurred. Phase 13 remains open and RC remains NO-GO.

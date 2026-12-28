@@ -6,6 +6,7 @@ import SectionHeader from '../components/SectionHeader'
 import { businessContact, getQuoteMailtoHref, getQuoteWhatsAppHref } from '../config/businessContact.mjs'
 import { clearLocalQuoteDraft, localQuoteSubmissionAdapter, readLocalQuoteDraft, type QuoteSubmissionAdapter } from '../features/quotes/quoteSubmissionAdapter.mjs'
 import { getQuoteServices } from '../lib/catalogSelectors'
+import { publicRoutes } from '../lib/navigation'
 import type { ConfiguratorField } from '../types/product'
 
 type QuoteForm = {
@@ -272,6 +273,7 @@ function SolicitarPresupuesto({ submissionAdapter = localQuoteSubmissionAdapter 
                 <>
                   <a className="action-button action-link-button" href={getQuoteMailtoHref({ service: selectedService?.label, details: form.details.trim(), width: form.width.trim(), height: form.height.trim(), fileName: form.fileName })}>Continuar por correo</a>
                   <a className="card-link" href={getQuoteWhatsAppHref({ service: selectedService?.label, details: form.details.trim(), width: form.width.trim(), height: form.height.trim(), fileName: form.fileName })} rel="noreferrer" target="_blank">Continuar por WhatsApp</a>
+                  <a className="card-link" href={publicRoutes.carrito}>Revisar borrador en mi carrito</a>
                 </>
               }
               className="content-card quote-success-panel"

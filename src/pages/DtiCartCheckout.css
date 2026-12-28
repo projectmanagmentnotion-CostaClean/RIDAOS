@@ -261,6 +261,12 @@
   outline-offset: 2px;
 }
 
+.dti-checkout-page .checkout-layout--premium h2[tabindex='-1']:focus {
+  border-radius: 4px;
+  outline: 2px solid var(--ridaos-cyan, #1ad9e2);
+  outline-offset: 4px;
+}
+
 .dti-checkout-page .dti-stripe-payment {
   display: grid;
   gap: 14px;
@@ -364,6 +370,17 @@
     color: var(--dti-ink);
     font-weight: 800;
     text-decoration: none;
+  }
+
+  .dti-checkout-mobile-bar__action {
+    appearance: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .dti-checkout-mobile-bar__action:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
   }
 
   .dti-checkout-page .checkout-step-rail {

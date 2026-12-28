@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { footerContent, pricingContent } from '../content'
 import { CartLineItem } from '../features/cart/components/CartLineItem'
 import { CartRecommendations } from '../features/cart/components/CartRecommendations'
@@ -7,6 +7,8 @@ import { useCartSummary } from '../features/cart/hooks/useCartSummary'
 import { useLiveToast } from '../features/live-feedback'
 import { initStorefrontRevealAnimations } from '../features/motion/revealAnimations'
 import { getContinueShoppingHref, publicRoutes } from '../lib/navigation'
+import { getQuoteServices } from '../lib/catalogSelectors'
+import { clearLocalQuoteDraft, readLocalQuoteDraft, type SavedLocalQuoteDraft } from '../features/quotes/quoteSubmissionAdapter.mjs'
 import { useCartStore } from '../store/useCartStore'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
@@ -35,6 +37,11 @@ function Carrito() {
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity)
   const setShippingMethod = useCartStore((state) => state.setShippingMethod)
   const summary = useCartSummary()
+  const [quoteDraft, setQuoteDraft] = useState<SavedLocalQuoteDraft | null>(() => readLocalQuoteDraft())
+  const quoteServiceLabel = useMemo(
+    () => quoteDraft ? getQuoteServices().find((service) => service.key === quoteDraft.service)?.label ?? quoteDraft.service : '',
+    [quoteDraft],
+  )
   const dtiMeters = dtiOnly && items.length === 1 ? Number(items[0].configuration.meters) : 0
   const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
   const dtiCutoff = getDtiCutoffStatus()
@@ -95,6 +102,25 @@ function Carrito() {
     })
   }
 
+  const handleClearQuoteDraft = () => {
+    if (!quoteDraft) return
+    confirm({
+      title: 'Borrar borrador de presupuesto',
+      description: 'Se eliminará el borrador guardado en este navegador. No se enviará ninguna solicitud.',
+      cancelLabel: 'Conservar borrador',
+      confirm: { label: 'Borrar borrador', intent: 'danger' },
+      intent: 'danger',
+      onConfirm: () => {
+        if (clearLocalQuoteDraft()) {
+          setQuoteDraft(null)
+          warning('Borrador eliminado', 'El borrador local se ha borrado de este navegador.', 3000)
+          return
+        }
+        warning('No se pudo borrar', 'El navegador no permitió eliminar el borrador local.', 3500)
+      },
+    })
+  }
+
   return (
     <section className={`page${dtiOnly ? ' dti-cart-page' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
@@ -105,6 +131,27 @@ function Carrito() {
 
       <div className="split-grid cart-layout cart-layout--premium" data-animate="reveal">
         <article className="content-card" data-animate="panel">
+          {quoteDraft ? (
+            <section className="cart-quote-draft" aria-labelledby="cart-quote-draft-title">
+              <div className="premium-panel-header">
+                <div>
+                  <p className="section-label">Proyecto a medida · borrador local</p>
+                  <h2 id="cart-quote-draft-title">{quoteServiceLabel}</h2>
+                </div>
+                <span className="premium-caption">Sin precio · fuera del checkout</span>
+              </div>
+              <p className="cart-quote-draft__details">{quoteDraft.details}</p>
+              <dl className="cart-quote-draft__facts">
+                <div><dt>Medidas indicadas</dt><dd>{quoteDraft.width || quoteDraft.height ? `${quoteDraft.width || '—'} × ${quoteDraft.height || '—'}` : 'Por definir'}</dd></div>
+                <div><dt>Archivo de referencia</dt><dd>{quoteDraft.fileName || 'No adjunto'}</dd></div>
+                <div><dt>Estado</dt><dd>Guardado en este navegador · no enviado</dd></div>
+              </dl>
+              <div className="form-actions">
+                <a className="action-button action-link-button" href={publicRoutes.presupuesto}>Seguir editando el borrador</a>
+                <button className="action-button action-button-muted" onClick={handleClearQuoteDraft} type="button">Borrar borrador</button>
+              </div>
+            </section>
+          ) : null}
           <div className="premium-panel-header">
             <div>
               <p className="section-label">{dtiOnly ? 'Línea DTI' : 'Items'}</p>

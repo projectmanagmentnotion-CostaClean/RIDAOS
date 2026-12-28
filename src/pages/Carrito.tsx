@@ -131,7 +131,7 @@ function Carrito() {
 
       <div className="split-grid cart-layout cart-layout--premium" data-animate="reveal">
         <article className="content-card" data-animate="panel">
-          {quoteDraft ? (
+          {quoteDraft && !dtiOnly ? (
             <section className="cart-quote-draft" aria-labelledby="cart-quote-draft-title">
               <div className="premium-panel-header">
                 <div>

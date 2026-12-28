@@ -11,6 +11,7 @@ La tienda mantiene el carrito de productos y el borrador de presupuesto en almac
 - El formulario ofrece una ruta directa al carrito tras guardar el borrador. No se añadió transporte de red, entrega por correo ni carga del archivo.
 - Verificación: 271/271 pruebas, ESLint, TypeScript/Vite build (1,970 módulos) y `git diff --check` PASS.
 - Preview protegida: commit `c49fe511b472391ca5dedca1a1702fbc6c88a851`, despliegue `dpl_FRcQ2LjVsTrETjdVqFtEKeBr8sJC`, estado READY. El borrador no se sembró en el navegador del propietario, así que el nuevo estado de interfaz aún no cuenta con evidencia de captura renderizada.
+- El último ajuste oculta el borrador general cuando se activa `dtiOnlyMode`. Preview final: commit `419bcee68cf422b4fb8ee52aa224bda453a0efd4`, despliegue `dpl_68QZ25hBPPgPuWD6xG9HwzHZYBsN`, estado READY y alias estable verificado. El carrito vacío sí se abrió en el navegador; el borrador poblado no se probó visualmente para preservar el almacenamiento local del propietario.
 
 ## Aprendizaje
 

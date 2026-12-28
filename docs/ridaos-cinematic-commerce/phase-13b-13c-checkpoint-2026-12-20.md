@@ -11,6 +11,12 @@ Total output lines: 288
 - Brevo remains blocked on the owner's direct rotation/save of `QUOTE_EMAIL_API_KEY` to the branch Preview environment. Do not use or replace `QUOTE_EMAIL_API_KEY_MCP`; after the owner confirms the save, perform the previously authorized single no-delivery probe. No email was sent.
 - Phase 13 remains open and RC is NO-GO. Production, `main`, DNS, Stripe LIVE, Supabase, and Brevo configuration were not changed in this continuation.
 
+## Resume update — DTI-only cart boundary · 2026-12-28
+
+- The quote draft summary is hidden when `dtiOnlyMode` is active, keeping general quote drafts out of the DTI-only storefront. The change is local commit `2f2bff827a157871f0437e6fd3470c9dab85c667`; the Preview branch received the equivalent source commit `419bcee68cf422b4fb8ee52aa224bda453a0efd4` via a fast-forward update.
+- Final verification: 271/271 tests, ESLint, TypeScript/Vite build (1,970 modules), and `git diff --check` PASS. Protected deployment `dpl_68QZ25hBPPgPuWD6xG9HwzHZYBsN` reached READY and the stable branch alias was confirmed to resolve to it. The authenticated browser reloaded checkout and rendered the cart route successfully; no local quote draft was seeded.
+- No production, `main`, DNS, Stripe, Supabase, Brevo, email, or payment state changed. Phase 13 remains open; RC remains NO-GO.
+
 ## Pause checkpoint — 2026-12-26
 
 - Resume from local workspace `RIDAOS-phase13-integration`, branch `feat/ridaos-phase-13-webqa-integration`, commit `69f3fdd6bab253d207b4ffb7d4b89867f23646b8`. This pause made no application-source changes. The completed docs update is the only expected worktree change.

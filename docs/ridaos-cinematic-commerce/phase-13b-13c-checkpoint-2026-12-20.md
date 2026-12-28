@@ -3,6 +3,15 @@ Total output lines: 288
 
 # Phase 13B / 13C local checkpoint
 
+## Resume update — Phase 13 commerce continuation · 2026-12-28
+
+- Local source remains clean at `5d66510cab0b873170088de343faa8012511c0fe` on `feat/ridaos-phase-13-webqa-integration`. The protected Preview deployment `dpl_2opejvJQn1Hnxu2FvyzWLEGjucxw` is READY from `60155f4f359077bb1c4fdf04bdac092101858e97` on the authorized `feat/ridaos-cinematic-commerce-phase-01` branch.
+- Authenticated Chrome reloaded the stable Preview alias at `#/mi-cuenta`. The account page rendered with the DTI guest session, no linked order, and RIDAOS Club clearly marked as preparation only. A fresh console check returned no errors. No order or customer data was seeded.
+- Source review confirms DTI and stickers already use the shared product detail/cart path; checkout contains the DTI file-reselection recovery step; and transactional email templates exist as a non-sending admin preview. No application source changed during this continuation, so prior passing suites were not rerun.
+- Vercel inventory was read with values hidden. Branch Preview contains the DTI QA settings, the separate `QUOTE_EMAIL_API_KEY` and `QUOTE_EMAIL_API_KEY_MCP` entries, and the quote allowed-origin setting. No value was read or changed. The single sandbox probe has not been rerun against the owner's latest key from this continuation.
+- Shared Web QA account mode is not active in this Preview: `VITE_RIDAOS_CMS_MODE`, `VITE_WEB_QA_SUPABASE_URL`, and `VITE_WEB_QA_SUPABASE_ANON_KEY` are absent from the branch-scoped inventory. To enable the existing account path, add them only to Preview for `feat/ridaos-cinematic-commerce-phase-01`; the Supabase key must be copied directly from Ridaos Web QA into Vercel and must not be sent in chat.
+- Phase 13 remains open and RC is NO-GO. No Production, `main`, DNS, Stripe, Supabase, Brevo, email-delivery, or payment state was changed.
+
 ## Resume update — cart and local quote drafts · 2026-12-28
 
 - Local implementation commit: `0372aa6999fb16cd8d353c1c919731960b27d4df` on `feat/ridaos-phase-13-webqa-integration`. It adds a local quote-draft summary in the universal cart, labels it as unpriced and outside checkout, links back to editing, and provides a confirmed local clear action. The quote form also links to the cart after saving. No quote is submitted or sent.

@@ -64,6 +64,6 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - `npm run lint`: **PASS**.
 - `npm run build`: **PASS**, TypeScript limpio y Vite transformó 558 módulos.
 - La rama contiene la consolidación local de Commerce V2, Sticker Lab V1.1, DTI-only, carrito/check-out, auth QA/local, pricing de servidor, candidatos de pedido/arte, historial privado, plantillas locales y pruebas.
-- El usuario pidió publicar la rama. El commit local todavía está pendiente de crear y el push queda pendiente de conectividad/autenticación de GitHub. No se realizará force-push ni se tocarán otras ramas.
+- Commit de código y pruebas publicado en `origin/feat/ridaos-commerce-v2`: `7cf3e69` (`feat(commerce): consolidate commerce v2 QA candidate`). El push creó la rama remota y configuró su upstream; no se realizó force-push ni se tocaron otras ramas.
 - `docs/lessons/` queda local y sin staging, según el acuerdo DDF para retrospectivas privadas. Los informes de `docs/commerce/` sí forman parte de la consolidación solicitada.
 - Ninguna migración se aplicó; ninguna Edge Function se desplegó; ningún entorno remoto se modificó. Pagos, correo, marketing y campañas siguen desactivados.

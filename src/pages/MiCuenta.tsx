@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { publicRoutes } from '../lib/navigation'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
+import { canOpenCustomerDtiOrder } from '../features/dtf/dtiGuestOrderAccess.mjs'
 import { runtimeConfig } from '../config/runtime'
 import { supabaseAuthRepository } from '../infrastructure/supabase/auth.supabaseRepository'
 import { webQaCustomerRepository, type WebQaCustomerOrderLink, type WebQaCustomerProfile } from '../infrastructure/supabase/webQaCustomerRepository'
@@ -139,7 +140,7 @@ function MiCuenta() {
                 <p>Solo aparecen referencias vinculadas por el sistema autorizado. No se muestran estados, importes ni archivos aquí.</p>
                 {orders.length ? (
                   <ul className="hint-list account-linked-orders">{orders.map((order) => {
-                    const guestAccessMatches = dti.access?.orderId === order.source_order_ref
+                    const guestAccessMatches = canOpenCustomerDtiOrder(order.source_order_ref, dti.access?.orderId)
                     return (
                       <li className="account-linked-order" key={`${order.source_order_ref}-${order.linked_at}`}>
                         <span>DTI · {order.source_order_ref}</span>

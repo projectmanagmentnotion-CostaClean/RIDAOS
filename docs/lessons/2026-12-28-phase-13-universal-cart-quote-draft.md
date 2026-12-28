@@ -20,3 +20,11 @@ Los flujos que guardan objetos locales distintos deben mantener una ruta visible
 ## Límites
 
 No se modificaron Production, `main`, DNS, Stripe, Supabase ni la configuración de Brevo. No se enviaron correos ni se creó una solicitud comercial.
+
+
+## Phase 13 continuation — protected Preview and account safeguards · 2026-12-28
+
+- The authorized Preview source remains at READY deployment `dpl_7qEpACnDKyvqQUiJLjX9UX3VuqjU`; the stable protected alias was verified in the browser. Account and empty checkout pages rendered. No order, file upload, account mutation, or payment was performed.
+- Focused DTI access, publication-policy, and Web QA scoping tests passed 20/20. No full suite was rerun because no application source changed in this continuation.
+- The displayed Brevo key is retained as a deferred owner decision, but treated as exposed and unused. No key was sent to Vercel and no mail probe was made. No transferable DDF lesson emerged.
+- Production, `main`, DNS, Supabase, Stripe and real email/payment state remain unchanged. RC is NO-GO.

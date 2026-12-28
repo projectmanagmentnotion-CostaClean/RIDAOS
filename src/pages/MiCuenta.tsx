@@ -4,12 +4,14 @@ import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
 import { canOpenCustomerDtiOrder } from '../features/dtf/dtiGuestOrderAccess.mjs'
 import { runtimeConfig } from '../config/runtime'
+import { usePublicationPolicy } from '../config/publicationContext'
 import { supabaseAuthRepository } from '../infrastructure/supabase/auth.supabaseRepository'
 import { webQaCustomerRepository, type WebQaCustomerOrderLink, type WebQaCustomerProfile } from '../infrastructure/supabase/webQaCustomerRepository'
 
 type AccountState = 'loading' | 'signed-out' | 'customer' | 'denied'
 
 function MiCuenta() {
+  const publicationPolicy = usePublicationPolicy()
   const dti = useDtiGuestOrder()
   const sharedQaEnabled = runtimeConfig.cmsMode === 'shared'
   const [accountState, setAccountState] = useState<AccountState>('loading')
@@ -209,11 +211,13 @@ function MiCuenta() {
         </>
       ) : null}
 
-      <article className="content-card account-notice-card" aria-labelledby="ridaos-club-preview-title">
-        <p className="eyebrow">RIDAOS CLUB · PREVIEW</p>
-        <h2 id="ridaos-club-preview-title">RIDAOS Club, en preparación</h2>
-        <p>La propuesta de fidelización aún no tiene condiciones aprobadas. Esta versión no ofrece inscripciones, puntos, descuentos ni ventajas económicas.</p>
-      </article>
+      {!publicationPolicy.dtiOnlyMode ? (
+        <article className="content-card account-notice-card" aria-labelledby="ridaos-club-preview-title">
+          <p className="eyebrow">RIDAOS CLUB · PREVIEW</p>
+          <h2 id="ridaos-club-preview-title">RIDAOS Club, en preparación</h2>
+          <p>La propuesta de fidelización aún no tiene condiciones aprobadas. Esta versión no ofrece inscripciones, puntos, descuentos ni ventajas económicas.</p>
+        </article>
+      ) : null}
     </section>
   )
 }

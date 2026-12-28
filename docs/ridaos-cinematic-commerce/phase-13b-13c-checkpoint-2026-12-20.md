@@ -3,6 +3,14 @@ Total output lines: 288
 
 # Phase 13B / 13C local checkpoint
 
+## Resume update — cart and local quote drafts · 2026-12-28
+
+- Local implementation commit: `0372aa6999fb16cd8d353c1c919731960b27d4df` on `feat/ridaos-phase-13-webqa-integration`. It adds a local quote-draft summary in the universal cart, labels it as unpriced and outside checkout, links back to editing, and provides a confirmed local clear action. The quote form also links to the cart after saving. No quote is submitted or sent.
+- Verification: 271/271 tests, ESLint, TypeScript/Vite build (1,970 modules), and `git diff --check` PASS.
+- The source was added fast-forward-only to the authorized protected Preview branch `feat/ridaos-cinematic-commerce-phase-01` at remote commit `c49fe511b472391ca5dedca1a1702fbc6c88a851`. Vercel deployment `dpl_FRcQ2LjVsTrETjdVqFtEKeBr8sJC` is READY and maps to the stable alias `https://ridaos-git-f-5942cd-projectmanagmentnotion-costacleans-projects.vercel.app/`. The open authenticated browser tab remains on the same protected alias; the newly added quote draft state was not seeded into the owner's browser and is not claimed as rendered UI evidence.
+- Brevo remains blocked on the owner's direct rotation/save of `QUOTE_EMAIL_API_KEY` to the branch Preview environment. Do not use or replace `QUOTE_EMAIL_API_KEY_MCP`; after the owner confirms the save, perform the previously authorized single no-delivery probe. No email was sent.
+- Phase 13 remains open and RC is NO-GO. Production, `main`, DNS, Stripe LIVE, Supabase, and Brevo configuration were not changed in this continuation.
+
 ## Pause checkpoint — 2026-12-26
 
 - Resume from local workspace `RIDAOS-phase13-integration`, branch `feat/ridaos-phase-13-webqa-integration`, commit `69f3fdd6bab253d207b4ffb7d4b89867f23646b8`. This pause made no application-source changes. The completed docs update is the only expected worktree change.

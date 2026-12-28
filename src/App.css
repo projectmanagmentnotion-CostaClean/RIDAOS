@@ -2000,19 +2000,6 @@ body[data-mobile-nav-open='true'] .live-toast-viewport {
   box-shadow: 0 0 14px rgba(26, 217, 226, 0.28);
 }
 
-.account-linked-order {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  align-items: center;
-}
-
-.account-linked-order__status {
-  color: rgba(244, 244, 241, 0.66);
-  font-size: 0.83rem;
-}
-
 .home-hero-stage {
   display: grid;
   grid-template-columns: 1fr;

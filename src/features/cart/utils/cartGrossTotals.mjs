@@ -9,8 +9,9 @@ export function calculateCartGrossTotals(items, shipping, couponDiscount, taxRat
   const includedRatio = subtotal > 0 ? includedItemsGross / subtotal : 0
   const includedDiscount = roundCurrency(couponDiscount * includedRatio)
   const exclusiveDiscount = roundCurrency(couponDiscount - includedDiscount)
-  const includedShipping = shipping.includedPrice ?? (shipping.vatIncluded ? shipping.price : 0)
-  const exclusiveShipping = shipping.taxablePrice ?? (shipping.vatIncluded ? 0 : shipping.price)
+  const unresolvedShipping = shipping.requiresQuote === true
+  const includedShipping = unresolvedShipping ? 0 : shipping.includedPrice ?? (shipping.vatIncluded ? shipping.price : 0)
+  const exclusiveShipping = unresolvedShipping ? 0 : shipping.taxablePrice ?? (shipping.vatIncluded ? 0 : shipping.price)
   const includedGross = Math.max(0, includedItemsGross - includedDiscount) + includedShipping
   const exclusiveGross = Math.max(0, subtotal - includedItemsGross - exclusiveDiscount) + exclusiveShipping
   const includedVat = includedGross - includedGross / (1 + taxRate)
@@ -19,6 +20,6 @@ export function calculateCartGrossTotals(items, shipping, couponDiscount, taxRat
   return {
     subtotal,
     taxes: roundCurrency(includedVat + additionalVat),
-    total: roundCurrency(subtotal - couponDiscount + shipping.price + additionalVat),
+    total: roundCurrency(subtotal - couponDiscount + (unresolvedShipping ? 0 : shipping.price) + additionalVat),
   }
 }

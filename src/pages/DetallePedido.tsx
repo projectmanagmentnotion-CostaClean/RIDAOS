@@ -135,7 +135,6 @@ function DetallePedido() {
     )
   }
 
-  const item = order.items[0]
   return (
     <section className="page account-page">
       <div className="page-hero account-hero">
@@ -154,16 +153,10 @@ function DetallePedido() {
         <article className="content-card">
           <p className="section-label">Pedido {order.id}</p>
           <div className="summary-list">
-            <div className="summary-row">
-              <span>Producto</span>
-              <strong>{item.productName}</strong>
-            </div>
-            {getOrderItemSummary(item).map((line) => (
-              <div className="summary-row" key={`${order.id}-${line}`}>
-                <span>Configuracion</span>
-                <strong>{line}</strong>
-              </div>
-            ))}
+            {order.items.map((orderItem) => <div className="summary-row" key={`product-${orderItem.id}`}>
+              <span>{orderItem.productName}</span>
+              <strong>{orderItem.lineQuantity && orderItem.lineQuantity > 1 ? `${orderItem.lineQuantity} unidades` : '1 unidad'}</strong>
+            </div>)}
             <div className="summary-row">
               <span>Estado</span>
               <strong>{getMockLifecycleLabel(order.status)}</strong>
@@ -184,25 +177,24 @@ function DetallePedido() {
         </article>
 
         <article className="content-card premium-file-panel">
-          <p className="section-label">Archivo vinculado</p>
-          <div className="premium-file-card">
-            <span className="premium-file-format">{item.artwork.formatLabel}</span>
-            <h3>{item.artwork.fileName}</h3>
-            <p>{item.artwork.notes || 'Archivo principal asociado al pedido para su comprobacion tecnica.'}</p>
-          </div>
-          <div className="summary-list">
-            <div className="summary-row">
-              <span>Tipo</span>
-              <strong>{item.artwork.fileType || item.artwork.formatLabel}</strong>
-            </div>
-            <div className="summary-row">
-              <span>Total</span>
-              <strong>{formatCurrency(order.total)}</strong>
-            </div>
-            <div className="summary-row summary-row-total">
-              <span>Pago</span>
-              <strong>{order.paymentStatus}</strong>
-            </div>
+          <p className="section-label">Configuración y archivo por línea</p>
+          <p className="inline-notice" role="note">Para volver a pedir, cada producto se abre en su configurador actual. Se revisan de nuevo el precio, la disponibilidad y el archivo; este detalle no reutiliza el total ni adjunta archivos antiguos.</p>
+          <div className="account-dashboard-grid">
+            {order.items.map((orderItem) => {
+              const productHref = orderItem.configuration.productHref
+              const reconfigureHref = typeof productHref === 'string' && productHref.startsWith('#/')
+                ? productHref
+                : publicRoutes.catalogo
+
+              return <article className="premium-file-card" key={`line-${orderItem.id}`}>
+                <p className="section-label">{orderItem.productName}</p>
+                <span className="premium-file-format">{orderItem.artwork.formatLabel}</span>
+                <h3>{orderItem.artwork.fileName || 'Archivo pendiente'}</h3>
+                <p>{orderItem.artwork.notes || 'El archivo deberá volver a revisarse para un nuevo pedido.'}</p>
+                {getOrderItemSummary(orderItem).map((line, index) => <p key={`${orderItem.id}-config-${index}`}>{line}</p>)}
+                <a className="action-button action-link-button" href={reconfigureHref}>Reconfigurar para volver a pedir</a>
+              </article>
+            })}
           </div>
         </article>
       </div>

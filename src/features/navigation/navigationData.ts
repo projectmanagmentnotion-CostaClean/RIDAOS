@@ -203,6 +203,15 @@ export const resourceLinks: NavigationLinkItem[] = [
     matchHrefs: [publicRoutes.upload, publicRoutes.guia],
   },
   {
+    label: 'Mi cuenta',
+    href: publicRoutes.miCuenta,
+    description: 'Accede a tu cuenta y al seguimiento de pedidos.',
+    accent: 'neutral',
+    icon: 'account',
+    priority: 'medium',
+    matchHrefs: [publicRoutes.miCuenta, publicRoutes.misPedidos, publicRoutes.historialArchivos],
+  },
+  {
     label: 'Mis pedidos',
     href: publicRoutes.misPedidos,
     description: 'Consulta el estado del pedido y del archivo asociado.',

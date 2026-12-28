@@ -1,0 +1,25 @@
+.commerce-account-orders { display: grid; gap: 16px; margin: 20px 0; }
+.commerce-account-orders__heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.commerce-account-orders__heading h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.65rem); }
+.commerce-account-orders__heading .dti-orders-kicker { margin-bottom: 5px; }
+.commerce-account-order { min-width: 0; }
+.commerce-account-order__header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.commerce-account-order__header .section-label { overflow-wrap: anywhere; }
+.commerce-account-order__date { margin: 6px 0 0; color: var(--color-text-muted, #aaa); font-size: .82rem; }
+.commerce-account-order__facts { display: grid; gap: 6px; margin: 16px 0; }
+.commerce-account-order__facts p { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.1); }
+.commerce-account-order__facts strong { text-align: right; }
+.commerce-account-order__lines { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.commerce-account-order__lines li { display: grid; gap: 8px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.commerce-account-order__lines li > div { display: flex; justify-content: space-between; gap: 12px; }
+.commerce-account-order__lines li > div:first-child { align-items: baseline; }
+.commerce-account-order__lines span,
+.commerce-account-order__lines small,
+.commerce-account-order__privacy { color: var(--color-text-muted, #aaa); font-size: .82rem; line-height: 1.5; }
+.commerce-account-order__lines small { display: block; }
+.commerce-account-order__privacy { margin: 14px 0 0; }
+@media (max-width: 520px) {
+  .commerce-account-orders__heading,
+  .commerce-account-order__header { align-items: stretch; flex-direction: column; }
+  .commerce-account-order__facts p { font-size: .88rem; }
+}

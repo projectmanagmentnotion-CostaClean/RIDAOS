@@ -1,6 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { getHomeSequenceFrameWindow } from '../src/motion/cinematic/homeSequencePolicy.mjs'
+import { getHomeSequenceFrameWindow, shouldAttachHomeSequenceScroll } from '../src/motion/cinematic/homeSequencePolicy.mjs'
+
+test('reduced motion keeps the hero scroll sequence listener detached', () => {
+  assert.equal(shouldAttachHomeSequenceScroll(true), false)
+  assert.equal(shouldAttachHomeSequenceScroll(false), true)
+})
 
 test('home frame sequence requests only the initial still when motion is reduced', () => {
   assert.deepEqual(getHomeSequenceFrameWindow(180, { reduceMotion: true }), [1])

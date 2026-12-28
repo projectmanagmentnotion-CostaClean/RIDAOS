@@ -1,0 +1,81 @@
+.checkout-billing-section,
+.checkout-shipping-address {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--commerce-space-4, 1rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--commerce-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--commerce-radius-card, 20px);
+  background: linear-gradient(140deg, rgba(26, 217, 226, 0.055), transparent 55%), rgba(14, 17, 18, 0.88);
+}
+
+.checkout-billing-section > .section-label,
+.checkout-shipping-address > .section-label,
+.checkout-billing-section > .field-error,
+.checkout-shipping-address > .field-error,
+.checkout-billing-section > .inline-notice,
+.checkout-shipping-address > .inline-notice,
+.checkout-billing-same-address,
+.checkout-billing-same-address-note,
+.checkout-billing-type {
+  grid-column: 1 / -1;
+}
+
+.checkout-billing-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--commerce-space-3, 0.75rem) var(--commerce-space-6, 1.5rem);
+  margin: 0;
+  padding: var(--commerce-space-3, 0.75rem);
+  border: 1px solid var(--commerce-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--commerce-radius-media, 12px);
+}
+
+.checkout-billing-type legend {
+  padding: 0 var(--commerce-space-2, 0.5rem);
+}
+
+.checkout-billing-type label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--commerce-space-2, 0.5rem);
+  min-height: var(--commerce-min-target, 44px);
+  color: var(--commerce-text-primary, #f1f3f2);
+}
+
+.checkout-billing-same-address {
+  display: flex;
+  align-items: center;
+  gap: var(--commerce-space-3, 0.75rem);
+  min-height: var(--commerce-min-target, 44px);
+  color: var(--commerce-text-primary, #f1f3f2);
+}
+
+.checkout-billing-same-address input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--commerce-accent-information, #00e3ec);
+}
+
+.checkout-billing-same-address-note {
+  margin: 0;
+  color: var(--commerce-text-secondary, #b9c0c2);
+}
+
+.checkout-billing-type input[type='radio'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--commerce-accent-information, #00e3ec);
+}
+
+.checkout-billing-type input[type='radio']:focus-visible {
+  outline: 3px solid var(--commerce-accent-information, #00e3ec);
+  outline-offset: 3px;
+}
+
+@media (min-width: 46rem) {
+  .checkout-billing-section,
+  .checkout-shipping-address {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

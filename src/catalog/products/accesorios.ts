@@ -1,11 +1,7 @@
 import { commonArtworkFormats } from '../configurators/commonArtworkFormats'
 import { defaultCommercialNoticeKeys } from '../notices/legalNotices'
-import type { CatalogEntry, ConfiguratorField } from '../../types/product'
-
-const accessoryBaseFields: ConfiguratorField[] = [
-  { key: 'product', type: 'variant', label: 'Producto', required: true, options: [], hint: 'Cambia de accesorio segun formato y tirada.' },
-  { key: 'quantity', type: 'quantity', label: 'Cantidad', required: true, min: 50, step: 50, hint: 'La estimacion cambia segun la tirada visible.' },
-]
+import type { CatalogEntry } from '../../types/product'
+import { STICKER_PACK_OPTIONS } from '../../features/product-options/pricing/stickerPricing.mjs'
 
 export const accesoriosEntries: CatalogEntry[] = [
   {
@@ -58,52 +54,36 @@ export const accesoriosEntries: CatalogEntry[] = [
   },
   {
     id: 'pegatina-sin-laminar',
-    slug: 'pegatina-sin-laminar',
+    slug: 'sticker-lab',
     kind: 'product',
     category: 'accesorios',
-    name: 'Pegatinas personalizadas',
-    description: 'Pegatinas con troquel, material y acabado configurables.',
-    shortDescription: 'Pegatinas para branding, packaging y exterior con compra clara.',
+    name: 'Sticker Lab',
+    description: 'Pegatinas individuales de vinilo adhesivo blanco para interior, hasta 8 × 8 cm. No resistentes al agua ni aptas para exteriores.',
+    shortDescription: 'Packs de 100 a 2.000 unidades con precio total e IVA incluido.',
     route: '#/producto/pegatinas-personalizadas',
     purchaseMode: 'hybrid',
     pricingMode: 'volume',
-    upload: { required: false, acceptedFormats: [...commonArtworkFormats] },
-    configuratorFields: [...accessoryBaseFields, { key: 'file', type: 'file', label: 'Archivo', accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg' }],
+    upload: { required: true, acceptedFormats: [...commonArtworkFormats], notes: ['Los archivos vectoriales quedan sujetos a validación técnica.'] },
+    configuratorFields: [
+      { key: 'quantity', type: 'select', label: 'Pack', required: true, options: [...STICKER_PACK_OPTIONS] },
+      { key: 'shape', type: 'select', label: 'Forma', required: true, options: [
+        { value: 'circle', label: 'Circular' }, { value: 'square', label: 'Cuadrada' }, { value: 'custom', label: 'Personalizada' },
+      ] },
+      { key: 'widthCm', type: 'text', label: 'Ancho (cm)', required: true, hint: 'Más de 0 y hasta 8 cm.' },
+      { key: 'heightCm', type: 'text', label: 'Alto (cm)', required: true, hint: 'Más de 0 y hasta 8 cm.' },
+      { key: 'finish', type: 'select', label: 'Acabado sin laminar', required: true, options: [
+        { value: 'matte', label: 'Mate' }, { value: 'gloss', label: 'Brillo' },
+      ] },
+      { key: 'additionalDesigns', type: 'quantity', label: 'Diseños adicionales', min: 0, max: 100, step: 1 },
+      { key: 'adaptation', type: 'select', label: 'Adaptación gráfica', required: true, options: [
+        { value: 'none', label: 'No necesito adaptación' }, { value: 'requested', label: 'Solicitar presupuesto · 35 €/hora + IVA' },
+      ] },
+      { key: 'file', type: 'file', label: 'Archivo', required: true, accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg' },
+    ],
     legalNotes: defaultCommercialNoticeKeys,
     cta: { type: 'add_to_cart', href: '#/producto/pegatinas-personalizadas', label: 'Anadir al carrito' },
     manualReviewRequired: true,
     unitLabel: 'ud',
-    tiers: [
-      { min: 50, max: 50, unitPrice: 2.5 },
-      { min: 100, max: 100, unitPrice: 2.2 },
-      { min: 200, max: 200, unitPrice: 1.9 },
-      { min: 300, max: 300, unitPrice: 1.7 },
-    ],
-    catalogGroups: ['direct'],
-    visualKey: 'stickers',
-  },
-  {
-    id: 'pegatina-laminada',
-    slug: 'pegatina-laminada',
-    kind: 'product',
-    category: 'accesorios',
-    name: 'Pegatinas premium',
-    description: 'Pegatinas premium con material, troquel y laminado configurables.',
-    shortDescription: 'Pegatinas con materiales premium, exterior o transparente.',
-    route: '#/producto/pegatinas-personalizadas',
-    purchaseMode: 'hybrid',
-    pricingMode: 'volume',
-    upload: { required: false, acceptedFormats: [...commonArtworkFormats] },
-    configuratorFields: [...accessoryBaseFields, { key: 'file', type: 'file', label: 'Archivo', accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg' }],
-    legalNotes: defaultCommercialNoticeKeys,
-    cta: { type: 'add_to_cart', href: '#/producto/pegatinas-personalizadas', label: 'Anadir al carrito' },
-    manualReviewRequired: true,
-    unitLabel: 'tirada',
-    tiers: [
-      { min: 100, max: 100, totalPrice: 90 },
-      { min: 200, max: 200, totalPrice: 160 },
-      { min: 300, max: 300, totalPrice: 220 },
-    ],
     catalogGroups: ['direct'],
     visualKey: 'stickers',
   },

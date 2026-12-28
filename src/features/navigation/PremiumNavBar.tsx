@@ -1,11 +1,14 @@
+import { useState } from 'react'
 import { DesktopCommandMenu } from './DesktopCommandMenu'
 import { MobileCommandDrawer } from './MobileCommandDrawer'
 import { NavigationIcon } from './NavigationIcons'
+import { CartDrawer } from '../cart/components/CartDrawer'
 import { isNavigationItemActive, navigationMeta, primaryLinks } from './navigationData'
 import { useNavigationMotion } from './useNavigationMotion'
 import { getPublicHref } from '../../lib/navigation'
 import { usePublicationPolicy } from '../../config/publicationContext'
 import { isPublicationNavigationItemAllowed } from '../../config/publicationPolicy.mjs'
+import { useCartStore } from '../../store/useCartStore'
 
 type PremiumNavBarProps = {
   brandLabel: string
@@ -14,6 +17,8 @@ type PremiumNavBarProps = {
 
 export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarProps) {
   const publicationPolicy = usePublicationPolicy()
+  const [cartOpen, setCartOpen] = useState(false)
+  const cartCount = useCartStore((state) => state.items.reduce((count, item) => count + (item.lineQuantity ?? 1), 0))
   const {
     desktopOpen,
     mobileOpen,
@@ -72,6 +77,21 @@ export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarPro
         </div>
 
         <div className="ridaos-nav__actions">
+          <button
+            aria-controls="commerce-cart-drawer"
+            aria-expanded={cartOpen}
+            aria-haspopup="dialog"
+            aria-label={`Abrir carrito, ${cartCount} ${cartCount === 1 ? 'unidad' : 'unidades'}`}
+            className="ridaos-nav__cart-trigger"
+            data-cursor="interactive"
+            onClick={() => setCartOpen(true)}
+            type="button"
+          >
+            <NavigationIcon className="ridaos-nav__cart-icon" name="cart" />
+            <span>Carrito</span>
+            <span aria-hidden="true" className="ridaos-nav__cart-count">{cartCount}</span>
+          </button>
+
           <button
             aria-controls="ridaos-command-panel"
             aria-expanded={desktopOpen}
@@ -132,6 +152,8 @@ export function PremiumNavBar({ brandLabel, currentHashRoute }: PremiumNavBarPro
         onNavigate={() => closeMobile(false)}
         open={mobileOpen}
       />
+
+      <CartDrawer onOpenChange={setCartOpen} open={cartOpen} />
     </div>
   )
 }

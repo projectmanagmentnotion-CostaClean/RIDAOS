@@ -6,14 +6,7 @@ import {
   getFrameSequenceUrl,
   shouldReduceFrameSequenceMotion,
 } from '../../lib/frameSequence'
-import { getHomeSequenceFrameWindow } from '../../motion/cinematic/homeSequencePolicy.mjs'
-
-function canAnimateVehicleSequence() {
-  return (
-    typeof window !== 'undefined' &&
-    !shouldReduceFrameSequenceMotion()
-  )
-}
+import { getHomeSequenceFrameWindow, shouldAttachHomeSequenceScroll } from '../../motion/cinematic/homeSequencePolicy.mjs'
 
 function HomeVehicleScrollSequence() {
   const rootRef = useRef<HTMLElement | null>(null)
@@ -34,6 +27,7 @@ function HomeVehicleScrollSequence() {
     let requestedFrameNumber = 1
     let currentFrameNumber = 0
     let lastDrawnFrameNumber = 0
+    let reduceMotion = shouldReduceFrameSequenceMotion()
     let resizeObserver: ResizeObserver | null = null
     const scrollSource =
       root.closest<HTMLElement>('.home-sequence-scroll') ??
@@ -175,8 +169,6 @@ function HomeVehicleScrollSequence() {
       image.src = getFrameSequenceUrl(frameIndex)
     }
 
-    const reduceMotion = shouldReduceFrameSequenceMotion()
-
     const retainFrameWindow = (frameNumber: number) => {
       const frameWindow = new Set(getHomeSequenceFrameWindow(frameNumber, {
         reduceMotion,
@@ -209,7 +201,7 @@ function HomeVehicleScrollSequence() {
 
     const updateFromScroll = () => {
       frameRequest = 0
-      const canAnimate = canAnimateVehicleSequence()
+      const canAnimate = shouldAttachHomeSequenceScroll(reduceMotion)
       const progress = canAnimate ? getScrollProgress() : 0
       const nextFrameNumber = 1 + Math.round(progress * (FRAME_SEQUENCE_TOTAL - 1))
       requestedFrameNumber = clampFrameNumber(nextFrameNumber)
@@ -235,14 +227,35 @@ function HomeVehicleScrollSequence() {
       queueNearbyFrames(1)
     }
 
+    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      reduceMotion = event.matches
+      if (reduceMotion) {
+        if (frameRequest) {
+          window.cancelAnimationFrame(frameRequest)
+          frameRequest = 0
+        }
+        window.removeEventListener('scroll', requestScrollUpdate)
+        requestedFrameNumber = 1
+        queueNearbyFrames(1)
+        drawFrame(1)
+        return
+      }
+
+      window.addEventListener('scroll', requestScrollUpdate, { passive: true })
+      requestScrollUpdate()
+    }
+
     resizeCanvas()
     syncCanvasDiagnostics()
     preloadFrames()
     resizeObserver = new ResizeObserver(requestResize)
     resizeObserver.observe(root)
-    window.addEventListener('scroll', requestScrollUpdate, { passive: true })
-    window.addEventListener('resize', requestResize)
-    requestScrollUpdate()
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    motionPreference.addEventListener('change', handleMotionPreferenceChange)
+    if (shouldAttachHomeSequenceScroll(reduceMotion)) {
+      window.addEventListener('scroll', requestScrollUpdate, { passive: true })
+      requestScrollUpdate()
+    }
 
     return () => {
       destroyed = true
@@ -254,7 +267,7 @@ function HomeVehicleScrollSequence() {
       }
       resizeObserver?.disconnect()
       window.removeEventListener('scroll', requestScrollUpdate)
-      window.removeEventListener('resize', requestResize)
+      motionPreference.removeEventListener('change', handleMotionPreferenceChange)
       for (const image of loadingFrames.values()) {
         image.onload = null
         image.onerror = null

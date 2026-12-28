@@ -134,6 +134,7 @@ function DTFPage() {
     const cartItem: CartItem = {
       id: itemId,
       lineQuantity: 1,
+      catalogEntryId: 'dtf-metro',
       productType: 'dtf',
       productName: 'DTI Innuro por metro',
       configuration: {

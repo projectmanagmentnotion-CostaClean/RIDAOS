@@ -18,8 +18,14 @@ export function ProductOptionAssetPanel({ definition }: ProductOptionAssetPanelP
           <article className="content-card product-option-asset-card" key={asset.id}>
             <p className="section-label">{asset.label}</p>
             <h3>
-              {asset.format === 'svg'
+              {asset.id.includes('cutline')
                 ? 'Guia de corte y preparacion'
+                : asset.status === 'mock'
+                  ? 'Ilustracion conceptual'
+                  : asset.status === 'required'
+                    ? 'Recurso requerido pendiente'
+                    : asset.status === 'pending'
+                      ? 'Recurso pendiente'
                 : asset.fileName.includes('template')
                   ? 'Plantilla de trabajo'
                   : 'Referencia visual'}
@@ -27,7 +33,7 @@ export function ProductOptionAssetPanel({ definition }: ProductOptionAssetPanelP
             <p>{asset.purpose}</p>
             <div className="product-option-asset-card__meta">
               <span>{asset.format.toUpperCase()}</span>
-              <span>{asset.format === 'svg' ? 'Linea tecnica' : 'Vista editorial'}</span>
+              <span>{asset.id.includes('cutline') ? 'Linea tecnica' : asset.status === 'mock' ? 'Concepto, no fotografia' : 'Vista editorial'}</span>
             </div>
           </article>
         ))}

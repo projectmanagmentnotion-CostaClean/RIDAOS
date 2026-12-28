@@ -10,6 +10,15 @@ export const cartRecommendations: CartRecommendation[] = [
     tag: 'Soporte',
   },
   {
+    id: 'sticker-lab',
+    title: 'Sticker Lab',
+    description: 'Packs de 100 a 2.000 pegatinas de vinilo blanco para interior, mate o brillo sin laminar.',
+    href: '#/producto/pegatinas-personalizadas',
+    priceLabel: '100 uds: 45 € · desde 0,14 €/ud · IVA incl.',
+    tag: 'Pegatinas personalizadas',
+    catalogEntryId: 'pegatina-sin-laminar',
+  },
+  {
     id: 'textil',
     title: 'Textil personalizado',
     description: 'Amplia el pedido con prendas listas para recibir tu grafica.',

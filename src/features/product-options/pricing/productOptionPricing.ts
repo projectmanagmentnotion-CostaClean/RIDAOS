@@ -2,6 +2,7 @@ import type { ConfigState } from '../../../lib/configuratorState'
 import type { CatalogEntry } from '../../../types/product'
 import type { CatalogPricingResult } from '../../../catalog/adapters/catalogPricingAdapter'
 import { calculateDtiInnuroPrice, DTI_INNURO_PRICE_PER_METER } from '../../../config/pricing/dtiInnuroPricing.mjs'
+import { calculateStickerPricing } from './stickerPricing.mjs'
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat('es-ES', {
@@ -45,113 +46,6 @@ function buildFieldSummary(label: string, value: string) {
 
 function toOrientationLabel(value: string | undefined) {
   return value === 'horizontal' ? 'Horizontal' : 'Vertical'
-}
-
-function calculateStickerPricing(_entry: CatalogEntry, config: ConfigState): CatalogPricingResult {
-  const quantity = getQuantity(config.quantity)
-  if (!Number.isFinite(quantity) || quantity < 50) {
-    return createResult({
-      subtotal: 0,
-      total: 0,
-      pricingLabel: 'A consultar',
-      breakdown: [],
-      warnings: ['La cantidad minima visible para pegatinas es 50 uds.'],
-      canAddToCart: false,
-      validationMessage: 'Define una cantidad valida.',
-    })
-  }
-
-  const quantityBase =
-    quantity >= 1000 ? 0.46 :
-    quantity >= 500 ? 0.54 :
-    quantity >= 250 ? 0.67 :
-    quantity >= 100 ? 0.82 :
-    0.96
-
-  const sizeFactorMap: Record<string, number> = {
-    '5x5': 1,
-    '10x10': 1.18,
-    '15x15': 1.42,
-    '20x20': 1.74,
-    '30x50': 2.38,
-    custom: 1.95,
-  }
-
-  const materialExtras: Record<string, number> = {
-    white: 0,
-    transparent: 18,
-    'outdoor-vinyl': 24,
-    'adhesive-paper': -8,
-    repositionable: 14,
-  }
-
-  const finishExtras: Record<string, number> = {
-    matte: 0,
-    gloss: 8,
-    'premium-clear': 18,
-    'outdoor-protect': 20,
-  }
-  const materialLabels: Record<string, string> = {
-    white: 'Blanco',
-    transparent: 'Transparente',
-    'outdoor-vinyl': 'Vinilo exterior',
-    'adhesive-paper': 'Papel adhesivo',
-    repositionable: 'Reposicionable',
-  }
-  const finishLabels: Record<string, string> = {
-    matte: 'Mate',
-    gloss: 'Brillo',
-    'premium-clear': 'Laminado premium',
-    'outdoor-protect': 'Proteccion exterior',
-  }
-
-  const shapeExtras: Record<string, number> = {
-    square: 0,
-    rectangular: 0,
-    circle: 8,
-    oval: 10,
-    custom: 22,
-    'full-cut': 12,
-    'kiss-cut': 14,
-  }
-  const shapeLabels: Record<string, string> = {
-    square: 'Cuadrada',
-    rectangular: 'Rectangular',
-    circle: 'Circular',
-    oval: 'Ovalada',
-    custom: 'Troquel personalizada',
-    'full-cut': 'Corte completo',
-    'kiss-cut': 'Medio corte',
-  }
-
-  const base = round(quantity * quantityBase * (sizeFactorMap[config.sizePreset || '10x10'] ?? 1))
-  const extras =
-    (materialExtras[config.material || 'white'] ?? 0) +
-    (finishExtras[config.finish || 'matte'] ?? 0) +
-    (shapeExtras[config.shape || 'square'] ?? 0)
-  const discount = quantityDiscount(quantity, [
-    { min: 500, discount: 0.06 },
-    { min: 1000, discount: 0.12 },
-  ])
-  const subtotal = round(base + extras)
-  const total = round(subtotal * (1 - discount))
-
-  return createResult({
-    subtotal,
-    total,
-    unitPrice: round(total / quantity),
-    unitLabel: 'ud',
-    pricingLabel: formatCurrency(total),
-    breakdown: [
-      buildFieldSummary('Cantidad', `${quantity} uds`),
-      buildFieldSummary('Troquel', shapeLabels[config.shape || 'square'] ?? 'Cuadrada'),
-      buildFieldSummary('Material', materialLabels[config.material || 'white'] ?? 'Blanco'),
-      buildFieldSummary('Acabado', finishLabels[config.finish || 'matte'] ?? 'Mate'),
-      discount > 0 ? `Descuento volumen: -${Math.round(discount * 100)}%` : 'Sin descuento por volumen',
-    ],
-    warnings: config.shape === 'custom' ? ['La forma personalizada debe entrar con contorno claro en el archivo.'] : [],
-    canAddToCart: true,
-  })
 }
 
 function calculateBusinessCardPricing(config: ConfigState): CatalogPricingResult {
@@ -590,8 +484,7 @@ function calculatePrintedVinylPricing(entry: CatalogEntry, config: ConfigState):
 export function getEnhancedProductPricing(entry: CatalogEntry, config: ConfigState): CatalogPricingResult | null {
   switch (entry.id) {
     case 'pegatina-sin-laminar':
-    case 'pegatina-laminada':
-      return calculateStickerPricing(entry, config)
+      return calculateStickerPricing(config, entry.id)
     case 'tarjetas-estandar':
       return calculateBusinessCardPricing(config)
     case 'flyer-a6':

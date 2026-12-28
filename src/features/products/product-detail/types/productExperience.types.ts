@@ -31,7 +31,7 @@ export type ProductGalleryFrameContent = {
   description: string
   assetFileName?: string
   assetPath?: string
-  assetStatus?: 'required' | 'mock' | 'pending'
+  assetStatus?: 'available' | 'required' | 'mock' | 'pending'
 }
 
 export type ProductProcessStep = {

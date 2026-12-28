@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react'
 import { getContentByEntryId } from '../../../../catalog/content/contentSelectors'
 import { getCatalogPricingResult } from '../../../../lib/catalogPricingAdapter'
 import { createCatalogCartItem } from '../../../../lib/catalogCartAdapter'
+import { rememberCommerceArtwork } from '../../../cart/utils/commerceArtworkFiles.mjs'
 import { addToCart } from '../../../../lib/cart'
+import { useCartStore } from '../../../../store/useCartStore'
+import { restoreCatalogConfiguration } from '../../../cart/utils/catalogCartConfiguration.mjs'
 import { createInitialConfig, getRequiredFieldErrors, updateConfigValue, type ConfigState } from '../../../../lib/configuratorState'
 import { getProductById, getProductsByCategory } from '../../../../lib/products'
 import type { CatalogCategoryKey } from '../../../../types/product'
@@ -74,21 +77,42 @@ export function useProductDetailState(
     return products[0]?.id ?? ''
   }, [initialProductId, products])
   const [productId, setProductId] = useState(resolvedInitialProductId)
-  const [config, setConfig] = useState<ConfigState>(() => {
+  const [localConfig, setLocalConfig] = useState<ConfigState>(() => {
     const firstEntry = resolvedInitialProductId ? buildDisplayEntry(resolvedInitialProductId) : null
     return firstEntry ? createInitialConfig(firstEntry) : {}
   })
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [message, setMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<string, string>>>({})
+  const editingItem = useCartStore((state) => state.items.find((item) => item.id === state.editingItemId))
+  const replaceItem = useCartStore((state) => state.replaceItem)
+  const cancelEditingItem = useCartStore((state) => state.cancelEditingItem)
 
-  const selectedProduct = useMemo(() => getProductById(productId), [productId])
-  const displayEntry = useMemo(() => buildDisplayEntry(productId), [productId])
+  const editingProductId = editingItem?.catalogEntryId && products.some((product) => product.id === editingItem.catalogEntryId)
+    ? editingItem.catalogEntryId
+    : null
+  const activeProductId = editingProductId ?? productId
+  const selectedProduct = useMemo(() => getProductById(activeProductId), [activeProductId])
+  const displayEntry = useMemo(() => buildDisplayEntry(activeProductId), [activeProductId])
   const optionDefinition = useMemo(
     () => (selectedProduct ? getProductOptionDefinition(selectedProduct.id) : null),
     [selectedProduct],
   )
   const content = useMemo(() => (selectedProduct ? getContentByEntryId(selectedProduct.id) : null), [selectedProduct])
+  const restoredEditConfig = useMemo<ConfigState | null>(() => {
+    if (!editingItem || !displayEntry || editingItem.catalogEntryId !== displayEntry.id) return null
+    return {
+      ...createInitialConfig(displayEntry),
+      ...restoreCatalogConfiguration(editingItem.configuration.options, displayEntry.configuratorFields),
+      notes: editingItem.configuration.notes ?? '',
+      file: editingItem.artwork.fileName === 'Sin archivo adjunto' ? '' : editingItem.artwork.fileName,
+    }
+  }, [displayEntry, editingItem])
+  const [editDraft, setEditDraft] = useState<{ id: string; config: ConfigState } | null>(null)
+  const editingThisItem = editingItem?.catalogEntryId === selectedProduct?.id ? editingItem : null
+  const config = editingThisItem && restoredEditConfig
+    ? editDraft?.id === editingThisItem.id ? editDraft.config : restoredEditConfig
+    : localConfig
 
   const estimate = useMemo(
     () => (displayEntry ? getCatalogPricingResult(displayEntry, config) : null),
@@ -96,12 +120,12 @@ export function useProductDetailState(
   )
 
   const handleConfigChange = (key: string, value: string) => {
-    if ((key === 'product' || key === 'variant') && getProductById(value)) {
+    if (!editingThisItem && (key === 'product' || key === 'variant') && getProductById(value)) {
       const nextProduct = buildDisplayEntry(value)
 
       if (nextProduct) {
         setProductId(value)
-        setConfig(createInitialConfig(nextProduct))
+        setLocalConfig(createInitialConfig(nextProduct))
         setSelectedFile(null)
         setFieldErrors({})
         setMessage('')
@@ -110,13 +134,20 @@ export function useProductDetailState(
       return
     }
 
-    setConfig((current) => updateConfigValue(current, key, value))
+    if (editingThisItem && restoredEditConfig) {
+      setEditDraft((current) => ({
+        id: editingThisItem.id,
+        config: updateConfigValue(current?.id === editingThisItem.id ? current.config : restoredEditConfig, key, value),
+      }))
+    } else {
+      setLocalConfig((current) => updateConfigValue(current, key, value))
+    }
     setFieldErrors((current) => ({ ...current, [key]: undefined }))
   }
 
   const handleFileChange = (_key: string, file: File | null) => {
     setSelectedFile(file)
-    setConfig((current) => updateConfigValue(current, 'file', file?.name ?? ''))
+    handleConfigChange('file', file?.name ?? '')
     setFieldErrors((current) => ({ ...current, file: undefined }))
   }
 
@@ -136,9 +167,14 @@ export function useProductDetailState(
         return
       }
 
+      const needsArtworkReselection = Boolean(editingThisItem && editingThisItem.artwork.fileName !== 'Sin archivo adjunto')
+      if (needsArtworkReselection && !selectedFile) {
+        setMessage('Vuelve a seleccionar el archivo de esta línea antes de guardar la configuración.')
+        return
+      }
+
       const fileName = config.file || 'Sin archivo adjunto'
-      addToCart(
-        createCatalogCartItem(displayEntry, config, estimate, {
+      const nextItem = createCatalogCartItem(displayEntry, config, estimate, {
           acceptance: acceptance ?? undefined,
           fileName,
           fileType: selectedFile?.type ?? 'text/plain',
@@ -147,15 +183,35 @@ export function useProductDetailState(
           notes: config.notes?.trim() ?? '',
           previewSummary: previewSummary ?? undefined,
           productHref: displayEntry.route,
-        }),
-      )
-      setMessage(`${selectedProduct.name} anadido al carrito.`)
-      success('Anadido al carrito', `${selectedProduct.name} ya aparece en tu resumen de compra.`)
+        })
+      if (selectedFile) rememberCommerceArtwork(nextItem.id, selectedFile)
+      if (editingThisItem) {
+        setProductId(editingThisItem.catalogEntryId ?? selectedProduct.id)
+        replaceItem(editingThisItem.id, {
+          ...nextItem,
+          id: editingThisItem.id,
+          artwork: { ...nextItem.artwork, itemId: editingThisItem.id },
+        })
+        setEditDraft(null)
+        setMessage(`Cambios guardados en ${selectedProduct.name}.`)
+        success('Cambios guardados', `${selectedProduct.name} se ha actualizado en el carrito.`)
+      } else {
+        addToCart(nextItem)
+        setMessage(`${selectedProduct.name} anadido al carrito.`)
+        success('Anadido al carrito', `${selectedProduct.name} ya aparece en tu resumen de compra.`)
+      }
       return
     }
 
     setMessage('Configuracion lista para solicitar una propuesta personalizada.')
     info('Configuracion preparada', 'Ya puedes pedir una propuesta con las opciones que acabas de elegir.')
+  }
+
+  const cancelEditing = () => {
+    if (editingItem?.catalogEntryId) setProductId(editingItem.catalogEntryId)
+    setEditDraft(null)
+    setSelectedFile(null)
+    cancelEditingItem()
   }
 
   return {
@@ -168,6 +224,8 @@ export function useProductDetailState(
     config,
     estimate,
     fieldErrors,
+    editingItem: editingThisItem,
+    cancelEditing,
     message,
     content,
     contentTitle: optionDefinition?.hero.title ?? content?.h1 ?? pageConfig.fallbackTitle,

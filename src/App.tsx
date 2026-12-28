@@ -45,6 +45,8 @@ type RouteKey =
   | 'adminProduction'
   | 'presupuesto'
   | 'motionTest'
+  | 'emailPreviews'
+  | 'clubSimulation'
   | 'cursorTest'
   | 'notFound'
   | 'catalogoDti'
@@ -120,6 +122,8 @@ const routes: Record<string, RouteKey> = {
   [getPublicCtaHref('presupuesto')]: 'presupuesto',
   '#/solicitar-presupuesto': 'presupuesto',
   '#/motion-test': 'motionTest',
+  ...(import.meta.env.DEV ? { '#/dev/email-previews': 'emailPreviews' as const } : {}),
+  ...(import.meta.env.DEV ? { '#/dev/club-simulation': 'clubSimulation' as const } : {}),
   '#/cursor-test': 'cursorTest',
 }
 
@@ -162,6 +166,12 @@ const DetallePedido = lazy(() => import('./pages/DetallePedido'))
 const HistorialArchivos = lazy(() => import('./pages/HistorialArchivos'))
 const SolicitarPresupuesto = lazy(() => import('./pages/SolicitarPresupuesto'))
 const MotionTest = lazy(() => import('./pages/MotionTest'))
+const CommerceEmailPreviews: ComponentType = import.meta.env.DEV
+  ? lazy(() => import('./pages/CommerceEmailPreviews'))
+  : NotFoundPage
+const ClubScenarioCalculator: ComponentType = import.meta.env.DEV
+  ? lazy(() => import('./pages/ClubScenarioCalculator'))
+  : NotFoundPage
 const CursorTestPage = lazy(() => import('./pages/CursorTestPage'))
 const DashboardPage = lazy(() => import('./admin/pages/DashboardPage'))
 const ContentStudioPage = lazy(() => import('./admin/pages/ContentStudioPage'))
@@ -248,6 +258,8 @@ const pageComponents: Record<RouteKey, ComponentType> = {
   adminProduction: ProductionPage,
   presupuesto: SolicitarPresupuesto,
   motionTest: MotionTest,
+  emailPreviews: CommerceEmailPreviews,
+  clubSimulation: ClubScenarioCalculator,
   cursorTest: CursorTestPage,
   notFound: NotFoundPage,
 }

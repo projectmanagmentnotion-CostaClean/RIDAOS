@@ -1,0 +1,69 @@
+# RIDAOS PRINT Commerce V2 — checkpoint de continuidad
+
+Fecha: 2026-12-28
+Framework fijado: DDF 1.1.0
+Rama: `feat/ridaos-commerce-v2`
+HEAD comprobado: `261a51984a5702c61db82c4bc8375c653e6a9ed8`
+
+## Estado del trabajo
+
+Se continuó sobre el worktree ya existente, sin limpiar ni reemplazar cambios previos. Se añadieron localmente los candidatos de creación de pedido universal y subida privada por línea de arte, junto con clientes QA/locales, migraciones candidatas, pruebas y documentación. Sticker Lab V1.1 conserva su tabla aprobada de cantidades y precios; una cesta mixta mantiene un único envío de 5 € IVA incluido y se despacha cuando estén preparadas todas las líneas.
+
+### Subida de arte
+
+- `commerce-artwork` vincula el archivo a una línea de `commerce_orders` mediante la identidad autenticada o un token invitado cuyo hash se compara en servidor.
+- Valida el archivo con los validadores DTI existentes, aplica un límite de 20 MiB, crea un hash SHA-256, escribe en el bucket privado existente y registra versión y evento.
+- Conserva idempotencia por clave/digest. Usa `upsert: false` para que una petición concurrente no sobrescriba ni borre un objeto ya creado.
+- Los archivos profesionales quedan para revisión manual. Ninguna subida cuenta como aceptación del cliente o aprobación profesional; ningún resultado habilita pago.
+- Cliente local preparado con URL QA/local exacta, clave pública, bearer de Auth o token invitado, `credentials: omit`, `no-store` y respuestas sanitizadas.
+
+### Pedido universal
+
+- El endpoint de pedido calcula precios en servidor, aplica la única entrega aprobada a la cesta mixta y guarda snapshots de pedido/líneas mediante RPC idempotente.
+- Solo puede dejar el pedido `awaiting_artwork` y `unpaid`; nunca crea un PaymentIntent.
+- El cliente no está conectado al checkout. Requiere versiones legales publicadas y secreto dedicado de invitado.
+
+## Verificación local
+
+- Suite completa actual: **328/328 PASS**.
+- Pruebas focalizadas de pedido/arte y contratos: **39/39 PASS**.
+- ESLint: **PASS**.
+- TypeScript + Vite build: **PASS**, 554 módulos transformados.
+- `git diff --check`: **PASS**, con avisos de conversión LF/CRLF en tres archivos preexistentes.
+
+## Gates todavía abiertos
+
+- Ambas migraciones nuevas son candidatas locales; no se ejecutaron en Postgres ni se aplicaron en Supabase.
+- Las Edge Functions `commerce-orders` y `commerce-artwork` no se desplegaron; las banderas de creación y subida permanecen apagadas.
+- No se verificaron CORS, Auth, ownership, Storage, Service Role, atomicidad SQL, permisos ni respuestas del runtime real.
+- La creación de pedido no está conectada al checkout y la subida no está conectada a la UI. Faltan flujo de aceptación de arte, lectura autenticada de historial y protección contra abuso/rate limiting.
+- Términos y privacidad carecen de versiones aprobadas y publicadas configuradas. No se activaron pagos, correo, marketing ni campañas.
+- No se desplegó, migró ni escribió en Supabase/Stripe/Brevo/Vercel/DNS. No se modifican Production ni `main`. El estado del commit y push de esta rama se anota al consolidar la entrega.
+
+## Continuidad recomendada
+
+Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback y roles reales. Después definir rate limiting y políticas de invitado, integrar el cliente de pedido/subida a una ruta QA protegida, cubrir aceptación de arte y lectura de estado, y validar CORS/Storage/Auth en QA antes de cualquier activación explícita. Mantener el proyecto sin operaciones comerciales mientras sigan abiertos los gates legales y técnicos.
+
+## Retrospectiva
+
+`docs/lessons/2026-12-28-commerce-artwork-upload-candidate.md`.
+
+## Continuidad — historial universal privado
+
+- Se añadió el endpoint de solo lectura `commerce-order-status` para listar hasta 20 pedidos de la identidad Auth verificada y consultar un único pedido invitado mediante token de posesión en header.
+- El cliente se restringe a QA/local, no guarda el token en URL, omite cookies, comprueba los totales y reconstruye una respuesta allowlisted.
+- El endpoint deriva ownership en servidor, devuelve como máximo 20 líneas y 10 versiones de arte por línea en vista detallada; omite nombre/email/dirección, tokens, rutas Storage y URLs firmadas. CORS es exacto y el preflight no lleva cuerpo.
+- La pantalla `MisPedidos` puede mostrar ese historial si se activa de forma explícita `VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE=qa`, con Auth en Supabase y URL/clave pública restringidas a QA/local. Cuando está activo, oculta la lista de demostración y no la usa como fallback si la lectura falla. El modo está apagado por defecto.
+- Pruebas focalizadas del endpoint/cliente/contrato/runtime/UI: **17/17 PASS**. Suite completa actual: **328/328 PASS**. Lint y build PASS; `git diff --check` PASS con los tres avisos LF/CRLF preexistentes.
+- Sigue siendo candidato local: no se aplicó el esquema ni se desplegó la función; no hay QA runtime, paginación o descarga de archivos. El listado Auth devuelve como máximo los 20 pedidos más recientes. La configuración de Vercel/Supabase y el flag no se verificaron ni activaron.
+- Retrospectiva: `docs/lessons/2026-12-28-commerce-order-status-ownership.md`.
+
+## Cierre de checkpoint antes de pausa
+
+- Suite completa repetida en este cierre: **328/328 PASS**.
+- `npm run lint`: **PASS**.
+- `npm run build`: **PASS**, TypeScript limpio y Vite transformó 558 módulos.
+- La rama contiene la consolidación local de Commerce V2, Sticker Lab V1.1, DTI-only, carrito/check-out, auth QA/local, pricing de servidor, candidatos de pedido/arte, historial privado, plantillas locales y pruebas.
+- El usuario pidió publicar la rama. El commit local todavía está pendiente de crear y el push queda pendiente de conectividad/autenticación de GitHub. No se realizará force-push ni se tocarán otras ramas.
+- `docs/lessons/` queda local y sin staging, según el acuerdo DDF para retrospectivas privadas. Los informes de `docs/commerce/` sí forman parte de la consolidación solicitada.
+- Ninguna migración se aplicó; ninguna Edge Function se desplegó; ningún entorno remoto se modificó. Pagos, correo, marketing y campañas siguen desactivados.

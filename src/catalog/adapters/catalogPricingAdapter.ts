@@ -17,6 +17,9 @@ export type CatalogPricingResult = {
   unitPrice?: number
   unitLabel?: string
   rangeLabel?: string
+  totalCents?: number
+  vatIncluded?: boolean
+  pricingPresentation?: 'sticker-fixed-pack'
 }
 
 function toResult(input: Partial<CatalogPricingResult> & Pick<CatalogPricingResult, 'subtotal' | 'total' | 'pricingLabel'>): CatalogPricingResult {

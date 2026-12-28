@@ -3,7 +3,7 @@ import ProductExperiencePage from '../features/products/product-detail/ProductEx
 function ProductoPegatinasPage() {
   return (
     <ProductExperiencePage
-      allowedProductIds={['pegatina-sin-laminar', 'pegatina-laminada']}
+      allowedProductIds={['pegatina-sin-laminar']}
       category="accesorios"
       initialProductId="pegatina-sin-laminar"
     />

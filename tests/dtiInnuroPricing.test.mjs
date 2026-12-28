@@ -72,6 +72,23 @@ test('empty cart has zero products, shipping, VAT and total; one DTI meter total
   assert.equal(oneMeter.total, 20)
 })
 
+test('unsupported DTI coupon is excluded from the visible estimate while the existing coupon calculation stays available', () => {
+  const dtiItem = {
+    id: 'dti-four-meters-test', productType: 'dtf', productName: 'DTI Innuro por metro', lineQuantity: 1,
+    configuration: { meters: 4 }, artwork: { fileName: 'art.png' },
+    pricing: { subtotal: 60, extras: 0, total: 60, vatIncluded: true },
+  }
+  const dtiWithoutCoupon = buildCartSummary({ items: [dtiItem], shippingMethod: 'standard', couponCode: 'RIDAOS10', couponsEnabled: false })
+  const nonDtiItem = { ...dtiItem, id: 'legacy-catalog-item', productType: 'vinyl', productName: 'Vinilo impreso' }
+  const existingCouponCalculation = buildCartSummary({ items: [nonDtiItem], shippingMethod: 'standard', couponCode: 'RIDAOS10' })
+
+  assert.equal(dtiWithoutCoupon.coupon, null)
+  assert.equal(dtiWithoutCoupon.couponDiscount, 0)
+  assert.equal(dtiWithoutCoupon.total, 65)
+  assert.equal(existingCouponCalculation.couponDiscount, 6)
+  assert.equal(existingCouponCalculation.total, 62.35)
+})
+
 test('cart still adds VAT to legacy exclusive items without charging VAT twice on delivery', () => {
   const totals = calculateCartGrossTotals(
     [{ pricing: { total: 100 } }],
@@ -109,6 +126,47 @@ test('mixed baskets keep DTI shipping inclusive and preserve the other catalog s
   assert.equal(shipping.taxablePrice, 6.9)
   assert.deepEqual(totals, { subtotal: 115, taxes: 25.92, total: 149.35 })
   assert.equal(resolveCartShippingMethod('express', items).price, 19.9)
+})
+
+test('approved DTI plus Sticker Lab basket has one 5 EUR gross shipment after every line is ready', () => {
+  const items = [
+    {
+      id: 'dti-seven-meters', productType: 'dtf', productName: 'DTI Innuro por metro',
+      configuration: { meters: 7 }, pricing: { subtotal: 105, extras: 0, total: 105, vatIncluded: true },
+    },
+    {
+      id: 'sticker-100-pack', productType: 'accessory', catalogEntryId: 'pegatina-sin-laminar',
+      productName: 'Pegatinas personalizadas', pricing: { subtotal: 45, extras: 0, total: 45, vatIncluded: true },
+    },
+  ]
+  const methods = getCartShippingMethods(items)
+  const shipping = resolveCartShippingMethod('standard', items)
+  const totals = calculateCartGrossTotals(items, shipping, 0)
+
+  assert.deepEqual(methods.map(({ id }) => id), ['pickup', 'standard'])
+  assert.equal(shipping.price, 5)
+  assert.equal(shipping.vatIncluded, true)
+  assert.equal(shipping.includedPrice, 5)
+  assert.equal(shipping.taxablePrice, 0)
+  assert.match(shipping.eta, /todas las líneas \(hasta 3 días laborables\)/)
+  assert.match(shipping.description, /un único porte.*5 € IVA incluido/i)
+  assert.deepEqual(totals, { subtotal: 150, taxes: 26.9, total: 155 })
+  assert.equal(resolveCartShippingMethod('express', items).id, 'standard')
+
+  const longRun = resolveCartShippingMethod('standard', [
+    { ...items[0], configuration: { meters: 12 } },
+    items[1],
+  ])
+  assert.match(longRun.eta, /plazo bajo consulta/)
+})
+
+test('DTI and Sticker Lab pickup is free and waits for all product lines', () => {
+  const shipping = resolveCartShippingMethod('pickup', [
+    { productName: 'DTI Innuro por metro', configuration: { meters: 3 } },
+    { catalogEntryId: 'pegatina-sin-laminar', productName: 'Pegatinas personalizadas' },
+  ])
+  assert.equal(shipping.price, 0)
+  assert.match(shipping.eta, /todas las líneas \(48 horas laborables\)/)
 })
 
 test('persisted pre-V1.6 DTI carts migrate to current gross price and shipping rules', () => {

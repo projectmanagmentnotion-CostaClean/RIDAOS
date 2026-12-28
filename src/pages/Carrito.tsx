@@ -9,6 +9,7 @@ import { initStorefrontRevealAnimations } from '../features/motion/revealAnimati
 import { getContinueShoppingHref, publicRoutes } from '../lib/navigation'
 import { useCartStore } from '../store/useCartStore'
 import { usePublicationPolicy } from '../config/publicationContext'
+import { isDtiCart } from '../features/dtf/dtiCheckout'
 import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
 import './DtiCartCheckout.css'
 
@@ -34,9 +35,11 @@ function Carrito() {
   const removeItem = useCartStore((state) => state.removeItem)
   const clearCart = useCartStore((state) => state.clearCart)
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity)
+  const beginEditingItem = useCartStore((state) => state.beginEditingItem)
   const setCouponCode = useCartStore((state) => state.setCouponCode)
   const setShippingMethod = useCartStore((state) => state.setShippingMethod)
-  const summary = useCartSummary()
+  const dtiCheckoutCart = isDtiCart(items)
+  const summary = useCartSummary({ couponsEnabled: !dtiCheckoutCart })
   const dtiMeters = dtiOnly && items.length === 1 ? Number(items[0].configuration.meters) : 0
   const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
   const dtiCutoff = getDtiCutoffStatus()
@@ -111,12 +114,16 @@ function Carrito() {
   }
 
   return (
-    <section className={`page${dtiOnly ? ' dti-cart-page' : ''}`} ref={pageRef}>
+    <section className={`page commerce-cart-page${dtiOnly ? ' dti-cart-page' : ''}${items.length > 0 ? ' commerce-cart-page--has-items' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
         <p className="eyebrow">{dtiOnly ? 'DTI INNURO · CARRITO' : pricingContent.cart.heroEyebrow}</p>
         <h1>{dtiOnly ? 'Tu pedido, claro antes de continuar.' : pricingContent.cart.heroTitle}</h1>
         <p>{dtiOnly ? 'Revisa metraje, archivo, preparación y entrega. El total con IVA permanece visible antes del checkout.' : pricingContent.cart.heroDescription}</p>
       </div>
+
+      {!dtiOnly ? <p className="inline-notice" role="note">
+        Prototipo local: el carrito conserva la configuración y la referencia del archivo en este navegador. El archivo no se ha subido ni queda disponible para descarga o reenvío. Al confirmar solo se crea un registro local de demostración; no hay pedidos comerciales ni cobros.
+      </p> : null}
 
       <div className="split-grid cart-layout cart-layout--premium" data-animate="reveal">
         <article className="content-card" data-animate="panel">
@@ -150,6 +157,7 @@ function Carrito() {
                     info('Cantidad actualizada', 'El total de la linea se ha recalculado.', 1500)
                   }}
                   onRemove={() => handleRemoveItem(item.id)}
+                  onEdit={() => beginEditingItem(item.id)}
                 />
               ))}
             </div>
@@ -170,6 +178,7 @@ function Carrito() {
             onShippingChange={setShippingMethod}
             summary={summary}
             dtiPresentation={dtiOnly}
+            couponsEnabled={!dtiCheckoutCart}
           />
 
           <article className="content-card premium-cart-cta" data-animate="panel" data-cursor-zone="conversion">
@@ -228,9 +237,9 @@ function Carrito() {
       <div data-animate="reveal">
         <CartRecommendations />
       </div>
-      {dtiOnly && items.length > 0 ? <div className="dti-commerce-mobile-bar" role="region" aria-label="Total del pedido y acceso al checkout">
-        <div className="dti-commerce-mobile-bar__amount"><span>TOTAL · IVA INCLUIDO</span><strong>{formatCurrency(summary.total)}</strong></div>
-        <a className="dti-commerce-mobile-bar__action" href={publicRoutes.checkout}>Continuar <span aria-hidden="true">→</span></a>
+      {items.length > 0 ? <div className="commerce-cart-mobile-bar" role="region" aria-label="Total del pedido y acceso al checkout">
+        <div className="commerce-cart-mobile-bar__amount"><span>{summary.shipping.requiresQuote ? 'PRODUCTOS · ENTREGA A CONFIRMAR' : dtiOnly ? 'TOTAL · IVA INCLUIDO' : 'TOTAL ESTIMADO'}</span><strong>{formatCurrency(summary.total)}</strong></div>
+        <a className="commerce-cart-mobile-bar__action" href={publicRoutes.checkout}>Continuar <span aria-hidden="true">→</span></a>
       </div> : null}
     </section>
   )

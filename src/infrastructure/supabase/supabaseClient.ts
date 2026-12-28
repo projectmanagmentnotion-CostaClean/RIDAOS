@@ -1,8 +1,5 @@
-export type SupabaseClientLike = {
-  url: string
-  anonKey: string
-  implementation: 'placeholder'
-}
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { isAllowedSupabaseRuntimeUrl, isPublicSupabaseKey } from './authRuntimeConfig.mjs'
 
 type SupabaseRuntimeConfig = {
   url?: string
@@ -21,18 +18,25 @@ function readSupabaseRuntimeConfig(): SupabaseRuntimeConfig {
   }
 }
 
-export function getSupabaseClient(): SupabaseClientLike {
+let cachedClient: SupabaseClient | null = null
+
+export function getSupabaseClient(): SupabaseClient {
   const config = readSupabaseRuntimeConfig()
 
-  if (!config.url || !config.anonKey) {
-    throw new Error('Supabase mode requires VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.')
+  if (!config.url || !config.anonKey) throw new Error('Supabase Auth no está configurado en este entorno.')
+  if (!isAllowedSupabaseRuntimeUrl(config.url)) throw new Error('Supabase Auth solo puede usar el proyecto QA aprobado o Supabase local.')
+  if (!isPublicSupabaseKey(config.anonKey)) throw new Error('La clave pública de Supabase no es válida para el navegador.')
+  if (!cachedClient) {
+    cachedClient = createClient(config.url, config.anonKey, {
+      auth: {
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: 'pkce',
+        persistSession: true,
+      },
+    })
   }
-
-  return {
-    url: config.url,
-    anonKey: config.anonKey,
-    implementation: 'placeholder',
-  }
+  return cachedClient
 }
 
 export function assertSupabaseFeature(methodName: string): never {

@@ -30,9 +30,11 @@ export type ArtworkUpload = ArtworkUploadRecord
 export type OrderItem = {
   id: string
   lineQuantity?: number
+  catalogEntryId?: string
   productType: 'dtf' | 'textile' | 'paper' | 'material' | 'accessory'
   productName: string
   configuration: {
+    options?: Record<string, string>
     summary?: string[]
     quantity?: number
     size?: string

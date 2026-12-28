@@ -62,6 +62,7 @@ export function buildCartSummary(input: {
   items: CartItem[]
   shippingMethod: ShippingMethodId | string
   couponCode: string
+  couponsEnabled?: boolean
 }): CartSummary {
   const subtotal = getCartSubtotal(input.items)
   const resolvedShipping = resolveCartShippingMethod(input.shippingMethod, input.items)
@@ -76,7 +77,7 @@ export function buildCartSummary(input: {
         taxablePrice: 0,
         vatIncluded: true,
       }
-  const { coupon, discount } = resolveCoupon(input.couponCode, subtotal)
+  const { coupon, discount } = resolveCoupon(input.couponsEnabled === false ? '' : input.couponCode, subtotal)
   const { taxes, total } = calculateCartGrossTotals(input.items, shipping, discount, TAX_RATE)
 
   return {

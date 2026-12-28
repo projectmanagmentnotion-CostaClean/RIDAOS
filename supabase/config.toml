@@ -35,3 +35,17 @@ verify_jwt = false
 
 [functions.dti-notification-worker]
 verify_jwt = false
+
+[functions.commerce-cart-pricing]
+verify_jwt = false
+
+[functions.commerce-orders]
+verify_jwt = false
+
+[functions.commerce-artwork]
+verify_jwt = false
+
+[functions.commerce-order-status]
+verify_jwt = false
+[functions.sticker-pricing]
+verify_jwt = false

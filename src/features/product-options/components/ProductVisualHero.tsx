@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { ProductHeroVisual } from '../types/productOptions'
+import { getProductAssetPresentation, shouldLoadProductAsset } from '../utils/productAssetPresentation.mjs'
 
 type ProductVisualHeroProps = {
   hero: ProductHeroVisual
@@ -8,9 +9,10 @@ type ProductVisualHeroProps = {
 }
 
 export function ProductVisualHero({ hero, primaryHref, secondaryHref }: ProductVisualHeroProps) {
+  const assetPresentation = getProductAssetPresentation(hero.asset.status)
   const style = {
     '--product-hero-accent': hero.accent,
-    '--product-hero-image': hero.asset.expectedPath ? `url("${hero.asset.expectedPath}")` : 'none',
+    '--product-hero-image': shouldLoadProductAsset(hero.asset.status) && hero.asset.expectedPath ? `url("${hero.asset.expectedPath}")` : 'none',
   } as CSSProperties
 
   return (
@@ -41,8 +43,8 @@ export function ProductVisualHero({ hero, primaryHref, secondaryHref }: ProductV
           <div className="product-visual-hero__image" aria-hidden="true" data-parallax data-parallax-strength="5" />
           <div className="product-visual-hero__asset-card">
             <p className="section-label">{hero.asset.label}</p>
-            <strong>Referencia principal del producto</strong>
-            <span>Preparado para configuracion, revision y produccion.</span>
+            <strong>{assetPresentation.title}</strong>
+            <span>{assetPresentation.detail}</span>
             <p>{hero.asset.purpose}</p>
           </div>
         </div>

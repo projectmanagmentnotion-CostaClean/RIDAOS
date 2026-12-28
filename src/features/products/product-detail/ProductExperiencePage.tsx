@@ -16,6 +16,7 @@ import { ProductRecommendationsSection } from './sections/ProductRecommendations
 import { ProductSpecsSection } from './sections/ProductSpecsSection'
 import { ProductStickySummarySection } from './sections/ProductStickySummarySection'
 import { ProductStorySection } from './sections/ProductStorySection'
+import { saveLocalQuoteDraft } from '../../cart/utils/localQuoteDraft.mjs'
 import { ProductTemplateDownloads } from '../../print-templates'
 import { ProductOptionAssetPanel } from '../../product-options'
 import { formatArtworkAcceptanceStatus } from '../../artwork-upload/utils/formatArtworkAcceptance'
@@ -77,6 +78,8 @@ export function ProductExperiencePage({
     optionDefinition,
     selectedFile,
     config,
+    editingItem,
+    cancelEditing,
     estimate,
     fieldErrors,
     message,
@@ -88,17 +91,22 @@ export function ProductExperiencePage({
     handlePrimaryAction,
     isDirectFlow,
   } = useProductDetailState(category, initialProductId, allowedProductIds)
-  const [artworkState, setArtworkState] = useState<{
+  const [scopedArtworkState, setScopedArtworkState] = useState<{
+    scope: string | null
+    state: {
     metadata: ArtworkUploadFlowState['metadata']
     summary: ArtworkPreviewSummary | null
     acceptance: ArtworkUploadFlowState['acceptance']
     confirmed: boolean
+    }
   }>({
-    metadata: null,
-    summary: null,
-    acceptance: null,
-    confirmed: false,
+    scope: null,
+    state: { metadata: null, summary: null, acceptance: null, confirmed: false },
   })
+  const currentArtworkScope = editingItem?.id ?? null
+  const artworkState = scopedArtworkState.scope === currentArtworkScope
+    ? scopedArtworkState.state
+    : { metadata: null, summary: null, acceptance: null, confirmed: false }
 
   useProductExperienceMotion(pageRef)
 
@@ -132,10 +140,12 @@ export function ProductExperiencePage({
   }
 
   const artworkRuleKey = optionDefinition?.prepressRuleKey ?? resolveArtworkRuleForEntry(displayEntry)
-  const artworkGateBlocked =
-    Boolean(selectedFile) &&
-    !artworkState.confirmed &&
-    !artworkState.acceptance?.designerHelpRequested
+  const artworkReselectionRequired = Boolean(editingItem && editingItem.artwork.fileName !== 'Sin archivo adjunto' && !selectedFile)
+  const artworkGateBlocked = artworkReselectionRequired || (
+    Boolean(selectedFile)
+    && !artworkState.confirmed
+    && !artworkState.acceptance?.designerHelpRequested
+  )
   const galleryFrames = optionDefinition
     ? pageConfig.galleryFrames.map((frame, index) => {
         const asset = optionDefinition.assetRequirements[index]
@@ -157,15 +167,34 @@ export function ProductExperiencePage({
       : optionDefinition?.templateRuleKey
         ? publicRoutes.guia
         : publicRoutes.upload
-  const primaryActionLabel = isDirectFlow ? 'Anadir al carrito' : 'Solicitar presupuesto'
-  const secondaryActionLabel = isDirectFlow ? 'Solicitar presupuesto' : 'Abrir formulario'
+  const primaryActionLabel = editingItem ? 'Guardar cambios' : isDirectFlow ? 'Anadir al carrito' : 'Preparar presupuesto'
+  const secondaryActionLabel = isDirectFlow ? 'Solicitar presupuesto' : 'Abrir formulario en blanco'
   const primaryActionDisabled = Boolean(isDirectFlow && (!estimate?.canAddToCart || artworkGateBlocked))
+  const handlePrimaryButton = () => {
+    if (!isDirectFlow) {
+      try {
+        saveLocalQuoteDraft(window.sessionStorage, {
+          productId: displayEntry.id,
+          productName: displayEntry.name,
+          productHref: displayEntry.route,
+          serviceKey: category === 'accesorios' ? 'otro' : category,
+          fields: displayEntry.configuratorFields,
+          configuration: config,
+        })
+      } catch {
+        // The form still opens as a blank local draft when session storage is unavailable.
+      }
+      window.location.hash = primaryHref
+      return
+    }
+    handlePrimaryAction(artworkState.summary, artworkState.acceptance)
+  }
   const renderPrimaryActionButtons = () => (
     <>
       <button
         className="action-button"
         disabled={primaryActionDisabled}
-        onClick={() => handlePrimaryAction(artworkState.summary, artworkState.acceptance)}
+        onClick={handlePrimaryButton}
         type="button"
       >
         {primaryActionLabel}
@@ -186,12 +215,14 @@ export function ProductExperiencePage({
             config={config}
             ctaArea={renderPrimaryActionButtons()}
             entry={displayEntry}
+            editingItem={editingItem}
             fieldErrors={fieldErrors}
             fields={displayEntry.configuratorFields}
             hideProductField={Boolean(initialProductId)}
             onConfigChange={handleConfigChange}
-            onArtworkStateChange={setArtworkState}
+            onArtworkStateChange={(state) => setScopedArtworkState({ scope: currentArtworkScope, state })}
             onFileChange={handleFileChange}
+            onCancelEdit={cancelEditing}
             selectedFile={selectedFile}
             supportSections={pageConfig.supportSections}
           />

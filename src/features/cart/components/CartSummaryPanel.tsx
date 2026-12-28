@@ -9,6 +9,7 @@ type CartSummaryPanelProps = {
   onCouponApply: () => void
   onShippingChange: (methodId: string) => void
   dtiPresentation?: boolean
+  couponsEnabled?: boolean
 }
 
 export function CartSummaryPanel({
@@ -19,6 +20,7 @@ export function CartSummaryPanel({
   onCouponApply,
   onShippingChange,
   dtiPresentation = false,
+  couponsEnabled = true,
 }: CartSummaryPanelProps) {
   const vatAlreadyIncluded = summary.items.length > 0 && summary.items.every((item) => item.pricing.vatIncluded) && summary.shipping.vatIncluded
   const configuredMeters = dtiPresentation
@@ -43,21 +45,19 @@ export function CartSummaryPanel({
             <strong>{formatCurrency(summary.subtotal)}</strong>
           </div>
           <div className="summary-row">
-            <span>{dtiPresentation ? summary.shipping.id === 'pickup' ? 'Recogida en BCN' : 'Envío peninsular · IVA incl.' : 'Entrega'}</span>
-            <strong>{formatCurrency(summary.shipping.price)}</strong>
+            <span>{summary.shipping.requiresQuote ? 'Entrega' : dtiPresentation ? summary.shipping.id === 'pickup' ? 'Recogida en BCN' : 'Envío peninsular · IVA incl.' : 'Entrega'}</span>
+            <strong>{summary.shipping.requiresQuote ? 'A confirmar' : formatCurrency(summary.shipping.price)}</strong>
           </div>
           <div className="summary-row">
             <span>{dtiPresentation ? 'IVA incluido en producto y entrega' : vatAlreadyIncluded ? 'IVA incluido' : 'IVA incluido + adicional'}</span>
             <strong>{formatCurrency(summary.taxes)}</strong>
           </div>
-          <div className="summary-row">
-            <span>Cupon</span>
-            <strong>
-              {summary.coupon ? `- ${formatCurrency(summary.couponDiscount)}` : 'Sin aplicar'}
-            </strong>
-          </div>
+          {couponsEnabled ? <div className="summary-row">
+            <span>Cupón</span>
+            <strong>{summary.coupon ? `- ${formatCurrency(summary.couponDiscount)}` : 'Sin aplicar'}</strong>
+          </div> : null}
           <div className="summary-row summary-row-total">
-            <span>{dtiPresentation ? 'Total del pedido' : 'Total estimado'}</span>
+            <span>{summary.shipping.requiresQuote ? 'Productos · entrega pendiente' : dtiPresentation ? 'Total del pedido' : 'Total estimado'}</span>
             <strong>{formatCurrency(summary.total)}</strong>
           </div>
         </div>
@@ -69,13 +69,14 @@ export function CartSummaryPanel({
               <div className="shipping-option-list">
                 {getCartShippingMethods(summary.items).map((method) => (
                   <button
+                    aria-pressed={summary.shipping.id === method.id}
                     className={`shipping-option${summary.shipping.id === method.id ? ' is-active' : ''}`}
                     key={method.id}
                     onClick={() => onShippingChange(method.id)}
                     type="button"
                   >
                     <strong>{method.label}</strong>
-                    <span>{formatCurrency(method.price)}{method.vatIncluded ? ' · IVA incluido' : ''}</span>
+                    <span>{method.requiresQuote ? 'A confirmar' : `${formatCurrency(method.price)}${method.vatIncluded ? ' · IVA incluido' : ''}`}</span>
                   </button>
                 ))}
               </div>
@@ -88,7 +89,7 @@ export function CartSummaryPanel({
           )}
         </div>
 
-        {summary.items.length > 0 ? <div className="premium-cart-summary__group">
+        {summary.items.length > 0 && couponsEnabled ? <div className="premium-cart-summary__group">
           <p className="section-label">Cupon</p>
           <div className="coupon-row">
             <input

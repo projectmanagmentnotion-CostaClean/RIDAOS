@@ -3,6 +3,8 @@ import CommercialNotice from '../components/CommercialNotice'
 import { pricingContent } from '../content'
 import { checkoutSteps, paymentMocks } from '../features/cart/data/checkoutMock'
 import { CheckoutStepRail } from '../features/cart/components/CheckoutStepRail'
+import CheckoutBillingFields, { type CheckoutAddressDraft, type CheckoutBillingDraft } from '../features/cart/components/CheckoutBillingFields'
+import CheckoutShippingAddressFields from '../features/cart/components/CheckoutShippingAddressFields'
 import { useCartSummary } from '../features/cart/hooks/useCartSummary'
 import type { CartSummary } from '../features/cart/types/cart.types'
 import { useLiveToast } from '../features/live-feedback'
@@ -12,6 +14,7 @@ import { OrderLifecycleTimeline } from '../features/orders/components/OrderLifec
 import { formatArtworkAcceptanceStatus } from '../features/artwork-upload/utils/formatArtworkAcceptance'
 import { getContinueShoppingHref, publicRoutes } from '../lib/navigation'
 import { getOrderItemSummary } from '../lib/products'
+import { getCartLinePreparationNotice } from '../features/cart/utils/cartLinePreparationNotice.mjs'
 import { upsertCustomerProfile } from '../services/customerService'
 import { submitOrder } from '../services/orderService'
 import { useCartStore } from '../store/useCartStore'
@@ -26,14 +29,19 @@ import { DtiAdaptationQuoteCard } from '../features/dtf/components/DtiAdaptation
 import type { DtiAdaptationQuote } from '../features/dtf/useDtiGuestOrder'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { isPublicationRouteAllowed } from '../config/publicationPolicy.mjs'
-import { getDtiArtworkAcceptanceError, isValidDtiDeliveryAddress, validateCheckoutContact } from '../features/cart/utils/checkoutValidation.mjs'
+import { getCheckoutBillingDetails, getDtiArtworkAcceptanceError, getUnresolvedCheckoutShippingError, isValidDtiDeliveryAddress, validateCheckoutBillingDetails, validateCheckoutContact, validateCheckoutShippingAddress } from '../features/cart/utils/checkoutValidation.mjs'
 import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
+import { getOptionalCommerceCartPricingClient } from '../features/cart/utils/commerceCartPricingRuntime'
+import { verifyCommerceCartPricingBeforeLocalOrder } from '../features/cart/utils/commerceCartPricingPreflight.mjs'
+import { getCommerceArtwork } from '../features/cart/utils/commerceArtworkFiles.mjs'
+import { catalogEntries } from '../catalog/registry/catalogRegistry'
+import { createCartSubmissionSnapshot, isCartSubmissionSnapshotCurrent } from '../features/cart/utils/cartSubmissionSnapshot.mjs'
 import { DTI_MARKETING_NOTICE_TEXT, isDtiMarketingConsentCaptureEnabled } from '../features/dtf/dtiMarketingConsent.mjs'
 import './DtiCartCheckout.css'
 
 type CheckoutStep = (typeof checkoutSteps)[number]['id']
 type PaymentMockId = (typeof paymentMocks)[number]['id']
-type CheckoutErrorKey = keyof CustomerData | 'cart' | 'artwork'
+type CheckoutErrorKey = keyof CustomerData | 'cart' | 'artwork' | 'billing' | 'shipping'
 type DtiAddress = { line1: string; city: string; province: string; postalCode: string }
 type DtiOrderAccess = { orderId: string; token: string; itemId: string }
 type DtiRemoteOrderResponse = { order: Record<string, unknown>; latestArtwork: Record<string, unknown> | null; adaptationQuote: DtiAdaptationQuote | null }
@@ -59,9 +67,10 @@ function Checkout() {
   const continueShoppingHref = publicationPolicy.dtiOnlyMode ? publicRoutes.dtf : getContinueShoppingHref()
   const pageRef = useRef<HTMLElement | null>(null)
   const cartItems = useCartStore((state) => state.items)
+  const dtiOnly = isDtiCart(cartItems)
   const cartShippingMethod = useCartStore((state) => state.shippingMethod)
   const clearCart = useCartStore((state) => state.clearCart)
-  const summary = useCartSummary()
+  const summary = useCartSummary({ couponsEnabled: !dtiOnly })
   const [selectedPayment, setSelectedPayment] = useState<PaymentMockId>(paymentMocks[0].id)
   const [submittedSummary, setSubmittedSummary] = useState<CartSummary | null>(null)
   const [customer, setCustomer] = useState<CustomerData>({
@@ -69,6 +78,13 @@ function Checkout() {
     email: '',
     phone: '',
   })
+  const [billingDetails, setBillingDetails] = useState<CheckoutBillingDraft>({
+    type: 'personal', personName: '', companyName: '', taxId: '', line1: '', city: '', province: '', postalCode: '', country: 'España',
+  })
+  const [shippingAddress, setShippingAddress] = useState<CheckoutAddressDraft>({
+    line1: '', city: '', province: '', postalCode: '', country: 'España',
+  })
+  const [billingAddressSameAsShipping, setBillingAddressSameAsShipping] = useState(true)
   const [errors, setErrors] = useState<Partial<Record<CheckoutErrorKey, string>>>({})
   const [confirmation, setConfirmation] = useState<SimulatedOrder | null>(null)
   const loading = useUIStore((state) => state.loadingScopes.checkout ?? false)
@@ -88,7 +104,6 @@ function Checkout() {
       : [],
     [cartItems, publicationPolicy],
   )
-  const dtiOnly = isDtiCart(cartItems)
   const dtiMeters = dtiOnly && cartItems.length === 1 ? Number(cartItems[0].configuration.meters) : 0
   const dtiPreparation = dtiMeters > 0 ? getDtiPreparationPlan(dtiMeters) : null
   const dtiCutoff = getDtiCutoffStatus()
@@ -151,9 +166,26 @@ function Checkout() {
       nextErrors.cart = 'Hay productos que no están publicados en esta tienda. Elimina esas líneas del carrito para continuar.'
     }
 
+    const shippingError = getUnresolvedCheckoutShippingError(summary.shipping)
+    if (shippingError) nextErrors.cart = shippingError
+
+    if (!dtiOnly) {
+      const reuseShippingAddress = billingAddressSameAsShipping && summary.shipping.id !== 'pickup'
+      const billingToValidate = getCheckoutBillingDetails(billingDetails, shippingAddress, reuseShippingAddress)
+      Object.assign(nextErrors, validateCheckoutBillingDetails(billingToValidate))
+      if (summary.shipping.id !== 'pickup') Object.assign(nextErrors, validateCheckoutShippingAddress(shippingAddress))
+    }
+
     if (!dtiOnly && pendingArtworkItems.length > 0) {
       nextErrors.artwork =
         'Antes de confirmar, revisa y acepta el archivo final o solicita ayuda de diseno en cada linea pendiente.'
+    }
+
+    if (!dtiOnly) {
+      const requiredUploadIds = new Set(catalogEntries.filter((entry) => entry.upload?.required).map((entry) => entry.id))
+      if (cartItems.some((item) => requiredUploadIds.has(item.catalogEntryId ?? '') && !getCommerceArtwork(item.id))) {
+        nextErrors.artwork = 'Vuelve a adjuntar el archivo requerido de cada línea. Los archivos no se guardan al recargar la página.'
+      }
     }
 
     if (dtiOnly && !hasOnlyOneDtiLine(cartItems)) nextErrors.cart = 'Para usar el checkout DTI de pruebas, tramita una sola línea DTI por pedido y separa otros productos.'
@@ -188,6 +220,12 @@ function Checkout() {
     setLoading('checkout', true)
     clearError('checkout')
     const progressToastId = progress('Solicitud en preparacion', 'Estamos registrando tu solicitud y los datos de entrega.')
+    const cartSnapshot = createCartSubmissionSnapshot(useCartStore.getState())
+    const ensureCartUnchanged = () => {
+      if (!isCartSubmissionSnapshotCurrent(cartSnapshot, useCartStore.getState())) {
+        throw new Error('El carrito cambió mientras se preparaba la solicitud. No se creó el pedido; revisa el resumen y vuelve a confirmar.')
+      }
+    }
 
     try {
       if (dtiOnly) {
@@ -231,7 +269,16 @@ function Checkout() {
         setErrors({})
         return
       }
+      const commercePricingCheck = await verifyCommerceCartPricingBeforeLocalOrder({
+        client: getOptionalCommerceCartPricingClient(),
+        items: cartItems,
+        shippingMethod: summary.shipping.id,
+        expectedTotalCents: Math.round(summary.total * 100),
+        couponApplied: Boolean(summary.coupon),
+      })
+      ensureCartUnchanged()
       const savedCustomer = await upsertCustomerProfile(customer)
+      ensureCartUnchanged()
       const normalizedItems = cartItems.map(multiplyOrderItemPricing)
       setSubmittedSummary(summary)
       const order = await submitOrder({
@@ -242,7 +289,8 @@ function Checkout() {
       })
 
       setConfirmation(order)
-      clearCart()
+      const cartChangedDuringSave = !isCartSubmissionSnapshotCurrent(cartSnapshot, useCartStore.getState())
+      if (!cartChangedDuringSave) clearCart()
       setErrors({})
       setCustomer({
         name: '',
@@ -252,9 +300,10 @@ function Checkout() {
       setStep('success')
       showSuccessModal({
         title: 'Prueba local guardada',
-        description: `La referencia ${order.id} se ha guardado en el entorno local. No se envió ni se realizó ningún cobro.`,
+        description: `La referencia ${order.id} se ha guardado en el entorno local. ${commercePricingCheck.status === 'verified' ? 'El precio se contrastó con el servidor. ' : ''}${cartChangedDuringSave ? 'El carrito cambió durante el guardado y se conserva para que lo revises. ' : ''}No se envió ni se realizó ningún cobro.`,
         ctaLabel: 'Continuar',
       })
+      if (cartChangedDuringSave) info('Carrito conservado', 'Detectamos cambios durante el guardado y mantuvimos el carrito actualizado para que puedas revisarlo.')
       success('Prueba local guardada', 'No se ha enviado ningún pedido real ni se ha cobrado.', 2600)
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : 'No se pudo registrar la solicitud en este momento.'
@@ -315,7 +364,7 @@ function Checkout() {
         <p>{pricingContent.checkout.heroDescription}</p>
       </div>
 
-      <p className="inline-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Checkout DTI QA. El archivo se envía al entorno de pruebas y Stripe está limitado al modo TEST. No se procesan cobros reales.' : 'Vista local de prueba. Los archivos y el resumen permanecen en este dispositivo y no se realizan cobros.'}</p>
+      <p className="inline-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Checkout DTI QA. El archivo se envía al entorno de pruebas y Stripe está limitado al modo TEST. No se procesan cobros reales.' : 'Vista local de prueba. La configuración, el resumen y el nombre de archivo permanecen en este navegador; el archivo no se sube ni se conserva para descarga o reenvío. Al confirmar solo se guarda una referencia local de demostración y no se realiza ningún cobro.'}</p>
       {dtiStatus ? <p className="inline-notice" role="status">{dtiStatus}</p> : null}
 
       <div data-animate="reveal">
@@ -325,7 +374,7 @@ function Checkout() {
       {dtiOnly && cartItems.length > 0 ? <>
         <div className="dti-checkout-summary-strip" aria-live="polite">
           <div><span>DTI INNURO</span><strong>{dtiMeters > 0 ? `${dtiMeters} m · 55 cm útil` : 'Metraje pendiente'}</strong></div>
-          <div><span>TOTAL · IVA INCLUIDO</span><strong>{formatCurrency(activeSummary.total)}</strong></div>
+          <div><span>{activeSummary.shipping.requiresQuote ? 'PRODUCTOS · ENTREGA A CONFIRMAR' : 'TOTAL · IVA INCLUIDO'}</span><strong>{formatCurrency(activeSummary.total)}</strong></div>
         </div>
         <div className="dti-checkout-facts">
           <p><strong>PNG / PDF</strong><span>Se imprimen directamente solo después de superar la validación técnica del servidor.</span></p>
@@ -351,14 +400,16 @@ function Checkout() {
                 <>
                   {unpublishedCartItems.length > 0 ? <p className="inline-notice" role="alert">Esta tienda está publicando DTI. Elimina del carrito los productos que todavía no están disponibles antes de continuar.</p> : null}
                   <div className="checkout-list">
-                    {cartItems.map((item) => (
-                      <div className="checkout-item" key={item.id}>
+                    {cartItems.map((item) => {
+                      const preparationNotice = getCartLinePreparationNotice(item)
+                      return <div className="checkout-item" key={item.id}>
                         <div>
                           <h3>{item.productName}</h3>
                           <p>{getOrderItemSummary(item).join(' | ') || item.artwork.fileName}</p>
                           <p className="file-meta">
                             Archivo: {item.artwork.fileName} | Estado: {formatArtworkAcceptanceStatus(item.artwork.acceptance)}
                           </p>
+                          {preparationNotice ? <p className="file-meta">Preparación de esta línea: {preparationNotice}. Empieza según el corte de las 18:30 Europe/Madrid, tras validar el archivo y confirmar el pago. El transporte se suma aparte.</p> : null}
                           {needsArtworkApproval(item) ? (
                             <p className="field-error">
                               Falta aceptar este archivo o solicitar ayuda de diseno Ridaos antes de confirmar.
@@ -367,7 +418,7 @@ function Checkout() {
                         </div>
                         <strong>{formatCurrency(item.pricing.total * (item.lineQuantity ?? 1))}</strong>
                       </div>
-                    ))}
+                    })}
                   </div>
                   <ul className="hint-list">
                     <li>Antes de confirmar, revisa que el archivo y la configuracion coincidan con cada producto.</li>
@@ -413,6 +464,21 @@ function Checkout() {
                   <input aria-describedby={errors.phone ? 'checkout-phone-error' : undefined} aria-invalid={Boolean(errors.phone)} autoComplete="tel" className="form-input" id="checkout-phone" inputMode="tel" name="tel" onChange={handleFieldChange('phone')} required type="tel" value={customer.phone} />
                   {errors.phone ? <span className="field-error" id="checkout-phone-error" role="alert">{errors.phone}</span> : null}
                 </label>
+                {!dtiOnly ? <>
+                  <CheckoutBillingFields
+                    canUseShippingAddress={summary.shipping.id !== 'pickup'}
+                    error={errors.billing}
+                    onChange={(key, nextValue) => setBillingDetails((current) => ({ ...current, [key]: nextValue }))}
+                    onUseShippingAddressChange={setBillingAddressSameAsShipping}
+                    useShippingAddress={billingAddressSameAsShipping}
+                    value={billingDetails}
+                  />
+                  {summary.shipping.id !== 'pickup' ? <CheckoutShippingAddressFields
+                    error={errors.shipping}
+                    onChange={(key, nextValue) => setShippingAddress((current) => ({ ...current, [key]: nextValue }))}
+                    value={shippingAddress}
+                  /> : null}
+                </> : null}
                 {dtiOnly && cartShippingMethod !== 'pickup' ? <>
                   <label className="field-group" htmlFor="dti-address"><span className="field-label">Dirección de envío</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="street-address" className="form-input" id="dti-address" name="street-address" required value={dtiAddress.line1} onChange={(event) => setDtiAddress((current) => ({ ...current, line1: event.target.value }))} /></label>
                   <label className="field-group" htmlFor="dti-city"><span className="field-label">Municipio</span><input aria-describedby={errors.cart ? 'dti-delivery-error' : undefined} aria-invalid={Boolean(errors.cart)} autoComplete="address-level2" className="form-input" id="dti-city" name="address-level2" required value={dtiAddress.city} onChange={(event) => setDtiAddress((current) => ({ ...current, city: event.target.value }))} /></label>
@@ -606,8 +672,11 @@ function Checkout() {
               </div>
               <div className="summary-row">
                 <span>Entrega</span>
-                <strong>{formatCurrency(activeSummary.shipping.price)}</strong>
+                <strong>{activeSummary.shipping.requiresQuote ? 'A confirmar' : formatCurrency(activeSummary.shipping.price)}</strong>
               </div>
+              <p className="inline-notice checkout-shipping-summary" role="note">
+                <strong>{activeSummary.shipping.label}.</strong> {activeSummary.shipping.description} {activeSummary.shipping.eta}
+              </p>
               <div className="summary-row">
                 <span>{vatAlreadyIncluded ? 'IVA incluido' : 'IVA incluido + adicional'}</span>
                 <strong>{formatCurrency(activeSummary.taxes)}</strong>
@@ -621,7 +690,7 @@ function Checkout() {
                 <div className="summary-row"><span>IVA de adaptación</span><strong>{formatCurrency(Number(dtiRemoteOrder.adaptationQuote.vat_cents) / 100)}</strong></div>
               </> : null}
               <div className="summary-row summary-row-total">
-                <span>Total estimado</span>
+                <span>{activeSummary.shipping.requiresQuote ? 'Productos · entrega pendiente' : 'Total estimado'}</span>
                 <strong>{dtiRemoteOrder ? dtiValidatedServerTotalCents === null ? '—' : formatCurrency(dtiValidatedServerTotalCents / 100) : formatCurrency(activeSummary.total)}</strong>
               </div>
             </div>}

@@ -5,6 +5,7 @@ import CtaPanel from '../components/CtaPanel'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
 import { getQuoteServices } from '../lib/catalogSelectors'
+import { clearLocalQuoteDraft, readLocalQuoteDraft, type LocalQuoteDraft } from '../features/cart/utils/localQuoteDraft.mjs'
 import { publicRoutes } from '../lib/navigation'
 import type { ConfiguratorField } from '../types/product'
 
@@ -13,10 +14,6 @@ type QuoteForm = {
   details: string
   width: string
   height: string
-  fileName: string
-  nombre: string
-  email: string
-  telefono: string
 }
 
 const quoteFields: ConfiguratorField[] = [
@@ -39,13 +36,6 @@ const quoteFields: ConfiguratorField[] = [
     type: 'text',
     label: 'Alto (opcional)',
     hint: 'Ej. 180 cm',
-  },
-  {
-    key: 'fileName',
-    type: 'file',
-    label: 'Archivo de referencia (opcional)',
-    accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg,.tiff,.zip',
-    hint: 'Adjunta un logo, boceto o arte final si ya lo tienes preparado.',
   },
 ]
 
@@ -74,20 +64,29 @@ function getServiceFromLocationHash(serviceOptions: ReturnType<typeof getQuoteSe
 
 function SolicitarPresupuesto() {
   const serviceOptions = useMemo(() => getQuoteServices(), [])
-  const [form, setForm] = useState<QuoteForm>({
-    service: serviceOptions[0]?.key ?? '',
-    details: '',
+  const [localDraft] = useState<Omit<LocalQuoteDraft, 'version'> | null>(() => {
+    try {
+      return readLocalQuoteDraft(window.sessionStorage, serviceOptions.map((service) => service.key))
+    } catch {
+      return null
+    }
+  })
+  const [form, setForm] = useState<QuoteForm>(() => ({
+    service: localDraft?.serviceKey ?? serviceOptions[0]?.key ?? '',
+    details: localDraft?.details ?? '',
     width: '',
     height: '',
-    fileName: '',
-    nombre: '',
-    email: '',
-    telefono: '',
-  })
+  }))
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteForm, string>>>({})
-  const [submitted, setSubmitted] = useState(false)
+  const [previewReady, setPreviewReady] = useState(false)
 
   useEffect(() => {
+    try {
+      clearLocalQuoteDraft(window.sessionStorage)
+    } catch {
+      // The form remains available as a blank local draft when session storage is unavailable.
+    }
+
     const applyHashService = () => {
       setForm((current) => ({
         ...current,
@@ -111,6 +110,7 @@ function SolicitarPresupuesto() {
   const setField = (field: keyof QuoteForm, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
+    setPreviewReady(false)
   }
 
   const handleSubmit = () => {
@@ -120,33 +120,21 @@ function SolicitarPresupuesto() {
       nextErrors.details = 'Describe el proyecto para que podamos preparar la propuesta.'
     }
 
-    if (!form.nombre.trim()) {
-      nextErrors.nombre = 'Introduce un nombre de contacto.'
-    }
-
-    if (!form.email.trim()) {
-      nextErrors.email = 'Introduce un email de contacto.'
-    }
-
-    if (!form.telefono.trim()) {
-      nextErrors.telefono = 'Introduce un telefono de contacto.'
-    }
-
     setErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) {
-      setSubmitted(false)
+      setPreviewReady(false)
       return
     }
 
-    setSubmitted(true)
+    setPreviewReady(true)
   }
 
   return (
     <PageShell className="quote-page premium-page">
       <SectionHeader
         className="premium-hero quote-hero"
-        description="Solicita una propuesta para servicios, materiales y proyectos a medida desde un formulario unico, claro y orientado a cierre comercial."
+        description="Prepara un borrador local para servicios, materiales y proyectos a medida. En esta versión no se transmite ni se crea una solicitud comercial."
         eyebrow="Solicitud de presupuesto"
         hero
         title="Proyectos personalizados con lectura comercial directa."
@@ -155,12 +143,16 @@ function SolicitarPresupuesto() {
       <div className="split-grid quote-layout" data-animate="reveal" data-scroll-section>
         <article className="content-card quote-form-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
           <SectionHeader eyebrow="Servicio" title="Define el alcance del proyecto." />
+          <p className="inline-notice" role="note">
+            Prototipo local: este formulario no envía solicitudes ni carga archivos. No introduzcas datos personales ni información confidencial.
+          </p>
 
           <div className="service-selector-grid">
             {serviceOptions.map((service) => (
               <button
                 className={`service-selector-card${form.service === service.key ? ' is-selected' : ''}`}
                 data-cursor="sales"
+                aria-pressed={form.service === service.key}
                 key={service.key}
                 onClick={() => setField('service', service.key)}
                 type="button"
@@ -177,50 +169,13 @@ function SolicitarPresupuesto() {
                 field={field}
                 key={field.key}
                 onChange={(key, value) => setField(key as keyof QuoteForm, value)}
-                onFileChange={(_, file) => setField('fileName', file?.name ?? '')}
                 value={form[field.key as keyof QuoteForm] ?? ''}
               />
             ))}
 
-            <label className="field-group" htmlFor="quote-name">
-              <span className="field-label">Nombre</span>
-              <input
-                className="form-input"
-                id="quote-name"
-                onChange={(event) => setField('nombre', event.target.value)}
-                type="text"
-                value={form.nombre}
-              />
-              {errors.nombre ? <span className="field-error">{errors.nombre}</span> : null}
-            </label>
-
-            <label className="field-group" htmlFor="quote-email">
-              <span className="field-label">Email</span>
-              <input
-                className="form-input"
-                id="quote-email"
-                onChange={(event) => setField('email', event.target.value)}
-                type="email"
-                value={form.email}
-              />
-              {errors.email ? <span className="field-error">{errors.email}</span> : null}
-            </label>
-
-            <label className="field-group" htmlFor="quote-phone">
-              <span className="field-label">Telefono</span>
-              <input
-                className="form-input"
-                id="quote-phone"
-                onChange={(event) => setField('telefono', event.target.value)}
-                type="tel"
-                value={form.telefono}
-              />
-              {errors.telefono ? <span className="field-error">{errors.telefono}</span> : null}
-            </label>
-
             <div className="form-actions">
               <button className="action-button" data-cursor="sales" onClick={handleSubmit} type="button">
-                Enviar solicitud
+                Preparar borrador local
               </button>
             </div>
           </div>
@@ -230,7 +185,7 @@ function SolicitarPresupuesto() {
           <CommercialNotice items={selectedService?.legalNotes ?? []} />
 
           <article className="content-card quote-summary-panel hover-lift" data-animate="panel" data-cursor-zone="conversion" tabIndex={0}>
-            <SectionHeader eyebrow="Resumen comercial" title="Lo que recibira el equipo." />
+            <SectionHeader eyebrow="Borrador local" title="Resumen de la configuración." />
             <div className="summary-list">
               <div className="summary-row">
                 <span>Servicio</span>
@@ -243,41 +198,41 @@ function SolicitarPresupuesto() {
                 </strong>
               </div>
               <div className="summary-row">
-                <span>Archivo</span>
-                <strong>{form.fileName || 'No adjunto'}</strong>
+                  <span>Configuración</span>
+                  <strong>{localDraft?.productName ?? 'Proyecto general'}</strong>
               </div>
               <div className="summary-row">
-                <span>Contacto</span>
-                <strong>{form.nombre || 'Por definir'}</strong>
+                  <span>Archivos</span>
+                  <strong>No adjuntados en esta vista</strong>
               </div>
               <div className="summary-row summary-row-total">
                 <span>Estado</span>
-                <strong>Solicitud lista para enviar</strong>
+                  <strong>Borrador local · sin enviar</strong>
               </div>
             </div>
           </article>
 
-          {submitted ? (
-            <CtaPanel
-              actions={
-                <>
-                  <a className="action-button action-link-button" href={publicRoutes.contacto}>Ir a contacto</a>
-                  <a className="card-link" href={publicRoutes.catalogo}>Ver catalogo</a>
-                </>
-              }
-              className="success-card quote-success-panel"
-              description="Revisaremos tu proyecto y te responderemos con una propuesta personalizada."
-              label="Solicitud recibida"
-              title="Tu proyecto ya esta listo para recibir una propuesta."
-            />
+          {previewReady ? (
+            <div role="status" aria-live="polite">
+              <CtaPanel
+                actions={
+                  <a className="card-link" href={localDraft?.productHref || publicRoutes.catalogo}>
+                    {localDraft ? 'Volver a la configuración' : 'Volver al catálogo'}
+                  </a>
+                }
+                className="success-card quote-success-panel"
+                description="No se ha enviado a Ridaos ni guardado en un servidor. Tampoco se ha creado una propuesta comercial ni se han cargado archivos."
+                label="Vista previa local"
+                title="Tu borrador está listo para revisar."
+              />
+            </div>
           ) : (
             <article className="content-card hover-lift" data-animate="panel" data-cursor="interactive" tabIndex={0}>
-              <SectionHeader eyebrow="Siguiente paso" title="Solicitud clara para recibir propuesta." />
+              <SectionHeader eyebrow="Siguiente paso" title="Prepara el borrador antes de salir." />
               <ul className="hint-list">
-                <li>Selecciona el servicio que mejor encaje con tu proyecto.</li>
-                <li>Resume medidas, soporte y necesidades especiales en un solo envio.</li>
-                <li>Adjuntar una referencia visual acelera la lectura del proyecto.</li>
-                <li>El equipo comercial te respondera con una propuesta adaptada.</li>
+                <li>Selecciona el servicio y revisa sus medidas y detalles.</li>
+                <li>La vista previa se prepara en esta sesión y no se envía al equipo comercial.</li>
+                <li>Esta pantalla no permite adjuntar archivos ni recibir una propuesta.</li>
               </ul>
             </article>
           )}

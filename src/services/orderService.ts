@@ -37,7 +37,6 @@ export async function submitOrder(input: {
       name: input.customer.name.trim(),
       email: input.customer.email.trim(),
       phone: input.customer.phone.trim(),
-      company: input.customer.name.trim(),
       createdAt,
       updatedAt: createdAt,
     },

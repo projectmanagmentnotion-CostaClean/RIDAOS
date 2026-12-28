@@ -162,43 +162,31 @@ function getSectionDefinitions(entryId: string): ConfigSectionDefinition[] | nul
     ]
   }
 
-  if (entryId === 'pegatina-sin-laminar' || entryId === 'pegatina-laminada') {
+  if (entryId === 'pegatina-sin-laminar') {
     return [
       {
         id: 'quantity',
-        title: 'Cantidad',
-        description: 'Controla la tirada visible antes de definir material y corte.',
+        title: 'Pack y precio',
+        description: 'El total incluye IVA; el precio aproximado por unidad acompaña a cada pack.',
         fieldKeys: ['quantity'],
       },
       {
         id: 'shape',
-        title: 'Forma y corte',
-        description: 'Selecciona el contorno principal antes de preparar la linea de corte.',
-        fieldKeys: ['shape'],
-      },
-      {
-        id: 'sizePreset',
-        title: 'Tamano',
-        description: 'Los tamanos predefinidos ayudan a comparar impacto y soporte final.',
-        fieldKeys: ['sizePreset'],
-      },
-      {
-        id: 'material',
-        title: 'Material',
-        description: 'Blanco, transparente o exterior segun uso y superficie de aplicacion.',
-        fieldKeys: ['material'],
+        title: 'Forma y medidas',
+        description: 'Elige forma y medidas de hasta 8 × 8 cm.',
+        fieldKeys: ['shape', 'widthCm', 'heightCm'],
       },
       {
         id: 'finish',
-        title: 'Acabado',
-        description: 'Define brillo, mate o proteccion exterior sin salir del mismo flujo.',
+        title: 'Acabado sin laminar',
+        description: 'Mate o brillo, ambos sin laminación y sin diferencia de precio.',
         fieldKeys: ['finish'],
       },
       {
-        id: 'notes',
-        title: 'Indicaciones del trabajo',
-        description: 'Aclara hoja, individual, referencia de corte o necesidades del montaje.',
-        fieldKeys: ['notes'],
+        id: 'designs',
+        title: 'Diseño y adaptación',
+        description: 'Un diseño va incluido; diseños adicionales o adaptación gráfica requieren presupuesto.',
+        fieldKeys: ['additionalDesigns', 'adaptation'],
       },
     ]
   }

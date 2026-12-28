@@ -2,6 +2,8 @@ import { useRef, type ReactNode } from 'react'
 import ConfiguratorSupportBlock from '../../../../components/ConfiguratorSupportBlock'
 import SectionHeader from '../../../../components/SectionHeader'
 import type { ConfigState } from '../../../../lib/configuratorState'
+import { getPublicHref } from '../../../../lib/navigation'
+import type { CartItem } from '../../../../types/ecommerce'
 import type { CatalogEntry, ConfiguratorField } from '../../../../types/product'
 import { ArtworkUploadFlow } from '../../../artwork-upload'
 import type { ArtworkPreviewSummary, ArtworkProductRuleKey, ArtworkUploadFlowState } from '../../../artwork-upload'
@@ -21,6 +23,8 @@ type ProductConfiguratorSectionProps = {
   selectedFile: File | null
   onConfigChange: (key: string, value: string) => void
   onFileChange?: (key: string, file: File | null) => void
+  editingItem?: CartItem | null
+  onCancelEdit?: () => void
   onArtworkStateChange?: (state: {
     metadata: ArtworkUploadFlowState['metadata']
     summary: ArtworkPreviewSummary | null
@@ -41,6 +45,8 @@ export function ProductConfiguratorSection({
   selectedFile,
   onConfigChange,
   onFileChange,
+  editingItem,
+  onCancelEdit,
   onArtworkStateChange,
 }: ProductConfiguratorSectionProps) {
   const artworkField = fields.find((field) => field.type === 'file')
@@ -69,11 +75,16 @@ export function ProductConfiguratorSection({
       field.options.some((option) => option.value === 'assisted' || option.value === 'studio-support'),
   )
   const specialFinishValue = config.specialFinish ?? 'none'
+  const artworkConfigurationKey = editingItem
+    ? `${editingItem.id}:${JSON.stringify(Object.fromEntries(
+      Object.entries(config).filter(([key]) => key !== 'file' && key !== 'notes'),
+    ))}`
+    : undefined
   const needsSpecialFinishGuidance = entry.id === 'tarjetas-estandar' && specialFinishValue !== 'none'
   const needsFlyerDuplexGuidance = (entry.id === 'flyer-a6' || entry.id === 'flyer-a5') && config.printSides === 'double'
   const needsStickerCutlineGuidance =
-    (entry.id === 'pegatina-sin-laminar' || entry.id === 'pegatina-laminada') &&
-    ['custom', 'full-cut', 'kiss-cut'].includes(config.shape ?? '')
+    entry.id === 'pegatina-sin-laminar' &&
+    config.shape === 'custom'
   const contextualGuidance = [
     needsSpecialFinishGuidance
       ? {
@@ -93,7 +104,7 @@ export function ProductConfiguratorSection({
       ? {
           title: 'Linea de corte recomendada',
           body:
-            'Si el corte es personalizado, completo o kiss cut, prepara una linea de corte clara o pide ayuda de diseno Ridaos.',
+            'Para una forma personalizada, prepara un vector con el contorno final claramente definido. El archivo queda sujeto a validacion tecnica.',
         }
       : null,
   ].filter(Boolean) as Array<{ title: string; body: string }>
@@ -130,6 +141,17 @@ export function ProductConfiguratorSection({
       <p className="product-config-card__intro">
         Elige formato, materiales y archivo con una estructura por bloques pensada para imprenta online, sin perder la lectura comercial.
       </p>
+      {editingItem ? (
+        <aside aria-label="Edición de línea del carrito" className="commerce-edit-cart-notice" role="status">
+          <div>
+            <strong>Editando una línea del carrito</strong>
+            <p>{editingItem.artwork.fileName === 'Sin archivo adjunto'
+              ? 'Revisa las opciones y guarda los cambios para actualizar esta línea.'
+              : 'Los archivos no se conservan en este dispositivo. Vuelve a seleccionar el archivo asociado para actualizar esta línea.'}</p>
+          </div>
+          <a href={getPublicHref('carrito')} onClick={onCancelEdit}>Cancelar edición</a>
+        </aside>
+      ) : null}
       <div className="storefront-inline-tags product-config-card__tags">
         <span>Resumen de presupuesto</span>
         <span>Prepress integrado</span>
@@ -168,6 +190,7 @@ export function ProductConfiguratorSection({
 
         {artworkField ? (
           <ArtworkUploadFlow
+            key={artworkConfigurationKey}
             acceptedFormats={artworkField.accept}
             description="Sube el archivo, revisa la guia de impresion y confirma la pieza antes de continuar."
             file={selectedFile}

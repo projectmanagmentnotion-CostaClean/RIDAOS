@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import test from 'node:test'
+
+const panel = await readFile(new URL('../src/features/account/components/CommerceAccountOrdersPanel.tsx', import.meta.url), 'utf8')
+const ordersPage = await readFile(new URL('../src/pages/MisPedidos.tsx', import.meta.url), 'utf8')
+const repository = await readFile(new URL('../src/infrastructure/supabase/auth.supabaseRepository.ts', import.meta.url), 'utf8')
+const authInterface = await readFile(new URL('../src/domain/auth/auth.repository.ts', import.meta.url), 'utf8')
+
+test('QA account order UI reads only through an authenticated client and keeps demo data separated', () => {
+  assert.match(panel, /runtimeConfig\.commerceOrderStatusMode !== 'qa'/)
+  assert.match(panel, /repository\.getAccessToken\(\)/)
+  assert.match(panel, /client\.listOrders\(\{ authorization: `Bearer \$\{accessToken\}` \}\)/)
+  assert.match(panel, /No se muestran datos de demostración en su lugar/)
+  assert.match(ordersPage, /runtimeConfig\.commerceOrderStatusMode === 'qa'/)
+  assert.match(ordersPage, /<CommerceAccountOrdersPanel \/>/)
+  assert.match(authInterface, /getAccessToken\(\): Promise<string \| null>/)
+  assert.match(repository, /data\.session\?\.access_token \?\? null/)
+})
+
+test('QA account order UI does not show names, email, addresses, tokens, or download URLs', () => {
+  assert.doesNotMatch(panel, /customer\.email|customer_name|guestAccessToken|signedUrl|storagePath|shippingAddress/)
+  assert.match(panel, /metadatos de seguimiento/)
+  assert.match(panel, /ni enlaces de descarga/)
+})

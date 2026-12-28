@@ -1,5 +1,22 @@
-import type { ArtworkPreview, ArtworkUploadRecord } from '../storage.types'
+import type { ArtworkPreview, ArtworkUploadRecord, ArtworkUploadStatus } from '../storage.types'
 import type { ArtworkPreviewDto, UploadStorageDto } from '../dto'
+
+const artworkUploadStatuses = new Set<ArtworkUploadStatus>([
+  'pending_review',
+  'approved',
+  'needs_changes',
+  'awaiting_payment',
+  'paid',
+  'in_production',
+  'quality_check',
+  'ready',
+  'completed',
+  'cancelled',
+])
+
+function isArtworkUploadStatus(value: unknown): value is ArtworkUploadStatus {
+  return typeof value === 'string' && artworkUploadStatuses.has(value as ArtworkUploadStatus)
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -18,6 +35,11 @@ export function parseUploadStorageDto(input: unknown): UploadStorageDto | null {
     return null
   }
 
+  const uploadedAt = typeof input.uploadedAt === 'string' ? input.uploadedAt : ''
+  if (!isArtworkUploadStatus(input.status) || !uploadedAt || !Number.isFinite(Date.parse(uploadedAt))) {
+    return null
+  }
+
   const dto: UploadStorageDto = {
     id: typeof input.id === 'string' ? input.id : '',
     itemId: typeof input.itemId === 'string' ? input.itemId : '',
@@ -26,8 +48,8 @@ export function parseUploadStorageDto(input: unknown): UploadStorageDto | null {
     fileType: typeof input.fileType === 'string' ? input.fileType : '',
     fileSize: typeof input.fileSize === 'number' ? input.fileSize : Number.NaN,
     formatLabel: typeof input.formatLabel === 'string' ? input.formatLabel : '',
-    status: (typeof input.status === 'string' ? input.status : '') as UploadStorageDto['status'],
-    uploadedAt: typeof input.uploadedAt === 'string' ? input.uploadedAt : '',
+    status: input.status,
+    uploadedAt,
     notes: readOptionalString(input.notes),
     previewObjectUrl: readOptionalString(input.previewObjectUrl),
     widthPx: readOptionalNumber(input.widthPx),
@@ -47,6 +69,7 @@ export function parseUploadStorageDto(input: unknown): UploadStorageDto | null {
     !dto.fileName ||
     !dto.fileType ||
     !Number.isFinite(dto.fileSize) ||
+    dto.fileSize < 0 ||
     !dto.formatLabel ||
     !dto.status ||
     !dto.uploadedAt

@@ -10,6 +10,9 @@ export const mockAuthRepository: AuthRepository = {
   async getSession() {
     return guestSession
   },
+  async getAccessToken() {
+    return null
+  },
   async getCurrentRole() {
     return 'guest'
   },
@@ -18,5 +21,8 @@ export const mockAuthRepository: AuthRepository = {
   },
   async signOut() {
     return
+  },
+  onSessionChange() {
+    return () => undefined
   },
 }

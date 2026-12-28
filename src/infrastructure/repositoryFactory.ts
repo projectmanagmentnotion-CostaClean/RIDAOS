@@ -15,7 +15,6 @@ import { mockCustomerRepository } from './mock/customers.mockRepository'
 import { mockOrderRepository } from './mock/orders.mockRepository'
 import { mockUploadRepository } from './mock/uploads.mockRepository'
 import { supabaseAdminRepository } from './supabase/admin.supabaseRepository'
-import { supabaseAuthRepository } from './supabase/auth.supabaseRepository'
 import { supabaseCustomerRepository } from './supabase/customers.supabaseRepository'
 import { supabaseOrderRepository } from './supabase/orders.supabaseRepository'
 import { supabaseUploadRepository } from './supabase/uploads.supabaseRepository'
@@ -94,8 +93,42 @@ export function getAuthRepository(): AuthRepository {
   const mode = runtimeConfig.authMode === 'supabase' ? 'supabase' : 'mock'
   return resolveRepository(mode, {
     mock: mockAuthRepository,
-    supabase: supabaseAuthRepository,
+    supabase: lazySupabaseAuthRepository,
   })
+}
+
+const lazySupabaseAuthRepository: AuthRepository = {
+  async getSession() {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.getSession()
+  },
+  async getAccessToken() {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.getAccessToken()
+  },
+  async getCurrentRole() {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.getCurrentRole()
+  },
+  async signInWithPassword(input) {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.signInWithPassword(input)
+  },
+  async signOut() {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.signOut()
+  },
+  onSessionChange(listener) {
+    let active = true
+    let unsubscribe: () => void = () => undefined
+    void import('./supabase/auth.supabaseRepository').then(({ supabaseAuthRepository }) => {
+      if (active) unsubscribe = supabaseAuthRepository.onSessionChange(listener)
+    }).catch(() => undefined)
+    return () => {
+      active = false
+      unsubscribe()
+    }
+  },
 }
 
 export function getAdminRepository(): AdminRepository {

@@ -6,12 +6,13 @@ import { publicRoutes } from '../lib/navigation'
 import { useOrderStore } from '../store/useOrderStore'
 import { useUserStore } from '../store/useUserStore'
 import { usePublicationPolicy } from '../config/publicationContext'
+import AuthAccessPanel from '../features/account/components/AuthAccessPanel'
 
 const quickLinks = [
   { label: 'Mis pedidos', href: '#/mi-cuenta/pedidos' },
   { label: 'Historial de archivos', href: '#/mi-cuenta/archivos' },
-  { label: 'Direcciones', href: '#/mi-cuenta' },
-  { label: 'Facturas', href: '#/mi-cuenta' },
+  { label: 'Perfil de demostración', href: '#cuenta-perfil' },
+  { label: 'RIDAOS Club', href: '#cuenta-club' },
 ]
 
 function MiCuenta() {
@@ -19,8 +20,8 @@ function MiCuenta() {
   const customer = useUserStore((state) => state.customer)
   const orders = useOrderStore((state) => state.orders)
 
-  const uploadCount = useMemo(
-    () => orders.reduce((sum, order) => sum + order.items.length, 0),
+  const artworkReferenceCount = useMemo(
+    () => orders.reduce((sum, order) => sum + order.items.filter((item) => item.artwork.fileName.trim().length > 0).length, 0),
     [orders],
   )
 
@@ -32,6 +33,7 @@ function MiCuenta() {
           <h1>Consulta tu pedido DTI Innuro.</h1>
           <p>El seguimiento del pedido de prueba queda asociado al acceso seguro de esta sesión.</p>
         </div>
+        <AuthAccessPanel />
         <article className="content-card account-notice-card">
           <h2>Seguimiento del pedido</h2>
           <p>Abre Mis pedidos para consultar el estado del archivo, el pago y la entrega cuando el pedido tenga acceso asociado.</p>
@@ -51,13 +53,24 @@ function MiCuenta() {
         title="Tu area cliente en un solo lugar."
       />
 
+      <p className="inline-notice account-demo-notice" role="note">
+        Prototipo local: el perfil y los pedidos que ves aquí son datos de demostración. No representan una cuenta ni operaciones reales.
+      </p>
+      <AuthAccessPanel />
+
+      <nav aria-label="Secciones de tu cuenta" className="account-section-nav">
+        <a href="#cuenta-pedidos">Pedidos</a>
+        <a href="#cuenta-perfil">Perfil</a>
+        <a href="#cuenta-club">RIDAOS Club</a>
+      </nav>
+
       <div className="split-grid account-layout">
-        <article className="content-card account-profile-card hover-lift" data-animate="panel" tabIndex={0}>
+        <article className="content-card account-profile-card hover-lift" data-animate="panel" id="cuenta-perfil" tabIndex={0}>
           <SectionHeader eyebrow="Perfil" title={customer.company || customer.name} />
           <div className="account-profile-grid">
             <div className="account-profile-item">
-              <span className="meta-label">Empresa</span>
-              <strong>{customer.company || customer.name}</strong>
+              <span className="meta-label">Empresa declarada</span>
+              <strong>{customer.company || 'No declarada'}</strong>
             </div>
             <div className="account-profile-item">
               <span className="meta-label">Email</span>
@@ -68,44 +81,56 @@ function MiCuenta() {
               <strong>{customer.phone}</strong>
             </div>
             <div className="account-profile-item">
-              <span className="meta-label">Estado</span>
-              <strong>Cliente recurrente</strong>
+              <span className="meta-label">Estado del perfil</span>
+              <strong>No verificado</strong>
             </div>
           </div>
         </article>
 
         <CtaPanel
-          actions={<a className="card-link" href={publicRoutes.dtf}>Volver al configurador DTF</a>}
+          actions={<a className="card-link" href={publicRoutes.dtf}>Volver al configurador</a>}
           className="account-notice-card"
-          description="Desde aqui puedes retomar pedidos, revisar archivos y volver al configurador principal."
-          label="Acceso rapido"
-          title="Tu cuenta queda conectada con el flujo de pedido."
+          description="Los datos del perfil y la actividad son de muestra. El acceso persistente a pedidos y archivos todavía está por implementar."
+          label="Prototipo local"
+          title="Estructura de cuenta en preparación."
         />
       </div>
 
       <section className="account-section">
-        <SectionHeader eyebrow="Resumen" title="Actividad reciente del cliente." />
+        <div id="cuenta-pedidos">
+          <SectionHeader eyebrow="Pedidos" title="Tu actividad reciente." />
+        </div>
         <div className="account-dashboard-grid">
           <article className="content-card account-link-card hover-lift" data-animate="panel" tabIndex={0}>
-            <h3>Pedidos guardados</h3>
-            <p>Aqui puedes revisar los pedidos registrados y retomar su seguimiento.</p>
-            <strong>{orders.length} pedidos</strong>
+            <h3>Pedidos de demostración</h3>
+            <p>Este contador procede del store local de ejemplo; no es un historial de pedidos de cliente.</p>
+            <strong>{orders.length} registros de muestra</strong>
           </article>
           <article className="content-card account-link-card hover-lift" data-animate="panel" tabIndex={0}>
-            <h3>Archivos vinculados</h3>
-            <p>Los archivos quedan vinculados a cada pedido para mantener el seguimiento claro.</p>
-            <strong>{uploadCount} archivos</strong>
+            <h3>Referencias de arte de muestra</h3>
+            <p>Solo se cuentan nombres del prototipo; no hay descarga privada ni acceso seguro implementado aquí.</p>
+            <strong>{artworkReferenceCount} referencias de muestra</strong>
           </article>
         </div>
       </section>
 
+      <section aria-labelledby="account-club-title" className="account-section" id="cuenta-club">
+        <SectionHeader eyebrow="RIDAOS Club" title="Una experiencia de fidelidad en preparación." />
+        <article className="content-card account-club-card">
+          <span className="status-badge status-warning">Aún no disponible</span>
+          <h3 id="account-club-title">Tu actividad podrá acompañarte entre pedidos.</h3>
+          <p>Estamos preparando el espacio del Club. El saldo, las recompensas y las condiciones aparecerán cuando exista una política comercial aprobada y un registro de movimientos verificable.</p>
+          <p className="account-club-card__note">Esta vista no calcula puntos, descuentos ni beneficios y no activa un programa de fidelidad.</p>
+        </article>
+      </section>
+
       <section className="account-section">
-        <SectionHeader eyebrow="Accesos rapidos" title="Panel listo para crecer." />
+        <SectionHeader eyebrow="Accesos del prototipo" title="Secciones disponibles para explorar." />
         <div className="account-dashboard-grid">
           {quickLinks.map((item) => (
             <article className="content-card account-link-card hover-lift" data-animate="panel" key={item.label} tabIndex={0}>
               <h3>{item.label}</h3>
-              <p>Acceso directo a la informacion principal de tu cuenta.</p>
+              <p>Vista de demostración; no modifica ni recupera datos reales.</p>
               <a className="card-link" href={item.href}>
                 Abrir
               </a>

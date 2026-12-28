@@ -19,6 +19,7 @@ export type ShippingMethod = {
   vatIncluded?: boolean
   includedPrice?: number
   taxablePrice?: number
+  requiresQuote?: boolean
 }
 
 export type CartRecommendation = {
@@ -28,6 +29,7 @@ export type CartRecommendation = {
   href: string
   priceLabel: string
   tag: string
+  catalogEntryId?: string
 }
 
 export type CartSummary = {

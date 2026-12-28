@@ -1,13 +1,13 @@
 import { cartRecommendations } from '../data/cartRecommendations'
 import { RecommendedProductCard } from '../../products/recommendations/RecommendedProductCard'
 import { usePublicationPolicy } from '../../../config/publicationContext'
-import { isPublicationNavigationItemAllowed } from '../../../config/publicationPolicy.mjs'
+import { useCartStore } from '../../../store/useCartStore'
+import { getVisibleCartRecommendations } from '../utils/cartRecommendationVisibility.mjs'
 
 export function CartRecommendations() {
   const publicationPolicy = usePublicationPolicy()
-  const visibleRecommendations = cartRecommendations.filter((recommendation) =>
-    isPublicationNavigationItemAllowed(recommendation, publicationPolicy),
-  )
+  const items = useCartStore((state) => state.items)
+  const visibleRecommendations = getVisibleCartRecommendations(cartRecommendations, publicationPolicy, items)
 
   if (!visibleRecommendations.length) return null
 

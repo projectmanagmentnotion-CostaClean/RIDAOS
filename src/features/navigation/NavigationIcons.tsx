@@ -11,6 +11,8 @@ export type NavigationIconName =
   | 'resources'
   | 'menu'
   | 'close'
+  | 'cart'
+  | 'account'
 
 type NavigationIconProps = Omit<SVGProps<SVGSVGElement>, 'name'> & {
   name: NavigationIconName
@@ -125,6 +127,21 @@ export function NavigationIcon({
         <svg {...sharedProps}>
           <path d="m7 7 10 10" />
           <path d="M17 7 7 17" />
+        </svg>
+      )
+    case 'cart':
+      return (
+        <svg {...sharedProps}>
+          <path d="M4.5 6.5h2l1.5 9.2a2 2 0 0 0 2 1.7h7.2a2 2 0 0 0 1.9-1.4l1.2-5.8H7" />
+          <circle cx="10" cy="19.5" r="1" />
+          <circle cx="17" cy="19.5" r="1" />
+        </svg>
+      )
+    case 'account':
+      return (
+        <svg {...sharedProps}>
+          <circle cx="12" cy="8" r="3.2" />
+          <path d="M5.2 19.3c.8-3.1 3.2-4.8 6.8-4.8s6 1.7 6.8 4.8" />
         </svg>
       )
     default:

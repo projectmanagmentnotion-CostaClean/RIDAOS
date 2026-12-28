@@ -1,7 +1,7 @@
 import type { ConfiguratorField } from '../../../types/product'
 import type { ArtworkProductRuleKey } from '../../../domain/storage'
 
-export type ProductOptionAssetStatus = 'required' | 'mock' | 'pending'
+export type ProductOptionAssetStatus = 'available' | 'required' | 'mock' | 'pending'
 
 export type ProductOptionAsset = {
   id: string

@@ -5,6 +5,8 @@ import { useOrderStore } from '../store/useOrderStore'
 import { useDtiGuestOrder } from '../features/dtf/useDtiGuestOrder'
 import { getDtiStatusLabel } from '../features/dtf/dtiOrderPresentation.mjs'
 import { usePublicationPolicy } from '../config/publicationContext'
+import { runtimeConfig } from '../config/runtime'
+import CommerceAccountOrdersPanel from '../features/account/components/CommerceAccountOrdersPanel'
 import './DtiOrders.css'
 
 const formatCurrency = (value: number) =>
@@ -29,7 +31,8 @@ function MisPedidos() {
     [orders],
   )
   const dti = useDtiGuestOrder()
-  const visibleOrders = dtiOnly ? [] : sortedOrders
+  const accountOrdersEnabled = runtimeConfig.commerceOrderStatusMode === 'qa'
+  const visibleOrders = dtiOnly || accountOrdersEnabled ? [] : sortedOrders
 
   return (
     <section className={`page account-page dti-orders-page${dtiOnly ? ' dti-only-orders' : ''}`}>
@@ -67,10 +70,17 @@ function MisPedidos() {
         </div>
       </article> : null}
 
+      {accountOrdersEnabled ? <CommerceAccountOrdersPanel /> : null}
+
       {dtiOnly && !dti.access ? <div className="dti-orders-empty"><span aria-hidden="true">—</span><h2>No hay pedidos vinculados</h2><p>El seguimiento de invitado solo muestra pedidos asociados a esta sesión de navegador.</p><p>Si cambiaste de dispositivo o borraste los datos de sesión, usa el acceso original del pedido.</p><a className="action-button action-link-button" href={publicRoutes.dtf}>Ir a DTI Innuro</a></div> : null}
-      {!dtiOnly ? <p className="inline-notice" role="note">
+      {!dtiOnly && !accountOrdersEnabled ? <p className="inline-notice" role="note">
         Los pedidos locales que aparecen a continuación son solo demostraciones; no representan operaciones reales.
       </p> : null}
+
+      {!dtiOnly && !accountOrdersEnabled && visibleOrders.length === 0 ? <div className="empty-state" role="status">
+        <h2>No hay registros de demostración</h2>
+        <p>Este navegador no tiene pedidos locales de ejemplo que mostrar.</p>
+      </div> : null}
 
       <div className="account-dashboard-grid order-grid">
         {visibleOrders.map((order) => (
@@ -78,10 +88,13 @@ function MisPedidos() {
             <div className="order-card-head">
               <div>
                 <p className="section-label">{order.id}</p>
-                <h3>{order.items[0]?.productName ?? 'Pedido'}</h3>
+                <h3>{order.items.length === 1 ? order.items[0]?.productName ?? 'Pedido' : `${order.items.length} productos`}</h3>
               </div>
               <span className={`status-badge status-${order.status}`}>{getMockLifecycleLabel(order.status)}</span>
             </div>
+            {order.items.length > 1 ? <ul className="order-card-lines">
+              {order.items.map((item) => <li key={`${order.id}-${item.id}`}>{item.productName}{item.lineQuantity && item.lineQuantity > 1 ? ` · ${item.lineQuantity} unidades` : ''}</li>)}
+            </ul> : null}
             <div className="order-meta-grid">
               <p>Fecha: {formatDate(order.createdAt)}</p>
               <p>Total: {formatCurrency(order.total)}</p>

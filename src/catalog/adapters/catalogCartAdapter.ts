@@ -3,6 +3,8 @@ import type { CartItem } from '../../types/ecommerce'
 import type { CatalogEntry, ConfiguratorField } from '../../types/product'
 import type { CatalogPricingResult } from './catalogPricingAdapter'
 import type { ArtworkPreviewSummary, ArtworkReferenceAcceptance } from '../../domain/storage'
+import { captureCatalogConfiguration } from '../../features/cart/utils/catalogCartConfiguration.mjs'
+import { createCatalogCartId } from '../../features/cart/utils/catalogCartIdentity.mjs'
 
 type UploadMeta = {
   fileName?: string
@@ -73,15 +75,17 @@ function buildSummary(entry: CatalogEntry, config: ConfigState) {
 }
 
 export function createCatalogCartItem(entry: CatalogEntry, config: ConfigState, pricing: CatalogPricingResult, uploadMeta?: UploadMeta): CartItem {
-  const itemId = `${entry.category}-${Date.now()}`
+  const itemId = createCatalogCartId(entry.category)
   const notes = uploadMeta?.notes ?? config.notes?.trim() ?? ''
   const fileName = uploadMeta?.fileName ?? config.file ?? 'Sin archivo adjunto'
 
   return {
     id: itemId,
+    catalogEntryId: entry.id,
     productType: mapProductType(entry),
     productName: entry.name,
     configuration: {
+      options: captureCatalogConfiguration(config),
       quantity: config.quantity ? Number(config.quantity) : undefined,
       areaM2: config.area ? Number(config.area) : undefined,
       meters: config.meters ? Number(config.meters) : undefined,
@@ -98,10 +102,10 @@ export function createCatalogCartItem(entry: CatalogEntry, config: ConfigState, 
       extras: 0,
       total: pricing.total,
       quoteRequired: pricing.quoteRequired,
-      vatIncluded: entry.id === 'dtf-metro',
+      vatIncluded: pricing.vatIncluded ?? entry.id === 'dtf-metro',
     },
     artwork: {
-      id: `upload-${Date.now()}`,
+      id: `upload-${itemId}`,
       itemId,
       fileName,
       fileType: uploadMeta?.fileType ?? 'text/plain',

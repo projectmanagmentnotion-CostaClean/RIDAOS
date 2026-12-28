@@ -138,7 +138,17 @@ function MiCuenta() {
                 <h2>Pedidos vinculados</h2>
                 <p>Solo aparecen referencias vinculadas por el sistema autorizado. No se muestran estados, importes ni archivos aquí.</p>
                 {orders.length ? (
-                  <ul className="hint-list">{orders.map((order) => <li key={`${order.source_order_ref}-${order.linked_at}`}>DTI · {order.source_order_ref}</li>)}</ul>
+                  <ul className="hint-list account-linked-orders">{orders.map((order) => {
+                    const guestAccessMatches = dti.access?.orderId === order.source_order_ref
+                    return (
+                      <li className="account-linked-order" key={`${order.source_order_ref}-${order.linked_at}`}>
+                        <span>DTI · {order.source_order_ref}</span>
+                        {guestAccessMatches
+                          ? <a href={publicRoutes.detallePedido}>Abrir seguimiento</a>
+                          : <span className="account-linked-order__status">Acceso de seguimiento no vinculado a esta sesión</span>}
+                      </li>
+                    )
+                  })}</ul>
                 ) : <p>Aún no hay referencias asociadas a esta cuenta QA.</p>}
               </article>
               <button className="action-button action-button-muted" onClick={() => void handleSignOut()} type="button">Cerrar sesión</button>

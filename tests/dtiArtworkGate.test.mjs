@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { dtiArtworkCanEnterCart, dtiArtworkFileWasAccepted, dtiOrderCanRetryArtwork } from '../src/features/dtf/dtiArtworkGate.mjs'
+import { dtiArtworkCanEnterCart, dtiArtworkFileWasAccepted, dtiArtworkRecoveryFileAllowed, dtiOrderCanRetryArtwork } from '../src/features/dtf/dtiArtworkGate.mjs'
 
 const file = { name: 'qa-artwork.png' }
 
@@ -17,6 +17,17 @@ test('DTI acceptance is bound to the selected File instance', () => {
   assert.equal(dtiArtworkFileWasAccepted(file, file), true)
   assert.equal(dtiArtworkFileWasAccepted(replacement, file), false)
   assert.equal(dtiArtworkFileWasAccepted(null, file), false)
+})
+
+test('DTI checkout recovery accepts only non-empty artwork formats handled by the upload flow', () => {
+  for (const extension of ['png', 'pdf', 'ai', 'psd', 'svg', 'cdr']) {
+    assert.equal(dtiArtworkRecoveryFileAllowed({ name: `design.${extension}`, size: 12 }), true)
+    assert.equal(dtiArtworkRecoveryFileAllowed({ name: `design.${extension.toUpperCase()}`, size: 12 }), true)
+  }
+  assert.equal(dtiArtworkRecoveryFileAllowed({ name: 'design.exe', size: 12 }), false)
+  assert.equal(dtiArtworkRecoveryFileAllowed({ name: 'design.png', size: 0 }), false)
+  assert.equal(dtiArtworkRecoveryFileAllowed({ name: '.pdf', size: 12 }), false)
+  assert.equal(dtiArtworkRecoveryFileAllowed(null), false)
 })
 
 test('DTI artwork retry stays available only while the order accepts file changes', () => {

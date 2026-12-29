@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { isAllowedSupabaseRuntimeUrl, isPublicSupabaseKey, resolveCustomerAuthMethodsMode } from '../src/infrastructure/supabase/authRuntimeConfig.mjs'
+import { buildCustomerAuthRedirectUrl, isAllowedSupabaseRuntimeUrl, isPublicSupabaseKey, resolveCustomerAuthMethodsMode } from '../src/infrastructure/supabase/authRuntimeConfig.mjs'
 import { toCustomerAuthSession } from '../src/infrastructure/supabase/authSession.mjs'
 
 test('Supabase browser auth is limited to the exact QA project and local Supabase', () => {
@@ -22,6 +22,20 @@ test('customer passwordless and Google methods stay disabled outside the exact W
   assert.equal(resolveCustomerAuthMethodsMode('enabled', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co'), 'disabled')
   assert.equal(resolveCustomerAuthMethodsMode('qa', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co.attacker.invalid'), 'disabled')
   assert.equal(resolveCustomerAuthMethodsMode('qa', 'supabase', 'https://user@hwkkuhsbizcqsakxahyk.supabase.co'), 'disabled')
+})
+
+test('customer password recovery and Google redirect use an exact HTTPS app origin only in Web QA', () => {
+  assert.equal(
+    buildCustomerAuthRedirectUrl('https://commerce-preview.vercel.app', 'qa', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co'),
+    'https://commerce-preview.vercel.app/#/mi-cuenta',
+  )
+  assert.equal(
+    buildCustomerAuthRedirectUrl('http://localhost:5173', 'qa', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co'),
+    'http://localhost:5173/#/mi-cuenta',
+  )
+  assert.throws(() => buildCustomerAuthRedirectUrl('https://commerce-preview.vercel.app', 'qa', 'supabase', 'https://uzldkpnenmfjfwqfkhre.supabase.co'))
+  assert.throws(() => buildCustomerAuthRedirectUrl('http://commerce-preview.vercel.app', 'qa', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co'))
+  assert.throws(() => buildCustomerAuthRedirectUrl('https://commerce-preview.vercel.app/path', 'qa', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co'))
 })
 
 test('browser auth accepts only publishable or legacy anon keys', () => {

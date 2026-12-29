@@ -12,6 +12,9 @@ export default function AuthAccessPanel() {
   const [code, setCode] = useState('')
   const [codeRequested, setCodeRequested] = useState(false)
   const [method, setMethod] = useState<'password' | 'code'>('password')
+  const [flow, setFlow] = useState<'sign-in' | 'recovery' | 'set-password'>('sign-in')
+  const [newPassword, setNewPassword] = useState('')
+  const [passwordConfirmation, setPasswordConfirmation] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [ready, setReady] = useState(runtimeConfig.authMode !== 'supabase')
@@ -22,8 +25,12 @@ export default function AuthAccessPanel() {
     let unsubscribe: () => void = () => undefined
     void Promise.resolve().then(() => {
       if (!active) return null
-      unsubscribe = repository.onSessionChange((nextSession) => {
+      unsubscribe = repository.onSessionChange((nextSession, event) => {
         if (active) setSession(nextSession)
+        if (active && event === 'PASSWORD_RECOVERY') {
+          setFlow('set-password')
+          setMessage('Enlace validado. Elige una contraseña nueva para tu cuenta.')
+        }
       })
       return repository.getSession()
     }).then((nextSession) => {
@@ -83,7 +90,7 @@ export default function AuthAccessPanel() {
     } catch {
       setCodeRequested(true)
       setCode('')
-      setMessage('No se pudo solicitar el acceso. Comprueba el correo o inténtalo más tarde.')
+      setMessage('Si el correo está autorizado y el servicio de acceso está disponible, recibirás un código temporal.')
     } finally {
       setBusy(false)
     }
@@ -118,6 +125,49 @@ export default function AuthAccessPanel() {
     }
   }
 
+  async function handlePasswordRecovery(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setMessage('')
+    try {
+      await repository.requestPasswordRecovery({ email })
+      setFlow('sign-in')
+      setMessage('Si el correo corresponde a una cuenta y el servicio está disponible, recibirás instrucciones para recuperar el acceso.')
+    } catch {
+      setMessage('No se pudo solicitar la recuperación. Comprueba el correo e inténtalo más tarde.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handlePasswordUpdate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy) return
+    if (newPassword.length < 8) {
+      setMessage('La contraseña debe tener al menos ocho caracteres.')
+      return
+    }
+    if (newPassword !== passwordConfirmation) {
+      setMessage('Las contraseñas no coinciden.')
+      return
+    }
+    setBusy(true)
+    setMessage('')
+    try {
+      const nextSession = await repository.updatePassword({ password: newPassword })
+      setSession(nextSession)
+      setNewPassword('')
+      setPasswordConfirmation('')
+      setFlow('sign-in')
+      setMessage('Contraseña actualizada. Tu sesión se ha conservado en este dispositivo.')
+    } catch {
+      setMessage('No se pudo actualizar la contraseña. El enlace puede haber caducado; solicita uno nuevo.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <section aria-labelledby="account-auth-title" className="auth-access-panel">
       <div>
@@ -130,6 +180,20 @@ export default function AuthAccessPanel() {
         <p className="inline-notice" role="status">El acceso real está desactivado en este entorno. No se ha iniciado sesión.</p>
       ) : !ready ? (
         <p aria-live="polite" className="inline-notice" role="status">Comprobando sesión…</p>
+      ) : flow === 'set-password' ? (
+        <form className="auth-access-panel__form" onSubmit={(event) => void handlePasswordUpdate(event)}>
+          <label className="field-group" htmlFor="account-auth-new-password">
+            <span className="field-label">Nueva contraseña</span>
+            <input autoComplete="new-password" className="form-input" id="account-auth-new-password" minLength={8} onChange={(event) => setNewPassword(event.target.value)} required type="password" value={newPassword} />
+          </label>
+          <label className="field-group" htmlFor="account-auth-password-confirmation">
+            <span className="field-label">Repite la contraseña</span>
+            <input autoComplete="new-password" className="form-input" id="account-auth-password-confirmation" minLength={8} onChange={(event) => setPasswordConfirmation(event.target.value)} required type="password" value={passwordConfirmation} />
+          </label>
+          <button className="primary-button" disabled={busy || newPassword.length < 8 || !passwordConfirmation} type="submit">
+            {busy ? 'Actualizando…' : 'Guardar contraseña nueva'}
+          </button>
+        </form>
       ) : session.status === 'authenticated' ? (
         <div className="auth-access-panel__session">
           <p>Sesión iniciada como <strong>{session.user.email}</strong>.</p>
@@ -139,6 +203,18 @@ export default function AuthAccessPanel() {
         </div>
       ) : (
         <div className="auth-access-panel__methods">
+          {flow === 'recovery' ? (
+            <form className="auth-access-panel__form" onSubmit={(event) => void handlePasswordRecovery(event)}>
+              <p>Te enviaremos instrucciones de recuperación si el correo pertenece a una cuenta y el servicio de acceso está disponible.</p>
+              <label className="field-group" htmlFor="account-auth-recovery-email">
+                <span className="field-label">Correo electrónico</span>
+                <input autoComplete="email" className="form-input" id="account-auth-recovery-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
+              </label>
+              <button className="primary-button" disabled={busy || !email} type="submit">{busy ? 'Enviando…' : 'Solicitar recuperación'}</button>
+              <button className="secondary-button" disabled={busy} onClick={() => { setFlow('sign-in'); setMessage('') }} type="button">Volver al acceso</button>
+            </form>
+          ) : (
+            <>
           {runtimeConfig.customerAuthMethodsMode === 'qa' ? (
             <div aria-label="Método de acceso" className="auth-access-panel__method-switch" role="group">
               <button aria-pressed={method === 'password'} className="secondary-button" disabled={busy} onClick={() => { setMethod('password'); setCodeRequested(false); setMessage('') }} type="button">Contraseña</button>
@@ -147,17 +223,18 @@ export default function AuthAccessPanel() {
           ) : null}
           {method === 'password' ? (
             <form className="auth-access-panel__form" onSubmit={(event) => void handleSignIn(event)}>
-          <label className="field-group" htmlFor="account-auth-email">
-            <span className="field-label">Correo electrónico</span>
-            <input autoComplete="username" className="form-input" id="account-auth-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
-          </label>
-          <label className="field-group" htmlFor="account-auth-password">
-            <span className="field-label">Contraseña</span>
-            <input autoComplete="current-password" className="form-input" id="account-auth-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
-          </label>
-          <button className="primary-button" disabled={busy || !email || !password} type="submit">
-            {busy ? 'Accediendo…' : 'Iniciar sesión'}
-          </button>
+              <label className="field-group" htmlFor="account-auth-email">
+                <span className="field-label">Correo electrónico</span>
+                <input autoComplete="username" className="form-input" id="account-auth-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
+              </label>
+              <label className="field-group" htmlFor="account-auth-password">
+                <span className="field-label">Contraseña</span>
+                <input autoComplete="current-password" className="form-input" id="account-auth-password" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
+              </label>
+              <button className="primary-button" disabled={busy || !email || !password} type="submit">
+                {busy ? 'Accediendo…' : 'Iniciar sesión'}
+              </button>
+          {runtimeConfig.customerAuthMethodsMode === 'qa' ? <button className="secondary-button" disabled={busy || !email} onClick={() => { setFlow('recovery'); setMessage('') }} type="button">¿Olvidaste la contraseña?</button> : null}
             </form>
           ) : (
             <form className="auth-access-panel__form" onSubmit={(event) => void (codeRequested ? handleVerifyCode(event) : handleRequestCode(event))}>
@@ -180,6 +257,8 @@ export default function AuthAccessPanel() {
           {runtimeConfig.customerAuthMethodsMode === 'qa' ? (
             <button className="secondary-button auth-access-panel__google" disabled={busy} onClick={() => void handleGoogleSignIn()} type="button">Continuar con Google</button>
           ) : null}
+            </>
+          )}
         </div>
       )}
       {message ? <p aria-live="polite" className="auth-access-panel__message" role="status">{message}</p> : null}

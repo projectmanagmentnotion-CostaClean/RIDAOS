@@ -28,6 +28,12 @@ export const mockAuthRepository: AuthRepository = {
   async signInWithGoogle() {
     throw new Error('Google authentication is disabled in this environment.')
   },
+  async requestPasswordRecovery() {
+    throw new Error('Password recovery is disabled in this environment.')
+  },
+  async updatePassword() {
+    throw new Error('Password updates are disabled in this environment.')
+  },
   async signOut() {
     return
   },

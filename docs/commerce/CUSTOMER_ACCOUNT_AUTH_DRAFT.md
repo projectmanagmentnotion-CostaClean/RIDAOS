@@ -4,11 +4,12 @@ Estado: diseño y flujo de autenticación en código QA; proveedor, variables y 
 
 ## Estado comprobado del repositorio
 
-- `AuthRepository` ofrece sesión, acceso por contraseña, solicitud y verificación de código temporal por correo, OAuth con Google y cierre de sesión.
+- `AuthRepository` ofrece sesión, acceso por contraseña, solicitud y verificación de código temporal por correo, recuperación/actualización de contraseña, OAuth con Google y cierre de sesión.
 - El cliente Supabase aplica PKCE, persiste/renueva la sesión y acepta solo los proyectos QA exactos aprobados o Supabase local.
-- Los métodos por código y Google se muestran únicamente cuando `VITE_RIDAOS_AUTH_METHODS_MODE=qa`, `VITE_RIDAOS_AUTH_MODE=supabase` y `VITE_SUPABASE_URL` es el proyecto Ridaos Web QA exacto.
+- Los métodos por código, Google y recuperación se muestran únicamente cuando `VITE_RIDAOS_AUTH_METHODS_MODE=qa`, `VITE_RIDAOS_AUTH_MODE=supabase` y `VITE_SUPABASE_URL` es el proyecto Ridaos Web QA exacto.
 - El acceso por código usa `shouldCreateUser: false` y un código de seis cifras. El fallo de solicitud usa un mensaje genérico y no añade cuentas. Google solicita scopes predeterminados y retorna al origen del sitio.
-- La bandera no está configurada en Vercel y la interfaz continúa apagada en Preview. Los intentos remotos, SMTP, plantillas OTP, callback OAuth y usuarios QA reales no se han probado.
+- La recuperación solicita un retorno HTTPS de origen exacto a `/#/mi-cuenta`; el cliente solo muestra el formulario de nueva contraseña al recibir el evento Auth `PASSWORD_RECOVERY`, no por un parámetro de URL libre. La sesión se conserva con PKCE del cliente Supabase.
+- La bandera no está configurada en Vercel y la interfaz continúa apagada en Preview. Los intentos remotos, SMTP, plantillas OTP, callback de recuperación/OAuth y usuarios QA reales no se han probado.
 - Las lecturas de historial, archivos y aceptaciones conservan sus propios controles opt-in de QA y ownership. La identidad Auth por sí sola no concede rol ni acceso a pedidos.
 - La página general de cuenta lee stores locales con datos de demostración. La página DTI-only usa un acceso de invitado y consulta sus pedidos por el contrato DTI; ese token no es una sesión de cliente.
 - El login/refresh de operaciones DTI es para personal, en `sessionStorage` y con permisos propios. No debe reutilizarse para clientes.
@@ -18,7 +19,7 @@ Estado: diseño y flujo de autenticación en código QA; proveedor, variables y 
 
 | Opción | Ventaja | Riesgo / trabajo | Estado propuesto |
 | --- | --- | --- | --- |
-| Contraseña por email | Flujo conocido y ahora disponible en el repositorio Supabase QA | Recuperación, soporte, callback y pruebas de sesión siguen pendientes | Disponible detrás de Auth QA; no habilitar públicamente |
+| Contraseña por email | Flujo de inicio, recuperación y cambio de contraseña en repositorio Supabase QA | Soporte, redirect allowlist, expiración y pruebas de sesión siguen pendientes | Disponible detrás de Auth QA; no habilitar públicamente |
 | Código de un solo uso por email | Reduce contraseñas y sirve para comprar desde móvil | Requiere plantilla Auth que emita `{{ .Token }}`, transporte disponible, límites antiabuso, expiración y gestión de reenvío | Flujo local implementado, apagado; primero configurar y verificar en Web QA |
 | Google OAuth | Menos fricción para quien lo use | Configuración de proveedor, redirect URI del sitio, revisión de scopes y fallback | Botón e intercambio OAuth implementados detrás de la misma bandera QA; proveedor Google no está configurado |
 | Compra invitada | Evita obligar a crear cuenta antes de pagar | Recuperación y vínculo de archivos/pedidos exigen credencial de invitado protegida | Mantener separada; no asociar por coincidencia de email |
@@ -37,10 +38,10 @@ No se toma una decisión final de proveedor ni se habilita Auth real en este inc
 
 ## Próximos pasos de QA, sin habilitar la experiencia pública
 
-- Configurar solo en Web QA la plantilla de código OTP y redirect URI/cliente Google; mantener fuera el proyecto DTI y Production.
+- Configurar solo en Web QA la plantilla de código OTP y redirect URI/cliente Google; comprobar además Redirect URLs de recuperación. Mantener fuera el proyecto DTI y Production.
 - Definir contratos de `customer_profile`, direcciones y ownership con el diseño universal de pedidos antes de proponer una migración.
 - Especificar bloqueo por abuso/rate limit, límites de OTP, expiración, recuperación, borrado/exportación y revocación de sesión.
-- Verificar rate limit, expiración, rechazo de correo no autorizado, callback PKCE, logout, sesión y ownership con cuentas sintéticas de Web QA.
+- Verificar rate limit, expiración, rechazo de correo no autorizado, callback PKCE de OTP/Google/recuperación, cambio de contraseña, logout, sesión y ownership con cuentas sintéticas de Web QA.
 - Revisión legal/privacidad y aprobación del proveedor de email preceden a activar OTP o Google.
 
 ## Seguridad y alcance

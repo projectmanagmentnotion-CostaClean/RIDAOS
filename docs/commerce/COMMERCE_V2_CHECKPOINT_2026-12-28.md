@@ -104,3 +104,14 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - No se modificaron variables de Vercel, Auth/SMTP/templates de Supabase, proveedores OAuth, usuarios ni datos remotos. El flag sigue sin configurar; no se enviaron correos ni se intentó OAuth remoto. La configuración de plantilla OTP, proveedor Google, límites/rate limiting y el recorrido PKCE requieren validación en Web QA antes de activar la interfaz.
 - Sin cambios en Production, main, DTI QA, Stripe, Brevo, DNS o políticas de publicación. La rama candidata de Commerce V2 permanece separada.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-qa-methods.md`.
+
+## Continuidad — 2026-12-29 (recuperación de acceso de cliente en Web QA)
+
+- El repositorio de Auth agrega solicitud de recuperación y actualización de contraseña. El destino se construye desde el origen actual con HTTPS obligatorio fuera de localhost y se rechaza si el modo no es QA o la URL de Supabase no coincide con Web QA.
+- La interfaz solo ofrece recuperar acceso con la compuerta de métodos QA. El formulario de contraseña nueva se abre por el evento oficial `PASSWORD_RECOVERY` de Supabase Auth; una URL/fragmento arbitrario no habilita ese estado. Las respuestas de solicitud no revelan si el correo existe.
+- La contraseña tiene validación mínima de ocho caracteres y confirmación de coincidencia. El transporte de Auth no se configuró ni llamó; el enlace, su lista de retorno y el cambio de contraseña siguen sin prueba remota.
+- Pruebas focalizadas ampliadas dentro de la suite completa: **352/352 PASS**. `npm run lint`: PASS. `npm run build`: PASS (560 módulos). `git diff --check`: PASS con avisos LF/CRLF.
+- La interfaz continúa apagada porque `VITE_RIDAOS_AUTH_METHODS_MODE=qa` no está configurado. No se crearon usuarios ni se solicitó correo. Sin cambios remotos, Production, main o DTI QA.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-recovery.md`.
+- Confirmación de esta continuación: checkout local `feat/ridaos-commerce-v2` estaba en `730587a`; la referencia remota leída por API estaba en `f18ac18`, pero el fetch Git por terminal falla por DNS y no se cambió esa referencia. En el árbol de trabajo, `npm test` pasó **351/351**, ESLint y TypeScript/Vite build (560 módulos) pasaron, y `git diff --check` quedó limpio salvo avisos LF/CRLF.
+- Los métodos OTP y Google siguen apagados en Preview porque no existe la variable de habilitación ni la configuración de Web QA/plantilla/proveedor. No se envió ningún correo ni se inició OAuth. La cuenta comercial solo podrá exponer esos botones tras la compuerta exacta QA; producción y DTI permanecen fuera del alcance.

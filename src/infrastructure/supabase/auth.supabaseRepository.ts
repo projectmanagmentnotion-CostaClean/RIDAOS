@@ -1,10 +1,26 @@
 import type { AuthRepository } from '../../domain/auth/auth.repository'
 import { toCustomerAuthSession } from './authSession.mjs'
+import { buildCustomerAuthRedirectUrl } from './authRuntimeConfig.mjs'
 import { getSupabaseClient } from './supabaseClient'
 
 function requireAuthSuccess(error: { message?: string } | null) {
   if (!error) return
   throw new Error('No se pudo completar el acceso. Revisa tus datos e inténtalo de nuevo.')
+}
+
+const env = import.meta.env as ImportMetaEnv & {
+  VITE_RIDAOS_AUTH_MODE?: string
+  VITE_RIDAOS_AUTH_METHODS_MODE?: string
+  VITE_SUPABASE_URL?: string
+}
+
+function getCustomerAuthRedirectUrl() {
+  return buildCustomerAuthRedirectUrl(
+    window.location.origin,
+    env.VITE_RIDAOS_AUTH_METHODS_MODE ?? '',
+    env.VITE_RIDAOS_AUTH_MODE ?? '',
+    env.VITE_SUPABASE_URL,
+  )
 }
 
 export const supabaseAuthRepository: AuthRepository = {
@@ -47,20 +63,33 @@ export const supabaseAuthRepository: AuthRepository = {
     return toCustomerAuthSession(data.user)
   },
   async signInWithGoogle() {
-    const redirectTo = new URL('/', window.location.origin).toString()
     const { error } = await getSupabaseClient().auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo },
+      options: { redirectTo: getCustomerAuthRedirectUrl() },
     })
     requireAuthSuccess(error)
+  },
+  async requestPasswordRecovery(input) {
+    const email = input.email.trim().toLowerCase()
+    if (!email) throw new Error('Introduce un correo electrónico válido.')
+    const { error } = await getSupabaseClient().auth.resetPasswordForEmail(email, {
+      redirectTo: getCustomerAuthRedirectUrl(),
+    })
+    requireAuthSuccess(error)
+  },
+  async updatePassword(input) {
+    if (!input.password || input.password.length < 8) throw new Error('La contraseña debe tener al menos ocho caracteres.')
+    const { data, error } = await getSupabaseClient().auth.updateUser({ password: input.password })
+    requireAuthSuccess(error)
+    return toCustomerAuthSession(data.user)
   },
   async signOut() {
     const { error } = await getSupabaseClient().auth.signOut({ scope: 'local' })
     requireAuthSuccess(error)
   },
   onSessionChange(listener) {
-    const { data } = getSupabaseClient().auth.onAuthStateChange((_event, session) => {
-      listener(toCustomerAuthSession(session?.user))
+    const { data } = getSupabaseClient().auth.onAuthStateChange((event, session) => {
+      listener(toCustomerAuthSession(session?.user), event)
     })
     return () => data.subscription.unsubscribe()
   },

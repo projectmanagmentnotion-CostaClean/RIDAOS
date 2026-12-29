@@ -33,6 +33,24 @@ export function resolveCustomerAuthMethodsMode(value, authMode, supabaseUrl) {
   }
 }
 
+export function buildCustomerAuthRedirectUrl(origin, methodsMode, authMode, supabaseUrl) {
+  if (resolveCustomerAuthMethodsMode(methodsMode, authMode, supabaseUrl) !== 'qa') {
+    throw new Error('Customer authentication redirects are disabled outside Web QA.')
+  }
+  let base
+  try {
+    base = new URL(origin)
+  } catch {
+    throw new Error('Customer authentication requires a valid application origin.')
+  }
+  const localHttp = base.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(base.hostname)
+  if (base.protocol !== 'https:' && !localHttp) throw new Error('Customer authentication requires HTTPS.')
+  if (base.username || base.password || base.search || base.hash || !['', '/'].includes(base.pathname)) {
+    throw new Error('Customer authentication requires the exact application origin.')
+  }
+  return new URL('/#/mi-cuenta', base.origin).toString()
+}
+
 function decodeJwtPayload(token) {
   try {
     const payload = token.split('.')[1]

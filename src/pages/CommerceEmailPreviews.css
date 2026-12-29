@@ -43,7 +43,8 @@
 
 .commerce-email-preview-frame-wrap {
   min-width: 0;
-  overflow: hidden;
+  max-width: 100%;
+  overflow: auto;
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, .2));
   border-radius: 18px;
   background: #f3f4f1;
@@ -52,10 +53,22 @@
 
 .commerce-email-preview-frame {
   display: block;
-  width: 100%;
+  width: 600px;
+  max-width: 100%;
   min-height: 620px;
   border: 0;
   background: #f3f4f1;
+}
+
+.commerce-email-preview-frame-wrap.is-mobile .commerce-email-preview-frame {
+  width: 390px;
+  max-width: none;
+  min-height: 560px;
+}
+
+.commerce-email-preview-frame-wrap.is-desktop .commerce-email-preview-frame {
+  width: 600px;
+  max-width: none;
 }
 
 .commerce-email-preview-text {
@@ -78,14 +91,6 @@
 @media (max-width: 760px) {
   .commerce-email-previews .commerce-email-preview-workspace {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .commerce-email-preview-frame-wrap {
-    grid-row: 2;
-  }
-
-  .commerce-email-preview-frame {
-    min-height: 560px;
   }
 
   .commerce-email-preview-text {

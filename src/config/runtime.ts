@@ -1,4 +1,5 @@
 import { resolveCommerceArtworkAcceptanceMode, resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../features/account/commerceOrderStatusRuntime.mjs'
+import { resolveCustomerAuthMethodsMode } from '../infrastructure/supabase/authRuntimeConfig.mjs'
 
 export type DataMode = 'mock' | 'supabase'
 export type AuthMode = 'none' | 'supabase'
@@ -11,6 +12,7 @@ export type CommerceArtworkAcceptanceMode = 'disabled' | 'qa'
 type RuntimeConfig = {
   dataMode: DataMode
   authMode: AuthMode
+  customerAuthMethodsMode: 'disabled' | 'qa'
   paymentsMode: PaymentsMode
   adminMode: AdminMode
   commerceOrderStatusMode: CommerceOrderStatusMode
@@ -21,6 +23,7 @@ type RuntimeConfig = {
 const env = import.meta.env as ImportMetaEnv & {
   VITE_RIDAOS_DATA_MODE?: string
   VITE_RIDAOS_AUTH_MODE?: string
+  VITE_RIDAOS_AUTH_METHODS_MODE?: string
   VITE_RIDAOS_PAYMENTS_MODE?: string
   VITE_RIDAOS_ADMIN_MODE?: string
   VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE?: string
@@ -47,6 +50,11 @@ function resolveAdminMode(value: string | undefined): AdminMode {
 }
 
 const authMode = resolveAuthMode(env.VITE_RIDAOS_AUTH_MODE)
+const customerAuthMethodsMode = resolveCustomerAuthMethodsMode(
+  env.VITE_RIDAOS_AUTH_METHODS_MODE,
+  authMode,
+  env.VITE_SUPABASE_URL,
+)
 const commerceOrderStatusMode = resolveCommerceOrderStatusMode(
   env.VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE,
   authMode,
@@ -57,6 +65,7 @@ const commerceOrderStatusMode = resolveCommerceOrderStatusMode(
 export const runtimeConfig: RuntimeConfig = {
   dataMode: resolveDataMode(env.VITE_RIDAOS_DATA_MODE),
   authMode,
+  customerAuthMethodsMode,
   paymentsMode: resolvePaymentsMode(env.VITE_RIDAOS_PAYMENTS_MODE),
   adminMode: resolveAdminMode(env.VITE_RIDAOS_ADMIN_MODE),
   commerceOrderStatusMode,

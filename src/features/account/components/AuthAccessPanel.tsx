@@ -9,6 +9,9 @@ export default function AuthAccessPanel() {
   const [session, setSession] = useState<AuthSession>({ status: 'anonymous', user: null })
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [code, setCode] = useState('')
+  const [codeRequested, setCodeRequested] = useState(false)
+  const [method, setMethod] = useState<'password' | 'code'>('password')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [ready, setReady] = useState(runtimeConfig.authMode !== 'supabase')
@@ -67,6 +70,54 @@ export default function AuthAccessPanel() {
     }
   }
 
+  async function handleRequestCode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setMessage('')
+    try {
+      await repository.requestEmailCode({ email })
+      setCodeRequested(true)
+      setCode('')
+      setMessage('Si el correo está autorizado y el servicio de acceso está disponible, recibirás un código temporal.')
+    } catch {
+      setCodeRequested(true)
+      setCode('')
+      setMessage('No se pudo solicitar el acceso. Comprueba el correo o inténtalo más tarde.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleVerifyCode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setMessage('')
+    try {
+      const nextSession = await repository.verifyEmailCode({ email, code })
+      setSession(nextSession)
+      setCode('')
+      if (nextSession.status !== 'authenticated') setMessage('No se pudo validar el código. Solicita otro e inténtalo de nuevo.')
+    } catch {
+      setMessage('El código no es válido o ha caducado. Solicita otro e inténtalo de nuevo.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    if (busy) return
+    setBusy(true)
+    setMessage('')
+    try {
+      await repository.signInWithGoogle()
+    } catch {
+      setMessage('No se pudo iniciar el acceso con Google en este entorno.')
+      setBusy(false)
+    }
+  }
+
   return (
     <section aria-labelledby="account-auth-title" className="auth-access-panel">
       <div>
@@ -87,7 +138,15 @@ export default function AuthAccessPanel() {
           </button>
         </div>
       ) : (
-        <form className="auth-access-panel__form" onSubmit={(event) => void handleSignIn(event)}>
+        <div className="auth-access-panel__methods">
+          {runtimeConfig.customerAuthMethodsMode === 'qa' ? (
+            <div aria-label="Método de acceso" className="auth-access-panel__method-switch" role="group">
+              <button aria-pressed={method === 'password'} className="secondary-button" disabled={busy} onClick={() => { setMethod('password'); setCodeRequested(false); setMessage('') }} type="button">Contraseña</button>
+              <button aria-pressed={method === 'code'} className="secondary-button" disabled={busy} onClick={() => { setMethod('code'); setMessage('') }} type="button">Código por correo</button>
+            </div>
+          ) : null}
+          {method === 'password' ? (
+            <form className="auth-access-panel__form" onSubmit={(event) => void handleSignIn(event)}>
           <label className="field-group" htmlFor="account-auth-email">
             <span className="field-label">Correo electrónico</span>
             <input autoComplete="username" className="form-input" id="account-auth-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
@@ -99,7 +158,29 @@ export default function AuthAccessPanel() {
           <button className="primary-button" disabled={busy || !email || !password} type="submit">
             {busy ? 'Accediendo…' : 'Iniciar sesión'}
           </button>
-        </form>
+            </form>
+          ) : (
+            <form className="auth-access-panel__form" onSubmit={(event) => void (codeRequested ? handleVerifyCode(event) : handleRequestCode(event))}>
+              <label className="field-group" htmlFor="account-auth-code-email">
+                <span className="field-label">Correo electrónico</span>
+                <input autoComplete="email" className="form-input" id="account-auth-code-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
+              </label>
+              {codeRequested ? (
+                <label className="field-group" htmlFor="account-auth-code">
+                  <span className="field-label">Código temporal de seis cifras</span>
+                  <input autoComplete="one-time-code" className="form-input" id="account-auth-code" inputMode="numeric" maxLength={6} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} pattern="[0-9]{6}" required type="text" value={code} />
+                </label>
+              ) : null}
+              <button className="primary-button" disabled={busy || !email || (codeRequested && code.length !== 6)} type="submit">
+                {busy ? 'Procesando…' : codeRequested ? 'Validar código' : 'Solicitar código'}
+              </button>
+              {codeRequested ? <button className="secondary-button" disabled={busy} onClick={() => { setCodeRequested(false); setCode(''); setMessage('') }} type="button">Usar otro correo</button> : null}
+            </form>
+          )}
+          {runtimeConfig.customerAuthMethodsMode === 'qa' ? (
+            <button className="secondary-button auth-access-panel__google" disabled={busy} onClick={() => void handleGoogleSignIn()} type="button">Continuar con Google</button>
+          ) : null}
+        </div>
       )}
       {message ? <p aria-live="polite" className="auth-access-panel__message" role="status">{message}</p> : null}
     </section>

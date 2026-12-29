@@ -29,6 +29,31 @@ export const supabaseAuthRepository: AuthRepository = {
     requireAuthSuccess(error)
     return toCustomerAuthSession(data.user)
   },
+  async requestEmailCode(input) {
+    const email = input.email.trim().toLowerCase()
+    if (!email) throw new Error('Introduce un correo electrónico válido.')
+    const { error } = await getSupabaseClient().auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: false },
+    })
+    requireAuthSuccess(error)
+  },
+  async verifyEmailCode(input) {
+    const email = input.email.trim().toLowerCase()
+    const code = input.code.trim()
+    if (!email || !/^\d{6}$/.test(code)) throw new Error('Introduce el código de seis cifras recibido por correo.')
+    const { data, error } = await getSupabaseClient().auth.verifyOtp({ email, token: code, type: 'email' })
+    requireAuthSuccess(error)
+    return toCustomerAuthSession(data.user)
+  },
+  async signInWithGoogle() {
+    const redirectTo = new URL('/', window.location.origin).toString()
+    const { error } = await getSupabaseClient().auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo },
+    })
+    requireAuthSuccess(error)
+  },
   async signOut() {
     const { error } = await getSupabaseClient().auth.signOut({ scope: 'local' })
     requireAuthSuccess(error)

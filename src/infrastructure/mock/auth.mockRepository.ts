@@ -19,6 +19,15 @@ export const mockAuthRepository: AuthRepository = {
   async signInWithPassword() {
     throw new Error('Authentication is disabled while authMode is set to "none".')
   },
+  async requestEmailCode() {
+    throw new Error('Passwordless authentication is disabled in this environment.')
+  },
+  async verifyEmailCode() {
+    throw new Error('Passwordless authentication is disabled in this environment.')
+  },
+  async signInWithGoogle() {
+    throw new Error('Google authentication is disabled in this environment.')
+  },
   async signOut() {
     return
   },

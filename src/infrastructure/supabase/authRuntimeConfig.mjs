@@ -1,4 +1,5 @@
 const QA_PROJECT_HOST = 'uzldkpnenmfjfwqfkhre.supabase.co'
+const WEB_QA_PROJECT_HOST = 'hwkkuhsbizcqsakxahyk.supabase.co'
 
 export function isAllowedSupabaseRuntimeUrl(value) {
   if (typeof value !== 'string' || value.trim() !== value || !value) return false
@@ -7,7 +8,7 @@ export function isAllowedSupabaseRuntimeUrl(value) {
     const local = url.protocol === 'http:'
       && ['localhost', '127.0.0.1'].includes(url.hostname)
       && url.port === '54321'
-    const qa = url.protocol === 'https:' && url.hostname === QA_PROJECT_HOST
+    const qa = url.protocol === 'https:' && [QA_PROJECT_HOST, WEB_QA_PROJECT_HOST].includes(url.hostname)
     return (local || qa)
       && !url.username
       && !url.password
@@ -16,6 +17,19 @@ export function isAllowedSupabaseRuntimeUrl(value) {
       && ['', '/'].includes(url.pathname)
   } catch {
     return false
+  }
+}
+
+export function resolveCustomerAuthMethodsMode(value, authMode, supabaseUrl) {
+  if (value !== 'qa' || authMode !== 'supabase' || typeof supabaseUrl !== 'string') return 'disabled'
+  try {
+    const url = new URL(supabaseUrl)
+    const isWebQa = url.protocol === 'https:' && url.hostname === WEB_QA_PROJECT_HOST
+      && !url.username && !url.password && !url.search && !url.hash
+      && ['', '/'].includes(url.pathname)
+    return isWebQa ? 'qa' : 'disabled'
+  } catch {
+    return 'disabled'
   }
 }
 

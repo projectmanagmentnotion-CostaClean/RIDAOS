@@ -23,6 +23,27 @@
   max-width: 34rem;
 }
 
+.auth-access-panel__methods {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+}
+
+.auth-access-panel__method-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.auth-access-panel__method-switch [aria-pressed='true'] {
+  border-color: var(--color-accent, #c8ff00);
+  color: var(--color-accent, #c8ff00);
+}
+
+.auth-access-panel__google {
+  justify-self: start;
+}
+
 .auth-access-panel__session {
   display: flex;
   flex-wrap: wrap;

@@ -1,13 +1,15 @@
 # Cuenta de cliente y autenticación — RIDAOS Commerce V2
 
-Estado: diseño local para revisión; no aprobado ni conectado a proveedores.
+Estado: diseño y flujo de autenticación en código QA; proveedor, variables y activación siguen pendientes. No aprobado para producción.
 
 ## Estado comprobado del repositorio
 
-- `AuthRepository` solo define `getSession`, `getCurrentRole`, `signInWithPassword` y `signOut`.
-- `supabaseAuthRepository` no está implementado: cada método termina en `assertSupabaseFeature`.
-- `getSupabaseClient()` devuelve un marcador `implementation: 'placeholder'`; no existe cliente Supabase funcional en esta capa.
-- `CustomerRepository` y `OrderRepository` de Supabase también son marcadores que fallan de forma explícita.
+- `AuthRepository` ofrece sesión, acceso por contraseña, solicitud y verificación de código temporal por correo, OAuth con Google y cierre de sesión.
+- El cliente Supabase aplica PKCE, persiste/renueva la sesión y acepta solo los proyectos QA exactos aprobados o Supabase local.
+- Los métodos por código y Google se muestran únicamente cuando `VITE_RIDAOS_AUTH_METHODS_MODE=qa`, `VITE_RIDAOS_AUTH_MODE=supabase` y `VITE_SUPABASE_URL` es el proyecto Ridaos Web QA exacto.
+- El acceso por código usa `shouldCreateUser: false` y un código de seis cifras. El fallo de solicitud usa un mensaje genérico y no añade cuentas. Google solicita scopes predeterminados y retorna al origen del sitio.
+- La bandera no está configurada en Vercel y la interfaz continúa apagada en Preview. Los intentos remotos, SMTP, plantillas OTP, callback OAuth y usuarios QA reales no se han probado.
+- Las lecturas de historial, archivos y aceptaciones conservan sus propios controles opt-in de QA y ownership. La identidad Auth por sí sola no concede rol ni acceso a pedidos.
 - La página general de cuenta lee stores locales con datos de demostración. La página DTI-only usa un acceso de invitado y consulta sus pedidos por el contrato DTI; ese token no es una sesión de cliente.
 - El login/refresh de operaciones DTI es para personal, en `sessionStorage` y con permisos propios. No debe reutilizarse para clientes.
 - Las migraciones locales encontradas relacionan usuarios Auth con entidades DTI de staff; no hay una tabla general de perfiles/facturación/direcciones acreditada en este árbol.
@@ -16,9 +18,9 @@ Estado: diseño local para revisión; no aprobado ni conectado a proveedores.
 
 | Opción | Ventaja | Riesgo / trabajo | Estado propuesto |
 | --- | --- | --- | --- |
-| Contraseña por email | Flujo conocido y soporte actual en la interfaz de dominio | Recuperación, contraseñas y soporte; el repositorio real no existe | No implementar hasta completar recuperación, callback y pruebas de sesión |
-| Código de un solo uso por email | Reduce contraseñas y sirve para comprar desde móvil | Requiere proveedor email habilitado, límites antiabuso, expiración y gestión de reenvío | Opción preferida para evaluar; no configurar mientras Brevo/entrega transaccional sigan bloqueados |
-| Google OAuth | Menos fricción para quien lo use | Configuración de proveedor, redirect URIs, revisión de scopes y fallback | Opcional posterior; no hay provider en la interfaz actual ni autorización de configuración |
+| Contraseña por email | Flujo conocido y ahora disponible en el repositorio Supabase QA | Recuperación, soporte, callback y pruebas de sesión siguen pendientes | Disponible detrás de Auth QA; no habilitar públicamente |
+| Código de un solo uso por email | Reduce contraseñas y sirve para comprar desde móvil | Requiere plantilla Auth que emita `{{ .Token }}`, transporte disponible, límites antiabuso, expiración y gestión de reenvío | Flujo local implementado, apagado; primero configurar y verificar en Web QA |
+| Google OAuth | Menos fricción para quien lo use | Configuración de proveedor, redirect URI del sitio, revisión de scopes y fallback | Botón e intercambio OAuth implementados detrás de la misma bandera QA; proveedor Google no está configurado |
 | Compra invitada | Evita obligar a crear cuenta antes de pagar | Recuperación y vínculo de archivos/pedidos exigen credencial de invitado protegida | Mantener separada; no asociar por coincidencia de email |
 
 No se toma una decisión final de proveedor ni se habilita Auth real en este incremento. La compra invitada debe seguir siendo posible.
@@ -29,18 +31,18 @@ No se toma una decisión final de proveedor ni se habilita Auth real en este inc
 2. Perfil editable con solo los datos requeridos, direcciones y preferencias. No guardar datos de tarjeta ni inventar obligaciones de facturación.
 3. Historial se consulta en servidor con ownership Auth; pedidos invitados aparecen solo tras una prueba explícita de posesión de la credencial invitada y una vinculación auditada. Nunca por email solamente.
 4. Archivos se entregan por endpoint que verifica ownership y emite una URL firmada de vida breve. No se guarda ni se muestra un enlace permanente en el perfil.
-5. Sesión del navegador usa el mecanismo Auth oficial con expiración/refresh y logout que revoca o limpia la sesión; no copiar la sesión staff DTI.
+5. Sesión del navegador usa el mecanismo Auth oficial con persistencia y refresh; el logout actual limpia la sesión local. La revocación global de sesiones no está implementada. No copiar la sesión staff DTI.
 6. Estados de diseño/cotización/pago/producción no se editan desde el perfil. Aceptación de arte/presupuesto son acciones firmadas y auditadas en sus contratos existentes.
 7. Preferencias de marketing separadas de notificaciones transaccionales y con baja reversible y evidenciada. No enviar correos mientras el proveedor siga WAITING_PROVIDER.
 
-## Próximos pasos técnicos, sin conexión remota
+## Próximos pasos de QA, sin habilitar la experiencia pública
 
-- Revisar la interfaz de navegación de autenticación ya existente y diseñar estados de visitante, OTP/callback, error y sesión expirada.
+- Configurar solo en Web QA la plantilla de código OTP y redirect URI/cliente Google; mantener fuera el proyecto DTI y Production.
 - Definir contratos de `customer_profile`, direcciones y ownership con el diseño universal de pedidos antes de proponer una migración.
 - Especificar bloqueo por abuso/rate limit, límites de OTP, expiración, recuperación, borrado/exportación y revocación de sesión.
-- Añadir tests locales para aislamiento de ownership, enlace de pedido invitado y rutas de archivo antes de solicitar una migración QA específica.
+- Verificar rate limit, expiración, rechazo de correo no autorizado, callback PKCE, logout, sesión y ownership con cuentas sintéticas de Web QA.
 - Revisión legal/privacidad y aprobación del proveedor de email preceden a activar OTP o Google.
 
 ## Seguridad y alcance
 
-Este documento no crea cuentas, sesiones, proveedores, credenciales, migraciones, tablas, rutas, callbacks ni acceso remoto. No altera Production, DTI QA, Stripe, Brevo, DNS ni la rama DTI certificada.
+El código local no creó cuentas ni credenciales, y no configuró proveedores, SMTP, plantillas, callbacks remotos, migraciones, tablas o acceso remoto. No altera Production, DTI QA, Stripe, Brevo, DNS ni la rama DTI certificada.

@@ -1,9 +1,9 @@
 # RIDAOS PRINT Commerce V2 — checkpoint de continuidad
 
-Fecha: 2026-12-28
+Fecha: 2026-12-29
 Framework fijado: DDF 1.1.0
 Rama: `feat/ridaos-commerce-v2`
-HEAD comprobado tras continuidad: `ff274e4` (`feat(account): record artwork version acceptance`)
+HEAD comprobado antes de esta continuidad: `f18ac18` (`docs(commerce): refresh public experience benchmark`)
 
 ## Estado del trabajo
 
@@ -94,3 +94,13 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Se anotó expresamente que la revisión de contenido no constituye una prueba instrumentada móvil, una medición de rendimiento, un estudio de conversión ni una certificación de Ridaos.
 - Documento actualizado: `docs/commerce/COMMERCE_V2_PUBLIC_BENCHMARK_2026-12-23.md`.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-benchmark-current-review.md`.
+
+## Continuidad — 2026-12-29 (métodos de acceso de cuenta en Web QA)
+
+- Se recuperaron cambios locales previamente marcados `assume-unchanged` y se hicieron visibles para Git sin descartarlos: acceso por contraseña existente, OTP por correo y Google OAuth detrás de `VITE_RIDAOS_AUTH_METHODS_MODE=qa`.
+- La bandera de métodos passwordless/OAuth solo resuelve a `qa` cuando Auth está en modo Supabase y la URL coincide exactamente con Ridaos Web QA (`hwkkuhsbizcqsakxahyk.supabase.co`). El resto de entornos resuelve a `disabled`; el acceso por código usa `shouldCreateUser: false` y no crea cuentas.
+- Se corrigió la composición de `runtimeConfig`, que tenía una propiedad de objeto insertada como argumento y no compilaba. Se ajustó el borrador de cuenta para distinguir el flujo implementado de la configuración remota aún pendiente.
+- Suite completa: **351/351 PASS**. `npm run lint`: PASS. `npm run build`: PASS (560 módulos). `git diff --check`: PASS con avisos de conversión de saltos de línea.
+- No se modificaron variables de Vercel, Auth/SMTP/templates de Supabase, proveedores OAuth, usuarios ni datos remotos. El flag sigue sin configurar; no se enviaron correos ni se intentó OAuth remoto. La configuración de plantilla OTP, proveedor Google, límites/rate limiting y el recorrido PKCE requieren validación en Web QA antes de activar la interfaz.
+- Sin cambios en Production, main, DTI QA, Stripe, Brevo, DNS o políticas de publicación. La rama candidata de Commerce V2 permanece separada.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-qa-methods.md`.

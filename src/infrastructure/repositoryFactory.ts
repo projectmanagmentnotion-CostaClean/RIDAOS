@@ -114,6 +114,18 @@ const lazySupabaseAuthRepository: AuthRepository = {
     const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
     return supabaseAuthRepository.signInWithPassword(input)
   },
+  async requestEmailCode(input) {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.requestEmailCode(input)
+  },
+  async verifyEmailCode(input) {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.verifyEmailCode(input)
+  },
+  async signInWithGoogle() {
+    const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
+    return supabaseAuthRepository.signInWithGoogle()
+  },
   async signOut() {
     const { supabaseAuthRepository } = await import('./supabase/auth.supabaseRepository')
     return supabaseAuthRepository.signOut()

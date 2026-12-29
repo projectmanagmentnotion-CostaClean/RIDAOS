@@ -113,5 +113,13 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Pruebas focalizadas ampliadas dentro de la suite completa: **352/352 PASS**. `npm run lint`: PASS. `npm run build`: PASS (560 módulos). `git diff --check`: PASS con avisos LF/CRLF.
 - La interfaz continúa apagada porque `VITE_RIDAOS_AUTH_METHODS_MODE=qa` no está configurado. No se crearon usuarios ni se solicitó correo. Sin cambios remotos, Production, main o DTI QA.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-recovery.md`.
-- Confirmación de esta continuación: checkout local `feat/ridaos-commerce-v2` estaba en `730587a`; la referencia remota leída por API estaba en `f18ac18`, pero el fetch Git por terminal falla por DNS y no se cambió esa referencia. En el árbol de trabajo, `npm test` pasó **351/351**, ESLint y TypeScript/Vite build (560 módulos) pasaron, y `git diff --check` quedó limpio salvo avisos LF/CRLF.
-- Los métodos OTP y Google siguen apagados en Preview porque no existe la variable de habilitación ni la configuración de Web QA/plantilla/proveedor. No se envió ningún correo ni se inició OAuth. La cuenta comercial solo podrá exponer esos botones tras la compuerta exacta QA; producción y DTI permanecen fuera del alcance.
+
+## Continuidad — 2026-12-29 (contrato de recuperación y estado del checkout)
+
+- Se añadieron pruebas de contrato que comprueban que la UI requiere el evento Supabase `PASSWORD_RECOVERY` para abrir el cambio de contraseña, que la llamada de recuperación usa el redirect QA validado y que la actualización usa la API oficial de Auth.
+- Se corrigió el registro histórico incorrecto de HEAD: el remoto estaba en `7b469b3` tras dos pushes fast-forward; el SHA se había confirmado mediante lectura de GitHub. No hubo divergencia ni force-push.
+- Confirmación funcional independiente del checkout: el universal sigue sin crear pedidos remotos; el candidato client/server está desconectado y depende de versiones legales que aún no están aprobadas. El flujo DTI existente conserva su ruta separada de pruebas.
+- Suite completa: **354/354 PASS**. `npm run lint`, `npm run build` (560 módulos) y `git diff --check`: PASS. La rama sigue siendo `feat/ridaos-commerce-v2`; ningún servicio remoto fue modificado.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-recovery-contract.md`.
+- En esta rama se publicaron por push fast-forward los commits `56d9589` (métodos de acceso QA) y `7b469b3` (recuperación de contraseña). La rama local y la referencia remota verificada por GitHub quedaron en `7b469b3`; no se forzó ni se desplegó.
+- Los métodos OTP, Google y recuperación siguen apagados en Preview porque no existe la variable de habilitación ni la configuración de Web QA/plantilla/proveedor. No se envió ningún correo ni se inició OAuth. La cuenta comercial solo podrá exponer esos métodos tras la compuerta exacta QA; Production y DTI permanecen fuera del alcance.

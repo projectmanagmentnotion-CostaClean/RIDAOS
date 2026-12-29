@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../src/features/account/commerceOrderStatusRuntime.mjs'
+import { resolveCommerceArtworkAcceptanceMode, resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../src/features/account/commerceOrderStatusRuntime.mjs'
 
 const qaUrl = 'https://uzldkpnenmfjfwqfkhre.supabase.co'
 const qaKey = 'sb_publishable_ridaos_commerce_qa'
@@ -23,4 +23,10 @@ test('Commerce artwork download needs its own QA opt-in and enabled order histor
   assert.equal(resolveCommerceArtworkDownloadMode('qa', 'disabled'), 'disabled')
   assert.equal(resolveCommerceArtworkDownloadMode('production', 'qa'), 'disabled')
   assert.equal(resolveCommerceArtworkDownloadMode('qa', 'qa'), 'qa')
+})
+
+test('Commerce artwork acceptance needs its own QA opt-in and enabled order history', () => {
+  assert.equal(resolveCommerceArtworkAcceptanceMode(undefined, 'qa'), 'disabled')
+  assert.equal(resolveCommerceArtworkAcceptanceMode('qa', 'disabled'), 'disabled')
+  assert.equal(resolveCommerceArtworkAcceptanceMode('qa', 'qa'), 'qa')
 })

@@ -4,6 +4,7 @@ export type CommerceArtworkVersionSummary = {
   format: 'PNG' | 'PDF' | 'AI' | 'PSD' | 'SVG' | 'CDR'
   validation: 'passed' | 'manual_review'
   uploadedAt: string
+  acceptedAt: string | null
 }
 
 type CommerceOrderLineBase = {

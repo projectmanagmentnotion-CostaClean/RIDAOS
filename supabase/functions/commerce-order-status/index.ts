@@ -63,4 +63,11 @@ Deno.serve(createCommerceOrderStatusHandler({
     }))
     return groups.flat().sort((left, right) => left.order_line_id.localeCompare(right.order_line_id) || left.version_number - right.version_number)
   },
+  getArtworkAcceptancesForVersions: async (versionIds) => {
+    if (!admin) throw new Error('database_unavailable')
+    const { data, error } = await admin.from('commerce_order_artwork_acceptances')
+      .select('artwork_version_id,accepted_at').in('artwork_version_id', versionIds)
+    if (error) throw new Error('database_unavailable')
+    return data ?? []
+  },
 }))

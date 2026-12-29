@@ -67,7 +67,7 @@ function normalizeConfiguration(productId, value) {
     .map((key) => [key, value[key]]))
 }
 
-function normalizeOrder(order, lines, artworkByLine) {
+function normalizeOrder(order, lines, artworkByLine, acceptanceByVersion) {
   if (!order || !UUID_PATTERN.test(order.id) || !ORDER_STATES.has(order.status) || !PAYMENT_STATES.has(order.payment_status)
     || order.currency_code !== 'EUR' || !cents(order.total_cents, false) || !cents(order.shipping_cents)
     || !['pickup', 'standard'].includes(order.shipping_method) || !validDate(order.created_at)) {
@@ -98,6 +98,7 @@ function normalizeOrder(order, lines, artworkByLine) {
         format: version.format,
         validation: version.validation_status,
         uploadedAt: version.uploaded_at,
+        acceptedAt: acceptanceByVersion.get(version.id) ?? null,
       })),
     }
   })
@@ -126,9 +127,10 @@ export function createCommerceOrderStatusHandler({
   getOrdersByOwner,
   getLinesForOrders,
   getArtworkVersionsForLines,
+  getArtworkAcceptancesForVersions = async () => [],
   hash = sha256Hex,
 }) {
-  const dependencies = { getAuthenticatedUser, getOrder, getOrdersByOwner, getLinesForOrders, getArtworkVersionsForLines }
+  const dependencies = { getAuthenticatedUser, getOrder, getOrdersByOwner, getLinesForOrders, getArtworkVersionsForLines, getArtworkAcceptancesForVersions }
   if (Object.values(dependencies).some((value) => typeof value !== 'function')) throw new TypeError('Commerce order status dependencies are unavailable')
 
   return async function handleCommerceOrderStatus(request) {
@@ -184,6 +186,13 @@ export function createCommerceOrderStatusHandler({
         || !['passed', 'manual_review'].includes(version.validation_status) || !validDate(version.uploaded_at))) {
         throw new TypeError('invalid_artwork_versions')
       }
+      const versionIds = versions.map((version) => version.id)
+      const acceptances = versionIds.length ? await getArtworkAcceptancesForVersions(versionIds) : []
+      if (!Array.isArray(acceptances) || acceptances.some((acceptance) => !versionIds.includes(acceptance.artwork_version_id)
+        || !validDate(acceptance.accepted_at)) || new Set(acceptances.map((acceptance) => acceptance.artwork_version_id)).size !== acceptances.length) {
+        throw new TypeError('invalid_artwork_acceptances')
+      }
+      const acceptanceByVersion = new Map(acceptances.map((acceptance) => [acceptance.artwork_version_id, acceptance.accepted_at]))
       const artworkByLine = new Map()
       for (const version of versions) {
         const list = artworkByLine.get(version.order_line_id) ?? []
@@ -196,7 +205,7 @@ export function createCommerceOrderStatusHandler({
         list.push(line)
         linesByOrder.set(line.order_id, list)
       }
-      const safeOrders = orders.map((order) => normalizeOrder(order, linesByOrder.get(order.id) ?? [], artworkByLine))
+      const safeOrders = orders.map((order) => normalizeOrder(order, linesByOrder.get(order.id) ?? [], artworkByLine, acceptanceByVersion))
       return requestedOrderId
         ? reply(200, { order: safeOrders[0] }, cors)
         : reply(200, { orders: safeOrders }, cors)

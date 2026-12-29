@@ -62,6 +62,7 @@ test('Guest status returns only owned summary fields and bounded artwork metadat
   assert.deepEqual(payload.order.lines[0].configuration, { meters: 1 })
   assert.deepEqual(payload.order.lines[1].configuration, { quantity: '100', shape: 'square', widthCm: '8', heightCm: '8', finish: 'matte', additionalDesigns: '0', adaptation: 'none' })
   assert.equal(payload.order.lines[1].artworkVersions[0].format, 'PNG')
+  assert.equal(payload.order.lines[1].artworkVersions[0].acceptedAt, null)
   const serialized = JSON.stringify(payload)
   assert.equal(serialized.includes('must-not-leak'), false)
   assert.equal(serialized.includes('client@example.invalid'), false)

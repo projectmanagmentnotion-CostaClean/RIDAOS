@@ -12,7 +12,7 @@ const order = {
   lines: [
     { lineKey: 'dti-1', productId: 'dtf-metro', configuration: { meters: 1 }, quantity: 1, totalCents: 1500, preparationWorkingDays: 2, status: 'awaiting_artwork', artworkVersions: [] },
     { lineKey: 'stickers-1', productId: 'pegatina-sin-laminar', configuration: { quantity: '100', shape: 'square', widthCm: '8', heightCm: '8', finish: 'matte', additionalDesigns: '0', adaptation: 'none' }, quantity: 1, totalCents: 4500, preparationWorkingDays: 2, status: 'awaiting_artwork', artworkVersions: [
-      { versionId: '00000000-0000-4000-8000-000000000003', version: 1, format: 'PNG', validation: 'passed', uploadedAt: '2026-12-28T12:01:00.000Z' },
+      { versionId: '00000000-0000-4000-8000-000000000003', version: 1, format: 'PNG', validation: 'passed', uploadedAt: '2026-12-28T12:01:00.000Z', acceptedAt: null },
     ] },
   ],
 }

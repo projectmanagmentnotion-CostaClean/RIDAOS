@@ -11,6 +11,7 @@ test('QA account order UI reads only through an authenticated client and keeps d
   assert.match(panel, /runtimeConfig\.commerceOrderStatusMode !== 'qa'/)
   assert.match(panel, /repository\.getAccessToken\(\)/)
   assert.match(panel, /client\.listOrders\(\{ authorization: `Bearer \$\{accessToken\}` \}\)/)
+  assert.match(panel, /client\.getOrder\(\{ orderId, authorization: `Bearer \$\{accessToken\}` \}\)/)
   assert.match(panel, /No se muestran datos de demostración en su lugar/)
   assert.match(ordersPage, /runtimeConfig\.commerceOrderStatusMode === 'qa'/)
   assert.match(ordersPage, /<CommerceAccountOrdersPanel \/>/)
@@ -21,6 +22,7 @@ test('QA account order UI reads only through an authenticated client and keeps d
 test('QA account order UI requests a fresh ownership-checked artwork URL only on explicit action', () => {
   assert.match(panel, /createCommerceArtworkAccessClient/)
   assert.match(panel, /client\.downloadFile\(\{ orderId, versionId, authorization:/)
+  assert.match(panel, /client\.acceptReference\(\{ orderId, versionId, idempotencyKey: versionId, authorization:/)
   assert.match(panel, /aria-label=\{`Descargar versión/)
   assert.match(panel, /window\.URL\.createObjectURL\(blob\)/)
   assert.doesNotMatch(panel, /customer\.email|customer_name|guestAccessToken|storagePath|shippingAddress/)

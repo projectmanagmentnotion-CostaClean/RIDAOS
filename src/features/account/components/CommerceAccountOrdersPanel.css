@@ -18,6 +18,7 @@
 .commerce-account-order__privacy { color: var(--color-text-muted, #aaa); font-size: .82rem; line-height: 1.5; }
 .commerce-account-order__lines small { display: block; }
 .commerce-account-order__artwork { display: grid; justify-items: start; gap: 8px; }
+.commerce-account-order__acceptance { display: grid; justify-items: start; gap: 8px; max-width: 46rem; }
 .commerce-account-order__download { min-height: 40px; }
 .commerce-account-order__privacy { margin: 14px 0 0; }
 @media (max-width: 520px) {

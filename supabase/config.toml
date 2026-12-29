@@ -49,5 +49,7 @@ verify_jwt = false
 verify_jwt = false
 [functions.commerce-artwork-access]
 verify_jwt = false
+[functions.commerce-artwork-accept]
+verify_jwt = false
 [functions.sticker-pricing]
 verify_jwt = false

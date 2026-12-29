@@ -1,4 +1,4 @@
-import { resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../features/account/commerceOrderStatusRuntime.mjs'
+import { resolveCommerceArtworkAcceptanceMode, resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../features/account/commerceOrderStatusRuntime.mjs'
 
 export type DataMode = 'mock' | 'supabase'
 export type AuthMode = 'none' | 'supabase'
@@ -6,6 +6,7 @@ export type PaymentsMode = 'disabled' | 'stripe'
 export type AdminMode = 'mock' | 'supabase'
 export type CommerceOrderStatusMode = 'disabled' | 'qa'
 export type CommerceArtworkDownloadMode = 'disabled' | 'qa'
+export type CommerceArtworkAcceptanceMode = 'disabled' | 'qa'
 
 type RuntimeConfig = {
   dataMode: DataMode
@@ -14,6 +15,7 @@ type RuntimeConfig = {
   adminMode: AdminMode
   commerceOrderStatusMode: CommerceOrderStatusMode
   commerceArtworkDownloadMode: CommerceArtworkDownloadMode
+  commerceArtworkAcceptanceMode: CommerceArtworkAcceptanceMode
 }
 
 const env = import.meta.env as ImportMetaEnv & {
@@ -23,6 +25,7 @@ const env = import.meta.env as ImportMetaEnv & {
   VITE_RIDAOS_ADMIN_MODE?: string
   VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE?: string
   VITE_RIDAOS_COMMERCE_ARTWORK_DOWNLOAD_MODE?: string
+  VITE_RIDAOS_COMMERCE_ARTWORK_ACCEPTANCE_MODE?: string
   VITE_SUPABASE_URL?: string
   VITE_SUPABASE_ANON_KEY?: string
 }
@@ -59,6 +62,10 @@ export const runtimeConfig: RuntimeConfig = {
   commerceOrderStatusMode,
   commerceArtworkDownloadMode: resolveCommerceArtworkDownloadMode(
     env.VITE_RIDAOS_COMMERCE_ARTWORK_DOWNLOAD_MODE,
+    commerceOrderStatusMode,
+  ),
+  commerceArtworkAcceptanceMode: resolveCommerceArtworkAcceptanceMode(
+    env.VITE_RIDAOS_COMMERCE_ARTWORK_ACCEPTANCE_MODE,
     commerceOrderStatusMode,
   ),
 }

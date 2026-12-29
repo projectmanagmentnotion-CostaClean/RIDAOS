@@ -79,7 +79,8 @@ function validateOrder(value) {
       || !Array.isArray(line.artworkVersions) || line.artworkVersions.length > 10
       || line.artworkVersions.some((version) => !UUID_PATTERN.test(version.versionId ?? '') || !Number.isSafeInteger(version.version) || version.version < 1
         || !['PNG', 'PDF', 'AI', 'PSD', 'SVG', 'CDR'].includes(version.format)
-        || !['passed', 'manual_review'].includes(version.validation) || typeof version.uploadedAt !== 'string' || !Number.isFinite(Date.parse(version.uploadedAt)))) {
+        || !['passed', 'manual_review'].includes(version.validation) || typeof version.uploadedAt !== 'string' || !Number.isFinite(Date.parse(version.uploadedAt))
+        || (version.acceptedAt !== null && (typeof version.acceptedAt !== 'string' || !Number.isFinite(Date.parse(version.acceptedAt)))))) {
       throw new Error('El servidor devolvió un estado de línea no válido.')
     }
     if (Object.keys(line).sort().join(',') !== 'artworkVersions,configuration,lineKey,preparationWorkingDays,productId,quantity,status,totalCents') {
@@ -87,7 +88,7 @@ function validateOrder(value) {
     }
     line.configuration = validateConfiguration(line.productId, line.configuration)
     for (const version of line.artworkVersions) {
-      if (Object.keys(version).sort().join(',') !== 'format,uploadedAt,validation,version,versionId') {
+      if (Object.keys(version).sort().join(',') !== 'acceptedAt,format,uploadedAt,validation,version,versionId') {
         throw new Error('El servidor devolvió campos de archivo no válidos.')
       }
     }

@@ -9,3 +9,7 @@ export function resolveCommerceOrderStatusMode(value, authMode, supabaseUrl, ano
 export function resolveCommerceArtworkDownloadMode(value, orderStatusMode) {
   return value === 'qa' && orderStatusMode === 'qa' ? 'qa' : 'disabled'
 }
+
+export function resolveCommerceArtworkAcceptanceMode(value, orderStatusMode) {
+  return value === 'qa' && orderStatusMode === 'qa' ? 'qa' : 'disabled'
+}

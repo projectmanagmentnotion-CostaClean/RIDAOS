@@ -43,6 +43,16 @@ create table public.commerce_order_artwork_events (
   created_at timestamptz not null default now()
 );
 
+create table public.commerce_order_artwork_acceptances (
+  id uuid primary key default gen_random_uuid(),
+  artwork_version_id uuid not null unique references public.commerce_order_artwork_versions(id) on delete cascade,
+  idempotency_key uuid not null unique,
+  acceptance_statement_version text not null check (acceptance_statement_version = 'reference-approval-v1'),
+  accepted_by uuid references auth.users(id) on delete set null,
+  accepted_at timestamptz not null default now(),
+  actor_kind text not null check (actor_kind in ('customer_account', 'customer_guest'))
+);
+
 create index commerce_order_artwork_versions_line_created_idx
   on public.commerce_order_artwork_versions(order_line_id, version_number desc);
 create index commerce_order_artwork_events_version_created_idx
@@ -50,6 +60,7 @@ create index commerce_order_artwork_events_version_created_idx
 
 alter table public.commerce_order_artwork_versions enable row level security;
 alter table public.commerce_order_artwork_events enable row level security;
+alter table public.commerce_order_artwork_acceptances enable row level security;
 
-revoke all on public.commerce_order_artwork_versions, public.commerce_order_artwork_events from public, anon, authenticated;
-grant select, insert, update, delete on public.commerce_order_artwork_versions, public.commerce_order_artwork_events to service_role;
+revoke all on public.commerce_order_artwork_versions, public.commerce_order_artwork_events, public.commerce_order_artwork_acceptances from public, anon, authenticated;
+grant select, insert, update, delete on public.commerce_order_artwork_versions, public.commerce_order_artwork_events, public.commerce_order_artwork_acceptances to service_role;

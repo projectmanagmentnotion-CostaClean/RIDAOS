@@ -180,5 +180,5 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - El checkout ahora marca sus pasos activos para reservar espacio inferior en viewport móvil y fija el grupo de acciones del paso actual sobre una superficie legible, respetando `safe-area-inset-bottom`. Al llegar a confirmación, se quita la reserva.
 - Se añadió prueba de contrato visual/CSS para clase del paso, sticky action y safe area. Pruebas focalizadas combinadas: **23/23 PASS**; suite completa **361/361 PASS**. Lint y build PASS; Vite transformó 561 módulos. `git diff --check` PASS.
 - La verificación solo cubre el contrato del código: no es una revisión visual instrumentada ni una prueba física de Safari/iPhone o Chrome/Android. No se conectó ni cambió ningún flujo de pedido o pago.
-- Este incremento está en el worktree local y todavía requiere commit y sincronización con GitHub antes de obtener una Preview de ese código.
+- Incremento publicado como `4aa2e39` en `feat/ridaos-commerce-v2`. Vercel lo tiene en `READY` (`dpl_63nxWryGuVa4QyampRMDQYq7yWhz`) en el alias Preview protegido `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-checkout-sticky-action.md`.

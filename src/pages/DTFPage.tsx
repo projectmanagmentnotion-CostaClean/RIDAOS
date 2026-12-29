@@ -6,6 +6,7 @@ import { publicRoutes } from '../lib/navigation'
 import { addToCart } from '../lib/cart'
 import { dtiBackendConfigured, rememberDtiArtwork } from '../features/dtf/dtiCheckout'
 import { dtiArtworkCanEnterCart } from '../features/dtf/dtiArtworkGate.mjs'
+import { readCommerceDtiRepeatMeters } from '../features/account/commerceDtiRepeat.mjs'
 import { useCartStore } from '../store/useCartStore'
 import type { CartItem } from '../types/ecommerce'
 import './DTFPage.css'
@@ -38,7 +39,8 @@ function DTFPage() {
   const { error, success } = useLiveToast()
   const shippingMethod = useCartStore((state) => state.shippingMethod)
   const setShippingMethod = useCartStore((state) => state.setShippingMethod)
-  const [metersInput, setMetersInput] = useState('1')
+  const [repeatedMeters] = useState(() => readCommerceDtiRepeatMeters(window.location.hash))
+  const [metersInput, setMetersInput] = useState(() => String(repeatedMeters ?? 1))
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [adaptationRequested, setAdaptationRequested] = useState(false)
   const [adaptationBrief, setAdaptationBrief] = useState('')
@@ -203,6 +205,7 @@ function DTFPage() {
       </section>
 
       <section className="dti-configurator" id="dti-configurator" tabIndex={-1} data-animate="reveal">
+        {repeatedMeters !== null ? <p className="inline-notice" role="status">Configuración de {repeatedMeters} m recuperada. Para este nuevo pedido, adjunta y valida otra vez el archivo.</p> : null}
         <div className="dti-configurator__heading">
           <p className="dti-eyebrow"><span /> TU PEDIDO, A TU MEDIDA</p>
           <h2>Configura tu<br /><em>próxima producción.</em></h2>

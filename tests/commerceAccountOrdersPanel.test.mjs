@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { createCommerceDtiRepeatHref, readCommerceDtiRepeatMeters } from '../src/features/account/commerceDtiRepeat.mjs'
 
 const panel = await readFile(new URL('../src/features/account/components/CommerceAccountOrdersPanel.tsx', import.meta.url), 'utf8')
 const ordersPage = await readFile(new URL('../src/pages/MisPedidos.tsx', import.meta.url), 'utf8')
@@ -27,4 +28,15 @@ test('QA account order UI requests a fresh ownership-checked artwork URL only on
   assert.match(panel, /window\.URL\.createObjectURL\(blob\)/)
   assert.doesNotMatch(panel, /customer\.email|customer_name|guestAccessToken|storagePath|shippingAddress/)
   assert.match(panel, /El acceso firmado es temporal/)
+})
+
+test('DTI repeat links carry only a valid meter configuration and reject unsafe query data', () => {
+  assert.equal(createCommerceDtiRepeatHref(1.5), '#/producto/dti-por-metro?repeatMeters=1.5')
+  assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=1.5'), 1.5)
+  assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=10'), 10)
+  assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=10.1'), null)
+  assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=0.9'), null)
+  assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=1&repeatMeters=2'), null)
+  assert.equal(readCommerceDtiRepeatMeters('#/mi-cuenta/pedidos?repeatMeters=1.5'), null)
+  assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=1.55'), null)
 })

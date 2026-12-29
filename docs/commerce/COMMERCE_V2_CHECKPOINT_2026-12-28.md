@@ -123,3 +123,11 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-recovery-contract.md`.
 - En esta rama se publicaron por push fast-forward los commits `56d9589` (métodos de acceso QA) y `7b469b3` (recuperación de contraseña). La rama local y la referencia remota verificada por GitHub quedaron en `7b469b3`; no se forzó ni se desplegó.
 - Los métodos OTP, Google y recuperación siguen apagados en Preview porque no existe la variable de habilitación ni la configuración de Web QA/plantilla/proveedor. No se envió ningún correo ni se inició OAuth. La cuenta comercial solo podrá exponer esos métodos tras la compuerta exacta QA; Production y DTI permanecen fuera del alcance.
+
+## Continuidad — 2026-12-29 (repetición segura de configuración DTI)
+
+- En «Pedidos de tu cuenta», cada línea DTI permite volver al configurador con el metraje anterior en un parámetro de ruta allowlisted. La ruta rechaza valores fuera de 1–10 m, pasos distintos de 0,1 m, duplicados y rutas ajenas.
+- El recorrido no traslada archivos privados, aceptación, pago, identidad, dirección ni estado. La ficha muestra un aviso y exige adjuntar y validar de nuevo el archivo antes de continuar.
+- Prueba focalizada de panel/contrato: 3/3 PASS. `npm run lint`: PASS. `npm run build`: PASS (561 módulos). `git diff --check`: PASS con avisos LF/CRLF.
+- Es una nueva extensión del historial, así que no se repitió la suite completa certificada. No se hizo push, deploy ni cambio de configuración remoto. La Preview continúa sin habilitar el flag de cuenta que haría visible el historial QA; Production, `main`, DTI y servicios externos siguen intactos.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-dti-order-repeat.md`.

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { runtimeConfig } from '../../../config/runtime'
+import { usePublicationPolicy } from '../../../config/publicationContext'
+import { isPublicationRouteAllowed, PUBLICATION_ROUTE_BY_KEY } from '../../../config/publicationPolicy.mjs'
 import { getAuthRepository } from '../../../infrastructure/repositoryFactory'
 import { createCommerceOrderStatusClient, type CommerceOrderSummary } from '../commerceOrderStatusClient.mjs'
 import { createCommerceArtworkAcceptanceClient } from '../commerceArtworkAcceptanceClient.mjs'
 import { createCommerceArtworkAccessClient } from '../commerceArtworkAccessClient.mjs'
+import { createCommerceDtiRepeatHref, createCommerceStickerRepeatHref } from '../commerceDtiRepeat.mjs'
 import './CommerceAccountOrdersPanel.css'
 
 type PanelState =
@@ -37,6 +40,7 @@ const formatCurrency = (cents: number) => new Intl.NumberFormat('es-ES', { style
 const formatDate = (value: string) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'Europe/Madrid' }).format(new Date(value))
 
 export default function CommerceAccountOrdersPanel() {
+  const publicationPolicy = usePublicationPolicy()
   const [state, setState] = useState<PanelState>({ kind: runtimeConfig.commerceOrderStatusMode === 'qa' ? 'loading' : 'disabled' })
   const [refreshVersion, setRefreshVersion] = useState(0)
   const [downloadingVersion, setDownloadingVersion] = useState<string | null>(null)
@@ -214,6 +218,18 @@ export default function CommerceAccountOrdersPanel() {
                   ? `${line.configuration.meters} m`
                   : `${line.quantity} pack(s) · ${line.configuration.quantity} unidades · ${line.configuration.widthCm} × ${line.configuration.heightCm} cm`}</span></div>
                 <div><span>{lineLabels[line.status] ?? 'Estado pendiente de revisión'}</span><strong>{formatCurrency(line.totalCents)}</strong></div>
+                {line.productId === 'dtf-metro' ? (
+                  <div className="commerce-account-order__repeat">
+                    <a className="action-button action-button-muted" href={createCommerceDtiRepeatHref(line.configuration.meters)}>Repetir configuración</a>
+                    <small>Se precarga el metraje. Adjunta y valida de nuevo el archivo; no se reutilizan archivos, aceptaciones ni pagos.</small>
+                  </div>
+                ) : null}
+                {line.productId === 'pegatina-sin-laminar' && isPublicationRouteAllowed(PUBLICATION_ROUTE_BY_KEY.productPegatinas, publicationPolicy) ? (
+                  <div className="commerce-account-order__repeat">
+                    <a className="action-button action-button-muted" href={createCommerceStickerRepeatHref(line.configuration)}>Repetir configuración</a>
+                    <small>Se precargan las opciones disponibles. Comprueba de nuevo el precio, vuelve a adjuntar el archivo y valida el nuevo pedido.</small>
+                  </div>
+                ) : null}
                 {!orderDetail ? <small>Consulta el detalle del pedido para cargar sus archivos privados.</small> : line.artworkVersions.length ? (
                   <div className="commerce-account-order__artwork">
                     <small>{line.artworkVersions.length} versión(es) de archivo registrada(s); revisión técnica separada del pago.</small>

@@ -15,7 +15,7 @@ export const pricingContent = {
   },
   checkout: {
     heroEyebrow: 'Checkout',
-    heroTitle: 'Revision final del pedido en un solo paso.',
+    heroTitle: 'Revisa tu pedido paso a paso.',
     heroDescription:
       'Confirma datos, revisa la entrega y deja la solicitud lista para validacion comercial y tecnica.',
     reviewTitle: 'Revision final antes de enviar',

@@ -182,3 +182,20 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - La verificación solo cubre el contrato del código: no es una revisión visual instrumentada ni una prueba física de Safari/iPhone o Chrome/Android. No se conectó ni cambió ningún flujo de pedido o pago.
 - Incremento publicado como `4aa2e39` en `feat/ridaos-commerce-v2`. Vercel lo tiene en `READY` (`dpl_63nxWryGuVa4QyampRMDQYq7yWhz`) en el alias Preview protegido `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-checkout-sticky-action.md`.
+
+## Continuidad — 2026-12-29 (análisis de diferencias Premium Commerce V2)
+
+- Se leyó el objetivo V2 completo y se revisaron las instrucciones locales, la versión DDF fijada y los componentes existentes de catálogo/carrito, checkout/pedidos/arte, cuenta/Auth/Club y comunicaciones. Matriz de reutilización, estado y dependencias: `docs/commerce/COMMERCE_V2_PHASE0_GAP_ANALYSIS_2026-12-29.md`.
+- Confirmación remota de solo lectura: GitHub `feat/ridaos-commerce-v2` apunta a `25a2fd45b84e728c72aee4a156a99378b830e48b`. Su árbol coincide con HEAD local `7ae4f41ae1fc0596a4e28954a4d075284198e9cd` (`26dd26af5999fe6cb3b831885d9210843ab16e2c`). La ref `origin/feat/ridaos-commerce-v2` local está dos commits detrás; no se usó como prueba del HEAD remoto.
+- Vercel confirma `dpl_GDK6BNPDFskkdyGYBJe2HioW9spm` en `READY`, vinculado al commit remoto `25a2fd4`, alias `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, target `null`. El checkout no se pudo abrir en la ventana aislada de navegador; la inspección visual actual queda NOT VERIFIED. No se modificó la otra ventana abierta.
+- Después de revisar el checkpoint aparecieron cambios locales de UI móvil en copy/rail y estilos, con su prueba de contrato. La candidata local dio **362/362 PASS** y build PASS (561 módulos); la Preview remota `25a2fd4` aún no contiene ese incremento. Lint se volvió a ejecutar por separado antes de consolidar. No se confunde el resultado local con deployment.
+- Diferencias principales: checkout universal aún usa proveedores de pago simulados; pedidos/arte/Auth/historial tienen candidatos locales con flags apagados, sin runtime QA acreditado; cuenta/perfil persistentes y administración real no están cerrados; RIDAOS Club sigue en simulación/primitivas sin economía aprobada; plantillas no enviables y Brevo `WAITING_PROVIDER`. El diff completo del análisis queda en `docs/commerce/COMMERCE_V2_PHASE0_GAP_ANALYSIS_2026-12-29.md`.
+- No se modificaron Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, usuarios, datos ni campañas. Las retrospectivas locales sin seguimiento se conservaron. La V2 sigue parcialmente cumplida; siguientes dependencias: aprobación de textos/versiones legales, runtime QA aislado de pedido/arte, revisión visual y después pruebas físicas.
+
+## Continuidad — 2026-12-29 (coherencia y densidad del checkout móvil)
+
+- La inspección renderizada de la Preview a 304 × 853 px encontró tres defectos concretos: el titular decía «en un solo paso» mientras había cuatro pasos, el rail colapsaba en cuatro tarjetas verticales y repetía «Confirmación», y el aviso local ocupaba demasiada altura.
+- Se corrigió el titular, se etiquetó el estado final como «Finalizado», el rail móvil ahora usa cuatro indicadores compactos con el paso actual anunciado en texto y mantiene sus nombres para lectores de pantalla. El aviso de modo local se redujo conservando que no se sube archivo, no se envía pedido y no se cobra.
+- Pruebas focalizadas: **2/2 PASS**; suite completa: **362/362 PASS**; lint y build PASS (561 módulos); `git diff --check` PASS. El cambio aún está pendiente de publicarse en Preview y de verificación visual renderizada posterior.
+- No se creó pedido ni se inició pago. Production, `main`, DNS, Supabase, Stripe y Brevo no se modificaron.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-checkout-progress-rail.md`.

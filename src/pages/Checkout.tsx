@@ -364,7 +364,7 @@ function Checkout() {
         <p>{pricingContent.checkout.heroDescription}</p>
       </div>
 
-      <p className="inline-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Checkout DTI QA. El archivo se envía al entorno de pruebas y Stripe está limitado al modo TEST. No se procesan cobros reales.' : 'Vista local de prueba. La configuración, el resumen y el nombre de archivo permanecen en este navegador; el archivo no se sube ni se conserva para descarga o reenvío. Al confirmar solo se guarda una referencia local de demostración y no se realiza ningún cobro.'}</p>
+      <p className="inline-notice checkout-mode-notice" role="note">{dtiOnly && dtiBackendConfigured() ? 'Checkout DTI QA: el archivo solo va al entorno de pruebas y Stripe usa TEST; no hay cobros reales.' : 'Vista local de prueba: los datos y la referencia del archivo quedan en este navegador. No se sube ni se envía ningún pedido, y no se cobra.'}</p>
       {dtiStatus ? <p className="inline-notice" role="status">{dtiStatus}</p> : null}
 
       <div data-animate="reveal">

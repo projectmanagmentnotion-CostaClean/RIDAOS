@@ -15,8 +15,8 @@ test('local catalog cart distinguishes stored file references from uploaded file
 })
 
 test('local catalog checkout does not claim that artwork files persist or were uploaded', () => {
-  assert.match(checkoutSource, /el archivo no se sube ni se conserva para descarga o reenvío/)
-  assert.match(checkoutSource, /referencia local de demostración y no se realiza ningún cobro/)
+  assert.match(checkoutSource, /No se sube ni se envía ningún pedido, y no se cobra\./)
+  assert.match(checkoutSource, /Vista local de prueba: los datos y la referencia del archivo quedan en este navegador\./)
   assert.doesNotMatch(checkoutSource, /Los archivos y el resumen permanecen en este dispositivo/)
 })
 

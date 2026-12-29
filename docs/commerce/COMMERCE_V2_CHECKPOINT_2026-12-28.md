@@ -146,3 +146,13 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Prueba focalizada de panel/contrato: 3/3 PASS. `npm run lint`: PASS. `npm run build`: PASS (561 módulos). `git diff --check`: PASS con avisos LF/CRLF.
 - Es una nueva extensión del historial, así que no se repitió la suite completa certificada. No se hizo push, deploy ni cambio de configuración remoto. La Preview continúa sin habilitar el flag de cuenta que haría visible el historial QA; Production, `main`, DTI y servicios externos siguen intactos.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-dti-order-repeat.md`.
+
+## Cierre de continuidad — 2026-12-29 (rama candidata guardada)
+
+- SHA local y publicado en `origin/feat/ridaos-commerce-v2`: `79bb8c354b31a788517ca9920d03cae76abcd03e` (`feat(account): repeat current Sticker Lab options`). El `git push` terminó como fast-forward desde `8061368` hasta `79bb8c3`; no se forzó ni se publicó otra rama.
+- La rama incluye la repetición segura DTI y Sticker Lab, las rutas de Auth QA apagadas por defecto y sus pruebas. La verificación de código más reciente sigue siendo la evidencia de **359/359 PASS**, lint y build PASS (561 módulos); desde esa verificación no se modificó código de aplicación.
+- El único cambio de este cierre es este checkpoint. Las retrospectivas bajo `docs/lessons/` continúan locales y sin seguimiento; se conservaron intactas y no se añadieron al push.
+- No se creó deployment ni se cambió Preview, Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos o campañas.
+- El objetivo Premium Commerce V2 sigue **parcialmente cumplido**: la repetición precarga configuración actual, pero no convierte el checkout universal en flujo operativo. Siguen abiertos los gates de legales aprobados, integración remota de pedidos/arte, cuenta y perfil persistentes, reglas aprobadas de Ridaos Club, proveedor de correo y validación física móvil.
+
+Nota de continuidad: los renglones previos de este documento registran lo que se sabía al redactarlos. Este cierre supersede las referencias anteriores a `7b469b3` o a “no se hizo push” para la rama actual.

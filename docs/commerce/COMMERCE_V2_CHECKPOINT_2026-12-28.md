@@ -259,7 +259,7 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 
 ## Cierre de esta continuidad — 2026-12-29
 
-- La aserción de regresión para exigir `max-width: 100%` en el visor móvil se publicó como commit `1dacfb4c8d8e78ca0959dbc89e873303ae758820` en la rama candidata. La suite equivalente ejecutada localmente dio **364/364 PASS**, ESLint **PASS**, TypeScript/Vite build **PASS** (565 módulos) y `git diff --check` **PASS`.
+- La aserción de regresión para exigir `max-width: 100%` en el visor móvil se publicó como commit `1dacfb4c8d8e78ca0959dbc89e873303ae758820` en la rama candidata. La suite equivalente ejecutada localmente dio **364/364 PASS**, ESLint **PASS**, TypeScript/Vite build **PASS** (565 módulos) y `git diff --check`: **PASS**.
 - Preview de ese commit: deployment `dpl_7R2uDskNvXevyzDj6hoTYPo6ydV7`, estado **READY**, `target: null`; alias estable exacto `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`. La revisión responsive renderizada del alias estable quedó verificada para móvil y escritorio.
 - Los checkpoints de fase 0 y continuidad se actualizaron en la misma rama. Esta actualización documental se hará en un commit posterior; el deployment READY anterior conserva el código ya revisado.
 - El árbol local de RIDAOS_COMMERCE_V2 se mantiene en su historial local y conserva las notas `docs/lessons/*.md` sin seguimiento. La cabeza remota de la rama se verificó por separado; no se intentó force-push ni se alteraron ramas ajenas.

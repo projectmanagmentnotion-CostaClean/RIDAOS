@@ -192,6 +192,14 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Diferencias principales: checkout universal aún usa proveedores de pago simulados; pedidos/arte/Auth/historial tienen candidatos locales con flags apagados, sin runtime QA acreditado; cuenta/perfil persistentes y administración real no están cerrados; RIDAOS Club sigue en simulación/primitivas sin economía aprobada; plantillas no enviables y Brevo `WAITING_PROVIDER`. El diff completo del análisis queda en `docs/commerce/COMMERCE_V2_PHASE0_GAP_ANALYSIS_2026-12-29.md`.
 - No se modificaron Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, usuarios, datos ni campañas. Las retrospectivas locales sin seguimiento se conservaron. La V2 sigue parcialmente cumplida; siguientes dependencias: aprobación de textos/versiones legales, runtime QA aislado de pedido/arte, revisión visual y después pruebas físicas.
 
+## Continuidad — 2026-12-29 (candidato móvil consolidado)
+
+- Commit local y remoto en `feat/ridaos-commerce-v2`: `9474206750c131a241089c80d2d2be0eab4cbb7e` (`feat(checkout): clarify mobile progress and local preview`). Árbol `b69de2131c25c2f52c029ac12774272366a2a240`; push fast-forward desde `25a2fd4`.
+- El checkout compacta el progreso en móvil, conserva el paso actual accesible, aclara qué datos quedan locales cuando no hay DTI QA configurado y mantiene acciones y safe area. Pruebas: **362/362 PASS**. ESLint PASS; TypeScript/Vite build PASS (561 módulos); `git diff --check` PASS, con aviso normal de normalización LF/CRLF.
+- Vercel confirma `dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp` `READY`, vinculado al SHA `9474206`, alias Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, target `null`. El checkout no se inspeccionó visualmente en navegador porque la navegación de la ventana aislada no se completó; pruebas visuales físicas siguen pendientes.
+- La matriz de fase 0 está en `docs/commerce/COMMERCE_V2_PHASE0_GAP_ANALYSIS_2026-12-29.md`. Las retrospectivas de `docs/lessons/` permanecen locales, privadas y sin seguimiento.
+- Sin cambios en Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, cuentas ni campañas. La V2 continúa parcialmente cumplida; los gates legales, runtime QA pedido/arte, perfil persistente, Club y cierre físico siguen abiertos.
+
 ## Continuidad — 2026-12-29 (coherencia y densidad del checkout móvil)
 
 - La inspección renderizada de la Preview a 304 × 853 px encontró tres defectos concretos: el titular decía «en un solo paso» mientras había cuatro pasos, el rail colapsaba en cuatro tarjetas verticales y repetía «Confirmación», y el aviso local ocupaba demasiada altura.
@@ -199,3 +207,4 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Pruebas focalizadas: **2/2 PASS**; suite completa: **362/362 PASS**; lint y build PASS (561 módulos); `git diff --check` PASS. El cambio aún está pendiente de publicarse en Preview y de verificación visual renderizada posterior.
 - No se creó pedido ni se inició pago. Production, `main`, DNS, Supabase, Stripe y Brevo no se modificaron.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-checkout-progress-rail.md`.
+

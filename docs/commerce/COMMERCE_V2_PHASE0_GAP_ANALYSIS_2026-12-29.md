@@ -3,7 +3,7 @@
 Fecha: 2026-12-29
 Framework del proyecto: DDF 1.1.0
 Rama: `feat/ridaos-commerce-v2`
-Árbol de código revisado: `26dd26af5999fe6cb3b831885d9210843ab16e2c` (HEAD local `7ae4f41ae1fc0596a4e28954a4d075284198e9cd`; Preview remota `25a2fd45b84e728c72aee4a156a99378b830e48b`)
+Árbol de código revisado: `b69de2131c25c2f52c029ac12774272366a2a240` (HEAD local/remoto `9474206750c131a241089c80d2d2be0eab4cbb7e`)
 
 ## Alcance y fuentes
 
@@ -48,12 +48,13 @@ Se revisaron las instrucciones locales, el checkpoint Commerce V2, contratos y c
 
 ## Evidencia del candidato
 
-- HEAD local `7ae4f41` y rama remota `feat/ridaos-commerce-v2` en GitHub tienen el mismo árbol `26dd26af`; la referencia local `origin/feat/ridaos-commerce-v2` está dos commits detrás y no se usó como evidencia del estado remoto.
-- Vercel reporta `READY` para `dpl_GDK6BNPDFskkdyGYBJe2HioW9spm`, ligado a `25a2fd45`; alias Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, sin target Production. La protección SSO del proyecto Preview está registrada en el checkpoint previo.
-- Después del inventario aparecieron modificaciones locales de checkout móvil y su contrato de prueba: encabezado paso a paso, etiqueta de estado compacta y accesible, y mensaje más claro sobre el modo local. La candidata local dio **362/362 PASS** y el build PASS (561 módulos); lint se volvió a ejecutar por separado antes de la consolidación. Estos cambios aún no pertenecen a la Preview `25a2fd4`.
+- GitHub y HEAD local confirman `9474206750c131a241089c80d2d2be0eab4cbb7e` en `feat/ridaos-commerce-v2`, árbol `b69de2131c25c2f52c029ac12774272366a2a240`.
+- Vercel reporta `READY` para `dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp`, ligado a `9474206`; alias Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, sin target Production. La protección SSO del proyecto Preview está registrada en el checkpoint previo.
+- Se mejoró el checkout móvil: encabezado paso a paso, etiqueta de progreso compacta pero accesible, contenido y acciones con safe area, y mensaje más claro sobre el modo local. La candidata final dio **362/362 PASS**, lint PASS y build PASS (561 módulos). Se publicó solo en la rama feature y Preview.
 - Revisión visual actual: **NOT VERIFIED**. Chrome presentó una ventana nueva aislada, pero la navegación a la Preview no se completó mediante la herramienta de interfaz. No se alteró la otra ventana que ya estaba abierta.
 - No se modificaron Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, usuarios ni campañas en esta continuidad.
 
 ## Resultado
 
 V2 sigue **PARCIALMENTE CUMPLIDO**. Hay una base frontend amplia y candidatos server-side probados localmente, pero no existe checkout universal operativo ni certificación remota de pedidos/arte. Los siguientes incrementos independientes deben priorizar QA runtime de los candidatos y cierre legal antes de conectarlos; UI visual móvil y dispositivos físicos permanecen pendientes.
+

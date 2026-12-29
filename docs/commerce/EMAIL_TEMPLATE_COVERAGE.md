@@ -28,7 +28,7 @@ Estado: inventario de código local. No acredita entregas, disparadores operativ
 
 ## Controles observados
 
-- Existe `#/dev/email-previews` solo durante desarrollo local para recorrer los once borradores transaccionales con valores ficticios y comparar HTML/texto. No aparece como ruta de producción y no tiene acceso a proveedor ni persistencia.
+- Existe `#/dev/email-previews` durante desarrollo local y en el alias exacto de Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, para recorrer los once borradores ficticios y comparar HTML/texto. El proyecto Vercel confirma SSO para todos los deployments salvo dominios personalizados; el guard de aplicación rechaza otros hostnames, incluidos Production y el dominio público. No tiene acceso a proveedor ni persistencia.
 - Marketing se separa del renderer transaccional DTI y de la bienvenida de cuenta.
 - Los dos borradores de marketing declaran `requiresConsent: true`, exigen una URL HTTPS en el origen configurado y la ruta `/marketing/baja` o `#/marketing/baja`, y `sendable: false`.
 - El guard de URL no verifica ni registra el consentimiento ni ejecuta la baja; esas operaciones requieren un contrato server-side y evidencia de persistencia/ownership.
@@ -44,4 +44,3 @@ Estado: inventario de código local. No acredita entregas, disparadores operativ
 2. No activar consentimiento, campañas ni bajas de Commerce sin política publicada/aprobada y mecanismo de persistencia verificado.
 3. Confirmar con evidencia qué funciones server-side disparan las notificaciones DTI antes de llamar a cualquier plantilla “operativa”.
 4. No conectar proveedores mientras Brevo permanezca `WAITING_PROVIDER`.
-

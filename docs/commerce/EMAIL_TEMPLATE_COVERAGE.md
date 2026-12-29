@@ -29,6 +29,7 @@ Estado: inventario de código local. No acredita entregas, disparadores operativ
 ## Controles observados
 
 - Existe `#/dev/email-previews` durante desarrollo local y en el alias exacto de Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, para recorrer los once borradores ficticios y comparar HTML/texto. El proyecto Vercel confirma SSO para todos los deployments salvo dominios personalizados; el guard de aplicación rechaza otros hostnames, incluidos Production y el dominio público. No tiene acceso a proveedor ni persistencia.
+- El selector ofrece 390 px móvil y 600 px escritorio. En la Preview SSO revisada a 390 × 844 CSS px, el modo móvil se ajustó al panel disponible (337 px); escritorio conservó 600 px en scroll interno. El documento permaneció en 375 px sin overflow.
 - Marketing se separa del renderer transaccional DTI y de la bienvenida de cuenta.
 - Los dos borradores de marketing declaran `requiresConsent: true`, exigen una URL HTTPS en el origen configurado y la ruta `/marketing/baja` o `#/marketing/baja`, y `sendable: false`.
 - El guard de URL no verifica ni registra el consentimiento ni ejecuta la baja; esas operaciones requieren un contrato server-side y evidencia de persistencia/ownership.

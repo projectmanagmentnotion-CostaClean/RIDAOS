@@ -239,3 +239,9 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - `docs/commerce/EMAIL_TEMPLATE_COVERAGE.md` registra el alcance de la nueva cobertura. Se creó retrospectiva local para email y se conservarán notas privadas fuera de Git.
 - Sin acceso a pedidos reales, proveedor, mensajes, migraciones remotas ni cambios en Production, `main`, DNS, Stripe o Brevo.
 
+## Verificación renderizada posterior — 2026-12-29
+
+- La Preview privada del commit remoto `7056676b25ec49bb4cfe341a0e5f174bec62d4bb` (`dpl_E5YBbu2gDmcFFsKwGoNRrPA96dsx`, READY) se abrió en navegador a 390 × 844 CSS px en `#/mi-cuenta/pedidos`.
+- Se vieron las cinco tarjetas demo con estado alineado junto al pedido, fecha e importe en dos columnas y acciones táctiles. El aviso deja claro que son ejemplos y no operaciones reales. Ancho de viewport: 390 px; ancho de contenido/scroll: 375 px; no hubo desbordamiento horizontal.
+- No se habilitó persistencia remota ni se creó o alteró ningún pedido. La comprobación corresponde al navegador emulado, no a dispositivos físicos.
+- Production, `main`, DNS, Supabase, Stripe y Brevo no se modificaron.

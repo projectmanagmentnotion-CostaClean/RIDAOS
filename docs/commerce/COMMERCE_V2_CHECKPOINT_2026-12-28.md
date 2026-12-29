@@ -84,6 +84,6 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - `commerce-artwork-accept` comprueba Auth o token invitado, ownership de pedido, relación pedido/línea/versión, estado impago y estado mutable. Un replay exacto devuelve el resultado previo; reusar la versión o clave de modo distinto responde conflicto. No modifica `commerce_orders` ni `commerce_order_lines`.
 - El detalle de `commerce-order-status` obtiene únicamente fecha de aceptación asociada a UUID de versión allowlisted. El panel de cuenta carga detalle de pedido de forma perezosa y deja por separado descargar y aceptar, ambos con banderas QA distintas y apagadas por defecto.
 - Pruebas focalizadas de aceptación, detalle, UI, contrato y runtime: PASS. Suite completa: **350/350 PASS**. `npm run lint`: PASS. `npm run build`: PASS (560 módulos).
-- Commit local de este avance: `ff274e4`; el push de código y checkpoint actualizado está pendiente de completar.
+- El código `ff274e4` y este checkpoint se publicaron en `origin/feat/ridaos-commerce-v2` mediante push normal. No se publicó `main` ni se desplegó la candidata.
 - SQL permanece como candidato local. No se aplicó migración ni se desplegó ninguna función; ownership, RLS, Auth, CORS y Storage reales siguen sin verificar. No se activaron pagos, correo, marketing ni campañas.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-artwork-customer-acceptance.md`.

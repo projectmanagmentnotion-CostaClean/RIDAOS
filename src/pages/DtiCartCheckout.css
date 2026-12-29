@@ -228,6 +228,10 @@
 }
 
 @media (max-width: 760px) {
+  .checkout-page.checkout-page--action-visible {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
   .dti-cart-page,
   .dti-checkout-page {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
@@ -245,6 +249,17 @@
   .dti-cart-page .dti-cart-summary,
   .dti-checkout-page .premium-cart-summary {
     position: static;
+  }
+
+  .checkout-page .form-actions {
+    position: sticky;
+    z-index: var(--commerce-layer-sticky, 20);
+    bottom: 0;
+    margin-top: 18px;
+    padding: 14px 0 calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(10, 12, 13, 0), rgba(10, 12, 13, 0.96) 20%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 
   .dti-checkout-facts {

@@ -174,3 +174,11 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Commit publicado: `e2885c69ae7b12444761e20ba588d480c7e4a4e0`. Vercel generó la Preview `dpl_CeewaL3xBG4XtNk62wkXuM9MJd71` en `READY`, vinculada a ese SHA y a la rama feature. Alias: `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`.
 - El proyecto Vercel `ridaos` mantiene SSO activo para todos los deployments salvo dominios personalizados; la Preview usa el alias branch, por lo que queda protegida. No se cambiaron settings ni variables del proyecto.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-order-legal-version-binding.md`.
+
+## Continuidad — 2026-12-29 (acción de checkout móvil)
+
+- El checkout ahora marca sus pasos activos para reservar espacio inferior en viewport móvil y fija el grupo de acciones del paso actual sobre una superficie legible, respetando `safe-area-inset-bottom`. Al llegar a confirmación, se quita la reserva.
+- Se añadió prueba de contrato visual/CSS para clase del paso, sticky action y safe area. Pruebas focalizadas combinadas: **23/23 PASS**; suite completa **361/361 PASS**. Lint y build PASS; Vite transformó 561 módulos. `git diff --check` PASS.
+- La verificación solo cubre el contrato del código: no es una revisión visual instrumentada ni una prueba física de Safari/iPhone o Chrome/Android. No se conectó ni cambió ningún flujo de pedido o pago.
+- Este incremento está en el worktree local y todavía requiere commit y sincronización con GitHub antes de obtener una Preview de ese código.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-checkout-sticky-action.md`.

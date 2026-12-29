@@ -357,7 +357,7 @@ function Checkout() {
   )
 
   return (
-    <section className={`page${dtiOnly ? ' dti-checkout-page' : ''}`} ref={pageRef}>
+    <section className={`page checkout-page${dtiOnly ? ' dti-checkout-page' : ''}${step !== 'success' ? ' checkout-page--action-visible' : ''}`} ref={pageRef}>
       <div className="page-hero" data-animate="hero">
         <p className="eyebrow">{pricingContent.checkout.heroEyebrow}</p>
         <h1>{pricingContent.checkout.heroTitle}</h1>

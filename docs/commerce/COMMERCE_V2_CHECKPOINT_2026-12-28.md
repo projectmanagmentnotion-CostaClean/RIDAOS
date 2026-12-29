@@ -204,7 +204,15 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 
 - La inspección renderizada de la Preview a 304 × 853 px encontró tres defectos concretos: el titular decía «en un solo paso» mientras había cuatro pasos, el rail colapsaba en cuatro tarjetas verticales y repetía «Confirmación», y el aviso local ocupaba demasiada altura.
 - Se corrigió el titular, se etiquetó el estado final como «Finalizado», el rail móvil ahora usa cuatro indicadores compactos con el paso actual anunciado en texto y mantiene sus nombres para lectores de pantalla. El aviso de modo local se redujo conservando que no se sube archivo, no se envía pedido y no se cobra.
-- Pruebas focalizadas: **2/2 PASS**; suite completa: **362/362 PASS**; lint y build PASS (561 módulos); `git diff --check` PASS. El cambio aún está pendiente de publicarse en Preview y de verificación visual renderizada posterior.
+- Pruebas focalizadas: **2/2 PASS**; suite completa: **362/362 PASS**; lint y build PASS (561 módulos); `git diff --check` PASS. El cambio está publicado en Preview; la verificación visual renderizada posterior se registra en la continuidad siguiente.
 - No se creó pedido ni se inició pago. Production, `main`, DNS, Supabase, Stripe y Brevo no se modificaron.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-checkout-progress-rail.md`.
+
+
+## Continuidad — 2026-12-29 (verificación renderizada móvil)
+
+- La Preview con el código del commit 9474206750c131a241089c80d2d2be0eab4cbb7e (dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp, READY) se abrió en navegador y se probó a 390 × 844 CSS px. El checkout muestra un título coherente, cuatro etapas compactas y el texto de etapa actual; document.body.scrollWidth y document.documentElement.clientWidth fueron ambos 375 px, sin desbordamiento horizontal.
+- Se abrió la ficha DTI desde el menú móvil. El archivo seguía pendiente y «Añadir al carrito» estaba deshabilitado. No se seleccionó ni subió un archivo, no se creó pedido y no se inició pago.
+- Los deployments de documentación posteriores a 9474206 están READY y conservan el código. La emulación del navegador no certifica Safari/iPhone o Chrome/Android físicos.
+- Production, main, DNS, Supabase, Stripe y Brevo no se modificaron.
 

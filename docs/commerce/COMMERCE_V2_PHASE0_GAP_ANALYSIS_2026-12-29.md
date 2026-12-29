@@ -51,7 +51,7 @@ Se revisaron las instrucciones locales, el checkpoint Commerce V2, contratos y c
 - GitHub confirma el código `9474206750c131a241089c80d2d2be0eab4cbb7e` dentro de `feat/ridaos-commerce-v2`; dos commits posteriores actualizaron solo la ficha de fase 0 y el checkpoint. La Preview del código está `READY` para `dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp`.
 - Vercel reporta `READY` para `dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp`, ligado a `9474206`; alias Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, sin target Production. La protección SSO del proyecto Preview está registrada en el checkpoint previo.
 - Se mejoró el checkout móvil: encabezado paso a paso, etiqueta de progreso compacta pero accesible, contenido y acciones con safe area, y mensaje más claro sobre el modo local. La candidata final dio **362/362 PASS**, lint PASS y build PASS (561 módulos). Se publicó solo en la rama feature y Preview.
-- Revisión visual actual: **NOT VERIFIED**. Chrome presentó una ventana nueva aislada, pero la navegación a la Preview no se completó mediante la herramienta de interfaz. No se alteró la otra ventana que ya estaba abierta.
+- Revisión visual móvil: **VERIFICADA EN NAVEGADOR** para el checkout del commit `9474206` a 390 × 844 CSS px; título y rail compacto visibles, sin desbordamiento horizontal (375 px de contenido y scroll). Se abrió DTI desde el menú; el archivo quedó pendiente y el CTA de carrito deshabilitado. No se enviaron datos. Esto no certifica dispositivos físicos.
 - No se modificaron Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, usuarios ni campañas en esta continuidad.
 
 ## Resultado

@@ -26,7 +26,7 @@ function input(overrides = {}) {
   return {
     items: [dti, sticker], customer, billing, shippingMethod: 'standard',
     shippingAddress: { line1: 'Carrer Exemple 1', city: 'Barcelona', province: 'Barcelona', postalCode: '08013', countryCode: 'ES' },
-    termsAccepted: true, privacyAcknowledged: true, idempotencyKey, guestRecoveryKey: recoveryKey,
+    termsAccepted: true, privacyAcknowledged: true, termsVersion: 'qa-terms-v1', privacyNoticeVersion: 'qa-privacy-v1', idempotencyKey, guestRecoveryKey: recoveryKey,
     ...overrides,
   }
 }
@@ -56,6 +56,7 @@ test('Commerce order client sends only canonical cart fields with one approved s
   assert.deepEqual(Object.keys(captured.body.items[0]).sort(), ['configuration', 'lineId', 'lineQuantity', 'productId'])
   assert.equal(captured.body.customer.email, customer.email)
   assert.deepEqual(Object.keys(captured.body.customer).sort(), ['email', 'name', 'phone'])
+  assert.deepEqual(captured.body.legal, { termsAccepted: true, privacyAcknowledged: true, termsVersion: 'qa-terms-v1', privacyNoticeVersion: 'qa-privacy-v1' })
   assert.equal(captured.body.billing.role, undefined)
   assert.equal(JSON.stringify(captured.body).includes('not-sent.png'), false)
   assert.equal(result.totalCents, 6500)
@@ -80,6 +81,7 @@ test('Commerce order client rejects unknown coupons and missing guest recovery b
   const client = clientWithFetch(async () => { calls += 1; return new Response(JSON.stringify(success)) })
   await assert.rejects(client.submitOrder(input({ couponApplied: true })), /cupón no validado/)
   await assert.rejects(client.submitOrder(input({ guestRecoveryKey: undefined })), /clave segura/)
+  await assert.rejects(client.submitOrder(input({ termsVersion: '' })), /versiones legales explícitas/)
   assert.equal(calls, 0)
 })
 

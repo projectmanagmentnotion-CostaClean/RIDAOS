@@ -56,6 +56,7 @@ const safeErrors = new Map([
   ['invalid_text', 'Uno de los campos supera la longitud permitida.'],
   ['legal_acceptance_required', 'Confirma las condiciones y el aviso de privacidad para continuar.'],
   ['legal_configuration_required', 'El checkout todavía no tiene documentos legales aprobados configurados.'],
+  ['legal_version_mismatch', 'Las condiciones cambiaron. Vuelve a revisar los documentos actuales antes de aceptar.'],
   ['guest_access_not_configured', 'El acceso seguro para pedidos de invitado todavía no está configurado.'],
   ['guest_recovery_key_required', 'Falta la clave segura de recuperación del pedido invitado.'],
   ['order_creation_disabled', 'La creación de pedidos sigue desactivada en este entorno.'],
@@ -81,12 +82,17 @@ export function createCommerceOrderClient({ supabaseUrl, anonKey, fetchImpl = gl
       shippingAddress,
       termsAccepted,
       privacyAcknowledged,
+      termsVersion,
+      privacyNoticeVersion,
       idempotencyKey,
       guestRecoveryKey,
       authorization,
       couponApplied = false,
     }) {
       if (couponApplied) throw new TypeError('No se puede crear un pedido con un cupón no validado por el servidor.')
+      if (typeof termsVersion !== 'string' || !termsVersion.trim() || typeof privacyNoticeVersion !== 'string' || !privacyNoticeVersion.trim()) {
+        throw new TypeError('El checkout necesita versiones legales explícitas para registrar la aceptación.')
+      }
       if (typeof idempotencyKey !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(idempotencyKey)) {
         throw new TypeError('La clave de reintento del pedido no es válida.')
       }
@@ -107,7 +113,12 @@ export function createCommerceOrderClient({ supabaseUrl, anonKey, fetchImpl = gl
         shippingMethod: pricingRequest.shippingMethod,
         shippingAddress: pickAddress(shippingAddress),
         items: pricingRequest.items,
-        legal: { termsAccepted: termsAccepted === true, privacyAcknowledged: privacyAcknowledged === true },
+        legal: {
+          termsAccepted: termsAccepted === true,
+          privacyAcknowledged: privacyAcknowledged === true,
+          termsVersion: termsVersion.trim(),
+          privacyNoticeVersion: privacyNoticeVersion.trim(),
+        },
       }
 
       let response

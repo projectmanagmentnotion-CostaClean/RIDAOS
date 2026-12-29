@@ -164,3 +164,12 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - El objetivo Premium Commerce V2 sigue **parcialmente cumplido**: la repetición precarga configuración actual, pero no convierte el checkout universal en flujo operativo. Siguen abiertos los gates de legales aprobados, integración remota de pedidos/arte, cuenta y perfil persistentes, reglas aprobadas de Ridaos Club, proveedor de correo y validación física móvil.
 
 Nota de continuidad: los renglones previos de este documento registran lo que se sabía al redactarlos. Este cierre supersede las referencias anteriores a `7b469b3` o a “no se hizo push” para la rama actual.
+
+## Continuidad — 2026-12-29 (versiones legales en pedido universal)
+
+- El cliente de `commerce-orders` ahora exige `termsVersion` y `privacyNoticeVersion` explícitos y los envía junto con las dos aceptaciones booleanas.
+- El handler compara ambas versiones con la configuración aprobada del servidor; si los documentos cambiaron desde que se preparó el checkout, responde `409 legal_version_mismatch` antes de calcular/persistir el pedido. La ausencia de configuración sigue respondiendo `503 legal_configuration_required`.
+- Suite completa: **360/360 PASS**; pruebas focalizadas del cliente y handler: **22/22 PASS**. Lint y build PASS; Vite transformó 561 módulos. `git diff --check` PASS con avisos CRLF/LF existentes.
+- Es una protección del candidato local; no se conectó el checkout, no se desplegó la Edge Function ni se aplicó la migración. No hay versiones legales aprobadas/publicadas, y la página Legal sigue siendo un esquema informativo. No se enviaron datos, no se crearon pedidos y no se habilitaron pagos.
+- El alias Preview protegido y READY comprobado corresponde al commit anterior `79bb8c3`; este cambio aún necesita commit y push para generar una candidata revisable.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-order-legal-version-binding.md`.

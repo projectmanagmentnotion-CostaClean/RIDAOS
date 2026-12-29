@@ -21,7 +21,7 @@ function requestBody(overrides = {}) {
       { lineId: 'line-dti', productId: 'dtf-metro', lineQuantity: 1, configuration: { meters: '1' } },
       { lineId: 'line-sticker', productId: 'pegatina-sin-laminar', lineQuantity: 1, configuration: stickerConfiguration },
     ],
-    legal: { termsAccepted: true, privacyAcknowledged: true },
+    legal: { termsAccepted: true, privacyAcknowledged: true, termsVersion: 'qa-terms-v1', privacyNoticeVersion: 'qa-privacy-v1' },
     ...overrides,
   }
 }
@@ -115,6 +115,16 @@ test('Commerce order fails closed while approved legal document versions are not
   const response = await post(handler)
   assert.equal(response.status, 503)
   assert.deepEqual(await response.json(), { error: 'legal_configuration_required' })
+  assert.equal(calls.length, 0)
+})
+
+test('Commerce order rejects acceptance against stale legal document versions before persistence', async () => {
+  const { handler, calls } = createHandler()
+  const response = await post(handler, {
+    body: requestBody({ legal: { termsAccepted: true, privacyAcknowledged: true, termsVersion: 'qa-terms-old', privacyNoticeVersion: 'qa-privacy-v1' } }),
+  })
+  assert.equal(response.status, 409)
+  assert.deepEqual(await response.json(), { error: 'legal_version_mismatch' })
   assert.equal(calls.length, 0)
 })
 

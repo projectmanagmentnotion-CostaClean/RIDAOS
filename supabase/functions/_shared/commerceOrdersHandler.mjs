@@ -129,10 +129,13 @@ function normalizeOrderRequest(input, { termsVersion, privacyNoticeVersion }) {
     return item
   })
 
-  if (!isRecord(input.legal) || !hasOnlyKeys(input.legal, new Set(['termsAccepted', 'privacyAcknowledged']))) throw new TypeError('legal_acceptance_required')
+  if (!isRecord(input.legal) || !hasOnlyKeys(input.legal, new Set(['termsAccepted', 'privacyAcknowledged', 'termsVersion', 'privacyNoticeVersion']))) throw new TypeError('legal_acceptance_required')
   if (input.legal.termsAccepted !== true || input.legal.privacyAcknowledged !== true) throw new TypeError('legal_acceptance_required')
   if (typeof termsVersion !== 'string' || !termsVersion.trim() || typeof privacyNoticeVersion !== 'string' || !privacyNoticeVersion.trim()) {
     throw new Error('legal_configuration_required')
+  }
+  if (input.legal.termsVersion !== termsVersion.trim() || input.legal.privacyNoticeVersion !== privacyNoticeVersion.trim()) {
+    throw new Error('legal_version_mismatch')
   }
 
   return {
@@ -316,6 +319,7 @@ export function createCommerceOrdersHandler({
       }, cors)
     } catch (error) {
       if (error?.message === 'legal_configuration_required') return reply(503, { error: 'legal_configuration_required' }, cors)
+      if (error?.message === 'legal_version_mismatch') return reply(409, { error: 'legal_version_mismatch' }, cors)
       if (error?.message === 'guest_access_not_configured') return reply(503, { error: 'guest_access_not_configured' }, cors)
       if (error?.message === 'pricing_not_orderable') return reply(422, { error: 'quote_or_shipping_confirmation_required' }, cors)
       if (error?.message === 'idempotency_conflict') return reply(409, { error: 'idempotency_conflict' }, cors)

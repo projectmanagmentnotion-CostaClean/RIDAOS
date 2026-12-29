@@ -25,6 +25,8 @@ export function createCommerceOrderClient(config: {
     shippingAddress: Record<string, string> | null
     termsAccepted: boolean
     privacyAcknowledged: boolean
+    termsVersion: string
+    privacyNoticeVersion: string
     idempotencyKey: string
     guestRecoveryKey?: string
     authorization?: string

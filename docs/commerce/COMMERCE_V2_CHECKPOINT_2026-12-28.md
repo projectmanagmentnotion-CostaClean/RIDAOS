@@ -121,6 +121,21 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Confirmación funcional independiente del checkout: el universal sigue sin crear pedidos remotos; el candidato client/server está desconectado y depende de versiones legales que aún no están aprobadas. El flujo DTI existente conserva su ruta separada de pruebas.
 - Suite completa: **354/354 PASS**. `npm run lint`, `npm run build` (560 módulos) y `git diff --check`: PASS. La rama sigue siendo `feat/ridaos-commerce-v2`; ningún servicio remoto fue modificado.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-customer-auth-recovery-contract.md`.
+
+## Continuidad — 2026-12-29 (repetición segura DTI y Sticker Lab)
+
+- El historial universal de pedidos ofrece volver al configurador para DTI y Sticker Lab. DTI lleva solo metraje; Sticker Lab lleva pack, forma, dimensiones y acabado allowlisted. El precio y disponibilidad se vuelven a revisar desde el producto actual.
+- No se transportan archivos, notas, estado de cotización, aceptación, pago, direcciones ni identidad del pedido anterior. El enlace Sticker no se muestra si la política de publicación no permite abrir Sticker Lab.
+- La lectura del deep link valida cada opción, el rango de 8 cm y el pack vigente; duplicados, valores fuera de catálogo o rutas incorrectas fallan cerrados. No crea pedido ni pago.
+- Suite completa: **358/358 PASS**. `npm run lint`: PASS. `npm run build`: PASS (561 módulos). `git diff --check`: PASS con avisos CRLF existentes.
+- Esta repetición solo mejora el inicio del configurador; el pedido universal y la validación real de precio/stock siguen sin conectarse a un backend transaccional. No hubo escrituras remotas.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-dti-order-repeat.md`.
+
+## Continuidad — 2026-12-29 (verificación final de repetición de Sticker Lab)
+
+- Se añadió prueba de visibilidad del enlace Sticker en función de la ruta publicada actual, manteniendo el configurador DTI repetible en DTI Only.
+- Suite completa final: **359/359 PASS**. Lint y build PASS; Vite transformó 561 módulos. `git diff --check` PASS con avisos de conversión de saltos de línea.
+- El cambio permanece en la rama Commerce V2; no se desplegó ni se escribieron pedidos, archivos, Auth o configuración remota.
 - En esta rama se publicaron por push fast-forward los commits `56d9589` (métodos de acceso QA) y `7b469b3` (recuperación de contraseña). La rama local y la referencia remota verificada por GitHub quedaron en `7b469b3`; no se forzó ni se desplegó.
 - Los métodos OTP, Google y recuperación siguen apagados en Preview porque no existe la variable de habilitación ni la configuración de Web QA/plantilla/proveedor. No se envió ningún correo ni se inició OAuth. La cuenta comercial solo podrá exponer esos métodos tras la compuerta exacta QA; Production y DTI permanecen fuera del alcance.
 

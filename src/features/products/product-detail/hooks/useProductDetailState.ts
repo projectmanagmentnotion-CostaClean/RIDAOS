@@ -14,6 +14,7 @@ import type { ArtworkPreviewSummary } from '../../../artwork-upload'
 import { useLiveToast } from '../../../live-feedback'
 import { getProductOptionDefinition } from '../../../product-options'
 import { productExperienceContent } from '../data/productExperienceContent'
+import { readCommerceStickerRepeatConfiguration } from '../../../account/commerceDtiRepeat.mjs'
 
 function buildDisplayEntry(productId: string) {
   const entry = getProductById(productId)
@@ -79,7 +80,10 @@ export function useProductDetailState(
   const [productId, setProductId] = useState(resolvedInitialProductId)
   const [localConfig, setLocalConfig] = useState<ConfigState>(() => {
     const firstEntry = resolvedInitialProductId ? buildDisplayEntry(resolvedInitialProductId) : null
-    return firstEntry ? createInitialConfig(firstEntry) : {}
+    if (!firstEntry) return {}
+    const initialConfig = createInitialConfig(firstEntry)
+    if (firstEntry.id !== 'pegatina-sin-laminar') return initialConfig
+    return { ...initialConfig, ...readCommerceStickerRepeatConfiguration(window.location.hash) }
   })
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [message, setMessage] = useState('')

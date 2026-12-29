@@ -40,3 +40,9 @@ test('DTI repeat links carry only a valid meter configuration and reject unsafe 
   assert.equal(readCommerceDtiRepeatMeters('#/mi-cuenta/pedidos?repeatMeters=1.5'), null)
   assert.equal(readCommerceDtiRepeatMeters('#/producto/dti-por-metro?repeatMeters=1.55'), null)
 })
+
+test('Sticker repeat is shown only when its current configurator is published', () => {
+  assert.match(panel, /isPublicationRouteAllowed\(PUBLICATION_ROUTE_BY_KEY\.productPegatinas, publicationPolicy\)/)
+  assert.match(panel, /createCommerceStickerRepeatHref\(line\.configuration\)/)
+  assert.match(panel, /Se precargan las opciones disponibles/)
+})

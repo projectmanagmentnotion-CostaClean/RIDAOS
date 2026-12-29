@@ -3,7 +3,7 @@
 Fecha: 2026-12-28
 Framework fijado: DDF 1.1.0
 Rama: `feat/ridaos-commerce-v2`
-HEAD comprobado: `261a51984a5702c61db82c4bc8375c653e6a9ed8`
+HEAD comprobado tras continuidad: `ff274e4` (`feat(account): record artwork version acceptance`)
 
 ## Estado del trabajo
 
@@ -77,3 +77,13 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Pruebas focalizadas de acceso, cliente, UI, contrato y modo de ejecución: **29/29 PASS**. Suite completa: **340/340 PASS**. Lint y build PASS; Vite transformó 559 módulos.
 - Sin cambios remotos: migración de ownership aún no aplicada, función no desplegada, Auth/CORS/Storage no verificados en runtime. El uso de `createSignedUrl` y la política real de expiración se deben validar en Supabase QA antes de habilitar el flag. La descarga de invitado está disponible en el contrato cliente/servidor, aunque la UI integrada actual cubre cuentas autenticadas.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-artwork-short-lived-download.md`.
+
+## Continuidad — 2026-12-29 (aceptación explícita de versión)
+
+- La tabla candidata `commerce_order_artwork_acceptances` conserva una fila auditable por versión, idempotency key, actor, fecha y versión fija del texto. No sustituye a la revisión técnica ni crea autorización de producción o pago.
+- `commerce-artwork-accept` comprueba Auth o token invitado, ownership de pedido, relación pedido/línea/versión, estado impago y estado mutable. Un replay exacto devuelve el resultado previo; reusar la versión o clave de modo distinto responde conflicto. No modifica `commerce_orders` ni `commerce_order_lines`.
+- El detalle de `commerce-order-status` obtiene únicamente fecha de aceptación asociada a UUID de versión allowlisted. El panel de cuenta carga detalle de pedido de forma perezosa y deja por separado descargar y aceptar, ambos con banderas QA distintas y apagadas por defecto.
+- Pruebas focalizadas de aceptación, detalle, UI, contrato y runtime: PASS. Suite completa: **350/350 PASS**. `npm run lint`: PASS. `npm run build`: PASS (560 módulos).
+- Commit local de este avance: `ff274e4`; el push de código y checkpoint actualizado está pendiente de completar.
+- SQL permanece como candidato local. No se aplicó migración ni se desplegó ninguna función; ownership, RLS, Auth, CORS y Storage reales siguen sin verificar. No se activaron pagos, correo, marketing ni campañas.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-artwork-customer-acceptance.md`.

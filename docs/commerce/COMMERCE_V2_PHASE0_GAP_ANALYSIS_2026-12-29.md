@@ -3,7 +3,7 @@
 Fecha: 2026-12-29
 Framework del proyecto: DDF 1.1.0
 Rama: `feat/ridaos-commerce-v2`
-Árbol de código revisado: `b69de2131c25c2f52c029ac12774272366a2a240` (HEAD local/remoto `9474206750c131a241089c80d2d2be0eab4cbb7e`)
+Aplicación candidata: `9474206750c131a241089c80d2d2be0eab4cbb7e`, árbol `b69de2131c25c2f52c029ac12774272366a2a240`. El último HEAD documental remoto confirmado es `32cbaf6db529fb4e7423f2224500d1b372c6acd1`.
 
 ## Alcance y fuentes
 
@@ -48,7 +48,7 @@ Se revisaron las instrucciones locales, el checkpoint Commerce V2, contratos y c
 
 ## Evidencia del candidato
 
-- GitHub y HEAD local confirman `9474206750c131a241089c80d2d2be0eab4cbb7e` en `feat/ridaos-commerce-v2`, árbol `b69de2131c25c2f52c029ac12774272366a2a240`.
+- GitHub confirma el código `9474206750c131a241089c80d2d2be0eab4cbb7e` dentro de `feat/ridaos-commerce-v2`; dos commits posteriores actualizaron solo la ficha de fase 0 y el checkpoint. La Preview del código está `READY` para `dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp`.
 - Vercel reporta `READY` para `dpl_CVh7vZAaVFAAvtb5STYcJsddhjXp`, ligado a `9474206`; alias Preview `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, sin target Production. La protección SSO del proyecto Preview está registrada en el checkpoint previo.
 - Se mejoró el checkout móvil: encabezado paso a paso, etiqueta de progreso compacta pero accesible, contenido y acciones con safe area, y mensaje más claro sobre el modo local. La candidata final dio **362/362 PASS**, lint PASS y build PASS (561 módulos). Se publicó solo en la rama feature y Preview.
 - Revisión visual actual: **NOT VERIFIED**. Chrome presentó una ventana nueva aislada, pero la navegación a la Preview no se completó mediante la herramienta de interfaz. No se alteró la otra ventana que ya estaba abierta.

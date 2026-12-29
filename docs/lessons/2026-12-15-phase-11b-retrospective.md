@@ -31,3 +31,8 @@ No se propone una modificación del framework maestro. La evidencia es específi
 ## Continuación con autorización
 
 El propietario confirmó el uso de los doce diseños en la Preview privada. Se prepararon derivados corregidos y una galería protegida con decisiones individuales exportables. Las máscaras opacas requieren aprobación de privacidad y fidelidad. La protección SSO respondió 302 sin sesión. No se autorizaron Production ni nuevos gastos. No se propone cambiar el framework maestro.
+
+## Reanudación — integración verificable en Preview
+
+Se integraron los 36 WebP derivados de los doce originales autorizados y se contrastaron bytes y SHA-256 con el manifiesto. El alias estable protegido sirvió los cambios en el portfolio y en el hero de rotulación; Chromium comprobó carga de Fourclima y cambio a Klimakvi, las doce opciones del showroom y la separación de las 16 variantes del configurador. Suite 275/275, lint y build pasaron. La evidencia remota cubre escritorio y dos selecciones renderizadas; no equivale a certificar todos los anchos ni a aprobar la Release Candidate. No hubo aprendizaje transferible adicional y no se propone una modificación al Framework 1.1.0.
+

@@ -58,3 +58,9 @@ Se revisaron las instrucciones locales, el checkpoint Commerce V2, contratos y c
 
 V2 sigue **PARCIALMENTE CUMPLIDO**. Hay una base frontend amplia y candidatos server-side probados localmente, pero no existe checkout universal operativo ni certificación remota de pedidos/arte. Los siguientes incrementos independientes deben priorizar QA runtime de los candidatos y cierre legal antes de conectarlos; UI visual móvil y dispositivos físicos permanecen pendientes.
 
+## Actualización de checkpoint — 2026-12-29
+
+- El branch de Preview contiene el visor de borradores responsive y una guardia de hostname exacta. En el alias estable protegido, a 390 × 844 CSS px, el modo móvil renderiza dentro del panel (337 px); el modo escritorio conserva 600 px con scroll interno. El documento no desborda horizontalmente (375 px documentados).
+- El deployment documental actual confirmado es `dpl_36j2basb6f6svGEEKpgvohf57w77` (`READY`, `target: null`), commit `6977289b7e3e7a8649d1566d0415f1afb3cdb768`. URL candidata: `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`; la ruta privada de previews no se expone en hostnames de deployment distintos del alias permitido.
+- Verificación local posterior: suite **364/364 PASS**, ESLint **PASS**, TypeScript/Vite build **PASS** (565 módulos) y `git diff --check` **PASS**. La vista solo muestra borradores ficticios; no contacta proveedor ni envía/guarda mensajes.
+- Continúan abiertos los gates de legal acreditado, runtime QA de pedido/arte, persistencia de cuenta, reglas económicas de RIDAOS Club, proveedor Brevo, pagos comerciales, campañas, medición de rendimiento y pruebas físicas iPhone/Safari y Android/Chrome. No se declaran certificaciones no realizadas.

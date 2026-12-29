@@ -245,3 +245,14 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Se vieron las cinco tarjetas demo con estado alineado junto al pedido, fecha e importe en dos columnas y acciones táctiles. El aviso deja claro que son ejemplos y no operaciones reales. Ancho de viewport: 390 px; ancho de contenido/scroll: 375 px; no hubo desbordamiento horizontal.
 - No se habilitó persistencia remota ni se creó o alteró ningún pedido. La comprobación corresponde al navegador emulado, no a dispositivos físicos.
 - Production, `main`, DNS, Supabase, Stripe y Brevo no se modificaron.
+
+## Continuidad — 2026-12-29 (visor responsive de emails y estado QA actual)
+
+- Código de la vista responsive confirmado en la rama candidata: commit `f340e6d603079ca097c6e838f69d6c383d68b1bd`; checkpoint documental más reciente previo a esta actualización: `6977289b7e3e7a8649d1566d0415f1afb3cdb768`. No se hizo force-push.
+- Vercel Preview para `6977289`: deployment `dpl_36j2basb6f6svGEEKpgvohf57w77`, estado `READY`, `target: null`; alias de deployment `ridaos-5k99x6yi3-projectmanagmentnotion-costacleans-projects.vercel.app`. Alias protegido estable: `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`.
+- La ruta `#/dev/email-previews` queda visible solo en el alias estable permitido. Un hostname de deployment individual se probó y el guard la ocultó como ruta no disponible, como está diseñado.
+- Revisión renderizada en el alias estable a 390 × 844 CSS px: opción móvil de 390 px se adapta al panel de 339 px; iframe renderizado a 337 px. En la opción escritorio, el iframe conserva 600 px con scroll dentro del panel. En ambos casos `document.body.scrollWidth = 375` y `document.documentElement.clientWidth = 375`; sin desbordamiento horizontal del documento.
+- Los once borradores disponibles se mantienen locales y ficticios. El panel declara que el transporte está apagado y que no envía ni guarda mensajes; no se produjo envío ni cambio de proveedor.
+- Suite de la candidata: **364/364 PASS**; `npm run lint`: **PASS**; `npm run build`: **PASS**, TypeScript limpio y Vite transformó 565 módulos; `git diff --check`: **PASS**. La emulación no sustituye pruebas en clientes de correo reales ni dispositivos físicos.
+- Brevo continúa `WAITING_PROVIDER`; transporte/campañas y operaciones comerciales siguen desactivados. Legal, runtime QA de pedido/arte, checkout universal, persistencia de perfil, economía de Club, rendimiento medido y pruebas físicas siguen abiertos.
+- Sin cambios en Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, usuarios o campañas. Las retrospectivas DDF de `docs/lessons/` permanecen locales y privadas.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { runtimeConfig } from '../../../config/runtime'
 import { getAuthRepository } from '../../../infrastructure/repositoryFactory'
 import { createCommerceOrderStatusClient, type CommerceOrderSummary } from '../commerceOrderStatusClient.mjs'
+import { createCommerceArtworkAccessClient } from '../commerceArtworkAccessClient.mjs'
 import './CommerceAccountOrdersPanel.css'
 
 type PanelState =
@@ -37,6 +38,8 @@ const formatDate = (value: string) => new Intl.DateTimeFormat('es-ES', { dateSty
 export default function CommerceAccountOrdersPanel() {
   const [state, setState] = useState<PanelState>({ kind: runtimeConfig.commerceOrderStatusMode === 'qa' ? 'loading' : 'disabled' })
   const [refreshVersion, setRefreshVersion] = useState(0)
+  const [downloadingVersion, setDownloadingVersion] = useState<string | null>(null)
+  const [downloadError, setDownloadError] = useState(false)
 
   useEffect(() => {
     if (runtimeConfig.commerceOrderStatusMode !== 'qa') return
@@ -72,6 +75,33 @@ export default function CommerceAccountOrdersPanel() {
     }
   }, [refreshVersion])
 
+  const downloadArtwork = async (orderId: string, versionId: string) => {
+    if (runtimeConfig.commerceArtworkDownloadMode !== 'qa') return
+    setDownloadingVersion(versionId)
+    setDownloadError(false)
+    try {
+      const accessToken = await getAuthRepository().getAccessToken()
+      if (!accessToken) throw new Error('signed_out')
+      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
+      const client = createCommerceArtworkAccessClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      const { blob, downloadName } = await client.downloadFile({ orderId, versionId, authorization: `Bearer ${accessToken}` })
+      const objectUrl = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = downloadName
+      link.referrerPolicy = 'no-referrer'
+      link.hidden = true
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000)
+    } catch {
+      setDownloadError(true)
+    } finally {
+      setDownloadingVersion(null)
+    }
+  }
+
   return (
     <section aria-labelledby="commerce-account-orders-title" className="commerce-account-orders">
       <div className="commerce-account-orders__heading">
@@ -90,6 +120,7 @@ export default function CommerceAccountOrdersPanel() {
       {state.kind === 'loading' ? <p aria-live="polite" className="inline-notice" role="status">Consultando solo los pedidos asociados a la sesión…</p> : null}
       {state.kind === 'signed-out' ? <p className="inline-notice" role="status">Inicia sesión en Mi cuenta para consultar los pedidos asociados a esa cuenta.</p> : null}
       {state.kind === 'error' ? <p className="inline-notice" role="alert">No se pudo consultar el historial de cuenta QA. No se muestran datos de demostración en su lugar.</p> : null}
+      {downloadError ? <p className="inline-notice" role="alert">No se pudo preparar la descarga. Comprueba tu sesión y vuelve a intentarlo.</p> : null}
       {state.kind === 'ready' && state.orders.length === 0 ? <p className="inline-notice" role="status">Esta cuenta todavía no tiene pedidos universales registrados.</p> : null}
 
       {state.kind === 'ready' ? state.orders.map((order) => (
@@ -110,11 +141,27 @@ export default function CommerceAccountOrdersPanel() {
                   ? `${line.configuration.meters} m`
                   : `${line.quantity} pack(s) · ${line.configuration.quantity} unidades · ${line.configuration.widthCm} × ${line.configuration.heightCm} cm`}</span></div>
                 <div><span>{lineLabels[line.status] ?? 'Estado pendiente de revisión'}</span><strong>{formatCurrency(line.totalCents)}</strong></div>
-                {line.artworkVersions.length ? <small>{line.artworkVersions.length} versión(es) de archivo registrada(s); revisión técnica separada del pago.</small> : <small>Sin versión de archivo registrada.</small>}
+                {line.artworkVersions.length ? (
+                  <div className="commerce-account-order__artwork">
+                    <small>{line.artworkVersions.length} versión(es) de archivo registrada(s); revisión técnica separada del pago.</small>
+                    {runtimeConfig.commerceArtworkDownloadMode === 'qa' ? line.artworkVersions.map((version) => (
+                      <button
+                        aria-label={`Descargar versión ${version.version} ${version.format} del pedido ${order.orderId}`}
+                        className="action-button action-button-muted commerce-account-order__download"
+                        disabled={downloadingVersion !== null}
+                        key={version.versionId}
+                        onClick={() => void downloadArtwork(order.orderId, version.versionId)}
+                        type="button"
+                      >
+                        {downloadingVersion === version.versionId ? 'Preparando descarga…' : `Descargar ${version.format} · v${version.version}`}
+                      </button>
+                    )) : null}
+                  </div>
+                ) : <small>Sin versión de archivo registrada.</small>}
               </li>
             ))}
           </ul>
-          <p className="commerce-account-order__privacy">Esta vista muestra metadatos de seguimiento. No incluye datos de facturación, direcciones ni enlaces de descarga.</p>
+          <p className="commerce-account-order__privacy">Los archivos solo se preparan tras verificar la sesión y la titularidad. El acceso firmado es temporal. No se muestran datos de facturación ni direcciones.</p>
         </article>
       )) : null}
     </section>

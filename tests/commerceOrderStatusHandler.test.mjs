@@ -30,7 +30,7 @@ function makeLines(targetOrderId = orderId) {
 async function createHarness(overrides = {}) {
   const order = makeOrder(orderId, { guest_token_hash: await sha256Hex(guestToken) })
   const lines = makeLines()
-  const versions = [{ order_line_id: lineTwo, version_number: 1, format: 'PNG', validation_status: 'passed', uploaded_at: '2026-12-28T12:01:00.000Z', storage_path: 'must-not-leak' }]
+  const versions = [{ id: '00000000-0000-4000-8000-000000000003', order_line_id: lineTwo, version_number: 1, format: 'PNG', validation_status: 'passed', uploaded_at: '2026-12-28T12:01:00.000Z', storage_path: 'must-not-leak' }]
   const calls = { getOrder: [], owner: [], lines: [], versions: [] }
   const handler = createCommerceOrderStatusHandler({
     allowedOrigins: origin,

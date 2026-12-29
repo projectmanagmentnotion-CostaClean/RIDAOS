@@ -1,4 +1,5 @@
 export type CommerceArtworkVersionSummary = {
+  versionId: string
   version: number
   format: 'PNG' | 'PDF' | 'AI' | 'PSD' | 'SVG' | 'CDR'
   validation: 'passed' | 'manual_review'

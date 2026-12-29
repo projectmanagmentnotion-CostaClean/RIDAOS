@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { resolveCommerceOrderStatusMode } from '../src/features/account/commerceOrderStatusRuntime.mjs'
+import { resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../src/features/account/commerceOrderStatusRuntime.mjs'
 
 const qaUrl = 'https://uzldkpnenmfjfwqfkhre.supabase.co'
 const qaKey = 'sb_publishable_ridaos_commerce_qa'
@@ -16,4 +16,11 @@ test('Commerce account history refuses Production, unexpected URLs, and privileg
   assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', 'https://cvpagedrlculkqvvwxvu.supabase.co', qaKey), 'disabled')
   assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', `${qaUrl}.attacker.invalid`, qaKey), 'disabled')
   assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', qaUrl, 'sb_secret_forbidden'), 'disabled')
+})
+
+test('Commerce artwork download needs its own QA opt-in and enabled order history', () => {
+  assert.equal(resolveCommerceArtworkDownloadMode(undefined, 'qa'), 'disabled')
+  assert.equal(resolveCommerceArtworkDownloadMode('qa', 'disabled'), 'disabled')
+  assert.equal(resolveCommerceArtworkDownloadMode('production', 'qa'), 'disabled')
+  assert.equal(resolveCommerceArtworkDownloadMode('qa', 'qa'), 'qa')
 })

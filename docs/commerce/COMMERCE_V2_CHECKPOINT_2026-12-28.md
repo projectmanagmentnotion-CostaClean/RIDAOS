@@ -67,3 +67,13 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - Commit de código y pruebas publicado en `origin/feat/ridaos-commerce-v2`: `7cf3e69` (`feat(commerce): consolidate commerce v2 QA candidate`). El push creó la rama remota y configuró su upstream; no se realizó force-push ni se tocaron otras ramas.
 - `docs/lessons/` queda local y sin staging, según el acuerdo DDF para retrospectivas privadas. Los informes de `docs/commerce/` sí forman parte de la consolidación solicitada.
 - Ninguna migración se aplicó; ninguna Edge Function se desplegó; ningún entorno remoto se modificó. Pagos, correo, marketing y campañas siguen desactivados.
+
+## Continuidad — 2026-12-29 (acceso autenticado a arte privado)
+
+- Se añadió la Edge Function candidata `commerce-artwork-access`. Solo GET/OPTIONS, CORS exacto, modo apagado por defecto y habilitación por `COMMERCE_ARTWORK_DOWNLOAD_ENABLED=true`.
+- El handler verifica Auth o token invitado, ownership de pedido, relación entre versión/línea/pedido, bucket privado exacto y ruta de objeto esperada antes de firmar. Devuelve una URL temporal de 45 segundos, sin exponerla en listados ni escribir estado.
+- El cliente se restringe a Supabase QA/local, usa clave pública, `credentials: omit`, `no-store`, redirecciones bloqueadas y valida el origen/ruta del enlace antes de recuperarlo. La interfaz QA convierte la respuesta en un Blob efímero para evitar navegación o persistencia del enlace firmado; solicita la descarga solo tras acción explícita y exige además `VITE_RIDAOS_COMMERCE_ARTWORK_DOWNLOAD_MODE=qa`. Ambas compuertas siguen apagadas/no configuradas.
+- El resumen de pedido incluye solo el UUID de versión allowlisted, necesario para una solicitud posterior. No incluye ruta Storage, nombre original ni enlace firmado.
+- Pruebas focalizadas de acceso, cliente, UI, contrato y modo de ejecución: **29/29 PASS**. Suite completa: **340/340 PASS**. Lint y build PASS; Vite transformó 559 módulos.
+- Sin cambios remotos: migración de ownership aún no aplicada, función no desplegada, Auth/CORS/Storage no verificados en runtime. El uso de `createSignedUrl` y la política real de expiración se deben validar en Supabase QA antes de habilitar el flag. La descarga de invitado está disponible en el contrato cliente/servidor, aunque la UI integrada actual cubre cuentas autenticadas.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-artwork-short-lived-download.md`.

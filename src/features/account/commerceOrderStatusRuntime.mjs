@@ -5,3 +5,7 @@ export function resolveCommerceOrderStatusMode(value, authMode, supabaseUrl, ano
   if (!isAllowedSupabaseRuntimeUrl(supabaseUrl) || !isPublicSupabaseKey(anonKey)) return 'disabled'
   return 'qa'
 }
+
+export function resolveCommerceArtworkDownloadMode(value, orderStatusMode) {
+  return value === 'qa' && orderStatusMode === 'qa' ? 'qa' : 'disabled'
+}

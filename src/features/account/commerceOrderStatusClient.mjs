@@ -77,7 +77,7 @@ function validateOrder(value) {
       || !isCents(line.totalCents, false) || !LINE_STATES.has(line.status)
       || (line.preparationWorkingDays !== null && (!Number.isSafeInteger(line.preparationWorkingDays) || line.preparationWorkingDays < 1))
       || !Array.isArray(line.artworkVersions) || line.artworkVersions.length > 10
-      || line.artworkVersions.some((version) => !Number.isSafeInteger(version.version) || version.version < 1
+      || line.artworkVersions.some((version) => !UUID_PATTERN.test(version.versionId ?? '') || !Number.isSafeInteger(version.version) || version.version < 1
         || !['PNG', 'PDF', 'AI', 'PSD', 'SVG', 'CDR'].includes(version.format)
         || !['passed', 'manual_review'].includes(version.validation) || typeof version.uploadedAt !== 'string' || !Number.isFinite(Date.parse(version.uploadedAt)))) {
       throw new Error('El servidor devolvió un estado de línea no válido.')
@@ -87,7 +87,7 @@ function validateOrder(value) {
     }
     line.configuration = validateConfiguration(line.productId, line.configuration)
     for (const version of line.artworkVersions) {
-      if (Object.keys(version).sort().join(',') !== 'format,uploadedAt,validation,version') {
+      if (Object.keys(version).sort().join(',') !== 'format,uploadedAt,validation,version,versionId') {
         throw new Error('El servidor devolvió campos de archivo no válidos.')
       }
     }

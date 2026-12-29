@@ -18,8 +18,11 @@ test('QA account order UI reads only through an authenticated client and keeps d
   assert.match(repository, /data\.session\?\.access_token \?\? null/)
 })
 
-test('QA account order UI does not show names, email, addresses, tokens, or download URLs', () => {
-  assert.doesNotMatch(panel, /customer\.email|customer_name|guestAccessToken|signedUrl|storagePath|shippingAddress/)
-  assert.match(panel, /metadatos de seguimiento/)
-  assert.match(panel, /ni enlaces de descarga/)
+test('QA account order UI requests a fresh ownership-checked artwork URL only on explicit action', () => {
+  assert.match(panel, /createCommerceArtworkAccessClient/)
+  assert.match(panel, /client\.downloadFile\(\{ orderId, versionId, authorization:/)
+  assert.match(panel, /aria-label=\{`Descargar versión/)
+  assert.match(panel, /window\.URL\.createObjectURL\(blob\)/)
+  assert.doesNotMatch(panel, /customer\.email|customer_name|guestAccessToken|storagePath|shippingAddress/)
+  assert.match(panel, /El acceso firmado es temporal/)
 })

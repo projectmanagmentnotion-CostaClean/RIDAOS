@@ -1,10 +1,11 @@
-import { resolveCommerceOrderStatusMode } from '../features/account/commerceOrderStatusRuntime.mjs'
+import { resolveCommerceArtworkDownloadMode, resolveCommerceOrderStatusMode } from '../features/account/commerceOrderStatusRuntime.mjs'
 
 export type DataMode = 'mock' | 'supabase'
 export type AuthMode = 'none' | 'supabase'
 export type PaymentsMode = 'disabled' | 'stripe'
 export type AdminMode = 'mock' | 'supabase'
 export type CommerceOrderStatusMode = 'disabled' | 'qa'
+export type CommerceArtworkDownloadMode = 'disabled' | 'qa'
 
 type RuntimeConfig = {
   dataMode: DataMode
@@ -12,6 +13,7 @@ type RuntimeConfig = {
   paymentsMode: PaymentsMode
   adminMode: AdminMode
   commerceOrderStatusMode: CommerceOrderStatusMode
+  commerceArtworkDownloadMode: CommerceArtworkDownloadMode
 }
 
 const env = import.meta.env as ImportMetaEnv & {
@@ -20,6 +22,7 @@ const env = import.meta.env as ImportMetaEnv & {
   VITE_RIDAOS_PAYMENTS_MODE?: string
   VITE_RIDAOS_ADMIN_MODE?: string
   VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE?: string
+  VITE_RIDAOS_COMMERCE_ARTWORK_DOWNLOAD_MODE?: string
   VITE_SUPABASE_URL?: string
   VITE_SUPABASE_ANON_KEY?: string
 }
@@ -41,16 +44,21 @@ function resolveAdminMode(value: string | undefined): AdminMode {
 }
 
 const authMode = resolveAuthMode(env.VITE_RIDAOS_AUTH_MODE)
+const commerceOrderStatusMode = resolveCommerceOrderStatusMode(
+  env.VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE,
+  authMode,
+  env.VITE_SUPABASE_URL,
+  env.VITE_SUPABASE_ANON_KEY,
+)
 
 export const runtimeConfig: RuntimeConfig = {
   dataMode: resolveDataMode(env.VITE_RIDAOS_DATA_MODE),
   authMode,
   paymentsMode: resolvePaymentsMode(env.VITE_RIDAOS_PAYMENTS_MODE),
   adminMode: resolveAdminMode(env.VITE_RIDAOS_ADMIN_MODE),
-  commerceOrderStatusMode: resolveCommerceOrderStatusMode(
-    env.VITE_RIDAOS_COMMERCE_ORDER_STATUS_MODE,
-    authMode,
-    env.VITE_SUPABASE_URL,
-    env.VITE_SUPABASE_ANON_KEY,
+  commerceOrderStatusMode,
+  commerceArtworkDownloadMode: resolveCommerceArtworkDownloadMode(
+    env.VITE_RIDAOS_COMMERCE_ARTWORK_DOWNLOAD_MODE,
+    commerceOrderStatusMode,
   ),
 }

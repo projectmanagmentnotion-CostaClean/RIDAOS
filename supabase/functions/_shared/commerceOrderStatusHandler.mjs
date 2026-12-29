@@ -93,6 +93,7 @@ function normalizeOrder(order, lines, artworkByLine) {
       preparationWorkingDays: line.preparation_working_days,
       status: line.status,
       artworkVersions: artwork.map((version) => ({
+        versionId: version.id,
         version: version.version_number,
         format: version.format,
         validation: version.validation_status,
@@ -177,6 +178,7 @@ export function createCommerceOrderStatusHandler({
       const lineIds = lines.map((line) => line.id)
       const versions = requestedOrderId && lineIds.length ? await getArtworkVersionsForLines(lineIds, 10) : []
       if (!Array.isArray(versions) || versions.some((version) => !lineIds.includes(version.order_line_id)
+        || !UUID_PATTERN.test(version.id ?? '')
         || !Number.isSafeInteger(version.version_number) || version.version_number < 1
         || !['PNG', 'PDF', 'AI', 'PSD', 'SVG', 'CDR'].includes(version.format)
         || !['passed', 'manual_review'].includes(version.validation_status) || !validDate(version.uploaded_at))) {

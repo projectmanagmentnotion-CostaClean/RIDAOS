@@ -56,7 +56,7 @@ Deno.serve(createCommerceOrderStatusHandler({
     if (!admin) throw new Error('database_unavailable')
     const groups = await Promise.all(lineIds.map(async (lineId) => {
       const { data, error } = await admin.from('commerce_order_artwork_versions')
-        .select('order_line_id,version_number,format,validation_status,uploaded_at')
+        .select('id,order_line_id,version_number,format,validation_status,uploaded_at')
         .eq('order_line_id', lineId).order('version_number', { ascending: false }).limit(perLineLimit)
       if (error) throw new Error('database_unavailable')
       return data ?? []

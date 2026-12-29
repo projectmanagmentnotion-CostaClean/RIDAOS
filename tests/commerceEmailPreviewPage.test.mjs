@@ -23,7 +23,7 @@ test('transaction email previews stay inert and fit mobile or desktop review wid
   assert.match(page, /Móvil · 390 px/)
   assert.match(page, /Escritorio · 600 px/)
   assert.match(page, /commerce-email-preview-frame-wrap is-\$\{previewWidth\}/)
-  assert.match(styles, /\.commerce-email-preview-frame-wrap\.is-mobile[\s\S]*?width:\s*390px/)
+  assert.match(styles, /\.commerce-email-preview-frame-wrap\.is-mobile[\s\S]*?width:\s*390px;\s*max-width:\s*100%/)
   assert.match(styles, /\.commerce-email-preview-frame-wrap\.is-desktop[\s\S]*?width:\s*600px/)
   assert.match(page, /son ficticios/)
   assert.match(page, /no envía ni guarda mensajes/)

@@ -43,3 +43,17 @@ Fuentes oficiales revisadas el 2026-12-26:
 - [D.Franklin — Envíos y plazos de entrega](https://es.dfranklincreation.com/pages/shipping)
 - [adidas España — adiClub](https://www.adidas.es/adiclub)
 - [adidas España — Puntos canjeables en adiClub](https://www.adidas.es/ayuda/adiClub-suscripciones/que-necesito-saber-sobre-los-puntos-canjeables-en-el-adiClub)
+
+## Revisión de fuentes públicas — 2026-12-29
+
+Se volvió a consultar el contenido público oficial disponible, sin iniciar sesión, añadir productos o simular un checkout.
+
+- **D.Franklin:** su página actual de envíos presenta un bloque separado de preparación de 24–48 horas laborables y calcula el transporte desde la salida del almacén. También enlaza seguimiento después de la confirmación de envío. La ficha de producto mantiene la decisión de compra y los datos del producto juntos, con información operativa disponible en la misma ficha. Aplicación Ridaos: mantener precio y configurador juntos, y expresar claramente el hito del que depende cada plazo. Conservar nuestros plazos de preparación aprobados y mantener transporte separado; no importar el plazo, tarifa, devolución ni pagos de D.Franklin.
+- **adidas adiClub:** la página vigente presenta puntos, niveles y recompensas dentro de una cuenta, y enumera varias actividades de acumulación. La página de ayuda de puntos canjeables publica una regla de vigencia de 36 meses y otras condiciones. Aplicación Ridaos: mostrar únicamente movimientos y reglas que Ridaos haya aprobado y pueda auditar; no adoptar sus actividades, niveles, recompensas, caducidad, equivalencias ni promociones. Club continúa sin activación.
+- **Límite de evidencia:** esta lectura confirma el contenido público textual, no una prueba instrumentada de navegación en móvil, velocidad, accesibilidad, conversión, ni el recorrido real de pago en las cuentas de Ridaos. Las páginas, precios y políticas del benchmark pueden cambiar.
+
+Fuentes oficiales revisadas el 2026-12-29:
+- [D.Franklin — Envíos y plazos de entrega](https://es.dfranklincreation.com/pages/shipping)
+- [D.Franklin — ficha pública de producto](https://es.dfranklincreation.com/products/993-black-black)
+- [adidas España — adiClub](https://www.adidas.es/adiclub)
+- [adidas España — puntos canjeables y vigencia](https://www.adidas.es/ayuda/adiClub-suscripciones/que-necesito-saber-sobre-los-puntos-canjeables-en-el-adiClub)

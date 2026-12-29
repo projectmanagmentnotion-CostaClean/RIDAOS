@@ -87,3 +87,10 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - El código `ff274e4` y este checkpoint se publicaron en `origin/feat/ridaos-commerce-v2` mediante push normal. No se publicó `main` ni se desplegó la candidata.
 - SQL permanece como candidato local. No se aplicó migración ni se desplegó ninguna función; ownership, RLS, Auth, CORS y Storage reales siguen sin verificar. No se activaron pagos, correo, marketing ni campañas.
 - Retrospectiva local: `docs/lessons/2026-12-29-commerce-artwork-customer-acceptance.md`.
+
+## Continuidad — 2026-12-29 (benchmark público actualizado)
+
+- Se releyeron las fuentes públicas oficiales de D.Franklin (ficha y envíos) y adidas España (adiClub y ayuda de puntos). El benchmark registra fecha y limita la aplicación a patrones de claridad, sin adoptar productos, recursos, tarifas, pagos o reglas de fidelidad de terceros.
+- Se anotó expresamente que la revisión de contenido no constituye una prueba instrumentada móvil, una medición de rendimiento, un estudio de conversión ni una certificación de Ridaos.
+- Documento actualizado: `docs/commerce/COMMERCE_V2_PUBLIC_BENCHMARK_2026-12-23.md`.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-benchmark-current-review.md`.

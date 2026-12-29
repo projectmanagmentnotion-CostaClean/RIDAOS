@@ -36,6 +36,7 @@ Estado: inventario de código local. No acredita entregas, disparadores operativ
 - `commerceTransactionalDrafts.mjs` incluye once variantes genéricas, exige en el resultado un evento server-side, declara `sendable: false` y no se conecta a transporte.
 - El módulo DTI es la fuente canónica de estados DTI; no se copió para crear una segunda cola.
 - La existencia de una ruta de baja o un renderer no demuestra persistencia del consentimiento, lista de exclusión, activación de la retirada ni entrega real. Las piezas DTI de marketing existentes requieren evaluación separada antes de reutilizarlas en Commerce V2.
+- `tests/commerceTransactionalDrafts.test.mjs` comprueba la lista completa de once plantillas, `sendable: false`, separación del consentimiento comercial, requerimiento de evento server-side, estructura responsive/claro-oscuro y escape/límites de campos de entrada. Son pruebas de contrato del HTML generado; no sustituyen la inspección en clientes de correo reales.
 
 ## Gates abiertos
 
@@ -43,3 +44,4 @@ Estado: inventario de código local. No acredita entregas, disparadores operativ
 2. No activar consentimiento, campañas ni bajas de Commerce sin política publicada/aprobada y mecanismo de persistencia verificado.
 3. Confirmar con evidencia qué funciones server-side disparan las notificaciones DTI antes de llamar a cualquier plantilla “operativa”.
 4. No conectar proveedores mientras Brevo permanezca `WAITING_PROVIDER`.
+

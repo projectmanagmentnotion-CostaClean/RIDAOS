@@ -38,10 +38,10 @@ function MisPedidos() {
     <section className={`page account-page dti-orders-page${dtiOnly ? ' dti-only-orders' : ''}`}>
       <div className="page-hero account-hero">
         <p className="eyebrow">{dtiOnly ? 'Seguimiento DTI' : 'Pedidos'}</p>
-        <h1>{dtiOnly ? 'Tu pedido DTI, siempre al día.' : 'Seguimiento del trabajo en curso y del historico reciente.'}</h1>
+        <h1>{dtiOnly ? 'Tu pedido DTI, siempre al día.' : 'Seguimiento de pedidos.'}</h1>
         <p>{dtiOnly
           ? 'Consulta el estado y los datos confirmados del pedido vinculado a esta sesión.'
-          : 'Consulta el estado, la fecha y el importe de tus pedidos en un solo vistazo.'}</p>
+          : 'Estado, fecha e importe de tus pedidos en un solo vistazo.'}</p>
       </div>
 
       {dti.access ? <article className="dti-order-card" aria-live="polite">
@@ -74,7 +74,7 @@ function MisPedidos() {
 
       {dtiOnly && !dti.access ? <div className="dti-orders-empty"><span aria-hidden="true">—</span><h2>No hay pedidos vinculados</h2><p>El seguimiento de invitado solo muestra pedidos asociados a esta sesión de navegador.</p><p>Si cambiaste de dispositivo o borraste los datos de sesión, usa el acceso original del pedido.</p><a className="action-button action-link-button" href={publicRoutes.dtf}>Ir a DTI Innuro</a></div> : null}
       {!dtiOnly && !accountOrdersEnabled ? <p className="inline-notice" role="note">
-        Los pedidos locales que aparecen a continuación son solo demostraciones; no representan operaciones reales.
+        Los pedidos de ejemplo solo ilustran esta interfaz; no representan operaciones reales.
       </p> : null}
 
       {!dtiOnly && !accountOrdersEnabled && visibleOrders.length === 0 ? <div className="empty-state" role="status">
@@ -110,3 +110,4 @@ function MisPedidos() {
 }
 
 export default MisPedidos
+

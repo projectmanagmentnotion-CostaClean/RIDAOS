@@ -216,3 +216,26 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Los deployments de documentación posteriores a 9474206 están READY y conservan el código. La emulación del navegador no certifica Safari/iPhone o Chrome/Android físicos.
 - Production, main, DNS, Supabase, Stripe y Brevo no se modificaron.
 
+## Continuidad — 2026-12-29 (contratos de plantillas transaccionales)
+
+- Se reforzó `tests/commerceTransactionalDrafts.test.mjs` para cubrir las once claves de lifecycle, falta de consentimiento comercial, no enviabilidad, evento server-side obligatorio, HTML claro/oscuro y responsive, escape de contenido, limpieza de controles, límites y rechazo de claves desconocidas.
+- Pruebas focalizadas: **4/4 PASS**. Suite completa: **363/363 PASS**. `npm run lint` y `npm run build`: PASS (561 módulos). La suite incorpora una prueba focalizada de layout del historial móvil.
+- `docs/commerce/EMAIL_TEMPLATE_COVERAGE.md` aclara que la compatibilidad light/dark es una declaración de CSS probada, no una prueba real de clientes de correo.
+- Sin transporte, proveedor, evento remoto o campaña. No se conectó Brevo ni se envió correo. La ficha de aprendizaje se conservó local, sin seguimiento en Git.
+
+## Continuidad — 2026-12-29 (compactación del historial de pedidos móvil)
+
+- La Preview mostró el título largo y cada pedido demo apilaba estado, fecha e importe con espacio vertical excesivo. El título y el aviso ahora son más directos; las fichas móviles conservan estado junto al pedido y presentan fecha/total en dos columnas.
+- El aviso sigue identificando estos registros como ejemplos, no como pedidos reales. La ficha DTI-only y sus estados verificados no cambian.
+- Pruebas focalizadas: **6/6 PASS**; suite completa: **363/363 PASS**; lint y build PASS (561 módulos); `git diff --check` PASS. La nueva vista espera deployment y verificación renderizada posterior.
+- No se consultaron ni alteraron cuentas, pedidos, archivos o servicios remotos. Production, `main`, DNS, Supabase, Stripe y Brevo permanecen intactos.
+- Retrospectiva local: `docs/lessons/2026-12-29-commerce-order-history-compact.md`.
+
+## Continuidad — 2026-12-29 (vista móvil de pedidos y revisión de email)
+
+- La vista de historial de pedidos recibió un título más compacto, aviso de demostración más claro y tarjetas móviles con metadatos en dos columnas; los controles conservan una altura táctil mínima de 44 px. La prueba de contrato asociada cubre verdad de datos y estructura móvil. No se habilitó historial remoto.
+- Las pruebas de email transaccional se ampliaron para cubrir once claves, falta de requisito de consentimiento comercial, no enviabilidad, declaración de HTML claro/oscuro y responsive, escape y límites. No se modificó renderer ni transporte.
+- Suite completa integrada: **363/363 PASS**; focalizadas de email/pedidos móviles: **5/5 PASS**; ESLint, TypeScript/Vite build (561 módulos) y `git diff --check`: PASS. La evidencia de email no certifica clientes reales; el diseño de historial móvil no se validó visualmente en dispositivo.
+- `docs/commerce/EMAIL_TEMPLATE_COVERAGE.md` registra el alcance de la nueva cobertura. Se creó retrospectiva local para email y se conservarán notas privadas fuera de Git.
+- Sin acceso a pedidos reales, proveedor, mensajes, migraciones remotas ni cambios en Production, `main`, DNS, Stripe o Brevo.
+

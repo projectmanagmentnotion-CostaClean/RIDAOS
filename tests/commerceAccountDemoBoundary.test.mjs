@@ -30,7 +30,7 @@ test('account shortcuts only point to implemented sections or existing demo rout
 })
 
 test('order and artwork history distinguish demos and do not claim private file access', () => {
-  assert.match(orderSource, /pedidos locales que aparecen a continuación son solo demostraciones/)
+  assert.match(orderSource, /Los pedidos de ejemplo solo ilustran esta interfaz; no representan operaciones reales\./)
   assert.match(orderSource, /No hay registros de demostración/)
   assert.match(orderSource, /Este navegador no tiene pedidos locales de ejemplo que mostrar/)
   assert.match(artworkSource, /runtimeConfig\.dataMode === 'mock'/)
@@ -51,3 +51,4 @@ test('local order creation does not infer a company name from a customer name', 
   assert.match(orderServiceSource, /source: 'demo_frontend'/)
   assert.doesNotMatch(orderServiceSource, /company:\s*input\.customer\.name/)
 })
+

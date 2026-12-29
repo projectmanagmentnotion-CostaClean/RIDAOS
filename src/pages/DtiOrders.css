@@ -78,6 +78,23 @@
 .dti-back-link { margin-top: 3px; }
 .dti-session-note { color: var(--dti-muted); font-size: .78rem; line-height: 1.55; }
 
+@media (max-width: 760px) {
+  .dti-orders-page .page-hero { margin-bottom: 16px; }
+  .dti-orders-page .page-hero h1 { max-width: 20ch; font-size: clamp(2rem, 7.5vw, 2.7rem); line-height: 1.04; }
+  .dti-orders-page .page-hero > p:last-child { margin-bottom: 0; }
+  .dti-orders-page > .inline-notice[role="note"] { margin-block: 0 14px; padding: 11px 13px; font-size: .82rem; line-height: 1.45; }
+  .dti-orders-page .order-grid { gap: 10px; }
+  .dti-orders-page .order-card { gap: 12px; padding: 15px; border-radius: 18px; }
+  .dti-orders-page .order-card-head { flex-direction: row; align-items: center; gap: 12px; }
+  .dti-orders-page .order-card-head > div { min-width: 0; }
+  .dti-orders-page .order-card .section-label { margin: 0 0 4px; font-size: .62rem; }
+  .dti-orders-page .order-card h3 { margin: 0; font-size: 1rem; }
+  .dti-orders-page .order-card .status-badge { flex: 0 0 auto; padding: 6px 9px; font-size: .62rem; letter-spacing: .04em; }
+  .dti-orders-page .order-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: center; }
+  .dti-orders-page .order-meta-grid p { margin: 0; font-size: .76rem; line-height: 1.35; }
+  .dti-orders-page .order-card .action-button { min-height: 44px; margin-top: 0; }
+}
+
 @media (min-width: 680px) {
   .dti-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dti-order-facts--detail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -97,3 +114,4 @@
 @media (prefers-reduced-motion: reduce) {
   .dti-order-skeleton span { animation: none; }
 }
+

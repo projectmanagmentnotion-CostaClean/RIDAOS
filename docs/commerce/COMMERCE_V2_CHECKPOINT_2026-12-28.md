@@ -139,6 +139,14 @@ Primero revisar y probar los SQL en Postgres aislado de QA, incluyendo rollback 
 - En esta rama se publicaron por push fast-forward los commits `56d9589` (métodos de acceso QA) y `7b469b3` (recuperación de contraseña). La rama local y la referencia remota verificada por GitHub quedaron en `7b469b3`; no se forzó ni se desplegó.
 - Los métodos OTP, Google y recuperación siguen apagados en Preview porque no existe la variable de habilitación ni la configuración de Web QA/plantilla/proveedor. No se envió ningún correo ni se inició OAuth. La cuenta comercial solo podrá exponer esos métodos tras la compuerta exacta QA; Production y DTI permanecen fuera del alcance.
 
+## Verificación posterior en Preview — 2026-12-29
+
+- Preview protegida de `feat/ridaos-commerce-v2`: `dpl_AcqsS2dVu5oAsNSppLS8NAQWqNxQ`, alias `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, estado `READY`, commit `79bb8c354b31a788517ca9920d03cae76abcd03e`. Vercel confirma SSO para todos los deployments salvo dominios personalizados.
+- Navegador en la Preview confirmó DTI con `2.5 m`, subtotal `37,50 €`, archivo pendiente y botón de añadir desactivado; la repetición no reutiliza arte ni habilita compra sin nueva carga y validación.
+- La ficha Sticker Lab confirmó pack `1.000`, forma personalizada `7,5 × 4 cm`, acabado brillo, precio actual `180,00 €` y archivo pendiente. Solo las opciones allowlisted se precargan.
+- Suite completa posterior a ambos recorridos: **359/359 PASS**. Lint, TypeScript/Vite build (561 módulos) y `git diff --check`: PASS.
+- Production, `main`, DNS, variables, Supabase, Stripe y Brevo no se modificaron. La rotación de `QUOTE_EMAIL_API_KEY` continúa a la espera de que el propietario la guarde directamente en Vercel; no se hizo prueba de correo.
+
 ## Continuidad — 2026-12-29 (repetición segura de configuración DTI)
 
 - En «Pedidos de tu cuenta», cada línea DTI permite volver al configurador con el metraje anterior en un parámetro de ruta allowlisted. La ruta rechaza valores fuera de 1–10 m, pasos distintos de 0,1 m, duplicados y rutas ajenas.

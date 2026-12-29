@@ -24,6 +24,9 @@ const labels: Record<CommerceTransactionalTemplateKey, string> = {
 
 function CommerceEmailPreviews() {
   const [templateKey, setTemplateKey] = useState<CommerceTransactionalTemplateKey>('order_received')
+  const [previewWidth, setPreviewWidth] = useState<'mobile' | 'desktop'>(() => (
+    window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop'
+  ))
   const draft = useMemo(() => renderCommerceTransactionalDraft({
     templateKey,
     displayName: 'Cliente de demostración',
@@ -56,6 +59,16 @@ function CommerceEmailPreviews() {
             ))}
           </select>
 
+          <label htmlFor="commerce-email-preview-width">Ancho de vista previa</label>
+          <select
+            id="commerce-email-preview-width"
+            onChange={(event) => setPreviewWidth(event.target.value as 'mobile' | 'desktop')}
+            value={previewWidth}
+          >
+            <option value="mobile">Móvil · 390 px</option>
+            <option value="desktop">Escritorio · 600 px</option>
+          </select>
+
           <p className="commerce-email-preview-subject"><strong>Asunto:</strong> {draft.subject}</p>
           <div className="commerce-email-preview-notice" role="status">
             <strong>Borrador local · envío desactivado</strong>
@@ -63,7 +76,12 @@ function CommerceEmailPreviews() {
           </div>
         </div>
 
-        <div className="commerce-email-preview-frame-wrap">
+        <div
+          aria-label={`Vista previa de email a ${previewWidth === 'mobile' ? '390' : '600'} píxeles de ancho`}
+          className={`commerce-email-preview-frame-wrap is-${previewWidth}`}
+          role="region"
+          tabIndex={0}
+        >
           <iframe
             className="commerce-email-preview-frame"
             sandbox=""

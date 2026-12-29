@@ -5,7 +5,7 @@ import { portfolioCategories, portfolioProjects } from '../features/portfolio/po
 import { publicRoutes } from '../lib/navigation'
 import './portfolioGallery.css'
 import { AutomotiveConceptGallery } from '../features/vehicle-configurator/AutomotiveConceptGallery'
-import { localOriginalsReviewEnabled } from '../features/vehicle-configurator/automotivePreview'
+import { automotivePreviewEnabled, localOriginalsReviewEnabled } from '../features/vehicle-configurator/automotivePreview'
 
 /** Projects are published only after the owner has cleared their images and copy. */
 function Portafolio() {
@@ -13,6 +13,7 @@ function Portafolio() {
   const approved = portfolioProjects.filter(project => project.publicationApproved)
   const visible = approved.filter(project => category === 'Todas' || project.category === category)
   const localReview = import.meta.env.DEV && import.meta.env.VITE_PRIVATE_ASSET_REVIEW === '1' && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  const automotivePreview = automotivePreviewEnabled()
   return (
     <PageShell className="premium-page portfolio-page">
       <SectionHeader
@@ -22,7 +23,7 @@ function Portafolio() {
         hero
         title="Proyectos Ridaos."
       />
-      {localReview || localOriginalsReviewEnabled() ? <AutomotiveConceptGallery local /> : approved.length > 0 ? (
+      {localReview || localOriginalsReviewEnabled() ? <AutomotiveConceptGallery local /> : automotivePreview ? <AutomotiveConceptGallery /> : approved.length > 0 ? (
         <section className="portfolio-gallery" aria-label="Proyectos publicados">
           <div className="portfolio-filters" aria-label="Filtrar proyectos">
             {['Todas', ...portfolioCategories].map(item => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}

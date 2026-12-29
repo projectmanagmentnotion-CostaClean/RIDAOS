@@ -1,5 +1,12 @@
 {
   "scope": "Originales sin máscaras. El propietario autorizó los doce diseños y sus datos comerciales visibles exclusivamente para Preview privada.",
+  "publication": {
+    "environment": "protected-preview-only",
+    "basePath": "/phase11b-originals/",
+    "masterFilesPublished": false,
+    "variants": ["desktop", "mobile", "thumb"],
+    "checksumsPreserved": true
+  },
   "assets": [
     {
       "id": "vehicle-01",

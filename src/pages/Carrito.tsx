@@ -11,6 +11,8 @@ import { useCartStore } from '../store/useCartStore'
 import { usePublicationPolicy } from '../config/publicationContext'
 import { isDtiCart } from '../features/dtf/dtiCheckout'
 import { getDtiCutoffStatus, getDtiPreparationPlan } from '../config/pricing/dtiInnuroPricing.mjs'
+import { CART_COUPONS, resolveCoupon } from '../features/cart/utils/cartPricing'
+import { resolveCouponApplication } from '../features/cart/utils/couponApplication.mjs'
 import './DtiCartCheckout.css'
 
 const formatCurrency = (value: number) =>
@@ -102,15 +104,36 @@ function Carrito() {
   }
 
   const handleApplyCoupon = () => {
-    const normalizedCoupon = couponDraft.trim().toUpperCase()
-    setCouponCode(normalizedCoupon)
+    const application = resolveCouponApplication({
+      code: couponDraft,
+      subtotal: summary.subtotal,
+      coupons: CART_COUPONS,
+      resolveCoupon,
+    })
 
-    if (!normalizedCoupon) {
+    if (application.status === 'clear') {
+      setCouponCode('')
       info('Cupon eliminado', 'El resumen vuelve a mostrarse sin descuentos manuales.', 2200)
       return
     }
 
-    success('Codigo aplicado', `Hemos guardado ${normalizedCoupon} en tu resumen actual.`, 2200)
+    if (application.status === 'invalid') {
+      warning('Código no reconocido', 'Revisa el código o elimínalo antes de continuar.', 3200)
+      return
+    }
+
+    if (application.status === 'minimum') {
+      warning('El cupón aún no se puede aplicar', `Este código requiere un subtotal mínimo de ${formatCurrency(application.minSubtotal)}.`, 3600)
+      return
+    }
+
+    if (application.status === 'unavailable') {
+      warning('Cupón no disponible', 'No se ha cambiado el descuento actual. Revisa el resumen e inténtalo de nuevo.', 3200)
+      return
+    }
+
+    setCouponCode(application.code)
+    success('Código aplicado', `${application.label}: descuento de ${formatCurrency(application.discount)} en este resumen.`, 2600)
   }
 
   return (
@@ -246,3 +269,4 @@ function Carrito() {
 }
 
 export default Carrito
+

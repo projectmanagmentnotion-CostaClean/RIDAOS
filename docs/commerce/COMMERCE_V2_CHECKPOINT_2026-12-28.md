@@ -246,25 +246,133 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - No se habilitó persistencia remota ni se creó o alteró ningún pedido. La comprobación corresponde al navegador emulado, no a dispositivos físicos.
 - Production, `main`, DNS, Supabase, Stripe y Brevo no se modificaron.
 
-## Continuidad — 2026-12-29 (visor responsive de emails y estado QA actual)
+## Verificación renderizada del configurador DTI — 2026-12-29
 
-- Código de la vista responsive confirmado en la rama candidata: commit `f340e6d603079ca097c6e838f69d6c383d68b1bd`; checkpoint documental más reciente previo a esta actualización: `6977289b7e3e7a8649d1566d0415f1afb3cdb768`. No se hizo force-push.
-- Vercel Preview para `6977289`: deployment `dpl_36j2basb6f6svGEEKpgvohf57w77`, estado `READY`, `target: null`; alias de deployment `ridaos-5k99x6yi3-projectmanagmentnotion-costacleans-projects.vercel.app`. Alias protegido estable: `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`.
-- La ruta `#/dev/email-previews` queda visible solo en el alias estable permitido. Un hostname de deployment individual se probó y el guard la ocultó como ruta no disponible, como está diseñado.
-- Revisión renderizada en el alias estable a 390 × 844 CSS px: opción móvil de 390 px se adapta al panel de 339 px; iframe renderizado a 337 px. En la opción escritorio, el iframe conserva 600 px con scroll dentro del panel. En ambos casos `document.body.scrollWidth = 375` y `document.documentElement.clientWidth = 375`; sin desbordamiento horizontal del documento.
-- Los once borradores disponibles se mantienen locales y ficticios. El panel declara que el transporte está apagado y que no envía ni guarda mensajes; no se produjo envío ni cambio de proveedor.
-- Suite de la candidata: **364/364 PASS**; `npm run lint`: **PASS**; `npm run build`: **PASS**, TypeScript limpio y Vite transformó 565 módulos; `git diff --check`: **PASS**. La emulación no sustituye pruebas en clientes de correo reales ni dispositivos físicos.
-- Brevo continúa `WAITING_PROVIDER`; transporte/campañas y operaciones comerciales siguen desactivados. Legal, runtime QA de pedido/arte, checkout universal, persistencia de perfil, economía de Club, rendimiento medido y pruebas físicas siguen abiertos.
-- Sin cambios en Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, usuarios o campañas. Las retrospectivas DDF de `docs/lessons/` permanecen locales y privadas.
+- Preview del commit remoto `7056676b25ec49bb4cfe341a0e5f174bec62d4bb`, deployment `dpl_E5YBbu2gDmcFFsKwGoNRrPA96dsx`, estado `READY`, alias `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`, `target: null`.
+- En el configurador se verificaron visualmente el layout a 390 × 844 CSS px, el precio de 15 €/m IVA incluido, ancho útil de 55 cm, recogida gratuita en BCN, envío peninsular de 5 €, hora de corte 18:30 y los plazos del taller. El resumen mostró 15,00 € para 1 m con recogida.
+- Prueba interactiva local en el navegador: 1,1 m recalculó a 16,50 €; al seleccionar envío peninsular el total pasó a 21,50 €. Se restauró 1 m con recogida. No se seleccionó archivo, el botón de añadir al carrito siguió deshabilitado, y no se creó pedido ni se inició pago.
+- Revisión complementaria a 390 × 844 CSS px del historial: las cinco tarjetas demo muestran estado junto al pedido, fecha/total en dos columnas y acciones táctiles; texto de ejemplo visible y sin desbordamiento horizontal.
+- La emulación visual no certifica Safari/iPhone ni Chrome/Android físicos. No se alteró Supabase, Stripe, Brevo, transporte, `main`, Production ni DNS.
 
-## Cierre de esta continuidad — 2026-12-29
+## Visor local de email — 2026-12-29
 
-- La aserción de regresión para exigir `max-width: 100%` en el visor móvil se publicó como commit `1dacfb4c8d8e78ca0959dbc89e873303ae758820` en la rama candidata. La suite equivalente ejecutada localmente dio **364/364 PASS**, ESLint **PASS**, TypeScript/Vite build **PASS** (565 módulos) y `git diff --check`: **PASS**.
-- Preview de ese commit: deployment `dpl_7R2uDskNvXevyzDj6hoTYPo6ydV7`, estado **READY**, `target: null`; alias estable exacto `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`. La revisión responsive renderizada del alias estable quedó verificada para móvil y escritorio.
-- Los checkpoints de fase 0 y continuidad se actualizaron en la misma rama. Esta actualización documental se hará en un commit posterior; el deployment READY anterior conserva el código ya revisado.
-- El árbol local de RIDAOS_COMMERCE_V2 se mantiene en su historial local y conserva las notas `docs/lessons/*.md` sin seguimiento. La cabeza remota de la rama se verificó por separado; no se intentó force-push ni se alteraron ramas ajenas.
-- V2 permanece **PARCIALMENTE CUMPLIDO**. No se conectaron pedidos/arte al runtime QA, no se publicaron términos, no se activó cuenta persistente, Club, Brevo, pagos, marketing ni campañas. No se tocó Production, `main`, DNS, Supabase, Stripe ni datos de clientes.
+- El cambio local de `CommerceEmailPreviews` agrega selector de ancho móvil (390 px) y escritorio (600 px), región desplazable accesible y estilos de iframe correspondientes. La ruta se habilita durante desarrollo y, en Vercel, solo en el hostname exacto de Preview QA; el iframe conserva sandbox vacío y aviso de borrador. No habilita transporte.
+- Verificación posterior a estos cambios: `npm test -- --test-reporter=dot` **364/364 PASS**, `npm run lint` PASS, `npm run build` PASS (565 módulos). La ficha privada registra el alcance y las limitaciones.
+- Intento de inspección renderizada local a `http://localhost:5189/#/dev/email-previews`: el servidor no respondió y Chrome devolvió `ERR_CONNECTION_TIMED_OUT`. No se repitió. **La apariencia del selector no está verificada en navegador**; se deberá confirmar en la Preview QA nueva tras publicar este cambio en la rama candidata.
+- No se enviaron correos ni se accedió a proveedor. Brevo permanece `WAITING_PROVIDER` y el transporte sigue fuera de alcance.
 
+## Continuidad Phase 13 — estado Vercel/Supabase y pausa — 2026-12-29
+
+- Rama local Commerce V2: `feat/ridaos-commerce-v2`, HEAD `25be1d3821b7bcc60a3677defd350ff00aff7cd4`. Sin cambios rastreados pendientes al registrar este checkpoint; se conservaron las retrospectivas locales no rastreadas.
+- Vercel project `ridaos`: la última deployment observada fue `READY`, `target: null`, originada en `feat/ridaos-commerce-v2` (SHA `c9b17df9d007cfde35434a893eee654be048c3fb`). El alias de la rama está bajo protección SSO; el proyecto reporta `live=false`.
+- La lista de variables filtrada para `feat/ridaos-commerce-v2` no devolvió entradas. No se leyeron ni descifraron valores. En la rama separada `feat/ridaos-cinematic-commerce-phase-01` existen filas secretas con los nombres `QUOTE_EMAIL_API_KEY` y `QUOTE_EMAIL_API_KEY_MCP`; el comentario de la primera conserva la fecha de caducidad 22/12/2026. Esto no demuestra una clave vigente. No se cambió ninguna variable ni se hizo una llamada de prueba.
+- Los vínculos Supabase disponibles enumeran SARIBA QA y proyectos DTI QA/Production, pero no `Ridaos Web QA` (`hwkkuhsbizcqsakxahyk`). `get_project` para esa referencia devolvió falta de permisos; Supabase CLI no está instalado. No se ejecutó SQL.
+- La migración existente `supabase/migrations/20261222_web_qa_cms_permissions_and_fk_indexes.sql` y su rollback fueron inspeccionados en el checkout RIDAOS. La migración modifica dos políticas de actualización y declara cinco índices; el rollback restaura las políticas previas y conserva los índices. Sigue sin aplicar en Web QA.
+- El cliente de pedido de Commerce V2 continúa como candidato QA: su endpoint está acotado a DTI QA/local y el servidor requiere versiones legales aprobadas. No se cambió el destino ni se conectó el checkout universal a un backend remoto.
+- Siguiente paso: el propietario debe habilitar acceso del conector a `Ridaos Web QA` y sustituir directamente en Vercel la clave de Preview caducada para la rama autorizada. Después se podrá aplicar la migración ya revisada y, tras confirmación de la credencial vigente, hacer una única prueba sandbox sin entrega real.
+- Estado al pausar: objetivo Phase 13 activo y **NO-GO**; sin cambios en Production, `main`, DNS, Stripe LIVE ni configuración remota durante esta continuidad.
+
+## Continuidad Phase 13 — compuerta del historial universal — 2026-12-30
+
+- `commerceOrderStatusRuntime.mjs` ya no reutiliza la allowlist general de Auth. El historial QA ahora solo habilita el cliente limitado a DTI QA exacto o Supabase local (`localhost`/`127.0.0.1:54321`); la URL Web QA queda deshabilitada para este endpoint y no llega a fallar al construir el cliente.
+- Añadida regresión para Web QA y puerto local incorrecto. Prueba focalizada: **4/4 PASS**; suite completa: **364/364 PASS**; lint, TypeScript/Vite build (**565 módulos**) y `git diff --check`: **PASS**.
+- Retrospectiva local: `docs/lessons/2026-12-30-commerce-order-status-runtime-target.md`. No se propuso al framework maestro.
+- No se cambió la conexión Auth, los endpoints, las migraciones, las variables Vercel o los datos remotos. El historial remoto sigue sin habilitarse hasta que la integración de identidad/ownership del backend se valide.
+
+## Verificación de Preview — 2026-12-30
+
+- El branch remoto `feat/ridaos-commerce-v2` avanzó a `b8be58f1d441a56d0f4449ee3277960ae019c294`. Su diff contiene el mismo guard de historial y las mismas regresiones Web QA/puerto local del commit local `f9d3d018d0aab3bac4f1ed81fb2cb0c698d95393`; no se repitió el push.
+- Deployment `dpl_AFPkCNwBuZtqyxEPHV9w1XyLGqb4` está `READY`, `target: null`, y el alias estable de la Preview de la rama apunta a esa deployment. El proyecto conserva SSO para Preview.
+- La cabeza local `f9d3d01` y la remota `b8be58f` tienen historial distinto aunque el cambio de código/pruebas sea equivalente. No se forzó ni se intentó reconciliar el historial. Antes de publicar otros cambios habrá que sincronizarlo de forma segura.
+- No se modificaron Production, `main`, DNS, Supabase, Stripe o Brevo.
+
+## Continuidad Phase 13 — progreso de pedido en cuenta — 2026-12-30
+
+- Se incorporó una guía compacta de cinco etapas en el historial de cuenta. Solo representa los estados existentes del servidor; los estados cancelado/desconocido muestran texto explícito. No presenta fechas estimadas, transportista ni promesas de entrega.
+- Accesibilidad: región etiquetada y etapa actual marcada con `aria-current="step"`; las etapas no añaden controles ni alteran la navegación por teclado.
+- Se añadieron pruebas de mapeo de estados y montaje del componente. También se conserva la cobertura local de seguridad de las dos migraciones de reversión existentes.
+- Verificación integrada: **368/368 pruebas PASS**, ESLint PASS, TypeScript/Vite build PASS (**567 módulos**) y `git diff --check` PASS. No se repitió la revisión visual completa; la nueva guía todavía requiere confirmación renderizada en Preview.
+- El cambio permanece local y sin publicar. No se tocaron Production, `main`, DNS, Supabase, Stripe ni Brevo. La Preview protegida sigue siendo la referencia disponible, pero no contiene este cambio.
+- Retrospectiva local: `docs/lessons/2026-12-30-commerce-order-progress.md`.
+- Bloqueos externos siguen iguales: acceso del conector a `Ridaos Web QA` y reemplazo directo por el propietario de `QUOTE_EMAIL_API_KEY` en Preview; no se ejecutó migración ni prueba sandbox.
+
+## Continuidad Phase 13 — recuperación del build Preview — 2026-12-30
+
+- Verificación remota detectó que el commit `cc7e8de0d4b0aed55e711d3962fe2797e1a0dd2b` hacía fallar Vercel con TypeScript `TS1490` porque `CommerceAccountOrdersPanel.tsx` se recibía como binario.
+- Se restauró ese único archivo desde el contenido UTF-8 que pasa el build local. Commit remoto de reparación: `28b7157ea6208ca12bdd93b21baa53c615246b05`; deployment `dpl_5pWb7Qc9tKSyeXmGWRFi9ZHpw5Z4` quedó `READY`, `target: null`.
+- El alias estable `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app` apunta a la deployment reparada. Esto prueba build y asignación del alias; **no** prueba renderizado de navegador ni autenticación SSO desde una sesión de cliente.
+- La verificación local del árbol equivalente permanece: **368/368 PASS**, lint PASS, build PASS (567 módulos), `git diff --check` PASS. No se repitió la suite por la reparación remota del archivo equivalente.
+- Retrospectiva local: `docs/lessons/2026-12-30-preview-utf8-build-recovery.md`.
+- No se modificaron Production, `main`, DNS, Supabase, Stripe ni Brevo. Continúa pendiente el acceso al proyecto Supabase Web QA y la sustitución del secreto de Brevo. El estado del alias no sustituye la revisión visual protegida.
+
+## Continuidad Phase 13 — divergencia del historial Git — 2026-12-30
+
+- Comparación GitHub confirmada: el branch remoto `feat/ridaos-commerce-v2` apunta a `28b7157ea6208ca12bdd93b21baa53c615246b05`; desde el punto común `50595e1a3a7dd87589604a2d6ee3f672bfc46664`, GitHub informa 27 commits remotos. El checkout local tiene 16 commits desde ese mismo punto y su `git fetch` no pudo resolver `github.com` en este entorno.
+- El remoto sí contiene el módulo de progreso y las pruebas añadidas; su deployment reparada está `READY`. El historial local incluye además checkpoint/retrospectiva local y no es una base segura para un push directo.
+- Siguiente paso de gobernanza: recuperar conectividad de Git o preparar una sincronización que compare todos los commits/árboles, preservar ambos historiales y publicar solo mediante avance fast-forward o merge revisado. No usar force push.
+- No se modificaron archivos productivos, Production, `main`, DNS ni servicios remotos en esta comprobación.
+
+## Continuidad Phase 13 — fixture SQL de pedido mixto — 2026-12-30
+
+- Base local verificada: `c0c9f81f66b434ed1f075b0145f0b93b9274095c`, rama `feat/ridaos-commerce-v2` (incluye el ajuste de legibilidad móvil registrado en la sección siguiente).
+- Se añadió localmente `supabase/tests/commerce-orders.integration.sql`: transacción con cesta sintética DTI + Sticker Lab, creación no pagada, snapshots de dos líneas, replay idempotente, conflicto de clave, restricción de rol y `ROLLBACK` final. La fixture usa un destinatario `@example.invalid` y no hace llamadas de red.
+- Se amplió `tests/commerceOrdersSchemaContract.test.mjs` para comprobar sinteticidad, replay/conflicto, denegación del rol autenticado y ausencia de `COMMIT`.
+- El cambio de legibilidad móvil se había consolidado en el commit local `c0c9f81`; el ajuste usa `.7rem` y su regresión también pasó en la suite completa.
+- Suite completa: **370/370 PASS**. Pruebas focalizadas de historial/contrato: **8/8 PASS**. ESLint: **PASS**. TypeScript + Vite build: **PASS**, 567 módulos. `git diff --check`: **PASS**, con avisos de conversión LF/CRLF en tres archivos.
+- La fixture SQL no se ejecutó: no hay Postgres local descartable verificado ni CLI/psql/Docker disponibles. El SQL sigue siendo candidato y no se aplicó a Supabase QA ni Production.
+- No se publicó ni se modificó remoto en esta continuidad. Se preservaron las demás modificaciones locales y los documentos privados de `docs/lessons/`.
+- Retrospectiva local: `docs/lessons/2026-12-30-commerce-orders-sql-integration-fixture.md`.
+
+## Continuidad Phase 13 — ejecución local fail-closed de fixture — 2026-12-30
+
+- Base verificada: commit local `eaf0a3a35e809c8e6adbbd41f1ea9749520c59bf`, rama `feat/ridaos-commerce-v2`.
+- Se añadió `scripts/run-commerce-orders-integration.mjs` y `npm run test:commerce-orders:local`. El ejecutor solo acepta `postgres`/`postgresql` local en `localhost`, `127.0.0.1` o `::1`, puerto `54322`, base `postgres`, sin query ni fragmento. Pasa los campos de conexión por entorno, no imprime la URL ni la salida del motor y no intenta destinos remotos.
+- Se añadieron pruebas para la allowlist y destinos QA/Production/puerto alternativo. Suite completa: **373/373 PASS**; lint PASS; TypeScript + Vite build PASS (**567 módulos**); `git diff --check` PASS.
+- Se ensayó el ejecutor con una URL sintética local. Se detuvo con “psql is unavailable; no database connection was attempted”; no hay evidencia de ejecución SQL y el fixture continúa sin certificación runtime.
+- No se modificaron Supabase, Production, `main`, DNS, Stripe, Brevo, transporte, campañas ni el estado de despliegue. Los cambios están guardados localmente en espera de publicar según la divergencia del historial de rama anotada arriba.
+
+## Continuidad Phase 13 — legibilidad móvil del seguimiento — 2026-12-30
+
+- Las etiquetas de las cinco etapas del seguimiento de pedidos en móvil subieron de `.62rem` (<10 px) a `.7rem` (11.2 px con la escala base documentada). Se conserva la cuadrícula compacta y el orden semántico.
+- Se añadió la regresión que fija el tamaño tipográfico móvil. Suite completa: **370/370 PASS**; lint PASS; TypeScript/Vite build PASS (**567 módulos**); `git diff --check` PASS.
+- Cambios equivalentes publicados en la rama remota `feat/ridaos-commerce-v2`: CSS `30d0d77196087cb97578af9011f5357687857532` y regresión `80dcb7c21ef6605b2ae28588bd8339d57141f950`. Deployment `dpl_CWioSqpTo2K671aTrb3hCEsnnVuQ` quedó **READY**, `target: null`; el alias estable apunta a ella.
+- El build y el alias son verificables; no se ejecutó revisión renderizada en navegador, ya que el checkout no tiene Playwright/Axe/Lighthouse instalados y la sesión de navegador integrada no está disponible en esta continuación.
+- Retrospectiva local: `docs/lessons/2026-12-30-order-progress-mobile-readable-type.md`.
+- No se activó correo, autenticación, pagos ni cambios de datos. Production, `main`, DNS, Stripe y Supabase continúan intactos.
+
+## Continuidad Phase 13 — fixture de pedido mixto — 2026-12-30
+
+- Se preservó el fixture local `supabase/tests/commerce-orders.integration.sql`: construye un carrito sintético DTI + Sticker, comprueba inserción atómica e idempotencia, rechaza un conflicto de idempotencia, verifica que `authenticated` no puede invocar el RPC y termina con `ROLLBACK`.
+- El contrato automatizado que lo lee pasa dentro de la suite completa (**373/373** en la última ejecución). Se intentó `npm run test:commerce-orders:local`; el runner se cerró antes de conectar porque `DATABASE_URL` está unset. Además `psql` no está instalado y `127.0.0.1:54322` no tiene servicio. No ocurrió ninguna interacción con base de datos; no se declara certificación PostgreSQL/runtime.
+- Las pruebas enfocadas del runner pasan **2/2**: acepta solo `localhost:54322/postgres` y rechaza destinos QA/Production, puertos y opciones alternativos sin repetir el valor de entrada en el error.
+- Los archivos están destinados únicamente a pruebas locales desechables; no se aplicó migración y el contenido no tiene rutas o credenciales remotas.
+- Producción, `main`, DNS, Supabase QA/Production, Stripe y Brevo no se modificaron.
+
+## Continuidad Phase 13 — catálogo completo privado y DTI-only público — 2026-12-30
+
+- La política pública usa una allowlist exacta; se añadió una regresión para el alias actual de Commerce V2. El alias de Preview conserva los nueve códigos de producto y el host `dti.ridaosprint.com` sigue DTI-only/fail-closed.
+- Prueba enfocada de publicación: **7/7 PASS**; suite completa integrada: **373/373 PASS**; ESLint, TypeScript/Vite build (**567 módulos**) y `git diff --check`: PASS.
+- Commit remoto `0f7127fe0c38097c61bc8bd4e00d4537000d0c93` desplegado en `dpl_8zRP4Rps5cksQLZU1aJekYcjTreq`: **READY**, `target: null`. El alias estable de Commerce V2 apunta a esa deployment; SSO del proyecto está activo para URLs Vercel.
+- Sin revisión visual manual/automatizada renderizada. El resultado demuestra la allowlist y el build, no la experiencia dentro del navegador.
+- Retrospectiva local: `docs/lessons/2026-12-30-preview-catalog-publication-scope.md`.
+- Los pendientes de Supabase Web QA y la clave Brevo no cambiaron; no se ejecutó SQL ni envío.
+
+## Continuidad Phase 13 — presupuesto de píxeles móvil en hero — 2026-12-30
+
+- Base verificada: `57a99a935dc3d2262923b73473c194d6886b5de1`, rama local `feat/ridaos-commerce-v2`.
+- `HomeVehicleScrollSequence` usaba el límite de DPR de escritorio (`2`) incluso con viewport móvil. Ahora detecta el breakpoint de 767 px, usa el límite móvil ya definido (`1.35`) y redimensiona el canvas cuando se cruza el breakpoint.
+- Se extrajo el límite a una política pura con casos de DPR móvil, escritorio, DPR 1 y valor inválido. Prueba focalizada: **2/2 PASS**; suite completa: **375/375 PASS**; ESLint PASS; TypeScript/Vite build PASS (**567 módulos**); `git diff --check` PASS.
+- A DPR 2 o superior, la superficie del canvas tiene matemáticamente ~54.4% menos píxeles de backing store (1.35² frente a 2²) que con el límite anterior. Es una estimación del área de rasterización, no una medición de FPS, memoria o Core Web Vitals. No se optimizaron ni cambiaron los 300 JPG originales.
+- Sin revisión visual en dispositivo o navegador, sin publicación y sin cambios remotos. DTI, Production, `main`, DNS, Stripe, Supabase y Brevo no se modificaron.
+- Retrospectiva local: `docs/lessons/2026-12-30-home-sequence-mobile-pixel-budget.md`.
+
+## Continuidad Phase 13 — navegación de cuenta a rutas existentes — 2026-12-30
+
+- Partiendo de `96769298787ba48766012731d0cc552de5936cff`, la cuenta universal enlaza `Pedidos y seguimiento` y `Archivos` directamente a sus rutas implementadas; mantiene las anclas de Perfil y RIDAOS Club y elimina accesos de demostración duplicados.
+- Las cifras y el perfil demo siguen marcados como ejemplo local. No se añadió persistencia ni se afirmó que existan pedidos reales.
+- Pruebas focalizadas de cuenta/publicación: **12/12 PASS**. Suite integrada ya ejecutada sobre el mismo árbol: **375/375 PASS**; lint y build de 567 módulos PASS. `git diff --check` focalizado PASS.
+- No se ha hecho revisión renderizada de la cuenta en Preview. Perfil persistente, Club y los gates de datos/legales siguen abiertos.
+- Retrospectiva local: `docs/lessons/2026-12-30-account-nav-direct-commerce-routes.md`. Sin cambios en Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, ni campañas.
 
 ## Verificación de continuidad Phase 13 — Preview y bloqueos externos — 2026-12-30
 
@@ -275,23 +383,58 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Brevo y Vercel están abiertos en las pantallas de API keys y variables del proyecto. La única entrada `QUOTE_EMAIL_API_KEY` localizada está acotada al Preview de `feat/ridaos-cinematic-commerce-phase-01`; no se mostró ni registró su valor. No se generó ni sustituyó una clave y no se ejecutó sandbox ni envío. Se requiere que el propietario genere la clave restringida, la guarde en esa única entrada y confirme.
 - Producción, `main`, DNS, Stripe y Supabase permanecen sin cambios. RIDAOS Web QA debe hacerse visible en el conector Supabase antes de ejecutar la migración autorizada.
 
-
-## Ajuste de contraste Phase 13 — 2026-12-30
-
-- El badge editorial rosa se oscureció en el token de marca y el sistema Commerce. La prueba `commerceDesignContrast.test.mjs` verifica contraste AA para texto normal en las superficies comerciales.
-- Evidencia local tras este cambio: prueba focalizada **1/1 PASS**, suite **376/376 PASS**, lint PASS, TypeScript/Vite build **568 módulos PASS**, `git diff --check` PASS. No se repitió QA visual completo.
-- Sin cambios de Production ni de configuraciones de servicios.
-
-
 ## Recuperación de Preview — 2026-12-30
 
 - Las cuatro compilaciones intermedias de la revisión de contraste fallaron porque las actualizaciones de CSS llegaron truncadas. Se restauró el contenido completo de `App.css`, `brandTokens.ts` y `commerceTokens.css`; Vercel volvió a compilar correctamente.
 - Deployment final: `dpl_H19Zvagh7PRfPxUkfVk3kVdLF2XG`, SHA `645281e0941859ca2eb25a5a717690fd88bed87a`, **READY**, `target: null`; el alias estable de Commerce V2 apunta a ella. Los despliegues fallidos anteriores no recibieron el alias.
 - Producción permanece intacta. El test completo local tras el ajuste sigue en **376/376 PASS**, lint/build PASS (568 módulos).
 
+## Preflight Phase 13 — persistencia del perfil cliente — 2026-12-30
 
-## Contraste de tokens semánticos Phase 13 — 2026-12-30
+- Evidencia local actual: `supabaseCustomerRepository` sigue en modo placeholder y las migraciones no contienen tablas `commerce_customer_profiles` ni `commerce_customer_addresses`. La pantalla universal de cuenta conserva su perfil de demostración; no hay perfil remoto que pueda certificarse.
+- Comprobación del entorno: no están disponibles la CLI `supabase`, `psql` ni Docker; tampoco existe `supabase/.temp` local. No se creó ni aplicó un esquema desde esta comprobación.
+- La guía vigente de [RLS de Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security) recomienda políticas por operación con rol explícito, ownership por `auth.uid()`, `USING` y `WITH CHECK` para `UPDATE`, y tests pgTAP; [Securing your API](https://supabase.com/docs/guides/api/securing-your-api) distingue grants de RLS y requiere ambos para Data API.
+- Próximo paso técnico seguro: disponer de CLI y runtime Postgres local descartable; generar la migración con `supabase migration new`, cubrir SELECT/INSERT/UPDATE/DELETE de perfil y direcciones para usuario propio, otro usuario y `anon`, y ejecutar pgTAP antes de implementar o habilitar el panel. No apuntar la prueba a QA/Production.
+- La falta de herramientas locales no bloquea el resto de Commerce V2. No se cambió Auth, se guardaron secretos, ni se escribió en bases remotas.
 
-- El token semántico editorial usa la variante rosa legible y el rosa original se conserva como token gráfico. La prueba cubre seis tokens de texto/acento sobre page, panel y panel elevado, y el badge sobre fondos translúcidos.
-- Contraste mínimo comprobado: **5.87:1**. Prueba focalizada **1/1 PASS**, suite **376/376 PASS**, lint/build PASS (568 módulos). Esto cubre las combinaciones enumeradas, no certifica todos los componentes y estados.
-- Sin cambios en Production, `main`, DNS, Supabase, Stripe ni Brevo.
+## Continuidad Phase 13 — contraste AA de etiqueta editorial — 2026-12-30
+
+- Partiendo de `f709a3963a6c833598326926014a53063b2224ea`, se comprobó la etiqueta rosa pequeña de la navegación. El rosa de marca `#F014D8` solo alcanza **3.98:1** sobre el panel elevado con la mezcla de fondo actual.
+- Se añadió el tono de texto `#FF6BEB` para esa etiqueta, separado del rosa gráfico original. La prueba calcula el color resultante del fondo translúcido y comprueba el contraste sobre page, panel y panel elevado: mínimo **5.87:1**.
+- Suite completa: **376/376 PASS**; caso focalizado: **1/1 PASS**; ESLint, TypeScript/Vite build (**567 módulos**) y `git diff --check`: PASS.
+- Esto resuelve la etiqueta probada, no certifica el contraste de todas las páginas o estados del producto. No hubo auditoría visual en navegador; no se modificaron Production, `main`, DNS, Supabase, Stripe ni Brevo.
+- Retrospectiva local: `docs/lessons/2026-12-30-commerce-editorial-pink-aa-contrast.md`.
+
+## Continuidad Phase 13 — contraste de tokens semánticos — 2026-12-30
+
+- Se amplió el token editorial para que su valor semántico sea la variante rosa legible, y se conservó el rosa original en `--commerce-accent-editorial-graphic` para usos decorativos. La etiqueta de navegación usa ahora el token semántico.
+- La prueba de contraste cubre los seis tokens de texto/acento (primario, secundario, sutil, acción, información y editorial) sobre las superficies page, panel y panel elevado. Cada combinación debe superar 4.5:1. También conserva el cálculo del badge sobre fondos translúcidos y verifica la separación entre rosa textual y gráfico.
+- Caso focalizado: **1/1 PASS**. Suite completa: **376/376 PASS**. ESLint: **PASS**. TypeScript/Vite build: **PASS**, 568 módulos. `git diff --check`: **PASS**, con avisos de normalización LF/CRLF en dos archivos.
+- Este contrato verifica los colores y superficies enumerados; no demuestra contraste en cada componente, imagen, estado o interacción de toda la aplicación, ni sustituye revisión visual renderizada.
+- No se modificaron Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos ni campañas. El código y este checkpoint quedan locales en la rama hasta consolidación explícita.
+- La retrospectiva local previa de contraste editorial se amplía con esta comprobación semántica; permanece fuera de Git.
+
+## Verificación visual de continuidad — 2026-12-30
+
+- Preview protegida del proyecto `ridaos`: deployment **READY**, `target: null`, SHA remoto `f54653a30e4ee9d7bd747e3d99f3d5d151091cc4`, alias `ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app`. El historial de commits de la rama muestra el test semántico `d148617143cea49dcd63eadb6fc0a1b6e94f4a90`; su contenido coincide con el test local. El deployment posterior `f54653a` solo cambia documentación.
+- En la Preview existente, revisión a **390 × 844 CSS px**: la página de cuenta identifica expresamente que perfil/pedidos son de demostración y Auth real está desactivado; el checkout vacío indica modo local, ausencia de envío y cobro; el configurador DTI muestra 15 €/m IVA incluido, mínimo 1 m, ancho útil 55 cm, recogida/envío, archivo pendiente y plazos aprobados. No se añadió nada al carrito ni se inició una operación.
+- La captura visual de las rutas DTI y checkout fue inspeccionada; la escala móvil mantiene navegación, título, precio, controles y aviso local dentro del viewport observado. No se certifica el resto de rutas, estados, navegadores/dispositivos físicos ni accesibilidad global.
+- El tab del usuario volvió a `#/mi-cuenta` y el viewport se restauró. No se cambiaron settings de Vercel ni se crearon enlaces temporales de bypass.
+- No se modificaron Production, `main`, DNS, Supabase, Stripe, Brevo, transporte, pedidos, pagos ni campañas. Persisten los gates de perfil/direcciones con persistencia real, QA de runtime aislado de pedidos/arte, legal aprobado, reglas Club, Brevo y dispositivos físicos.
+
+## Preflight Phase 13 — identidad del destino de migración CMS — 2026-12-30
+
+- Se abrió el proyecto con el identificador previamente indicado para Ridaos Web QA (`hwkkuhsbizcqsakxahyk`) en el SQL Editor de Supabase. El encabezado del proyecto muestra el branch activo **`main PRODUCTION`**.
+- No se ejecutó SQL ni se cambió de branch: la autorización cubre únicamente QA y el nombre del branch visible no permite certificar el aislamiento del destino.
+- La migración existente `20261222_web_qa_cms_permissions_and_fk_indexes.sql` y su rollback siguen revisados, pero no aplicados. Los índices preexistentes y las dos políticas UPDATE no se alteraron.
+- Acción requerida: el propietario debe abrir/seleccionar el branch QA correcto en el selector de branches y confirmar que el encabezado deja de indicar `main PRODUCTION`, o facilitar el identificador inequívoco del proyecto Supabase QA. Tras esa verificación, se puede ejecutar solo la migración ya autorizada.
+- No se modificaron Production, `main`, DNS, Stripe, Supabase, Brevo, variables de entorno ni datos. El checkout local y sus suites certificadas no cambiaron en esta comprobación; no se repitieron.
+
+## Continuidad Phase 13 — validación de cupones en carrito — 2026-12-30
+
+- Se corrigió `Carrito` para validar el código con el catálogo y resolver de precios existentes antes de guardar el cupón. Un código desconocido, un mínimo no alcanzado o una resolución no disponible deja intacto el cupón guardado; solo el borrado explícito limpia el estado. Un código válido muestra la etiqueta y la cuantía obtenida por el resolver.
+- Pruebas nuevas: normalización, código desconocido, mínimo, resolver no disponible, importe y guardia contra mutar estado en los casos fallidos. Suite: **380/380 PASS**; ESLint PASS; TypeScript/Vite build PASS (**569 módulos**); `git diff --check` PASS.
+- El cálculo de cupones del lado del servidor sigue sin implementarse; el checkout del catálogo permanece una demostración local sin pedido comercial ni cobro. Esta corrección no afirma validación comercial remota ni altera reglas de promociones.
+- Los cambios de código están locales en `feat/ridaos-commerce-v2`; aún no están en Preview. No se modificaron Supabase, Production, `main`, DNS, Stripe ni Brevo.
+- Retrospectiva local: `docs/lessons/2026-12-30-commerce-coupon-application-feedback.md`.
+

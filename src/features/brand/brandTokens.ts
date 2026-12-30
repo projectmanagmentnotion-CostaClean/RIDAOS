@@ -8,6 +8,7 @@ export const brandTokens = {
   brickMuted: '#231617',
   neonGreen: '#D9FF00',
   neonPink: '#F014D8',
+  neonPinkReadable: '#FF6BEB',
   cyan: '#1AD9E2',
   softWhite: '#F4F4F1',
   offWhite: '#E7E3DA',
@@ -27,3 +28,4 @@ export const brandTokens = {
 } as const
 
 export type BrandTokenKey = keyof typeof brandTokens
+

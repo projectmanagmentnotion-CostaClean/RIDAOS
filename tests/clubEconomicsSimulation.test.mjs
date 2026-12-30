@@ -45,6 +45,17 @@ test('zero eligible revenue yields no assumed reward cost or policy', () => {
   assert.equal(result.programCostEur, 20)
 })
 
+test('Club scenario model rejects finite inputs whose derived metrics overflow', () => {
+  assert.throws(
+    () => simulateClubScenario({ ...scenario, eligibleNetRevenueEur: Number.MAX_VALUE, pointsPerEligibleEuro: 2 }),
+    /supported numeric range/,
+  )
+  assert.throws(
+    () => simulateClubScenario({ ...scenario, eligibleNetRevenueEur: Number.MAX_VALUE, contributionMarginRate: 1 }),
+    /supported numeric range/,
+  )
+})
+
 test('Club scenario UI is local-only, has no commercial defaults, and uses the explicit-input model', async () => {
   const page = await readFile(new URL('../src/pages/ClubScenarioCalculator.tsx', import.meta.url), 'utf8')
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
@@ -60,3 +71,4 @@ test('Club scenario UI is local-only, has no commercial defaults, and uses the e
   assert.match(app, /import\.meta\.env\.DEV \? \{ '#\/dev\/club-simulation': 'clubSimulation'/)
   assert.match(app, /const ClubScenarioCalculator: ComponentType = import\.meta\.env\.DEV[\s\S]*?: NotFoundPage/)
 })
+

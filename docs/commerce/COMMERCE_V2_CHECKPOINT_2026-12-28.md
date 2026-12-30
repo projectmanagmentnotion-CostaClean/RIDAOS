@@ -281,3 +281,10 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - El badge editorial rosa se oscureció en el token de marca y el sistema Commerce. La prueba `commerceDesignContrast.test.mjs` verifica contraste AA para texto normal en las superficies comerciales.
 - Evidencia local tras este cambio: prueba focalizada **1/1 PASS**, suite **376/376 PASS**, lint PASS, TypeScript/Vite build **568 módulos PASS**, `git diff --check` PASS. No se repitió QA visual completo.
 - Sin cambios de Production ni de configuraciones de servicios.
+
+
+## Recuperación de Preview — 2026-12-30
+
+- Las cuatro compilaciones intermedias de la revisión de contraste fallaron porque las actualizaciones de CSS llegaron truncadas. Se restauró el contenido completo de `App.css`, `brandTokens.ts` y `commerceTokens.css`; Vercel volvió a compilar correctamente.
+- Deployment final: `dpl_H19Zvagh7PRfPxUkfVk3kVdLF2XG`, SHA `645281e0941859ca2eb25a5a717690fd88bed87a`, **READY**, `target: null`; el alias estable de Commerce V2 apunta a ella. Los despliegues fallidos anteriores no recibieron el alias.
+- Producción permanece intacta. El test completo local tras el ajuste sigue en **376/376 PASS**, lint/build PASS (568 módulos).

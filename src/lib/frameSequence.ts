@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { capFrameSequencePixelRatio } from './frameSequencePolicy.mjs'
 
 export const FRAME_SEQUENCE_TOTAL = 300
 
@@ -27,7 +28,7 @@ export function shouldReduceFrameSequenceMotion() {
 
 export function getFrameSequencePixelRatio(isMobile: boolean) {
   const devicePixelRatio = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1
-  return Math.min(devicePixelRatio, isMobile ? 1.35 : 2)
+  return capFrameSequencePixelRatio(devicePixelRatio, isMobile)
 }
 
 export function drawCoverImage(
@@ -75,3 +76,4 @@ export function scheduleFrameBatch(task: () => void) {
 
   globalThis.setTimeout(task, 60)
 }
+

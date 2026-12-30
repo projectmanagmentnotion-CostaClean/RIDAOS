@@ -41,5 +41,5 @@
   .commerce-account-order__header { align-items: stretch; flex-direction: column; }
   .commerce-account-order__facts p { font-size: .88rem; }
   .commerce-order-progress { padding: 10px; }
-  .commerce-order-progress li { font-size: .62rem; }
+  .commerce-order-progress li { font-size: .7rem; }
 }

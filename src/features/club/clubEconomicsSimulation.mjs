@@ -43,6 +43,19 @@ export function simulateClubScenario(input) {
   const contributionBeforeProgramEur = roundEur(eligibleNetRevenueEur * contributionMarginRate)
   const netContributionAfterProgramEur = roundEur(contributionBeforeProgramEur - programCostEur)
 
+  const resultValues = [
+    pointsIssued,
+    expectedPointsRedeemed,
+    expectedRewardCostEur,
+    operatingCostRoundedEur,
+    programCostEur,
+    contributionBeforeProgramEur,
+    netContributionAfterProgramEur,
+  ]
+  if (!resultValues.every(Number.isFinite)) {
+    throw new RangeError('Scenario metrics exceeded the supported numeric range')
+  }
+
   return Object.freeze({
     revenueBasis: input.revenueBasis,
     pointsIssued,
@@ -55,3 +68,4 @@ export function simulateClubScenario(input) {
     additionalContributionToBreakEvenEur: programCostEur,
   })
 }
+

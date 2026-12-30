@@ -11,11 +11,26 @@ Rama candidata: `feat/ridaos-commerce-v2`
 - La revisión de correo no encontró un cambio local pendiente seguro: las plantillas siguen separadas entre transaccional y marketing, no enviables, y la baja/consentimiento persistidos permanecen bloqueados por contrato/runtime.
 - El perfil de cuenta aún es demostrativo y solo de lectura; no se añadieron datos de dirección ni se inventó un contrato de persistencia.
 
+## Continuidad — perfil de demostración
+
+- El perfil de la cuenta ahora permite editar nombre, correo, teléfono y empresa cuando la aplicación está en modo `mock` y sin autenticación remota.
+- La validación recorta valores, exige campos de contacto válidos y limita sus longitudes. Los cambios se guardan mediante el repositorio de demostración existente en el almacenamiento local de este navegador.
+- La interfaz explica que esos datos no actualizan una cuenta real ni se envían a Ridaos. Con Supabase o Auth remota activos muestra el estado pendiente de contrato persistente y no ofrece el formulario.
+- No se añadieron direcciones, preferencias legales ni campos de facturación porque no existe un contrato de datos aprobado para persistirlos.
+- La visualización directa en Chrome local no se pudo completar: la pestaña recibió `ERR_CONNECTION_TIMED_OUT` al abrir `127.0.0.1:5173`. La compilación de producción sí terminó correctamente.
+
+## Continuidad — contrato candidato de cuenta
+
+- Se prepararon una migración local y su rollback para perfiles y direcciones guardadas, con propiedad por usuario Auth, RLS de lectura/escritura por `auth.uid()`, límites de campo y una sola dirección predeterminada por propósito.
+- El perfil no duplica el email de Auth. Los snapshots de envío de pedidos permanecen independientes de la agenda editable de direcciones.
+- Los archivos están marcados como candidatos locales y no se aplicaron en Supabase QA ni Production.
+- Las pruebas añadidas son comprobaciones estáticas del texto SQL. No prueban el comportamiento de RLS en PostgreSQL; falta ejecución y rollback en una base aislada.
+
 ## Verificación
 
-- Suite completa: **381/381 PASS**.
+- Suite completa: **387/387 PASS**.
 - `npm run lint`: **PASS**.
-- `npm run build`: **PASS**, 569 módulos transformados.
+- `npm run build`: **PASS**, 571 módulos transformados.
 - Sin escrituras remotas, cambios de configuración, pagos, correos o campañas.
 
 ## Límites vigentes

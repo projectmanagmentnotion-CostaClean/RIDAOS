@@ -1,8 +1,11 @@
-import { useMemo } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import CtaPanel from '../components/CtaPanel'
 import PageShell from '../components/PageShell'
 import SectionHeader from '../components/SectionHeader'
+import { runtimeConfig } from '../config/runtime'
+import { normalizeLocalProfileDraft } from '../features/account/localProfileDraft.mjs'
 import { publicRoutes } from '../lib/navigation'
+import { saveCustomer } from '../repositories/customerRepository'
 import { useOrderStore } from '../store/useOrderStore'
 import { useUserStore } from '../store/useUserStore'
 import { usePublicationPolicy } from '../config/publicationContext'
@@ -12,11 +15,47 @@ function MiCuenta() {
   const publicationPolicy = usePublicationPolicy()
   const customer = useUserStore((state) => state.customer)
   const orders = useOrderStore((state) => state.orders)
+  const [profileEditing, setProfileEditing] = useState(false)
+  const [profileDraft, setProfileDraft] = useState({ name: '', email: '', phone: '', company: '' })
+  const [profileFeedback, setProfileFeedback] = useState<{ kind: 'error' | 'saved'; message: string } | null>(null)
 
   const artworkReferenceCount = useMemo(
     () => orders.reduce((sum, order) => sum + order.items.filter((item) => item.artwork.fileName.trim().length > 0).length, 0),
     [orders],
   )
+
+  const editDemoProfile = runtimeConfig.dataMode === 'mock' && runtimeConfig.authMode === 'none'
+
+  const openProfileEditor = () => {
+    setProfileDraft({ name: customer.name, email: customer.email, phone: customer.phone, company: customer.company ?? '' })
+    setProfileFeedback(null)
+    setProfileEditing(true)
+  }
+
+  const handleProfileSave = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!editDemoProfile) return
+
+    const result = normalizeLocalProfileDraft(profileDraft)
+    if (result.status === 'invalid') {
+      const fieldLabels = { name: 'nombre', email: 'correo', phone: 'teléfono', company: 'empresa' }
+      setProfileFeedback({ kind: 'error', message: `Revisa el campo ${fieldLabels[result.field]}.` })
+      return
+    }
+
+    try {
+      await saveCustomer({
+        ...customer,
+        ...result.value,
+        company: result.value.company || undefined,
+        updatedAt: new Date().toISOString(),
+      })
+      setProfileEditing(false)
+      setProfileFeedback({ kind: 'saved', message: 'Perfil de demostración guardado en este navegador.' })
+    } catch {
+      setProfileFeedback({ kind: 'error', message: 'No se pudo guardar el perfil de demostración.' })
+    }
+  }
 
   if (publicationPolicy.dtiOnlyMode) {
     return (
@@ -60,7 +99,10 @@ function MiCuenta() {
 
       <div className="split-grid account-layout">
         <article className="content-card account-profile-card hover-lift" data-animate="panel" id="cuenta-perfil" tabIndex={0}>
-          <SectionHeader eyebrow="Perfil" title={customer.company || customer.name} />
+          <div className="account-profile-heading">
+            <SectionHeader eyebrow="Perfil" title={customer.company || customer.name} />
+            {editDemoProfile && !profileEditing ? <button className="action-button action-button-muted" onClick={openProfileEditor} type="button">Editar datos de muestra</button> : null}
+          </div>
           <div className="account-profile-grid">
             <div className="account-profile-item">
               <span className="meta-label">Empresa declarada</span>
@@ -79,6 +121,19 @@ function MiCuenta() {
               <strong>No verificado</strong>
             </div>
           </div>
+          {profileFeedback ? <p className={profileFeedback.kind === 'error' ? 'field-error' : 'inline-notice'} role={profileFeedback.kind === 'error' ? 'alert' : 'status'}>{profileFeedback.message}</p> : null}
+          {profileEditing ? <form className="configurator-form account-profile-editor" onSubmit={(event) => void handleProfileSave(event)}>
+            <p className="inline-notice" role="note">Edición de demostración: los cambios se guardan solo en este navegador y no actualizan una cuenta real ni se envían a Ridaos.</p>
+            <label className="field-group" htmlFor="demo-profile-name"><span className="field-label">Nombre</span><input autoComplete="name" className="form-input" id="demo-profile-name" maxLength={120} required value={profileDraft.name} onChange={(event) => setProfileDraft((current) => ({ ...current, name: event.target.value }))} /></label>
+            <label className="field-group" htmlFor="demo-profile-email"><span className="field-label">Correo</span><input autoComplete="email" className="form-input" id="demo-profile-email" maxLength={254} required type="email" value={profileDraft.email} onChange={(event) => setProfileDraft((current) => ({ ...current, email: event.target.value }))} /></label>
+            <label className="field-group" htmlFor="demo-profile-phone"><span className="field-label">Teléfono</span><input autoComplete="tel" className="form-input" id="demo-profile-phone" maxLength={40} required type="tel" value={profileDraft.phone} onChange={(event) => setProfileDraft((current) => ({ ...current, phone: event.target.value }))} /></label>
+            <label className="field-group" htmlFor="demo-profile-company"><span className="field-label">Empresa (opcional)</span><input autoComplete="organization" className="form-input" id="demo-profile-company" maxLength={120} value={profileDraft.company} onChange={(event) => setProfileDraft((current) => ({ ...current, company: event.target.value }))} /></label>
+            <div className="form-actions">
+              <button className="action-button" type="submit">Guardar en este navegador</button>
+              <button className="action-button action-button-muted" onClick={() => { setProfileEditing(false); setProfileFeedback(null) }} type="button">Cancelar</button>
+            </div>
+          </form> : null}
+          {!editDemoProfile ? <p className="inline-notice" role="status">La edición real del perfil todavía no está conectada a un contrato de cuenta persistente.</p> : null}
         </article>
 
         <CtaPanel
@@ -123,3 +178,4 @@ function MiCuenta() {
 }
 
 export default MiCuenta
+

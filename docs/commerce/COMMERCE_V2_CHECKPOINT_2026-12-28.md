@@ -274,3 +274,10 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - La migración `20261222_web_qa_cms_permissions_and_fk_indexes.sql` y su rollback fueron revisados: cambia solo dos políticas UPDATE (editores pueden despublicar a draft; admins mantienen publicación) y agrega cinco índices IF NOT EXISTS; rollback restaura las políticas anteriores y conserva los índices. No se aplicó: ambos enlaces Supabase conectados deniegan acceso al proyecto `hwkkuhsbizcqsakxahyk`.
 - Brevo y Vercel están abiertos en las pantallas de API keys y variables del proyecto. La única entrada `QUOTE_EMAIL_API_KEY` localizada está acotada al Preview de `feat/ridaos-cinematic-commerce-phase-01`; no se mostró ni registró su valor. No se generó ni sustituyó una clave y no se ejecutó sandbox ni envío. Se requiere que el propietario genere la clave restringida, la guarde en esa única entrada y confirme.
 - Producción, `main`, DNS, Stripe y Supabase permanecen sin cambios. RIDAOS Web QA debe hacerse visible en el conector Supabase antes de ejecutar la migración autorizada.
+
+
+## Ajuste de contraste Phase 13 — 2026-12-30
+
+- El badge editorial rosa se oscureció en el token de marca y el sistema Commerce. La prueba `commerceDesignContrast.test.mjs` verifica contraste AA para texto normal en las superficies comerciales.
+- Evidencia local tras este cambio: prueba focalizada **1/1 PASS**, suite **376/376 PASS**, lint PASS, TypeScript/Vite build **568 módulos PASS**, `git diff --check` PASS. No se repitió QA visual completo.
+- Sin cambios de Production ni de configuraciones de servicios.

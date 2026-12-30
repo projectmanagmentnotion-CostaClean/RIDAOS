@@ -18,6 +18,7 @@ test('QA account order UI reads only through an authenticated client and keeps d
   assert.match(ordersPage, /<CommerceAccountOrdersPanel \/>/)
   assert.match(authInterface, /getAccessToken\(\): Promise<string \| null>/)
   assert.match(repository, /data\.session\?\.access_token \?\? null/)
+  assert.match(panel, /<CommerceOrderProgress status=\{order\.status\} \/>/)
 })
 
 test('QA account order UI requests a fresh ownership-checked artwork URL only on explicit action', () => {

@@ -3,6 +3,19 @@
 .commerce-account-orders__heading h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.65rem); }
 .commerce-account-orders__heading .dti-orders-kicker { margin-bottom: 5px; }
 .commerce-account-order { min-width: 0; }
+.commerce-order-progress { margin: 14px 0; padding: 11px 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: rgba(255,255,255,.025); }
+.commerce-order-progress__current { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-size: .82rem; }
+.commerce-order-progress__current > span { color: var(--color-text-muted, #aaa); }
+.commerce-order-progress__current strong { text-align: right; }
+.commerce-order-progress ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.commerce-order-progress li { display: grid; min-width: 0; justify-items: center; gap: 5px; color: var(--color-text-muted, #aaa); font-size: .68rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.commerce-order-progress li.is-current { color: inherit; font-weight: 700; }
+.commerce-order-progress__marker { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.commerce-order-progress li.is-complete .commerce-order-progress__marker,
+.commerce-order-progress li.is-current .commerce-order-progress__marker { background: var(--color-accent, #c49a5b); }
+.commerce-order-progress li.is-current .commerce-order-progress__marker { outline: 3px solid rgba(196,154,91,.2); }
+.commerce-order-progress__terminal { margin: 12px 0; color: var(--color-text-muted, #aaa); font-size: .84rem; }
+.commerce-order-progress__terminal.is-cancelled { color: #ffaaa3; }
 .commerce-account-order__header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .commerce-account-order__header .section-label { overflow-wrap: anywhere; }
 .commerce-account-order__date { margin: 6px 0 0; color: var(--color-text-muted, #aaa); font-size: .82rem; }
@@ -27,4 +40,6 @@
   .commerce-account-orders__heading,
   .commerce-account-order__header { align-items: stretch; flex-direction: column; }
   .commerce-account-order__facts p { font-size: .88rem; }
+  .commerce-order-progress { padding: 10px; }
+  .commerce-order-progress li { font-size: .62rem; }
 }

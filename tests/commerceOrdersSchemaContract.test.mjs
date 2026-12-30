@@ -32,6 +32,7 @@ test('Commerce order rollback refuses all existing rows and drops without cascad
   assert.match(sql, /drop function if exists public\.commerce_create_order\(jsonb, jsonb\)/i)
   assert.match(sql, /drop table if exists public\.commerce_order_lines/i)
   assert.match(sql, /drop table if exists public\.commerce_orders/i)
+  assert.match(sql, /Run commerce-artwork-ownership-v1\.sql first/i)
   assert.doesNotMatch(sql, /drop\s+(?:table|function)[^;]+cascade/i)
 })
 

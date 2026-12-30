@@ -1,5 +1,6 @@
 -- Local QA rollback for the isolated universal Commerce order schema.
 -- Refuses to remove any order or line. No CASCADE is used.
+-- Run commerce-artwork-ownership-v1.sql first; this script never drops dependent artwork tables.
 begin;
 
 do $$

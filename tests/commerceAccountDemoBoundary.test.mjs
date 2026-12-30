@@ -20,11 +20,13 @@ test('Commerce account labels local profile and orders as demonstration data', (
   assert.doesNotMatch(accountSource, /Tu cuenta queda conectada con el flujo de pedido/)
 })
 
-test('account shortcuts only point to implemented sections or existing demo routes', () => {
+test('account navigation opens the order and artwork routes directly and keeps profile and Club anchors', () => {
   assert.match(accountSource, /#\/mi-cuenta\/pedidos/)
   assert.match(accountSource, /#\/mi-cuenta\/archivos/)
   assert.match(accountSource, /#cuenta-perfil/)
   assert.match(accountSource, /#cuenta-club/)
+  assert.match(accountSource, /Pedidos y seguimiento/)
+  assert.doesNotMatch(accountSource, /Accesos del prototipo/)
   assert.doesNotMatch(accountSource, /label: 'Direcciones'/)
   assert.doesNotMatch(accountSource, /label: 'Facturas'/)
 })

@@ -8,13 +8,6 @@ import { useUserStore } from '../store/useUserStore'
 import { usePublicationPolicy } from '../config/publicationContext'
 import AuthAccessPanel from '../features/account/components/AuthAccessPanel'
 
-const quickLinks = [
-  { label: 'Mis pedidos', href: '#/mi-cuenta/pedidos' },
-  { label: 'Historial de archivos', href: '#/mi-cuenta/archivos' },
-  { label: 'Perfil de demostración', href: '#cuenta-perfil' },
-  { label: 'RIDAOS Club', href: '#cuenta-club' },
-]
-
 function MiCuenta() {
   const publicationPolicy = usePublicationPolicy()
   const customer = useUserStore((state) => state.customer)
@@ -59,7 +52,8 @@ function MiCuenta() {
       <AuthAccessPanel />
 
       <nav aria-label="Secciones de tu cuenta" className="account-section-nav">
-        <a href="#cuenta-pedidos">Pedidos</a>
+        <a href="#/mi-cuenta/pedidos">Pedidos y seguimiento</a>
+        <a href="#/mi-cuenta/archivos">Archivos</a>
         <a href="#cuenta-perfil">Perfil</a>
         <a href="#cuenta-club">RIDAOS Club</a>
       </nav>
@@ -124,20 +118,6 @@ function MiCuenta() {
         </article>
       </section>
 
-      <section className="account-section">
-        <SectionHeader eyebrow="Accesos del prototipo" title="Secciones disponibles para explorar." />
-        <div className="account-dashboard-grid">
-          {quickLinks.map((item) => (
-            <article className="content-card account-link-card hover-lift" data-animate="panel" key={item.label} tabIndex={0}>
-              <h3>{item.label}</h3>
-              <p>Vista de demostración; no modifica ni recupera datos reales.</p>
-              <a className="card-link" href={item.href}>
-                Abrir
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
     </PageShell>
   )
 }

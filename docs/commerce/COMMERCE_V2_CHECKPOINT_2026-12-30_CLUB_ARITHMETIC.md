@@ -40,3 +40,11 @@ Rama candidata: `feat/ridaos-commerce-v2`
 - Correos y bajas permanecen en modo de vista previa; no se activó Brevo.
 - La Preview conserva autenticación; no se modificó Production, `main`, DNS, Stripe Live o DTI.
 
+## Continuidad — sincronización y revisión de Preview
+
+- Commit local más reciente al pausar: `b49eb13bd71e10ff5c1903900d38f56b279b0f09` (`feat(account): prepare profile and address schema candidate`). La rama remota recibió los cambios de aplicación y la candidata en un commit basado en su HEAD previo; el ref se actualizó sin force-push. Retrospectivas marcadas como locales se conservaron fuera de GitHub.
+- Vercel compiló la rama `feat/ridaos-commerce-v2` en estado **READY** para el commit remoto `d704e82c30eae8f8b9cbebc72b0d855e13d8c506`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
+- La revisión renderizada de la raíz mostró la portada DTI. El enlace visible «Mi cuenta» llevó a `/#/mi-cuenta`, que mostró «Ruta no disponible». No se determinó todavía si depende de la política de publicación o de la tabla de rutas.
+- El SQL de cuenta y el rollback permanecen como candidatos versionados; no se ejecutaron contra Supabase. Production y `main` no recibieron cambios.
+- Próxima acción: corregir el acceso completo del catálogo/cuenta en Preview protegida y verificar visualmente el editor de perfil mock; preservar DTI-only en Production.
+

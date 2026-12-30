@@ -288,3 +288,10 @@ Nota de continuidad: los renglones previos de este documento registran lo que se
 - Las cuatro compilaciones intermedias de la revisión de contraste fallaron porque las actualizaciones de CSS llegaron truncadas. Se restauró el contenido completo de `App.css`, `brandTokens.ts` y `commerceTokens.css`; Vercel volvió a compilar correctamente.
 - Deployment final: `dpl_H19Zvagh7PRfPxUkfVk3kVdLF2XG`, SHA `645281e0941859ca2eb25a5a717690fd88bed87a`, **READY**, `target: null`; el alias estable de Commerce V2 apunta a ella. Los despliegues fallidos anteriores no recibieron el alias.
 - Producción permanece intacta. El test completo local tras el ajuste sigue en **376/376 PASS**, lint/build PASS (568 módulos).
+
+
+## Contraste de tokens semánticos Phase 13 — 2026-12-30
+
+- El token semántico editorial usa la variante rosa legible y el rosa original se conserva como token gráfico. La prueba cubre seis tokens de texto/acento sobre page, panel y panel elevado, y el badge sobre fondos translúcidos.
+- Contraste mínimo comprobado: **5.87:1**. Prueba focalizada **1/1 PASS**, suite **376/376 PASS**, lint/build PASS (568 módulos). Esto cubre las combinaciones enumeradas, no certifica todos los componentes y estados.
+- Sin cambios en Production, `main`, DNS, Supabase, Stripe ni Brevo.

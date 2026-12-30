@@ -14,8 +14,11 @@ test('Commerce account history requires the explicit QA flag and Auth QA mode', 
 
 test('Commerce account history refuses Production, unexpected URLs, and privileged keys', () => {
   assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', 'https://cvpagedrlculkqvvwxvu.supabase.co', qaKey), 'disabled')
+  assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', 'https://hwkkuhsbizcqsakxahyk.supabase.co', qaKey), 'disabled')
   assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', `${qaUrl}.attacker.invalid`, qaKey), 'disabled')
   assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', qaUrl, 'sb_secret_forbidden'), 'disabled')
+  assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', 'http://127.0.0.1:54321', qaKey), 'qa')
+  assert.equal(resolveCommerceOrderStatusMode('qa', 'supabase', 'http://127.0.0.1:54322', qaKey), 'disabled')
 })
 
 test('Commerce artwork download needs its own QA opt-in and enabled order history', () => {

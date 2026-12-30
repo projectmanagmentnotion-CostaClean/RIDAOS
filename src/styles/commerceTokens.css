@@ -9,8 +9,8 @@
   --commerce-text-subtle: var(--ridaos-muted);
   --commerce-accent-action: var(--ridaos-neon-green);
   --commerce-accent-information: var(--ridaos-cyan);
-  --commerce-accent-editorial: var(--ridaos-neon-pink);
-  --commerce-accent-editorial-readable: var(--ridaos-neon-pink-readable);
+  --commerce-accent-editorial: var(--ridaos-neon-pink-readable);
+  --commerce-accent-editorial-graphic: var(--ridaos-neon-pink);
   --commerce-border: var(--ridaos-border-soft);
   --commerce-border-strong: var(--ridaos-border-strong);
 

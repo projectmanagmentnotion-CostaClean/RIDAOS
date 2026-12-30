@@ -28,6 +28,8 @@ function HomeVehicleScrollSequence() {
     let currentFrameNumber = 0
     let lastDrawnFrameNumber = 0
     let reduceMotion = shouldReduceFrameSequenceMotion()
+    const mobileViewport = window.matchMedia('(max-width: 767px)')
+    let isMobile = mobileViewport.matches
     let resizeObserver: ResizeObserver | null = null
     const scrollSource =
       root.closest<HTMLElement>('.home-sequence-scroll') ??
@@ -40,7 +42,7 @@ function HomeVehicleScrollSequence() {
       const bounds = root.getBoundingClientRect()
       const width = Math.max(1, Math.round(bounds.width))
       const height = Math.max(1, Math.round(bounds.height))
-      const pixelRatio = getFrameSequencePixelRatio(false)
+      const pixelRatio = getFrameSequencePixelRatio(isMobile)
       const internalWidth = Math.max(1, Math.round(width * pixelRatio))
       const internalHeight = Math.max(1, Math.round(height * pixelRatio))
 
@@ -112,6 +114,11 @@ function HomeVehicleScrollSequence() {
         lastDrawnFrameNumber = 0
         drawFrame(currentFrameNumber || requestedFrameNumber)
       })
+    }
+
+    const handleMobileViewportChange = (event: MediaQueryListEvent) => {
+      isMobile = event.matches
+      requestResize()
     }
 
     const loadFrame = (frameNumber: number, priority: 'high' | 'low' = 'low') => {
@@ -248,6 +255,7 @@ function HomeVehicleScrollSequence() {
     resizeCanvas()
     syncCanvasDiagnostics()
     preloadFrames()
+    mobileViewport.addEventListener('change', handleMobileViewportChange)
     resizeObserver = new ResizeObserver(requestResize)
     resizeObserver.observe(root)
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -267,6 +275,7 @@ function HomeVehicleScrollSequence() {
       }
       resizeObserver?.disconnect()
       window.removeEventListener('scroll', requestScrollUpdate)
+      mobileViewport.removeEventListener('change', handleMobileViewportChange)
       motionPreference.removeEventListener('change', handleMotionPreferenceChange)
       for (const image of loadingFrames.values()) {
         image.onload = null
@@ -287,3 +296,4 @@ function HomeVehicleScrollSequence() {
 }
 
 export default HomeVehicleScrollSequence
+

@@ -1,5 +1,280 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíçŽ·N‹Z–‹­¦ëeŠw¬Õ¥µÁ½ÉÐìÕÍ•™™•Ð°ÕÍ•MÑ…Ñ”ô™É½´€É•…Ðœ)¥µÁ½ÉÐìÉÕ¹Ñ¥µ•½¹™¥œô™É½´€œ¸¸¼¸¸¼¸¸½½¹™¥œ½ÉÕ¹Ñ¥µ”œ)¥µÁ½ÉÐìÕÍ•AÕ‰±¥…Ñ¥½¹A½±¥äô™É½´€œ¸¸¼¸¸¼¸¸½½¹™¥œ½ÁÕ‰±¥…Ñ¥½¹½¹Ñ•áÐœ)¥µÁ½ÉÐì¥ÍAÕ‰±¥…Ñ¥½¹I½ÕÑ•±±½Ý•°AU	1%Q%=9}I=UQ}	e}-dô™É½´€œ¸¸¼¸¸¼¸¸½½¹™¥œ½ÁÕ‰±¥…Ñ¥½¹A½±¥ä¹µ©Ìœ)¥µÁ½ÉÐì•ÑÕÑ¡I•Á½Í¥Ñ½Éäô™É½´€œ¸¸¼¸¸¼¸¸½¥¹™É…ÍÑÉÕÑÕÉ”½É•Á½Í¥Ñ½Éå…Ñ½Éäœ)¥µÁ½ÉÐìÉ•…Ñ•½µµ•É•=É‘•ÉMÑ…ÑÕÍ±¥•¹Ð°ÑåÁ”½µµ•É•=É‘•ÉMÕµµ…Éäô™É½´€œ¸¸½½µµ•É•=É‘•ÉMÑ…ÑÕÍ±¥•¹Ð¹µ©Ìœ)¥µÁ½ÉÐìÉ•…Ñ•½µµ•É•ÉÑÝ½É­•ÁÑ…¹•±¥•¹Ðô™É½´€œ¸¸½½µµ•É•ÉÑÝ½É­•ÁÑ…¹•±¥•¹Ð¹µ©Ìœ)¥µÁ½ÉÐìÉ•…Ñ•½µµ•É•ÉÑÝ½É­•ÍÍ±¥•¹Ðô™É½´€œ¸¸½½µµ•É•ÉÑÝ½É­•ÍÍ±¥•¹Ð¹µ©Ìœ)¥µÁ½ÉÐìÉ•…Ñ•½µµ•É•Ñ¥I•Á•…Ñ!É•˜°É•…Ñ•½µµ•É•MÑ¥­•ÉI•Á•…Ñ!É•˜ô™É½´€œ¸¸½½µµ•É•Ñ¥I•Á•…Ð¹µ©Ìœ)¥µÁ½ÉÐì½µµ•É•=É‘•ÉAÉ½É•ÍÌô™É½´€œ¸½½µµ•É•=É‘•ÉAÉ½É•ÍÌœ)¥µÁ½ÉÐ€œ¸½½µµ•É•½Õ¹Ñ=É‘•ÉÍA…¹•°¹ÍÌœ()ÑåÁ”A…¹•±MÑ…Ñ”€ô(€ðì­¥¹è€‘¥Í…‰±•œô(€ðì­¥¹è€±½…‘¥¹œœô(€ðì­¥¹è€Í¥¹•µ½ÕÐœô(€ðì­¥¹è€É•…‘äœì½É‘•ÉÌè½µµ•É•=É‘•ÉMÕµµ…Éåmtô(€ðì­¥¹è€•ÉÉ½Èœô()½¹ÍÐ½É‘•É1…‰•±ÌèI•½ÉñÍÑÉ¥¹œ°ÍÑÉ¥¹œø€ôì(€…Ý…¥Ñ¥¹}…ÉÑÝ½É¬è€É¡¥Ù¼Á•¹‘¥•¹Ñ”œ°(€…Ý…¥Ñ¥¹}É•Ù¥•Üè€¸É•Ù¥Í§Í¸Ó¥¹¥„œ°(€…Ý…¥Ñ¥¹}Á…åµ•¹Ðè€A•¹‘¥•¹Ñ”‘”Á…¼œ°(€Á…¥è€A…¼½¹™¥Éµ…‘¼œ°(€¥¹}ÁÉ½‘ÕÑ¥½¸è€¸ÁÉ½‘Õ§Í¸œ°(€½µÁ±•Ñ•è€½µÁ±•Ñ…‘¼œ°(€…¹•±±•è€…¹•±…‘¼œ°)ô()½¹ÍÐ±¥¹•1…‰•±ÌèI•½ÉñÍÑÉ¥¹œ°ÍÑÉ¥¹œø€ôì(€€¸¸¹½É‘•É1…‰•±Ì°(€…Ý…¥Ñ¥¹}ÅÕ½Ñ”è€AÉ•ÍÕÁÕ•ÍÑ¼Á•¹‘¥•¹Ñ”œ°)ô()½¹ÍÐÁÉ½‘ÕÑ1…‰•±ÌèI•½ÉñÍÑÉ¥¹œ°ÍÑÉ¥¹œø€ôì(€€‘Ñ˜µµ•ÑÉ¼œè€Q$%¹¹ÕÉ¼Á½Èµ•ÑÉ¼œ°(€€Á•…Ñ¥¹„µÍ¥¸µ±…µ¥¹…Èœè€MÑ¥­•È1…ˆœ°)ô()½¹ÍÐ™½Éµ…ÑÕÉÉ•¹ä€ô€¡•¹ÑÌè¹Õµ‰•È¤€ôø¹•Ü%¹Ñ°¹9Õµ‰•É½Éµ…Ð •ÌµLœ°ìÍÑå±”è€ÕÉÉ•¹äœ°ÕÉÉ•¹äè€UHœô¤¹™½Éµ…Ð¡•¹ÑÌ€¼€ÄÀÀ¤)½¹ÍÐ™½Éµ…Ñ…Ñ”€ô€¡Ù…±Õ”èÍÑÉ¥¹œ¤€ôø¹•Ü%¹Ñ°¹…Ñ•Q¥µ•½Éµ…Ð •ÌµLœ°ì‘…Ñ•MÑå±”è€µ•‘¥Õ´œ°Ñ¥µ•i½¹”è€ÕÉ½Á”½5…‘É¥œô¤¹™½Éµ…Ð¡¹•Ü…Ñ”¡Ù…±Õ”¤¤()•áÁ½ÉÐ‘•™…Õ±Ð™Õ¹Ñ¥½¸½µµ•É•½Õ¹Ñ=É‘•ÉÍA…¹•° ¤ì(€½¹ÍÐÁÕ‰±¥…Ñ¥½¹A½±¥ä€ôÕÍ•AÕ‰±¥…Ñ¥½¹A½±¥ä ¤(€½¹ÍÐmÍÑ…Ñ”°Í•ÑMÑ…Ñ•t€ôÕÍ•MÑ…Ñ”ñA…¹•±MÑ…Ñ”ø¡ì­¥¹èÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•=É‘•ÉMÑ…ÑÕÍ5½‘”€ôôô€Å„œ€ü€±½…‘¥¹œœ€è€‘¥Í…‰±•œô¤(€½¹ÍÐmÉ•™É•Í¡Y•ÉÍ¥½¸°Í•ÑI•™É•Í¡Y•ÉÍ¥½¹t€ôÕÍ•MÑ…Ñ” À¤(€½¹ÍÐm‘½Ý¹±½…‘¥¹Y•ÉÍ¥½¸°Í•Ñ½Ý¹±½…‘¥¹Y•ÉÍ¥½¹t€ôÕÍ•MÑ…Ñ”ñÍÑÉ¥¹œð¹Õ±°ø¡¹Õ±°¤(€½¹ÍÐm‘½Ý¹±½…‘ÉÉ½È°Í•Ñ½Ý¹±½…‘ÉÉ½Ét€ôÕÍ•MÑ…Ñ”¡™…±Í”¤(€½¹ÍÐm…•ÁÑ¥¹Y•ÉÍ¥½¸°Í•Ñ•ÁÑ¥¹Y•ÉÍ¥½¹t€ôÕÍ•MÑ…Ñ”ñÍÑÉ¥¹œð¹Õ±°ø¡¹Õ±°¤(€½¹ÍÐm…•ÁÑ…¹•ÉÉ½È°Í•Ñ•ÁÑ…¹•ÉÉ½Ét€ôÕÍ•MÑ…Ñ”¡™…±Í”¤(€½¹ÍÐm…•ÁÑ…¹•9½Ñ¥”°Í•Ñ•ÁÑ…¹•9½Ñ¥•t€ôÕÍ•MÑ…Ñ”¡™…±Í”¤(€½¹ÍÐm‘•Ñ…¥±Í	å=É‘•È°Í•Ñ•Ñ…¥±Í	å=É‘•Ét€ôÕÍ•MÑ…Ñ”ñI•½ÉñÍÑÉ¥¹œ°½µµ•É•=É‘•ÉMÕµµ…Éäøø¡íô¤(€½¹ÍÐm‘•Ñ…¥±1½…‘¥¹=É‘•É%°Í•Ñ•Ñ…¥±1½…‘¥¹=É‘•É%‘t€ôÕÍ•MÑ…Ñ”ñÍÑÉ¥¹œð¹Õ±°ø¡¹Õ±°¤(€½¹ÍÐm‘•Ñ…¥±ÉÉ½É=É‘•É%°Í•Ñ•Ñ…¥±ÉÉ½É=É‘•É%‘t€ôÕÍ•MÑ…Ñ”ñÍÑÉ¥¹œð¹Õ±°ø¡¹Õ±°¤((€ÕÍ•™™•Ð  ¤€ôøì(€€€¥˜€¡ÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•=É‘•ÉMÑ…ÑÕÍ5½‘”€„ôô€Å„œ¤É•ÑÕÉ¸(€€€±•Ð…Ñ¥Ù”€ôÑÉÕ”(€€€±•ÐÉ•ÅÕ•ÍÑ%€ô€À(€€€½¹ÍÐÉ•Á½Í¥Ñ½Éä€ô•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤(€€€½¹ÍÐ•¹Ø€ô¥µÁ½ÉÐ¹µ•Ñ„¹•¹Ø…Ì%µÁ½ÉÑ5•Ñ…¹Ø€˜ìY%Q}MUA	M}UI0üèÍÑÉ¥¹œìY%Q}MUA	M}9=9}-düèÍÑÉ¥¹œô(€€€½¹ÍÐ±¥•¹Ð€ôÉ•…Ñ•½µµ•É•=É‘•ÉMÑ…ÑÕÍ±¥•¹Ð¡ìÍÕÁ…‰…Í•UÉ°è•¹Ø¹Y%Q}MUA	M}UI0€üü€œœ°…¹½¹-•äè•¹Ø¹Y%Q}MUA	M}9=9}-d€üü€œœô¤((€€€½¹ÍÐ±½…€ô…Íå¹Œ€ ¤€ôøì(€€€€€½¹ÍÐÕÉÉ•¹ÑI•ÅÕ•ÍÑ%€ô€¬­É•ÅÕ•ÍÑ%(€€€€€Í•ÑMÑ…Ñ”¡ì­¥¹è€±½…‘¥¹œœô¤(€€€€€Í•Ñ•Ñ…¥±Í	å=É‘•È¡íô¤(€€€€€ÑÉäì(€€€€€€€½¹ÍÐ…•ÍÍQ½­•¸€ô…Ý…¥ÐÉ•Á½Í¥Ñ½Éä¹•Ñ•ÍÍQ½­•¸ ¤(€€€€€€€¥˜€ ……Ñ¥Ù”ñðÕÉÉ•¹ÑI•ÅÕ•ÍÑ%€„ôôÉ•ÅÕ•ÍÑ%¤É•ÑÕÉ¸(€€€€€€€¥˜€ ……•ÍÍQ½­•¸¤ì(€€€€€€€€€Í•ÑMÑ…Ñ”¡ì­¥¹è€Í¥¹•µ½ÕÐœô¤(€€€€€€€€€É•ÑÕÉ¸(€€€€€€€ô(€€€€€€€½¹ÍÐ½É‘•ÉÌ€ô…Ý…¥Ð±¥•¹Ð¹±¥ÍÑ=É‘•ÉÌ¡ì…ÕÑ¡½É¥é…Ñ¥½¸è	•…É•È€‘í…•ÍÍQ½­•¹õ€ô¤(€€€€€€€¥˜€¡…Ñ¥Ù”€˜˜ÕÉÉ•¹ÑI•ÅÕ•ÍÑ%€ôôôÉ•ÅÕ•ÍÑ%¤Í•ÑMÑ…Ñ”¡ì­¥¹è€É•…‘äœ°½É‘•ÉÌô¤(€€€€€ô…Ñ ì(€€€€€€€¥˜€¡…Ñ¥Ù”€˜˜ÕÉÉ•¹ÑI•ÅÕ•ÍÑ%€ôôôÉ•ÅÕ•ÍÑ%¤Í•ÑMÑ…Ñ”¡ì­¥¹è€•ÉÉ½Èœô¤(€€€€€ô(€€€ô((€€€Ù½¥±½… ¤(€€€½¹ÍÐÕ¹ÍÕ‰ÍÉ¥‰”€ôÉ•Á½Í¥Ñ½Éä¹½¹M•ÍÍ¥½¹¡…¹”  ¤€ôøìÙ½¥±½… ¤ô¤(€€€É•ÑÕÉ¸€ ¤€ôøì(€€€€€…Ñ¥Ù”€ô™…±Í”(€€€€€É•ÅÕ•ÍÑ%€¬ô€Ä(€€€€€Õ¹ÍÕ‰ÍÉ¥‰” ¤(€€€ô(€ô°mÉ•™É•Í¡Y•ÉÍ¥½¹t¤((€½¹ÍÐ±½…‘=É‘•É•Ñ…¥±Ì€ô…Íå¹Œ€¡½É‘•É%èÍÑÉ¥¹œ¤€ôøì(€€€¥˜€¡ÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•=É‘•ÉMÑ…ÑÕÍ5½‘”€„ôô€Å„œ¤É•ÑÕÉ¸(€€€¥˜€¡‘•Ñ…¥±Í	å=É‘•Ém½É‘•É%‘t¤ì(€€€€€Í•Ñ•Ñ…¥±Í	å=É‘•È ¡ÕÉÉ•¹Ð¤€ôøì(€€€€€€€½¹ÍÐ¹•áÐ€ôì€¸¸¹ÕÉÉ•¹Ðô(€€€€€€€‘•±•Ñ”¹•áÑm½É‘•É%‘t(€€€€€€€É•ÑÕÉ¸¹•áÐ(€€€€€ô¤(€€€€€Í•Ñ•Ñ…¥±ÉÉ½É=É‘•É%¡¹Õ±°¤(€€€€€É•ÑÕÉ¸(€€€ô(€€€Í•Ñ•Ñ…¥±1½…‘¥¹=É‘•É%¡½É‘•É%¤(€€€Í•Ñ•Ñ…¥±ÉÉ½É=É‘•É%¡¹Õ±°¤(€€€ÑÉäì(€€€€€½¹ÍÐ…•ÍÍQ½­•¸€ô…Ý…¥Ð•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤¹•Ñ•ÍÍQ½­•¸ ¤(€€€€€¥˜€ ……•ÍÍQ½­•¸¤Ñ¡É½Ü¹•ÜÉÉ½È Í¥¹•‘}½ÕÐœ¤(€€€€€½¹ÍÐ•¹Ø€ô¥µÁ½ÉÐ¹µ•Ñ„¹•¹Ø…Ì%µÁ½ÉÑ5•Ñ…¹Ø€˜ìY%Q}MUA	M}UI0üèÍÑÉ¥¹œìY%Q}MUA	M}9=9}-düèÍÑÉ¥¹œô(€€€€€½¹ÍÐ±¥•¹Ð€ôÉ•…Ñ•½µµ•É•=É‘•ÉMÑ…ÑÕÍ±¥•¹Ð¡ìÍÕÁ…‰…Í•UÉ°è•¹Ø¹Y%Q}MUA	M}UI0€üü€œœ°…¹½¹-•äè•¹Ø¹Y%Q}MUA	M}9=9}-d€üü€œœô¤(€€€€€½¹ÍÐ‘•Ñ…¥°€ô…Ý…¥Ð±¥•¹Ð¹•Ñ=É‘•È¡ì½É‘•É%°…ÕÑ¡½É¥é…Ñ¥½¸è	•…É•È€‘í…•ÍÍQ½­•¹õ€ô¤(€€€€€¥˜€¡…Ý…¥Ð•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤¹•Ñ•ÍÍQ½­•¸ ¤€„ôô…•ÍÍQ½­•¸¤Ñ¡É½Ü¹•ÜÉÉ½È Í•ÍÍ¥½¹}¡…¹•œ¤(€€€€€Í•Ñ•Ñ…¥±Í	å=É‘•È ¡ÕÉÉ•¹Ð¤€ôø€¡ì€¸¸¹ÕÉÉ•¹Ð°m½É‘•É%‘tè‘•Ñ…¥°ô¤¤(€€€ô…Ñ ì(€€€€€Í•Ñ•Ñ…¥±ÉÉ½É=É‘•É%¡½É‘•É%¤(€€€ô™¥¹…±±äì(€€€€€Í•Ñ•Ñ…¥±1½…‘¥¹=É‘•É%¡¹Õ±°¤(€€€ô(€ô((€½¹ÍÐ‘½Ý¹±½…‘ÉÑÝ½É¬€ô…Íå¹Œ€¡½É‘•É%èÍÑÉ¥¹œ°Ù•ÉÍ¥½¹%èÍÑÉ¥¹œ¤€ôøì(€€€¥˜€¡ÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•ÉÑÝ½É­½Ý¹±½…‘5½‘”€„ôô€Å„œ¤É•ÑÕÉ¸(€€€Í•Ñ½Ý¹±½…‘¥¹Y•ÉÍ¥½¸¡Ù•ÉÍ¥½¹%¤(€€€Í•Ñ½Ý¹±½…‘ÉÉ½È¡™…±Í”¤(€€€ÑÉäì(€€€€€½¹ÍÐ…•ÍÍQ½­•¸€ô…Ý…¥Ð•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤¹•Ñ•ÍÍQ½­•¸ ¤(€€€€€¥˜€ ……•ÍÍQ½­•¸¤Ñ¡É½Ü¹•ÜÉÉ½È Í¥¹•‘}½ÕÐœ¤(€€€€€½¹ÍÐ•¹Ø€ô¥µÁ½ÉÐ¹µ•Ñ„¹•¹Ø…Ì%µÁ½ÉÑ5•Ñ…¹Ø€˜ìY%Q}MUA	M}UI0üèÍÑÉ¥¹œìY%Q}MUA	M}9=9}-düèÍÑÉ¥¹œô(€€€€€½¹ÍÐ±¥•¹Ð€ôÉ•…Ñ•½µµ•É•ÉÑÝ½É­•ÍÍ±¥•¹Ð¡ìÍÕÁ…‰…Í•UÉ°è•¹Ø¹Y%Q}MUA	M}UI0€üü€œœ°…¹½¹-•äè•¹Ø¹Y%Q}MUA	M}9=9}-d€üü€œœô¤(€€€€€½¹ÍÐì‰±½ˆ°‘½Ý¹±½…‘9…µ”ô€ô…Ý…¥Ð±¥•¹Ð¹‘½Ý¹±½…‘¥±”¡ì½É‘•É%°Ù•ÉÍ¥½¹%°…ÕÑ¡½É¥é…Ñ¥½¸è	•…É•È€‘í…•ÍÍQ½­•¹õ€ô¤(€€€€€¥˜€¡…Ý…¥Ð•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤¹•Ñ•ÍÍQ½­•¸ ¤€„ôô…•ÍÍQ½­•¸¤Ñ¡É½Ü¹•ÜÉÉ½È Í•ÍÍ¥½¹}¡…¹•œ¤(€€€€€½¹ÍÐ½‰©•ÑUÉ°€ôÝ¥¹‘½Ü¹UI0¹É•…Ñ•=‰©•ÑUI0¡‰±½ˆ¤(€€€€€½¹ÍÐ±¥¹¬€ô‘½Õµ•¹Ð¹É•…Ñ•±•µ•¹Ð „œ¤(€€€€€±¥¹¬¹¡É•˜€ô½‰©•ÑUÉ°(€€€€€±¥¹¬¹‘½Ý¹±½…€ô‘½Ý¹±½…‘9…µ”(€€€€€±¥¹¬¹É•™•ÉÉ•ÉA½±¥ä€ô€¹¼µÉ•™•ÉÉ•Èœ(€€€€€±¥¹¬¹¡¥‘‘•¸€ôÑÉÕ”(€€€€€‘½Õµ•¹Ð¹‰½‘ä¹…ÁÁ•¹¡±¥¹¬¤(€€€€€±¥¹¬¹±¥¬ ¤(€€€€€±¥¹¬¹É•µ½Ù” ¤(€€€€€Ý¥¹‘½Ü¹Í•ÑQ¥µ•½ÕÐ  ¤€ôøÝ¥¹‘½Ü¹UI0¹É•Ù½­•=‰©•ÑUI0¡½‰©•ÑUÉ°¤°€ÄÀÀÀ¤(€€€ô…Ñ ì(€€€€€Í•Ñ½Ý¹±½…‘ÉÉ½È¡ÑÉÕ”¤(€€€ô™¥¹…±±äì(€€€€€Í•Ñ½Ý¹±½…‘¥¹Y•ÉÍ¥½¸¡¹Õ±°¤(€€€ô(€ô((€½¹ÍÐ…•ÁÑÉÑÝ½É¬€ô…Íå¹Œ€¡½É‘•É%èÍÑÉ¥¹œ°Ù•ÉÍ¥½¹%èÍÑÉ¥¹œ¤€ôøì(€€€¥˜€¡ÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•ÉÑÝ½É­•ÁÑ…¹•5½‘”€„ôô€Å„œ¤É•ÑÕÉ¸(€€€Í•Ñ•ÁÑ¥¹Y•ÉÍ¥½¸¡Ù•ÉÍ¥½¹%¤(€€€Í•Ñ•ÁÑ…¹•ÉÉ½È¡™…±Í”¤(€€€Í•Ñ•ÁÑ…¹•9½Ñ¥”¡™…±Í”¤(€€€ÑÉäì(€€€€€½¹ÍÐ…•ÍÍQ½­•¸€ô…Ý…¥Ð•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤¹•Ñ•ÍÍQ½­•¸ ¤(€€€€€¥˜€ ……•ÍÍQ½­•¸¤Ñ¡É½Ü¹•ÜÉÉ½È Í¥¹•‘}½ÕÐœ¤(€€€€€½¹ÍÐ•¹Ø€ô¥µÁ½ÉÐ¹µ•Ñ„¹•¹Ø…Ì%µÁ½ÉÑ5•Ñ…¹Ø€˜ìY%Q}MUA	M}UI0üèÍÑÉ¥¹œìY%Q}MUA	M}9=9}-düèÍÑÉ¥¹œô(€€€€€½¹ÍÐ±¥•¹Ð€ôÉ•…Ñ•½µµ•É•ÉÑÝ½É­•ÁÑ…¹•±¥•¹Ð¡ìÍÕÁ…‰…Í•UÉ°è•¹Ø¹Y%Q}MUA	M}UI0€üü€œœ°…¹½¹-•äè•¹Ø¹Y%Q}MUA	M}9=9}-d€üü€œœô¤(€€€€€…Ý…¥Ð±¥•¹Ð¹…•ÁÑI•™•É•¹”¡ì½É‘•É%°Ù•ÉÍ¥½¹%°¥‘•µÁ½Ñ•¹å-•äèÙ•ÉÍ¥½¹%°…ÕÑ¡½É¥é…Ñ¥½¸è	•…É•È€‘í…•ÍÍQ½­•¹õ€ô¤(€€€€€¥˜€¡…Ý…¥Ð•ÑÕÑ¡I•Á½Í¥Ñ½Éä ¤¹•Ñ•ÍÍQ½­•¸ ¤€„ôô…•ÍÍQ½­•¸¤Ñ¡É½Ü¹•ÜÉÉ½È Í•ÍÍ¥½¹}¡…¹•œ¤(€€€€€Í•Ñ•ÁÑ…¹•9½Ñ¥”¡ÑÉÕ”¤(€€€€€Í•ÑI•™É•Í¡Y•ÉÍ¥½¸ ¡Ù…±Õ”¤€ôøÙ‡Ž·¶‰žËkºwµçM±…ÍÍ9…µ”ô‰¥¹±¥¹”µ¹½Ñ¥”ˆÉ½±”ô‰…±•ÉÐˆù9¼Í”ÁÕ‘¼½¹ÍÕ±Ñ…È•°¡¥ÍÑ½É¥…°‘”Õ•¹Ñ„E¸9¼Í”µÕ•ÍÑÉ…¸‘…Ñ½Ì‘”‘•µ½ÍÑÉ…§Í¸•¸ÍÔ±Õ…È¸ð½Àø€è¹Õ±±ô(€€€€€í‘½Ý¹±½…‘ÉÉ½È€ü€ñÀ±…ÍÍ9…µ”ô‰¥¹±¥¹”µ¹½Ñ¥”ˆÉ½±”ô‰…±•ÉÐˆù9¼Í”ÁÕ‘¼ÁÉ•Á…É…È±„‘•Í…É„¸½µÁÉÕ•‰„ÑÔÍ•Í§Í¸äÙÕ•±Ù”„¥¹Ñ•¹Ñ…É±¼¸ð½Àø€è¹Õ±±ô(€€€€€í…•ÁÑ…¹•ÉÉ½È€ü€ñÀ±…ÍÍ9…µ”ô‰¥¹±¥¹”µ¹½Ñ¥”ˆÉ½±”ô‰…±•ÉÐˆù9¼Í”ÁÕ‘¼É•¥ÍÑÉ…È±„…•ÁÑ…§Í¸¸ÑÕ…±¥é„•°Á•‘¥‘¼äÉ•Ù¥Í„ÍÔ•ÍÑ…‘¼…¹Ñ•Ì‘”Ù½±Ù•È„¥¹Ñ•¹Ñ…É±¼¸ð½Àø€è¹Õ±±ô(€€€€€í…•ÁÑ…¹•9½Ñ¥”€ü€ñÀ±…ÍÍ9…µ”ô‰¥¹±¥¹”µ¹½Ñ¥”ˆÉ½±”ô‰ÍÑ…ÑÕÌˆù•ÁÑ…§Í¸‘•°…É¡¥Ù¼É•¥ÍÑÉ…‘„¸1„É•Ù¥Í§Í¸Ó¥¹¥„°•°ÁÉ•ÍÕÁÕ•ÍÑ¼°•°Á…¼ä±„…ÕÑ½É¥é…§Í¸‘”ÁÉ½‘Õ§Í¸Í¥Õ•¸Í¥•¹‘¼•ÍÑ…‘½ÌÍ•Á…É…‘½Ì¸ð½Àø€è¹Õ±±ô(€€€€€íÍÑ…Ñ”¹­¥¹€ôôô€É•…‘äœ€˜˜ÍÑ…Ñ”¹½É‘•ÉÌ¹±•¹Ñ €ôôô€À€ü€ñÀ±…ÍÍ9…µ”ô‰¥¹±¥¹”µ¹½Ñ¥”ˆÉ½±”ô‰ÍÑ…ÑÕÌˆùÍÑ„Õ•¹Ñ„Ñ½‘…Ûµ„¹¼Ñ¥•¹”Á•‘¥‘½ÌÕ¹¥Ù•ÉÍ…±•ÌÉ•¥ÍÑÉ…‘½Ì¸ð½Àø€è¹Õ±±ô((€€€€€íÍÑ…Ñ”¹­¥¹€ôôô€É•…‘äœ€üÍÑ…Ñ”¹½É‘•ÉÌ¹µ…À ¡½É‘•È¤€ôøì(€€€€€€€½¹ÍÐ½É‘•É•Ñ…¥°€ô‘•Ñ…¥±Í	å=É‘•Ém½É‘•È¹½É‘•É%‘t(€€€€€€€½¹ÍÐÙ¥Í¥‰±•=É‘•È€ô½É‘•É•Ñ…¥°€üü½É‘•È(€€€€€€€É•ÑÕÉ¸€ (€€€€€€€€ñ…ÉÑ¥±”±…ÍÍ9…µ”ô‰½¹Ñ•¹Ðµ…É½µµ•É”µ…½Õ¹Ðµ½É‘•Èˆ­•äõí½É‘•È¹½É‘•É%‘ôø(€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}¡•…‘•Èˆø(€€€€€€€€€€€€ñ‘¥ØøñÀ±…ÍÍ9…µ”ô‰Í•Ñ¥½¸µ±…‰•°ˆùA•‘¥‘¼í½É‘•È¹½É‘•É%‘ôð½ÀøñÀ±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}‘…Ñ”ˆùí™½Éµ…Ñ…Ñ”¡½É‘•È¹É•…Ñ•‘Ð¥ôð½Àøð½‘¥Øø(€€€€€€€€€€€€ñÍÁ…¸±…ÍÍ9…µ”õí‘Ñ¤µ½É‘•ÈµÍÑ…ÑÕÌ‘í½É‘•È¹Á…åµ•¹ÑMÑ…ÑÕÌ€ôôô€Á…¥œ€ü€œ¥ÌµÁ…¥œ€è€œõôùí½É‘•É1…‰•±Ím½É‘•È¹ÍÑ…ÑÕÍt€üü€ÍÑ…‘¼Á•¹‘¥•¹Ñ”‘”É•Ù¥Í§Í¸ôð½ÍÁ…¸ø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ñ½µµ•É•=É‘•ÉAÉ½É•ÍÌÍÑ…ÑÕÌõí½É‘•È¹ÍÑ…ÑÕÍô€¼ø(€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}™…ÑÌˆø(€€€€€€€€€€€€ñÀùA…¼è€ñÍÑÉ½¹œùí½É‘•È¹Á…åµ•¹ÑMÑ…ÑÕÌ€ôôô€Á…¥œ€ü€½¹™¥Éµ…‘¼œ€è½É‘•È¹Á…åµ•¹ÑMÑ…ÑÕÌ€ôôô€É•™Õ¹‘•œ€ü€I••µ‰½±Í…‘¼œ€è€A•¹‘¥•¹Ñ”‘”½¹™¥Éµ…§Í¸ôð½ÍÑÉ½¹œøð½Àø(€€€€€€€€€€€€ñÀù¹ÑÉ•„è€ñÍÑÉ½¹œùí½É‘•È¹Í¡¥ÁÁ¥¹5•Ñ¡½€ôôô€Á¥­ÕÀœ€ü€I•½¥‘„•¸	…É•±½¹„œ€è€¹Ûµ¼Á•¹¥¹ÍÕ±…Èôð½ÍÑÉ½¹œøð½Àø(€€€€€€€€€€€€ñÀùQ½Ñ…°è€ñÍÑÉ½¹œùí™½Éµ…ÑÕÉÉ•¹ä¡½É‘•È¹Ñ½Ñ…±•¹ÑÌ¥ôð½ÍÑÉ½¹œøð½Àø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€…É¥„µ•áÁ…¹‘•õí	½½±•…¸¡½É‘•É•Ñ…¥°¥ô(€€€€€€€€€€€±…ÍÍ9…µ”ô‰…Ñ¥½¸µ‰ÕÑÑ½¸…Ñ¥½¸µ‰ÕÑÑ½¸µµÕÑ•½µµ•É”µ…½Õ¹Ðµ½É‘•É}}‘•Ñ…¥±ÌµÑ½±”ˆ(€€€€€€€€€€€‘¥Í…‰±•õí‘•Ñ…¥±1½…‘¥¹=É‘•É%€„ôô¹Õ±±ô(€€€€€€€€€€€½¹±¥¬õì ¤€ôøÙ½¥±½…‘=É‘•É•Ñ…¥±Ì¡½É‘•È¹½É‘•É%¥ô(€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€ø(€€€€€€€€€€€í‘•Ñ…¥±1½…‘¥¹=É‘•É%€ôôô½É‘•È¹½É‘•É%€ü€½¹ÍÕ±Ñ…¹‘¼…É¡¥Ù½ÏŠ˜œ€è½É‘•É•Ñ…¥°€ü€=Õ±Ñ…È…É¡¥Ù½Ìä‘•Ñ…±±”œ€è€½¹ÍÕ±Ñ…È…É¡¥Ù½Ìä‘•Ñ…±±”ô(€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€í‘•Ñ…¥±ÉÉ½É=É‘•É%€ôôô½É‘•È¹½É‘•É%€ü€ñÀ±…ÍÍ9…µ”ô‰¥¹±¥¹”µ¹½Ñ¥”ˆÉ½±”ô‰…±•ÉÐˆù9¼Í”ÁÕ‘¼½¹ÍÕ±Ñ…È•°‘•Ñ…±±”ÁÉ¥Ù…‘¼‘”•ÍÑ”Á•‘¥‘¼¸ð½Àø€è¹Õ±±ô(€€€€€€€€€€ñÕ°±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}±¥¹•Ìˆø(€€€€€€€€€€€íÙ¥Í¥‰±•=É‘•È¹±¥¹•Ì¹µ…À ¡±¥¹”¤€ôø€ (€€€€€€€€€€€€€€ñ±¤­•äõí€‘í½É‘•È¹½É‘•É%‘ô´‘í±¥¹”¹±¥¹•-•åõôø(€€€€€€€€€€€€€€€€ñ‘¥ØøñÍÑÉ½¹œùíÁÉ½‘ÕÑ1…‰•±Ím±¥¹”¹ÁÉ½‘ÕÑ%‘uôð½ÍÑÉ½¹œøñÍÁ…¸ùí±¥¹”¹ÁÉ½‘ÕÑ%€ôôô€‘Ñ˜µµ•ÑÉ¼œ(€€€€€€€€€€€€€€€€€€ü€‘í±¥¹”¹½¹™¥ÕÉ…Ñ¥½¸¹µ•Ñ•ÉÍôµ€(€€€€€€€€€€€€€€€€€€è€‘í±¥¹”¹ÅÕ…¹Ñ¥ÑåôÁ…¬¡Ì¤ƒ
-Ü€‘í±¥¹”¹½¹™¥ÕÉ…Ñ¥½¸¹ÅÕ…¹Ñ¥ÑåôÕ¹¥‘…‘•Ìƒ
-Ü€‘í±¥¹”¹½¹™¥ÕÉ…Ñ¥½¸¹Ý¥‘Ñ¡µôƒ\€‘í±¥¹”¹½¹™¥ÕÉ…Ñ¥½¸¹¡•¥¡Ñµôµôð½ÍÁ…¸øð½‘¥Øø(€€€€€€€€€€€€€€€€ñ‘¥ØøñÍÁ…¸ùí±¥¹•1…‰•±Ím±¥¹”¹ÍÑ…ÑÕÍt€üü€ÍÑ…‘¼Á•¹‘¥•¹Ñ”‘”É•Ù¥Í§Í¸ôð½ÍÁ…¸øñÍÑÉ½¹œùí™½Éµ…ÑÕÉÉ•¹ä¡±¥¹”¹Ñ½Ñ…±•¹ÑÌ¥ôð½ÍÑÉ½¹œøð½‘¥Øø(€€€€€€€€€€€€€€€í±¥¹”¹ÁÉ½‘ÕÑ%€ôôô€‘Ñ˜µµ•ÑÉ¼œ€ü€ (€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}É•Á•…Ðˆø(€€€€€€€€€€€€€€€€€€€€ñ„±…ÍÍ9…µ”ô‰…Ñ¥½¸µ‰ÕÑÑ½¸…Ñ¥½¸µ‰ÕÑÑ½¸µµÕÑ•ˆ¡É•˜õíÉ•…Ñ•½µµ•É•Ñ¥I•Á•…Ñ!É•˜¡±¥¹”¹½¹™¥ÕÉ…Ñ¥½¸¹µ•Ñ•ÉÌ¥ôùI•Á•Ñ¥È½¹™¥ÕÉ…§Í¸ð½„ø(€€€€€€€€€€€€€€€€€€€€ñÍµ…±°ùM”ÁÉ•…É„•°µ•ÑÉ…©”¸‘©Õ¹Ñ„äÙ…±¥‘„‘”¹Õ•Ù¼•°…É¡¥Ù¼ì¹¼Í”É•ÕÑ¥±¥é…¸…É¡¥Ù½Ì°…•ÁÑ…¥½¹•Ì¹¤Á…½Ì¸ð½Íµ…±°ø(€€€€€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€€€¤€è¹Õ±±ô(€€€€€€€€€€€€€€€í±¥¹”¹ÁÉ½‘ÕÑ%€ôôô€Á•…Ñ¥¹„µÍ¥¸µ±…µ¥¹…Èœ€˜˜¥ÍAÕ‰±¥…Ñ¥½¹I½ÕÑ•±±½Ý•¡AU	1%Q%=9}I=UQ}	e}-d¹ÁÉ½‘ÕÑA•…Ñ¥¹…Ì°ÁÕ‰±¥…Ñ¥½¹A½±¥ä¤€ü€ (€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}É•Á•…Ðˆø(€€€€€€€€€€€€€€€€€€€€ñ„±…ÍÍ9…µ”ô‰…Ñ¥½¸µ‰ÕÑÑ½¸…Ñ¥½¸µ‰ÕÑÑ½¸µµÕÑ•ˆ¡É•˜õíÉ•…Ñ•½µµ•É•MÑ¥­•ÉI•Á•…Ñ!É•˜¡±¥¹”¹½¹™¥ÕÉ…Ñ¥½¸¥ôùI•Á•Ñ¥È½¹™¥ÕÉ…§Í¸ð½„ø(€€€€€€€€€€€€€€€€€€€€ñÍµ…±°ùM”ÁÉ•…É…¸±…Ì½Á¥½¹•Ì‘¥ÍÁ½¹¥‰±•Ì¸½µÁÉÕ•‰„‘”¹Õ•Ù¼•°ÁÉ•¥¼°ÙÕ•±Ù”„…‘©Õ¹Ñ…È•°…É¡¥Ù¼äÙ…±¥‘„•°¹Õ•Ù¼Á•‘¥‘¼¸ð½Íµ…±°ø(€€€€€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€€€¤€è¹Õ±±ô(€€€€€€€€€€€€€€€ì…½É‘•É•Ñ…¥°€ü€ñÍµ…±°ù½¹ÍÕ±Ñ„•°‘•Ñ…±±”‘•°Á•‘¥‘¼Á…É„…É…ÈÍÕÌ…É¡¥Ù½ÌÁÉ¥Ù…‘½Ì¸ð½Íµ…±°ø€è±¥¹”¹…ÉÑÝ½É­Y•ÉÍ¥½¹Ì¹±•¹Ñ €ü€ (€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}…ÉÑÝ½É¬ˆø(€€€€€€€€€€€€€€€€€€€€ñÍµ…±°ùí±¥¹”¹…ÉÑÝ½É­Y•ÉÍ¥½¹Ì¹±•¹Ñ¡ôÙ•ÉÍ§Í¸¡•Ì¤‘”…É¡¥Ù¼É•¥ÍÑÉ…‘„¡Ì¤ìÉ•Ù¥Í§Í¸Ó¥¹¥„Í•Á…É…‘„‘•°Á…¼¸ð½Íµ…±°ø(€€€€€€€€€€€€€€€€€€€íÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•ÉÑÝ½É­½Ý¹±½…‘5½‘”€ôôô€Å„œ€ü±¥¹”¹…ÉÑÝ½É­Y•ÉÍ¥½¹Ì¹µ…À ¡Ù•ÉÍ¥½¸¤€ôø€ (€€€€€€€€€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€€€€€€€€€€€…É¥„µ±…‰•°õí•Í…É…ÈÙ•ÉÍ§Í¸€‘íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹ô€‘íÙ•ÉÍ¥½¸¹™½Éµ…Ñô‘•°Á•‘¥‘¼€‘í½É‘•È¹½É‘•É%‘õô(€€€€€€€€€€€€€€€€€€€€€€€±…ÍÍ9…µ”ô‰…Ñ¥½¸µ‰ÕÑÑ½¸…Ñ¥½¸µ‰ÕÑÑ½¸µµÕÑ•½µµ•É”µ…½Õ¹Ðµ½É‘•É}}‘½Ý¹±½…ˆ(€€€€€€€€€€€€€€€€€€€€€€€‘¥Í…‰±•õí‘½Ý¹±½…‘¥¹Y•ÉÍ¥½¸€„ôô¹Õ±±ô(€€€€€€€€€€€€€€€€€€€€€€€­•äõíÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%‘ô(€€€€€€€€€€€€€€€€€€€€€€€½¹±¥¬õì ¤€ôøÙ½¥‘½Ý¹±½…‘ÉÑÝ½É¬¡½É‘•È¹½É‘•É%°Ù•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%¥ô(€€€€€€€€€€€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€€€€€€€€€€ø(€€€€€€€€€€€€€€€€€€€€€€€í‘½Ý¹±½…‘¥¹Y•ÉÍ¥½¸€ôôôÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%€ü€AÉ•Á…É…¹‘¼‘•Í…É‡Š˜œ€è•Í…É…È€‘íÙ•ÉÍ¥½¸¹™½Éµ…Ñôƒ
-ÜØ‘íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹õô(€€€€€€€€€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€€€€€€€¤¤€è¹Õ±±ô(€€€€€€€€€€€€€€€€€€€íÉÕ¹Ñ¥µ•½¹™¥œ¹½µµ•É•ÉÑÝ½É­•ÁÑ…¹•5½‘”€ôôô€Å„œ€ü±¥¹”¹…ÉÑÝ½É­Y•ÉÍ¥½¹Ì¹µ…À ¡Ù•ÉÍ¥½¸¤€ôø€ (€€€€€€€€€€€€€€€€€€€€€Ù•ÉÍ¥½¸¹…•ÁÑ•‘Ð€ü€ (€€€€€€€€€€€€€€€€€€€€€€€€ñÍµ…±°­•äõí€‘íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%‘ôµ…•ÁÑ•‘ôùY•ÉÍ§Í¸íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹ô…•ÁÑ…‘„•°í™½Éµ…Ñ…Ñ”¡Ù•ÉÍ¥½¸¹…•ÁÑ•‘Ð¥ô¸ð½Íµ…±°ø(€€€€€€€€€€€€€€€€€€€€€€¤€è€ (€€€€€€€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}…•ÁÑ…¹”ˆ­•äõí€‘íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%‘ôµ…•ÁÑ…¹•ôø(€€€€€€€€€€€€€€€€€€€€€€€€€€ñÍµ…±°ù½¹™¥Éµ¼ÅÕ”•ÍÑ„Ù•ÉÍ§Í¸É•™±•©„•°…ÉÑ”•¹ÑÉ•…‘¼¸1„É•Ù¥Í§Í¸Ó¥¹¥„ä•°ÁÉ•ÍÕÁÕ•ÍÑ¼Í¥Õ•¸Í•Á…É…‘½Ìì…•ÁÑ…È¹¼½¹™¥Éµ„Á…¼¹¤…ÕÑ½É¥é„ÁÉ½‘Õ§Í¸¸ð½Íµ…±°ø(€€€€€€€€€€€€€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€€€€€€€€€€€€€€€…É¥„µ±…‰•°õí•ÁÑ…ÈÙ•ÉÍ§Í¸€‘íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹ô€‘íÙ•ÉÍ¥½¸¹™½Éµ…Ñô‘•°Á•‘¥‘¼€‘í½É‘•È¹½É‘•É%‘õô(€€€€€€€€€€€€€€€€€€€€€€€€€€€±…ÍÍ9…µ”ô‰…Ñ¥½¸µ‰ÕÑÑ½¸…Ñ¥½¸µ‰ÕÑÑ½¸µµÕÑ•ˆ(€€€€€€€€€€€€€€€€€€€€€€€€€€€‘¥Í…‰±•õí…•ÁÑ¥¹Y•ÉÍ¥½¸€„ôô¹Õ±±ô(€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹±¥¬õì ¤€ôøÙ½¥…•ÁÑÉÑÝ½É¬¡½É‘•È¹½É‘•É%°Ù•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%¥ô(€€€€€€€€€€€€€€€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€€€€€€€€€€€€€€ø(€€€€€€€€€€€€€€€€€€€€€€€€€€€í…•ÁÑ¥¹Y•ÉÍ¥½¸€ôôôÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹%€ü€I•¥ÍÑÉ…¹‘¼…•ÁÑ…§Í»Š˜œ€è•ÁÑ…È€‘íÙ•ÉÍ¥½¸¹™½Éµ…Ñôƒ
-ÜØ‘íÙ•ÉÍ¥½¸¹Ù•ÉÍ¥½¹õô(€€€€€€€€€€€€€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€€€€€€€€€¤(€€€€€€€€€€€€€€€€€€€€¤¤€è¹Õ±±ô(€€€€€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€€€¤€è€ñÍµ…±°ùM¥¸Ù•ÉÍ§Í¸‘”…É¡¥Ù¼É•¥ÍÑÉ…‘„¸ð½Íµ…±°ùô(€€€€€€€€€€€€€€ð½±¤ø(€€€€€€€€€€€€¤¥ô(€€€€€€€€€€ð½Õ°ø(€€€€€€€€€€ñÀ±…ÍÍ9…µ”ô‰½µµ•É”µ…½Õ¹Ðµ½É‘•É}}ÁÉ¥Ù…äˆù1½Ì…É¡¥Ù½ÌÍ½±¼Í”ÁÉ•Á…É…¸ÑÉ…ÌÙ•É¥™¥…È±„Í•Í§Í¸ä±„Ñ¥ÑÕ±…É¥‘…¸°…•Í¼™¥Éµ…‘¼•ÌÑ•µÁ½É…°¸9¼Í”µÕ•ÍÑÉ…¸‘…Ñ½Ì‘”™…ÑÕÉ…§Í¸¹¤‘¥É•¥½¹•Ì¸ð½Àø(€€€€€€€€ð½…ÉÑ¥±”ø(€€€€€€€€¤(€€€€€ô¤€è¹Õ±±ô(€€€€ð½Í•Ñ¥½¸ø(€€¤)ô
+import { useEffect, useState } from 'react'
+import { runtimeConfig } from '../../../config/runtime'
+import { usePublicationPolicy } from '../../../config/publicationContext'
+import { isPublicationRouteAllowed, PUBLICATION_ROUTE_BY_KEY } from '../../../config/publicationPolicy.mjs'
+import { getAuthRepository } from '../../../infrastructure/repositoryFactory'
+import { createCommerceOrderStatusClient, type CommerceOrderSummary } from '../commerceOrderStatusClient.mjs'
+import { createCommerceArtworkAcceptanceClient } from '../commerceArtworkAcceptanceClient.mjs'
+import { createCommerceArtworkAccessClient } from '../commerceArtworkAccessClient.mjs'
+import { createCommerceDtiRepeatHref, createCommerceStickerRepeatHref } from '../commerceDtiRepeat.mjs'
+import { CommerceOrderProgress } from './CommerceOrderProgress'
+import './CommerceAccountOrdersPanel.css'
+
+type PanelState =
+  | { kind: 'disabled' }
+  | { kind: 'loading' }
+  | { kind: 'signed-out' }
+  | { kind: 'ready'; orders: CommerceOrderSummary[] }
+  | { kind: 'error' }
+
+const orderLabels: Record<string, string> = {
+  awaiting_artwork: 'Archivo pendiente',
+  awaiting_review: 'En revisiÃ³n tÃ©cnica',
+  awaiting_payment: 'Pendiente de pago',
+  paid: 'Pago confirmado',
+  in_production: 'En producciÃ³n',
+  completed: 'Completado',
+  cancelled: 'Cancelado',
+}
+
+const lineLabels: Record<string, string> = {
+  ...orderLabels,
+  awaiting_quote: 'Presupuesto pendiente',
+}
+
+const productLabels: Record<string, string> = {
+  'dtf-metro': 'DTI Innuro por metro',
+  'pegatina-sin-laminar': 'Sticker Lab',
+}
+
+const formatCurrency = (cents: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(cents / 100)
+const formatDate = (value: string) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'Europe/Madrid' }).format(new Date(value))
+
+export default function CommerceAccountOrdersPanel() {
+  const publicationPolicy = usePublicationPolicy()
+  const [state, setState] = useState<PanelState>({ kind: runtimeConfig.commerceOrderStatusMode === 'qa' ? 'loading' : 'disabled' })
+  const [refreshVersion, setRefreshVersion] = useState(0)
+  const [downloadingVersion, setDownloadingVersion] = useState<string | null>(null)
+  const [downloadError, setDownloadError] = useState(false)
+  const [acceptingVersion, setAcceptingVersion] = useState<string | null>(null)
+  const [acceptanceError, setAcceptanceError] = useState(false)
+  const [acceptanceNotice, setAcceptanceNotice] = useState(false)
+  const [detailsByOrder, setDetailsByOrder] = useState<Record<string, CommerceOrderSummary>>({})
+  const [detailLoadingOrderId, setDetailLoadingOrderId] = useState<string | null>(null)
+  const [detailErrorOrderId, setDetailErrorOrderId] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (runtimeConfig.commerceOrderStatusMode !== 'qa') return
+    let active = true
+    let requestId = 0
+    const repository = getAuthRepository()
+    const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
+    const client = createCommerceOrderStatusClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+
+    const load = async () => {
+      const currentRequestId = ++requestId
+      setState({ kind: 'loading' })
+      setDetailsByOrder({})
+      try {
+        const accessToken = await repository.getAccessToken()
+        if (!active || currentRequestId !== requestId) return
+        if (!accessToken) {
+          setState({ kind: 'signed-out' })
+          return
+        }
+        const orders = await client.listOrders({ authorization: `Bearer ${accessToken}` })
+        if (active && currentRequestId === requestId) setState({ kind: 'ready', orders })
+      } catch {
+        if (active && currentRequestId === requestId) setState({ kind: 'error' })
+      }
+    }
+
+    void load()
+    const unsubscribe = repository.onSessionChange(() => { void load() })
+    return () => {
+      active = false
+      requestId += 1
+      unsubscribe()
+    }
+  }, [refreshVersion])
+
+  const loadOrderDetails = async (orderId: string) => {
+    if (runtimeConfig.commerceOrderStatusMode !== 'qa') return
+    if (detailsByOrder[orderId]) {
+      setDetailsByOrder((current) => {
+        const next = { ...current }
+        delete next[orderId]
+        return next
+      })
+      setDetailErrorOrderId(null)
+      return
+    }
+    setDetailLoadingOrderId(orderId)
+    setDetailErrorOrderId(null)
+    try {
+      const accessToken = await getAuthRepository().getAccessToken()
+      if (!accessToken) throw new Error('signed_out')
+      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
+      const client = createCommerceOrderStatusClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      const detail = await client.getOrder({ orderId, authorization: `Bearer ${accessToken}` })
+      if (await getAuthRepository().getAccessToken() !== accessToken) throw new Error('session_changed')
+      setDetailsByOrder((current) => ({ ...current, [orderId]: detail }))
+    } catch {
+      setDetailErrorOrderId(orderId)
+    } finally {
+      setDetailLoadingOrderId(null)
+    }
+  }
+
+  const downloadArtwork = async (orderId: string, versionId: string) => {
+    if (runtimeConfig.commerceArtworkDownloadMode !== 'qa') return
+    setDownloadingVersion(versionId)
+    setDownloadError(false)
+    try {
+      const accessToken = await getAuthRepository().getAccessToken()
+      if (!accessToken) throw new Error('signed_out')
+      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
+      const client = createCommerceArtworkAccessClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      const { blob, downloadName } = await client.downloadFile({ orderId, versionId, authorization: `Bearer ${accessToken}` })
+      if (await getAuthRepository().getAccessToken() !== accessToken) throw new Error('session_changed')
+      const objectUrl = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = downloadName
+      link.referrerPolicy = 'no-referrer'
+      link.hidden = true
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000)
+    } catch {
+      setDownloadError(true)
+    } finally {
+      setDownloadingVersion(null)
+    }
+  }
+
+  const acceptArtwork = async (orderId: string, versionId: string) => {
+    if (runtimeConfig.commerceArtworkAcceptanceMode !== 'qa') return
+    setAcceptingVersion(versionId)
+    setAcceptanceError(false)
+    setAcceptanceNotice(false)
+    try {
+      const accessToken = await getAuthRepository().getAccessToken()
+      if (!accessToken) throw new Error('signed_out')
+      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
+      const client = createCommerceArtworkAcceptanceClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      await client.acceptReference({ orderId, versionId, idempotencyKey: versionId, authorization: `Bearer ${accessToken}` })
+      if (await getAuthRepository().getAccessToken() !== accessToken) throw new Error('session_changed')
+      setAcceptanceNotice(true)
+      setRefreshVersion((value) => value + 1)
+    } catch {
+      setAcceptanceError(true)
+    } finally {
+      setAcceptingVersion(null)
+    }
+  }
+
+  return (
+    <section aria-labelledby="commerce-account-orders-title" className="commerce-account-orders">
+      <div className="commerce-account-orders__heading">
+        <div>
+          <p className="dti-orders-kicker">Ãrea personal Â· QA</p>
+          <h2 id="commerce-account-orders-title">Pedidos de tu cuenta</h2>
+        </div>
+        {state.kind !== 'disabled' ? (
+          <button className="action-button action-button-muted" disabled={state.kind === 'loading'} onClick={() => setRefreshVersion((value) => value + 1)} type="button">
+            {state.kind === 'loading' ? 'Actualizandoâ€¦' : 'Actualizar'}
+          </button>
+        ) : null}
+      </div>
+
+      {state.kind === 'disabled' ? <p className="inline-notice" role="status">El historial universal de cuenta QA no estÃ¡ habilitado en este entorno. Los datos de demostraciÃ³n se mantienen identificados por separado.</p> : null}
+      {state.kind === 'loading' ? <p aria-live="polite" className="inline-notice" role="status">Consultando solo los pedidos asociados a la sesiÃ³nâ€¦</p> : null}
+      {state.kind === 'signed-out' ? <p className="inline-notice" role="status">Inicia sesiÃ³n en Mi cuenta para consultar los pedidos asociados a esa cuenta.</p> : null}
+      {state.kind === 'error' ? <p className="inline-notice" role="alert">No se pudo consultar el historial de cuenta QA. No se muestran datos de demostraciÃ³n en su lugar.</p> : null}
+      {downloadError ? <p className="inline-notice" role="alert">No se pudo preparar la descarga. Comprueba tu sesiÃ³n y vuelve a intentarlo.</p> : null}
+      {acceptanceError ? <p className="inline-notice" role="alert">No se pudo registrar la aceptaciÃ³n. Actualiza el pedido y revisa su estado antes de volver a intentarlo.</p> : null}
+      {acceptanceNotice ? <p className="inline-notice" role="status">AceptaciÃ³n del archivo registrada. La revisiÃ³n tÃ©cnica, el presupuesto, el pago y la autorizaciÃ³n de producciÃ³n siguen siendo estados separados.</p> : null}
+      {state.kind === 'ready' && state.orders.length === 0 ? <p className="inline-notice" role="status">Esta cuenta todavÃ­a no tiene pedidos universales registrados.</p> : null}
+
+      {state.kind === 'ready' ? state.orders.map((order) => {
+        const orderDetail = detailsByOrder[order.orderId]
+        const visibleOrder = orderDetail ?? order
+        return (
+        <article className="content-card commerce-account-order" key={order.orderId}>
+          <div className="commerce-account-order__header">
+            <div><p className="section-label">Pedido {order.orderId}</p><p className="commerce-account-order__date">{formatDate(order.createdAt)}</p></div>
+            <span className={`dti-order-status${order.paymentStatus === 'paid' ? ' is-paid' : ''}`}>{orderLabels[order.status] ?? 'Estado pendiente de revisiÃ³n'}</span>
+          </div>
+          <CommerceOrderProgress status={order.status} />
+          <div className="commerce-account-order__facts">
+            <p>Pago: <strong>{order.paymentStatus === 'paid' ? 'Confirmado' : order.paymentStatus === 'refunded' ? 'Reembolsado' : 'Pendiente de confirmaciÃ³n'}</strong></p>
+            <p>Entrega: <strong>{order.shippingMethod === 'pickup' ? 'Recogida en Barcelona' : 'EnvÃ­o peninsular'}</strong></p>
+            <p>Total: <strong>{formatCurrency(order.totalCents)}</strong></p>
+          </div>
+          <button
+            aria-expanded={Boolean(orderDetail)}
+            className="action-button action-button-muted commerce-account-order__details-toggle"
+            disabled={detailLoadingOrderId !== null}
+            onClick={() => void loadOrderDetails(order.orderId)}
+            type="button"
+          >
+            {detailLoadingOrderId === order.orderId ? 'Consultando archivosâ€¦' : orderDetail ? 'Ocultar archivos y detalle' : 'Consultar archivos y detalle'}
+          </button>
+          {detailErrorOrderId === order.orderId ? <p className="inline-notice" role="alert">No se pudo consultar el detalle privado de este pedido.</p> : null}
+          <ul className="commerce-account-order__lines">
+            {visibleOrder.lines.map((line) => (
+              <li key={`${order.orderId}-${line.lineKey}`}>
+                <div><strong>{productLabels[line.productId]}</strong><span>{line.productId === 'dtf-metro'
+                  ? `${line.configuration.meters} m`
+                  : `${line.quantity} pack(s) Â· ${line.configuration.quantity} unidades Â· ${line.configuration.widthCm} Ã— ${line.configuration.heightCm} cm`}</span></div>
+                <div><span>{lineLabels[line.status] ?? 'Estado pendiente de revisiÃ³n'}</span><strong>{formatCurrency(line.totalCents)}</strong></div>
+                {line.productId === 'dtf-metro' ? (
+                  <div className="commerce-account-order__repeat">
+                    <a className="action-button action-button-muted" href={createCommerceDtiRepeatHref(line.configuration.meters)}>Repetir configuraciÃ³n</a>
+                    <small>Se precarga el metraje. Adjunta y valida de nuevo el archivo; no se reutilizan archivos, aceptaciones ni pagos.</small>
+                  </div>
+                ) : null}
+                {line.productId === 'pegatina-sin-laminar' && isPublicationRouteAllowed(PUBLICATION_ROUTE_BY_KEY.productPegatinas, publicationPolicy) ? (
+                  <div className="commerce-account-order__repeat">
+                    <a className="action-button action-button-muted" href={createCommerceStickerRepeatHref(line.configuration)}>Repetir configuraciÃ³n</a>
+                    <small>Se precargan las opciones disponibles. Comprueba de nuevo el precio, vuelve a adjuntar el archivo y valida el nuevo pedido.</small>
+                  </div>
+                ) : null}
+                {!orderDetail ? <small>Consulta el detalle del pedido para cargar sus archivos privados.</small> : line.artworkVersions.length ? (
+                  <div className="commerce-account-order__artwork">
+                    <small>{line.artworkVersions.length} versiÃ³n(es) de archivo registrada(s); revisiÃ³n tÃ©cnica separada del pago.</small>
+                    {runtimeConfig.commerceArtworkDownloadMode === 'qa' ? line.artworkVersions.map((version) => (
+                      <button
+                        aria-label={`Descargar versiÃ³n ${version.version} ${version.format} del pedido ${order.orderId}`}
+                        className="action-button action-button-muted commerce-account-order__download"
+                        disabled={downloadingVersion !== null}
+                        key={version.versionId}
+                        onClick={() => void downloadArtwork(order.orderId, version.versionId)}
+                        type="button"
+                      >
+                        {downloadingVersion === version.versionId ? 'Preparando descargaâ€¦' : `Descargar ${version.format} Â· v${version.version}`}
+                      </button>
+                    )) : null}
+                    {runtimeConfig.commerceArtworkAcceptanceMode === 'qa' ? line.artworkVersions.map((version) => (
+                      version.acceptedAt ? (
+                        <small key={`${version.versionId}-accepted`}>VersiÃ³n {version.version} aceptada el {formatDate(version.acceptedAt)}.</small>
+                      ) : (
+                        <div className="commerce-account-order__acceptance" key={`${version.versionId}-acceptance`}>
+                          <small>Confirmo que esta versiÃ³n refleja el arte entregado. La revisiÃ³n tÃ©cnica y el presupuesto siguen separados; aceptar no confirma pago ni autoriza producciÃ³n.</small>
+                          <button
+                            aria-label={`Aceptar versiÃ³n ${version.version} ${version.format} del pedido ${order.orderId}`}
+                            className="action-button action-button-muted"
+                            disabled={acceptingVersion !== null}
+                            onClick={() => void acceptArtwork(order.orderId, version.versionId)}
+                            type="button"
+                          >
+                            {acceptingVersion === version.versionId ? 'Registrando aceptaciÃ³nâ€¦' : `Aceptar ${version.format} Â· v${version.version}`}
+                          </button>
+                        </div>
+                      )
+                    )) : null}
+                  </div>
+                ) : <small>Sin versiÃ³n de archivo registrada.</small>}
+              </li>
+            ))}
+          </ul>
+          <p className="commerce-account-order__privacy">Los archivos solo se preparan tras verificar la sesiÃ³n y la titularidad. El acceso firmado es temporal. No se muestran datos de facturaciÃ³n ni direcciones.</p>
+        </article>
+        )
+      }) : null}
+    </section>
+  )
+}
+

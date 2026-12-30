@@ -10,6 +10,7 @@
   --commerce-accent-action: var(--ridaos-neon-green);
   --commerce-accent-information: var(--ridaos-cyan);
   --commerce-accent-editorial: var(--ridaos-neon-pink);
+  --commerce-accent-editorial-readable: var(--ridaos-neon-pink-readable);
   --commerce-border: var(--ridaos-border-soft);
   --commerce-border-strong: var(--ridaos-border-strong);
 
@@ -64,3 +65,4 @@
     --commerce-motion-slow: 0ms;
   }
 }
+

@@ -12,6 +12,7 @@ import {
 } from '../src/config/publicationPolicy.mjs'
 
 const publicHost = 'dti.ridaosprint.com'
+const commercePreviewHost = 'ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app'
 const allProducts = [...PUBLICATION_PRODUCT_CODES]
 
 test('private preview and localhost retain the complete storefront', () => {
@@ -54,6 +55,21 @@ test('the exact protected QA Preview applies DTI-only fail-closed rules', () => 
   assert.equal(isPublicationRouteAllowed('#/admin/production', preview), true)
   assert.equal(resolvePublicationRoute('adminProduction', preview), 'adminProduction')
   assert.equal(isPublicationRouteAllowed('#/admin/orders', preview), false)
+})
+
+test('Commerce V2 Preview keeps the full catalog while the public DTI host stays fail-closed', () => {
+  const preview = resolvePublicationPolicy(commercePreviewHost)
+  const production = resolvePublicationPolicy(publicHost)
+
+  assert.equal(isPublicLaunchHost(commercePreviewHost), false)
+  assert.equal(preview.dtiOnlyMode, false)
+  assert.equal(isFullCatalogPublished(preview), true)
+  assert.equal(isPublicationRouteAllowed('#/producto/pegatinas-personalizadas', preview), true)
+  assert.equal(isPublicationRouteAllowed('#/producto/rotulacion-furgonetas', preview), true)
+  assert.equal(isPublicationRouteAllowed('#/producto/textil-personalizado', preview), true)
+  assert.equal(isPublicLaunchHost(publicHost), true)
+  assert.equal(production.dtiOnlyMode, true)
+  assert.equal(isPublicationRouteAllowed('#/producto/pegatinas-personalizadas', production), false)
 })
 
 test('DTI-only publication preserves cart and support routes while hiding general catalog', () => {

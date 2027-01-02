@@ -26,5 +26,5 @@ test('Commerce order progress exposes a labelled, keyboard-neutral current step 
 })
 
 test('Commerce order progress keeps mobile stage labels at a readable compact size', () => {
-  assert.match(styles, /@media \\(max-width: 520px\\)[\\s\\S]*?\\.commerce-order-progress li\\s*\\{[^}]*font-size:\\s*\\.7rem/)
+  assert.match(styles, /@media \(max-width: 520px\)[\s\S]*?\.commerce-order-progress li\s*\{[^}]*font-size:\s*\.7rem/)
 })

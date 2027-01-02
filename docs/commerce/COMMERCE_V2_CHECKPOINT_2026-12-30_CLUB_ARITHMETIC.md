@@ -49,3 +49,12 @@ Rama candidata: `feat/ridaos-commerce-v2`
 - La raíz conserva una portada DTI. La ruta de catálogo protegida mantiene las familias comerciales disponibles.
 - El SQL de cuenta y el rollback siguen como candidatos versionados; no se ejecutaron contra Supabase. Production y `main` no recibieron cambios.
 - Próxima acción: continuar con la integración real de cuenta/checkout solo tras confirmar el destino aislado de Auth y la privacidad/ownership; mantener los recorridos demo claramente etiquetados.
+
+## Continuidad — cableado de Web QA por rama
+
+- El cliente Supabase del área de cuenta, pedidos y archivos lee una única configuración de build. El Web QA se selecciona solo cuando Vercel compila `feat/ridaos-commerce-v2` como Preview; otros entornos conservan su configuración normal.
+- Las variables Web QA se leen como propiedades estáticas de `import.meta.env`. Se eliminaron alias al objeto completo de entorno para impedir que Vite incorpore esos valores en bundles de ramas no autorizadas.
+- Evidencia con valores sintéticos: URL/clave marcadoras ausentes del artefacto de otra rama Preview y presentes en el artefacto de la rama Preview autorizada. No se usaron ni imprimieron credenciales reales.
+- Suite completa: **393/393 PASS**; lint y build: **PASS**; `git diff --check`: **PASS**. No se habilitaron Auth, cobros, envíos de correo ni cambios remotos.
+- Brevo: la sesión quedó autenticada. Está preparado el formulario para una clave `RIDAOS-QUOTE-QA`, restringida al recurso de emails transaccionales y con vencimiento mínimo disponible de 7 días. La clave no se transferirá por chat ni se pegará en código o registros; falta guardarla manualmente como `QUOTE_EMAIL_API_KEY` en Vercel Preview de `feat/ridaos-cinematic-commerce-phase-01` antes de una única prueba sin entrega.
+- Estos cambios aún no se han sincronizado al Preview de Commerce V2; requieren commit y publicación de rama de Preview. Production y `main` no se modificaron.

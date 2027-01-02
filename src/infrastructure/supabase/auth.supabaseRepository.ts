@@ -2,24 +2,20 @@ import type { AuthRepository } from '../../domain/auth/auth.repository'
 import { toCustomerAuthSession } from './authSession.mjs'
 import { buildCustomerAuthRedirectUrl } from './authRuntimeConfig.mjs'
 import { getSupabaseClient } from './supabaseClient'
+import { supabaseRuntimeConfig } from './supabaseRuntimeConfig'
 
 function requireAuthSuccess(error: { message?: string } | null) {
   if (!error) return
   throw new Error('No se pudo completar el acceso. Revisa tus datos e inténtalo de nuevo.')
 }
 
-const env = import.meta.env as ImportMetaEnv & {
-  VITE_RIDAOS_AUTH_MODE?: string
-  VITE_RIDAOS_AUTH_METHODS_MODE?: string
-  VITE_SUPABASE_URL?: string
-}
-
 function getCustomerAuthRedirectUrl() {
   return buildCustomerAuthRedirectUrl(
     window.location.origin,
-    env.VITE_RIDAOS_AUTH_METHODS_MODE ?? '',
-    env.VITE_RIDAOS_AUTH_MODE ?? '',
-    env.VITE_SUPABASE_URL,
+    import.meta.env.VITE_RIDAOS_AUTH_METHODS_MODE ?? '',
+    import.meta.env.VITE_RIDAOS_AUTH_MODE ?? '',
+    supabaseRuntimeConfig.url,
+    supabaseRuntimeConfig.anonKey,
   )
 }
 

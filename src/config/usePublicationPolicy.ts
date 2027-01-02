@@ -6,11 +6,6 @@ import {
   type PublicationPolicy,
 } from './publicationPolicy.mjs'
 
-const env = import.meta.env as ImportMetaEnv & {
-  VITE_DTI_SUPABASE_URL?: string
-  VITE_DTI_SUPABASE_ANON_KEY?: string
-}
-
 export function useResolvedPublicationPolicy(hostname: string): PublicationPolicy {
   const [resolved, setResolved] = useState<{ hostname: string; policy: PublicationPolicy } | null>(null)
 
@@ -21,8 +16,8 @@ export function useResolvedPublicationPolicy(hostname: string): PublicationPolic
       return () => { cancelled = true }
     }
 
-    const baseUrl = env.VITE_DTI_SUPABASE_URL?.replace(/\/$/, '')
-    const anonKey = env.VITE_DTI_SUPABASE_ANON_KEY
+    const baseUrl = import.meta.env.VITE_DTI_SUPABASE_URL?.replace(/\/$/, '')
+    const anonKey = import.meta.env.VITE_DTI_SUPABASE_ANON_KEY
 
     if (!baseUrl || !anonKey) {
       return () => { cancelled = true }

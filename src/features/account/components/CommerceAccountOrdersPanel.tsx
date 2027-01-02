@@ -3,6 +3,7 @@ import { runtimeConfig } from '../../../config/runtime'
 import { usePublicationPolicy } from '../../../config/publicationContext'
 import { isPublicationRouteAllowed, PUBLICATION_ROUTE_BY_KEY } from '../../../config/publicationPolicy.mjs'
 import { getAuthRepository } from '../../../infrastructure/repositoryFactory'
+import { supabaseRuntimeConfig } from '../../../infrastructure/supabase/supabaseRuntimeConfig'
 import { createCommerceOrderStatusClient, type CommerceOrderSummary } from '../commerceOrderStatusClient.mjs'
 import { createCommerceArtworkAcceptanceClient } from '../commerceArtworkAcceptanceClient.mjs'
 import { createCommerceArtworkAccessClient } from '../commerceArtworkAccessClient.mjs'
@@ -58,8 +59,7 @@ export default function CommerceAccountOrdersPanel() {
     let active = true
     let requestId = 0
     const repository = getAuthRepository()
-    const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
-    const client = createCommerceOrderStatusClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+    const client = createCommerceOrderStatusClient({ supabaseUrl: supabaseRuntimeConfig.url ?? '', anonKey: supabaseRuntimeConfig.anonKey ?? '' })
 
     const load = async () => {
       const currentRequestId = ++requestId
@@ -104,8 +104,7 @@ export default function CommerceAccountOrdersPanel() {
     try {
       const accessToken = await getAuthRepository().getAccessToken()
       if (!accessToken) throw new Error('signed_out')
-      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
-      const client = createCommerceOrderStatusClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      const client = createCommerceOrderStatusClient({ supabaseUrl: supabaseRuntimeConfig.url ?? '', anonKey: supabaseRuntimeConfig.anonKey ?? '' })
       const detail = await client.getOrder({ orderId, authorization: `Bearer ${accessToken}` })
       if (await getAuthRepository().getAccessToken() !== accessToken) throw new Error('session_changed')
       setDetailsByOrder((current) => ({ ...current, [orderId]: detail }))
@@ -123,8 +122,7 @@ export default function CommerceAccountOrdersPanel() {
     try {
       const accessToken = await getAuthRepository().getAccessToken()
       if (!accessToken) throw new Error('signed_out')
-      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
-      const client = createCommerceArtworkAccessClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      const client = createCommerceArtworkAccessClient({ supabaseUrl: supabaseRuntimeConfig.url ?? '', anonKey: supabaseRuntimeConfig.anonKey ?? '' })
       const { blob, downloadName } = await client.downloadFile({ orderId, versionId, authorization: `Bearer ${accessToken}` })
       if (await getAuthRepository().getAccessToken() !== accessToken) throw new Error('session_changed')
       const objectUrl = window.URL.createObjectURL(blob)
@@ -152,8 +150,7 @@ export default function CommerceAccountOrdersPanel() {
     try {
       const accessToken = await getAuthRepository().getAccessToken()
       if (!accessToken) throw new Error('signed_out')
-      const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string }
-      const client = createCommerceArtworkAcceptanceClient({ supabaseUrl: env.VITE_SUPABASE_URL ?? '', anonKey: env.VITE_SUPABASE_ANON_KEY ?? '' })
+      const client = createCommerceArtworkAcceptanceClient({ supabaseUrl: supabaseRuntimeConfig.url ?? '', anonKey: supabaseRuntimeConfig.anonKey ?? '' })
       await client.acceptReference({ orderId, versionId, idempotencyKey: versionId, authorization: `Bearer ${accessToken}` })
       if (await getAuthRepository().getAccessToken() !== accessToken) throw new Error('session_changed')
       setAcceptanceNotice(true)
@@ -277,4 +274,3 @@ export default function CommerceAccountOrdersPanel() {
     </section>
   )
 }
-

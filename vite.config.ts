@@ -38,5 +38,7 @@ export default defineConfig({
   plugins: [react(), seoAssetsPlugin()],
   define: {
     __RIDAOS_BUILD_HASH__: JSON.stringify(getBuildHash()),
+    __RIDAOS_VERCEL_ENV__: JSON.stringify(process.env.VERCEL_ENV ?? ''),
+    __RIDAOS_GIT_BRANCH__: JSON.stringify(process.env.VERCEL_GIT_COMMIT_REF ?? ''),
   },
 })

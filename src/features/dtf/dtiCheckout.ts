@@ -1,16 +1,14 @@
 import type { CartItem } from '../../types/ecommerce'
 
 const filesByCartItem = new Map<string, File>()
-const env = import.meta.env as ImportMetaEnv & { VITE_DTI_SUPABASE_URL?: string; VITE_DTI_SUPABASE_ANON_KEY?: string; VITE_DTI_STRIPE_PUBLISHABLE_KEY?: string }
-
 export function rememberDtiArtwork(itemId: string, file: File) { filesByCartItem.set(itemId, file) }
 export function getDtiArtwork(itemId: string) { return filesByCartItem.get(itemId) }
 export function forgetDtiArtwork(itemId: string) { filesByCartItem.delete(itemId) }
 export function isDtiCart(items: CartItem[]) { return items.some((item) => item.productType === 'dtf') }
 export function hasOnlyOneDtiLine(items: CartItem[]) { return items.length === 1 && items[0].productType === 'dtf' && (items[0].lineQuantity ?? 1) === 1 }
-export function dtiBackendConfigured() { return Boolean(env.VITE_DTI_SUPABASE_URL && env.VITE_DTI_SUPABASE_ANON_KEY) }
-export function dtiStripeTestConfigured() { return Boolean(env.VITE_DTI_STRIPE_PUBLISHABLE_KEY?.startsWith('pk_test_')) }
-export function dtiStripePublishableKey() { return env.VITE_DTI_STRIPE_PUBLISHABLE_KEY ?? '' }
+export function dtiBackendConfigured() { return Boolean(import.meta.env.VITE_DTI_SUPABASE_URL && import.meta.env.VITE_DTI_SUPABASE_ANON_KEY) }
+export function dtiStripeTestConfigured() { return Boolean(import.meta.env.VITE_DTI_STRIPE_PUBLISHABLE_KEY?.startsWith('pk_test_')) }
+export function dtiStripePublishableKey() { return import.meta.env.VITE_DTI_STRIPE_PUBLISHABLE_KEY ?? '' }
 
 function getSessionValue(name: string, size = 32) {
   const existing = sessionStorage.getItem(name)
@@ -23,8 +21,8 @@ function getSessionValue(name: string, size = 32) {
 
 export async function callDtiFunction<T>(name: string, body: Record<string, unknown>, options: { method?: 'GET' | 'POST'; idempotencyKey?: string; orderToken?: string; recoveryKey?: string; file?: File; orderId?: string } = {}): Promise<T> {
   if (!dtiBackendConfigured()) throw new Error('DTI backend de pruebas no configurado.')
-  const base = env.VITE_DTI_SUPABASE_URL!.replace(/\/$/, '')
-  const headers = new Headers({ apikey: env.VITE_DTI_SUPABASE_ANON_KEY! })
+  const base = import.meta.env.VITE_DTI_SUPABASE_URL!.replace(/\/$/, '')
+  const headers = new Headers({ apikey: import.meta.env.VITE_DTI_SUPABASE_ANON_KEY! })
   if (options.file) {
     const form = new FormData()
     form.set('orderId', options.orderId ?? '')

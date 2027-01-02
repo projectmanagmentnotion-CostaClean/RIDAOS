@@ -1,5 +1,35 @@
 const QA_PROJECT_HOST = 'uzldkpnenmfjfwqfkhre.supabase.co'
 const WEB_QA_PROJECT_HOST = 'hwkkuhsbizcqsakxahyk.supabase.co'
+const COMMERCE_V2_PREVIEW_BRANCH = 'feat/ridaos-commerce-v2'
+
+export function resolveSupabaseRuntimeConfig({
+  supabaseUrl,
+  anonKey,
+  webQaSupabaseUrl,
+  webQaAnonKey,
+  vercelEnvironment,
+  gitBranch,
+} = {}) {
+  if (vercelEnvironment === 'preview' && gitBranch === COMMERCE_V2_PREVIEW_BRANCH) {
+    return createPublicRuntimeConfig(webQaSupabaseUrl, webQaAnonKey)
+  }
+
+  return createPublicRuntimeConfig(supabaseUrl, anonKey)
+}
+
+function createPublicRuntimeConfig(url, anonKey) {
+  if (!isAllowedSupabaseRuntimeUrl(url) || !isPublicSupabaseKey(anonKey)) {
+    return Object.freeze({ url: undefined, anonKey: undefined })
+  }
+  return Object.freeze({ url, anonKey })
+}
+
+export function resolveBrowserAuthMode(value, supabaseUrl, anonKey) {
+  if (value !== 'supabase') return 'none'
+  return isAllowedSupabaseRuntimeUrl(supabaseUrl) && isPublicSupabaseKey(anonKey)
+    ? 'supabase'
+    : 'none'
+}
 
 export function isAllowedSupabaseRuntimeUrl(value) {
   if (typeof value !== 'string' || value.trim() !== value || !value) return false
@@ -20,8 +50,8 @@ export function isAllowedSupabaseRuntimeUrl(value) {
   }
 }
 
-export function resolveCustomerAuthMethodsMode(value, authMode, supabaseUrl) {
-  if (value !== 'qa' || authMode !== 'supabase' || typeof supabaseUrl !== 'string') return 'disabled'
+export function resolveCustomerAuthMethodsMode(value, authMode, supabaseUrl, anonKey) {
+  if (value !== 'qa' || authMode !== 'supabase' || !isPublicSupabaseKey(anonKey)) return 'disabled'
   try {
     const url = new URL(supabaseUrl)
     const isWebQa = url.protocol === 'https:' && url.hostname === WEB_QA_PROJECT_HOST
@@ -33,8 +63,8 @@ export function resolveCustomerAuthMethodsMode(value, authMode, supabaseUrl) {
   }
 }
 
-export function buildCustomerAuthRedirectUrl(origin, methodsMode, authMode, supabaseUrl) {
-  if (resolveCustomerAuthMethodsMode(methodsMode, authMode, supabaseUrl) !== 'qa') {
+export function buildCustomerAuthRedirectUrl(origin, methodsMode, authMode, supabaseUrl, anonKey) {
+  if (resolveCustomerAuthMethodsMode(methodsMode, authMode, supabaseUrl, anonKey) !== 'qa') {
     throw new Error('Customer authentication redirects are disabled outside Web QA.')
   }
   let base

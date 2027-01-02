@@ -46,10 +46,8 @@ type AuthResponse = { access_token: string; refresh_token: string; expires_in: n
 
 const SESSION_KEY = 'ridaos:dti-staff-session'
 const AUTH_FLOW_KEY = 'ridaos:dti-auth-flow'
-const env = import.meta.env as ImportMetaEnv & { VITE_DTI_SUPABASE_URL?: string; VITE_DTI_SUPABASE_ANON_KEY?: string }
-
 function getConfig(): DtiApiConfig {
-  return { url: env.VITE_DTI_SUPABASE_URL?.replace(/\/$/, ''), anonKey: env.VITE_DTI_SUPABASE_ANON_KEY }
+  return { url: import.meta.env.VITE_DTI_SUPABASE_URL?.replace(/\/$/, ''), anonKey: import.meta.env.VITE_DTI_SUPABASE_ANON_KEY }
 }
 
 function readSession(): DtiStaffSession | null {

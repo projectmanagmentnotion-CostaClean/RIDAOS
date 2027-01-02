@@ -4,8 +4,6 @@ export const DTI_MARKETING_PURPOSE = 'ridaos_print_updates'
 // The legal notice approval has not been evidenced in the repository or account yet.
 export const DTI_MARKETING_NOTICE_APPROVAL_EVIDENCED = false
 
-const env = import.meta.env ?? {}
-
-export function isDtiMarketingConsentCaptureEnabled(value = env.VITE_DTI_MARKETING_CONSENT_ENABLED) {
+export function isDtiMarketingConsentCaptureEnabled(value = import.meta.env?.VITE_DTI_MARKETING_CONSENT_ENABLED) {
   return DTI_MARKETING_NOTICE_APPROVAL_EVIDENCED && value === 'true'
 }

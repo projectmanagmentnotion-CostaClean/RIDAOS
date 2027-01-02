@@ -1,27 +1,11 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { isAllowedSupabaseRuntimeUrl, isPublicSupabaseKey } from './authRuntimeConfig.mjs'
-
-type SupabaseRuntimeConfig = {
-  url?: string
-  anonKey?: string
-}
-
-function readSupabaseRuntimeConfig(): SupabaseRuntimeConfig {
-  const env = import.meta.env as ImportMetaEnv & {
-    VITE_SUPABASE_URL?: string
-    VITE_SUPABASE_ANON_KEY?: string
-  }
-
-  return {
-    url: env.VITE_SUPABASE_URL,
-    anonKey: env.VITE_SUPABASE_ANON_KEY,
-  }
-}
+import { supabaseRuntimeConfig } from './supabaseRuntimeConfig'
 
 let cachedClient: SupabaseClient | null = null
 
 export function getSupabaseClient(): SupabaseClient {
-  const config = readSupabaseRuntimeConfig()
+  const config = supabaseRuntimeConfig
 
   if (!config.url || !config.anonKey) throw new Error('Supabase Auth no está configurado en este entorno.')
   if (!isAllowedSupabaseRuntimeUrl(config.url)) throw new Error('Supabase Auth solo puede usar el proyecto QA aprobado o Supabase local.')

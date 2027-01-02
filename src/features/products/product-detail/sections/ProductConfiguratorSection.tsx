@@ -6,6 +6,7 @@ import { getPublicHref } from '../../../../lib/navigation'
 import type { CartItem } from '../../../../types/ecommerce'
 import type { CatalogEntry, ConfiguratorField } from '../../../../types/product'
 import { ArtworkUploadFlow } from '../../../artwork-upload'
+import { shouldShowArtworkConfirmationToast } from '../../../artwork-upload/utils/artworkConfirmationToast.mjs'
 import type { ArtworkPreviewSummary, ArtworkProductRuleKey, ArtworkUploadFlowState } from '../../../artwork-upload'
 import { useLiveToast } from '../../../live-feedback'
 import { ProductConfiguratorVisualFields } from '../components/ProductConfiguratorVisualFields'
@@ -198,10 +199,16 @@ export function ProductConfiguratorSection({
             onStateChange={(state) => {
               onArtworkStateChange?.(state)
 
-              if (state.confirmed && !confirmedToastShownRef.current) {
+              const canAnnounceConfirmation = shouldShowArtworkConfirmationToast({
+                confirmed: state.confirmed,
+                hasFile: Boolean(selectedFile),
+                clientAccepted: state.acceptance?.clientAccepted === true,
+              })
+
+              if (canAnnounceConfirmation && !confirmedToastShownRef.current) {
                 confirmedToastShownRef.current = true
                 success('Archivo confirmado', 'La pieza queda lista para continuar con tu pedido.', 2200)
-              } else if (!state.confirmed) {
+              } else if (!canAnnounceConfirmation) {
                 confirmedToastShownRef.current = false
               }
             }}

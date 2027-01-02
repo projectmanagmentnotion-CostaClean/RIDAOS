@@ -56,18 +56,20 @@ Rama candidata: `feat/ridaos-commerce-v2`
 - Las variables Web QA se leen como propiedades estáticas de `import.meta.env`. Se eliminaron alias al objeto completo de entorno para impedir que Vite incorpore esos valores en bundles de ramas no autorizadas.
 - Evidencia con valores sintéticos: URL/clave marcadoras ausentes del artefacto de otra rama Preview y presentes en el artefacto de la rama Preview autorizada. No se usaron ni imprimieron credenciales reales.
 - Suite completa: **393/393 PASS**; lint y build: **PASS**; `git diff --check`: **PASS**. No se habilitaron Auth, cobros, envíos de correo ni cambios remotos.
-- Brevo: la sesión quedó autenticada. Está preparado el formulario para una clave `RIDAOS-QUOTE-QA`, restringida al recurso de emails transaccionales y con vencimiento mínimo disponible de 7 días. La clave no se transferirá por chat ni se pegará en código o registros; falta guardarla manualmente como `QUOTE_EMAIL_API_KEY` en Vercel Preview de `feat/ridaos-cinematic-commerce-phase-01` antes de una única prueba sin entrega.
+- Brevo: la sesión quedó autenticada, pero Brevo exige una verificación de identidad antes de generar la clave `RIDAOS-QUOTE-QA`. El formulario está preconfigurado con alcance restringido a emails transaccionales y vencimiento de 7 días. La clave todavía no se creó ni guardó; no se transfirió ninguna credencial y no se envió correo.
 - Código y checkpoint sincronizados: commit local `60b53c8`; commit remoto `eea9f4d9a2442eb14ab96c955866c4a4c212a30a`, creado con `c59dbfa0ff6fb24dbbc1e3b26acf17ce56736cbc` como padre y sin force push. Vercel confirmó estado **READY** para `eea9f4d9a2442eb14ab96c955866c4a4c212a30a`, deployment `dpl_8M4YVKFSXtrP8VGgysHPeUJqKaKE`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
 - Production y `main` no se modificaron. La integración de correo sigue bloqueada por la verificación de identidad requerida por Brevo; no se ha enviado correo.
 
 ## Continuidad — CTA de consulta Sticker Lab
 
-- El botón secundario «Consultar por WhatsApp» abre el número comercial ya confirmado por el propietario; no incluye mensaje preescrito ni envía comunicaciones.
-- Verificación posterior: suite completa **395/395 PASS**, lint y build PASS; `git diff --check` PASS. El cambio está listo para su commit y Preview.
+- El botón secundario «Consultar por WhatsApp» abre el número comercial ya confirmado por el propietario; no incluye mensaje preescrito ni envía comunicaciones. Commit local `e367982`; incorporado en el commit remoto `19ca60c5b07c69e04dd82d70054b45a19a6e32e0`.
+- La rama remota posterior `ebeeebc357d7a77ad283173b4c299a7fb131b3c2` conserva el CTA y añade las guardas de Auth. Vercel está **READY** para ese SHA, deployment `dpl_AEhScPrvm24fbc5oAuAowh2EiofG`, alias estable protegido `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
+- Verificación local posterior: suite completa **395/395 PASS**, lint, build y `git diff --check` PASS.
 
 ## Continuidad — guardas de Auth y datos de demostración
 
 - Auth del navegador y sus callbacks solo se activan si la URL pertenece a QA/local permitido y la clave es publishable o anon. Una URL de producción, variable ausente o clave inválida deja el acceso apagado.
 - El fixture del perfil usa `cliente@example.invalid` y no inventa teléfono real. El cambio no asocia perfiles a pedidos ni activa Auth.
-- La nota de Auth registra que el proyecto Web QA referido no está disponible en las conexiones Supabase actuales; por eso OTP/Google no se activan ni se probaron en remoto.
-- Verificación de este conjunto: suite completa **395/395 PASS**, lint y build PASS. Los cambios siguen locales hasta su sincronización a Preview.
+- La nota de Auth registra que el proyecto Web QA referido no está disponible en las conexiones Supabase actuales. La lectura actual de ambas cuentas conectadas solo encontró `Ridaos DTI QA`, Production y otros proyectos; no apareció `hwkkuhsbizcqsakxahyk`. No se reutilizó el proyecto DTI para Auth de clientes, y OTP/Google no se activan ni se probaron en remoto.
+- Commits: local `56a7313`; remoto `ebeeebc357d7a77ad283173b4c299a7fb131b3c2`. La rama protegida quedó **READY** en el deployment indicado arriba.
+- Verificación de este conjunto: suite completa **395/395 PASS**, lint y build PASS. La rama remota está actualizada; quedan sin resolver la disponibilidad del proyecto Web QA y la verificación de Brevo.

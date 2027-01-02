@@ -223,4 +223,3 @@ function normalizePublicationRoute(route) {
 
   return `#/${withoutQuery.replace(/^#?\/?/, '')}`
 }
-

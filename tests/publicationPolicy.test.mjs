@@ -129,4 +129,3 @@ test('the full catalog is available only when every known product is published',
   }
   assert.equal(resolvePublicationRoute('home', full), 'home')
 })
-

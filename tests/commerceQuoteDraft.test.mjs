@@ -5,6 +5,8 @@ import { consumeLocalQuoteDraft, createLocalQuoteDraft, saveLocalQuoteDraft } fr
 
 const productDetail = await readFile(new URL('../src/features/products/product-detail/ProductExperiencePage.tsx', import.meta.url), 'utf8')
 const quotePage = await readFile(new URL('../src/pages/SolicitarPresupuesto.tsx', import.meta.url), 'utf8')
+const catalogSelectors = await readFile(new URL('../src/catalog/selectors/catalogSelectors.ts', import.meta.url), 'utf8')
+const accessoriesCatalog = await readFile(new URL('../src/catalog/products/accesorios.ts', import.meta.url), 'utf8')
 
 function createMemoryStorage() {
   const values = new Map()
@@ -65,6 +67,13 @@ test('invalid quote service and unavailable storage fail without breaking the bl
   assert.equal(saveLocalQuoteDraft({ setItem() { throw new Error('storage blocked') } }, {
     productId: 'rotulacion-vehiculo', productName: 'Rotulación', serviceKey: 'rotulacion',
   }), false)
+})
+
+test('hybrid Sticker Lab quote keeps its catalog category in the local draft and quote route', () => {
+  assert.match(accessoriesCatalog, /id: 'pegatina-sin-laminar',[\s\S]*?purchaseMode: 'hybrid'/)
+  assert.match(catalogSelectors, /entry\.purchaseMode === 'quote' \|\| entry\.purchaseMode === 'hybrid'/)
+  assert.match(productDetail, /getQuoteHref\(category\)/)
+  assert.match(productDetail, /serviceKey: category,/)
 })
 
 test('quote form clearly prepares a local preview instead of claiming a remote request was sent', () => {

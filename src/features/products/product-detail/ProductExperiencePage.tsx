@@ -110,7 +110,7 @@ export function ProductExperiencePage({
 
   useProductExperienceMotion(pageRef)
 
-  const primaryHref = useMemo(() => getQuoteHref(category === 'accesorios' ? 'otro' : category), [category])
+  const primaryHref = useMemo(() => getQuoteHref(category), [category])
   const enabled = new Set(pageConfig.sections)
   const discoverability = useDiscoverability({ category, entry: displayEntry ?? selectedProduct })
   const summaryItems = useMemo(() => {
@@ -178,7 +178,7 @@ export function ProductExperiencePage({
           productId: displayEntry.id,
           productName: displayEntry.name,
           productHref: displayEntry.route,
-          serviceKey: category === 'accesorios' ? 'otro' : category,
+          serviceKey: category,
           fields: displayEntry.configuratorFields,
           configuration: config,
         })

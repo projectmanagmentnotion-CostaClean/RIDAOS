@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 
 const accountSource = await readFile(new URL('../src/pages/MiCuenta.tsx', import.meta.url), 'utf8')
+const demoDataSource = await readFile(new URL('../src/repositories/demoData.ts', import.meta.url), 'utf8')
 const orderSource = await readFile(new URL('../src/pages/MisPedidos.tsx', import.meta.url), 'utf8')
 const detailSource = await readFile(new URL('../src/pages/DetallePedido.tsx', import.meta.url), 'utf8')
 const artworkSource = await readFile(new URL('../src/pages/HistorialArchivos.tsx', import.meta.url), 'utf8')
@@ -18,6 +19,14 @@ test('Commerce account labels local profile and orders as demonstration data', (
   assert.match(accountSource, /No verificado/)
   assert.doesNotMatch(accountSource, /Cliente recurrente/)
   assert.doesNotMatch(accountSource, /Tu cuenta queda conectada con el flujo de pedido/)
+})
+
+test('Commerce demo identity uses an undeliverable reserved email and no real-looking contact details', () => {
+  assert.match(demoDataSource, /Cliente de demostración/)
+  assert.match(demoDataSource, /cliente@example\.invalid/)
+  assert.match(demoDataSource, /phone: 'No facilitado'/)
+  assert.doesNotMatch(demoDataSource, /@[^'\s]+\.(?:com|es|net|org|io)/i)
+  assert.doesNotMatch(demoDataSource, /\+34\s*\d{3}\s*\d{3}\s*\d{3}/)
 })
 
 test('account navigation opens the order and artwork routes directly and keeps profile and Club anchors', () => {
@@ -53,4 +62,3 @@ test('local order creation does not infer a company name from a customer name', 
   assert.match(orderServiceSource, /source: 'demo_frontend'/)
   assert.doesNotMatch(orderServiceSource, /company:\s*input\.customer\.name/)
 })
-

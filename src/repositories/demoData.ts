@@ -4,10 +4,10 @@ const demoCustomerTimestamp = '2026-04-01T09:00:00.000Z'
 
 export const demoCustomer: Customer = {
   id: 'customer-demo',
-  name: 'Studio Norte Textil',
-  email: 'compras@studionorte.es',
-  phone: '+34 600 123 456',
-  company: 'Studio Norte Textil',
+  name: 'Cliente de demostración',
+  email: 'cliente@example.invalid',
+  phone: 'No facilitado',
+  company: 'Empresa de muestra',
   createdAt: demoCustomerTimestamp,
   updatedAt: demoCustomerTimestamp,
 }

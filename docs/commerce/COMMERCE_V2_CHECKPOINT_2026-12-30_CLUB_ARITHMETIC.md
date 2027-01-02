@@ -42,10 +42,10 @@ Rama candidata: `feat/ridaos-commerce-v2`
 
 ## Continuidad — sincronización y revisión de Preview
 
-- Commit local más reciente: `97108b4dc5462e7b49a4f8fc66f9dd3c2c2f8314` (`docs(commerce): checkpoint pushed account candidate`). Los archivos funcionales y la candidata quedaron sincronizados en la rama remota sin force-push; las retrospectivas marcadas como locales permanecen fuera de GitHub.
-- Vercel compiló la rama `feat/ridaos-commerce-v2` en estado **READY** para el commit remoto `aa70db000eca4f89b18655d460812243b175e533`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
-- Revisión renderizada actual: `/#/mi-cuenta` carga normalmente; el acceso real está desactivado en este entorno y el editor de perfil mock aparece con una advertencia explícita de persistencia local. `/#/catalogo` muestra DTI, rotulación, textil, pegatinas, tarjetas, flyers y vinilo. La observación anterior de «Ruta no disponible» fue transitoria y queda corregida.
+- Corrección de resolución de rutas: commit local `ed7ec7401afc0e0620e4663d6434601bbcb1922c`; commit remoto `28be901ba51ba1e2791dabb740b77c13fe70c69a`. Se añadieron mapeos de perfil, pedidos, detalle e historial; la ruta privada de archivos continúa fallando cerrado bajo DTI-only.
+- Vercel compiló el commit remoto `28be901ba51ba1e2791dabb740b77c13fe70c69a` en estado **READY**, deployment `dpl_KMkjWvKDN7otMGB9i9k5RRmN2SEg`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
+- Revisión renderizada del deployment: `/#/mi-cuenta` carga el prototipo local con aviso de datos demostrativos y acceso real desactivado. `/#/catalogo` muestra las familias DTI, rotulación, textil, pegatinas, tarjetas, flyers y vinilo. No se guardaron datos durante la revisión.
+- Verificación del cambio: pruebas focalizadas 7/7; suite 387/387; lint, build y `git diff --check` PASS. El build transformó 571 módulos.
 - La raíz conserva una portada DTI. La ruta de catálogo protegida mantiene las familias comerciales disponibles.
 - El SQL de cuenta y el rollback siguen como candidatos versionados; no se ejecutaron contra Supabase. Production y `main` no recibieron cambios.
 - Próxima acción: continuar con la integración real de cuenta/checkout solo tras confirmar el destino aislado de Auth y la privacidad/ownership; mantener los recorridos demo claramente etiquetados.
-

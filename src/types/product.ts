@@ -58,6 +58,10 @@ export type LegalNoticeKey =
   | 'dti_artwork_review'
   | 'dti_adaptation_quote'
   | 'dti_shipping_and_lead_times'
+  | 'sticker_prices_vat_included'
+  | 'sticker_material_and_finish'
+  | 'sticker_designs_and_adaptation'
+  | 'sticker_preparation_and_delivery'
 
 export type CtaBehavior =
   | {

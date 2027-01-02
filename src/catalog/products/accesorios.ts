@@ -80,7 +80,12 @@ export const accesoriosEntries: CatalogEntry[] = [
       ] },
       { key: 'file', type: 'file', label: 'Archivo', required: true, accept: '.pdf,.ai,.eps,.svg,.png,.jpg,.jpeg' },
     ],
-    legalNotes: defaultCommercialNoticeKeys,
+    legalNotes: [
+      'sticker_prices_vat_included',
+      'sticker_material_and_finish',
+      'sticker_designs_and_adaptation',
+      'sticker_preparation_and_delivery',
+    ],
     cta: { type: 'add_to_cart', href: '#/producto/pegatinas-personalizadas', label: 'Anadir al carrito' },
     manualReviewRequired: true,
     unitLabel: 'ud',

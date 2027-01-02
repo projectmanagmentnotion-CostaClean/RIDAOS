@@ -15,7 +15,7 @@ function createSharedBlock(
   return {
     entryId,
     trustBullets: [
-      'Precios sin IVA visibles en el flujo.',
+      'Precio y condiciones visibles antes de confirmar el pedido.',
       'Comprobacion tecnica antes de fabricar cuando hace falta.',
       'Pedido, cesta y seguimiento preparados dentro del mismo flujo.',
     ],

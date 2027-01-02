@@ -240,18 +240,24 @@ function Carrito() {
               >
                 {dtiOnly ? 'Seguir con DTI Innuro' : pricingContent.cart.keepShoppingLabel}
               </a>
-              <a
-                className={`action-button action-link-button${items.length === 0 ? ' is-disabled' : ''}`}
-                data-cursor="sales"
-                onClick={() => {
-                  if (items.length > 0) {
-                    success('Resumen preparado', 'Pasas al checkout con tu configuracion y entrega activas.', 1800)
-                  }
-                }}
-                href={items.length === 0 ? publicRoutes.carrito : publicRoutes.checkout}
-              >
-                {dtiOnly ? 'Continuar al checkout' : pricingContent.cart.checkoutLabel}
-              </a>
+              {items.length === 0 ? (
+                <button
+                  className="action-button action-link-button"
+                  disabled
+                  type="button"
+                >
+                  {dtiOnly ? 'Continuar al checkout' : pricingContent.cart.checkoutLabel}
+                </button>
+              ) : (
+                <a
+                  className="action-button action-link-button"
+                  data-cursor="sales"
+                  onClick={() => success('Resumen preparado', 'Pasas al checkout con tu configuracion y entrega activas.', 1800)}
+                  href={publicRoutes.checkout}
+                >
+                  {dtiOnly ? 'Continuar al checkout' : pricingContent.cart.checkoutLabel}
+                </a>
+              )}
             </div>
           </article>
         </div>
@@ -269,4 +275,3 @@ function Carrito() {
 }
 
 export default Carrito
-

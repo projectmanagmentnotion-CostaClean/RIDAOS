@@ -9,6 +9,8 @@ import { createStickerPricingHandler } from '../supabase/functions/_shared/stick
 const catalogSource = await readFile(new URL('../src/catalog/products/accesorios.ts', import.meta.url), 'utf8')
 const optionsSource = await readFile(new URL('../src/features/product-options/data/productOptionDefinitions.ts', import.meta.url), 'utf8')
 const productRouteSource = await readFile(new URL('../src/pages/ProductoPegatinasPage.tsx', import.meta.url), 'utf8')
+const legalNoticesSource = await readFile(new URL('../src/catalog/notices/legalNotices.ts', import.meta.url), 'utf8')
+const conversionSource = await readFile(new URL('../src/catalog/conversion/conversionRegistry.ts', import.meta.url), 'utf8')
 const stickerDefinition = optionsSource.slice(optionsSource.indexOf("entryId: 'pegatina-sin-laminar'"), optionsSource.indexOf("entryId: 'tarjetas-estandar'"))
 
 const validConfig = {
@@ -32,6 +34,10 @@ test('Sticker Lab exposes one catalog product and only V1.1 configurator choices
   assert.match(stickerDefinition, /value: 'matte', label: 'Mate'/)
   assert.match(stickerDefinition, /value: 'gloss', label: 'Brillo'/)
   assert.doesNotMatch(stickerDefinition, /outdoor-vinyl|outdoor-protect|premium-clear|sizePreset|lamination/)
+  assert.match(catalogSource, /legalNotes: \[\s*'sticker_prices_vat_included'[\s\S]*?'sticker_preparation_and_delivery'/)
+  assert.match(legalNoticesSource, /sticker_prices_vat_included: 'Todos los precios de Sticker Lab incluyen IVA\.'/)
+  assert.match(legalNoticesSource, /sticker_preparation_and_delivery:[^\n]*48 horas laborables/)
+  assert.doesNotMatch(conversionSource, /Precios sin IVA visibles en el flujo/)
 })
 
 test('canonical prices are exact fixed VAT-inclusive packs and show per-unit price', () => {

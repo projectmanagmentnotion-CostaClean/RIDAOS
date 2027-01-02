@@ -34,4 +34,13 @@ HEAD local actual: `900382d330076ac3aa10a9e245a0dbfbe44ed615`
 - La nota de retrospectiva nueva está en `docs/lessons/` como documento privado y permanece fuera de GitHub.
 - Siguiente paso: ejecutar el fixture en PostgreSQL/Supabase local aislado cuando esa herramienta esté disponible; implementar solo después el adaptador autenticado y la lectura con ownership. Verificar el recorrido de cuenta en Preview protegida.
 
+## Revisión visual y precisión comercial — 2027-01-02
+
+- Preview protegida revisada en lectura sobre la rama remota anterior `d59d6b8de9ee934503c108b3977f5882a78072db`; no se inició checkout, pedido ni pago.
+- DTI mostró los términos comerciales ya aprobados. Sticker Lab mostró tarifas inclusivas de IVA y opciones mate/brillo, pero heredaba textos genéricos incorrectos sobre precios sin IVA, anticipo y saldo contra entrega.
+- El carrito vacío ofrecía un enlace de checkout que volvía a la propia ruta del carrito. Checkout abierto directamente mostró el estado vacío y no inició operaciones.
+- Corrección local: avisos comerciales específicos de Sticker Lab (IVA incluido, material/uso, acabados sin laminar, diseño, adaptación y entrega), texto de confianza neutral y CTA de checkout deshabilitado con cesta vacía. La cesta con líneas mantiene enlace explícito a checkout.
+- Pruebas posteriores a esas correcciones: suite completa 393/393 PASS; lint PASS; build PASS (572 módulos); `git diff --check` PASS. No se repitieron checks tras cambios documentales.
+- Los cambios de UI todavía están locales en este checkpoint y no forman parte del Preview d59. Cambios paralelos de Auth/configuración en el worktree quedan preservados y excluidos de cualquier publicación.
+- Lección local: `docs/lessons/2027-01-02-commerce-preview-claims-empty-checkout.md`; privada y excluida de GitHub.
 

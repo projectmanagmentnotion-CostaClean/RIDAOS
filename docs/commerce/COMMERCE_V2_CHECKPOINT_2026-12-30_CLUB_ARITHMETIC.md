@@ -42,9 +42,10 @@ Rama candidata: `feat/ridaos-commerce-v2`
 
 ## Continuidad — sincronización y revisión de Preview
 
-- Commit local más reciente al pausar: `b49eb13bd71e10ff5c1903900d38f56b279b0f09` (`feat(account): prepare profile and address schema candidate`). La rama remota recibió los cambios de aplicación y la candidata en un commit basado en su HEAD previo; el ref se actualizó sin force-push. Retrospectivas marcadas como locales se conservaron fuera de GitHub.
-- Vercel compiló la rama `feat/ridaos-commerce-v2` en estado **READY** para el commit remoto `d704e82c30eae8f8b9cbebc72b0d855e13d8c506`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
-- La revisión renderizada de la raíz mostró la portada DTI. El enlace visible «Mi cuenta» llevó a `/#/mi-cuenta`, que mostró «Ruta no disponible». No se determinó todavía si depende de la política de publicación o de la tabla de rutas.
-- El SQL de cuenta y el rollback permanecen como candidatos versionados; no se ejecutaron contra Supabase. Production y `main` no recibieron cambios.
-- Próxima acción: corregir el acceso completo del catálogo/cuenta en Preview protegida y verificar visualmente el editor de perfil mock; preservar DTI-only en Production.
+- Commit local más reciente: `97108b4dc5462e7b49a4f8fc66f9dd3c2c2f8314` (`docs(commerce): checkpoint pushed account candidate`). Los archivos funcionales y la candidata quedaron sincronizados en la rama remota sin force-push; las retrospectivas marcadas como locales permanecen fuera de GitHub.
+- Vercel compiló la rama `feat/ridaos-commerce-v2` en estado **READY** para el commit remoto `aa70db000eca4f89b18655d460812243b175e533`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
+- Revisión renderizada actual: `/#/mi-cuenta` carga normalmente; el acceso real está desactivado en este entorno y el editor de perfil mock aparece con una advertencia explícita de persistencia local. `/#/catalogo` muestra DTI, rotulación, textil, pegatinas, tarjetas, flyers y vinilo. La observación anterior de «Ruta no disponible» fue transitoria y queda corregida.
+- La raíz conserva una portada DTI. La ruta de catálogo protegida mantiene las familias comerciales disponibles.
+- El SQL de cuenta y el rollback siguen como candidatos versionados; no se ejecutaron contra Supabase. Production y `main` no recibieron cambios.
+- Próxima acción: continuar con la integración real de cuenta/checkout solo tras confirmar el destino aislado de Auth y la privacidad/ownership; mantener los recorridos demo claramente etiquetados.
 

@@ -63,6 +63,10 @@ export const PUBLICATION_ROUTE_BY_KEY = Object.freeze({
   ayuda: '#/ayuda',
   contacto: '#/contacto',
   legal: '#/legal',
+  miCuenta: '#/mi-cuenta',
+  misPedidos: '#/mi-cuenta/pedidos',
+  detallePedido: '#/mi-cuenta/pedidos/demo',
+  historialArchivos: '#/mi-cuenta/archivos',
   presupuesto: '#/presupuesto',
   adminProduction: '#/admin/production',
 })
@@ -219,3 +223,4 @@ function normalizePublicationRoute(route) {
 
   return `#/${withoutQuery.replace(/^#?\/?/, '')}`
 }
+

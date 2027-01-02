@@ -53,6 +53,10 @@ test('the exact protected QA Preview applies DTI-only fail-closed rules', () => 
   assert.equal(isPublicationRouteAllowed('#/mi-cuenta/archivos', preview), false)
   assert.equal(isPublicationRouteAllowed('#/admin', preview), false)
   assert.equal(isPublicationRouteAllowed('#/admin/production', preview), true)
+  assert.equal(resolvePublicationRoute('miCuenta', preview), 'miCuenta')
+  assert.equal(resolvePublicationRoute('misPedidos', preview), 'misPedidos')
+  assert.equal(resolvePublicationRoute('detallePedido', preview), 'detallePedido')
+  assert.equal(resolvePublicationRoute('historialArchivos', preview), 'dtf')
   assert.equal(resolvePublicationRoute('adminProduction', preview), 'adminProduction')
   assert.equal(isPublicationRouteAllowed('#/admin/orders', preview), false)
 })
@@ -125,3 +129,4 @@ test('the full catalog is available only when every known product is published',
   }
   assert.equal(resolvePublicationRoute('home', full), 'home')
 })
+

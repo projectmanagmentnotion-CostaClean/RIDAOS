@@ -34,6 +34,7 @@ export const productOptionDefinitions: ProductOptionDefinition[] = [
       description: 'Elige un pack, forma, medida de hasta 8 × 8 cm y acabado mate o brillo.',
       primaryCtaLabel: 'Configurar Sticker Lab',
       secondaryCtaLabel: 'Consultar por WhatsApp',
+      secondaryCtaHref: 'https://wa.me/34625660343',
       benefitChips: ['Vinilo blanco', 'Interior', 'Mate o brillo', 'Corte personalizado'],
       accent: 'rgba(240, 20, 216, 0.22)',
       asset: heroAsset(

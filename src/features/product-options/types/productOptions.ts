@@ -21,6 +21,7 @@ export type ProductHeroVisual = {
   description: string
   primaryCtaLabel: string
   secondaryCtaLabel?: string
+  secondaryCtaHref?: string
   benefitChips: string[]
   accent: string
   asset: ProductOptionAsset

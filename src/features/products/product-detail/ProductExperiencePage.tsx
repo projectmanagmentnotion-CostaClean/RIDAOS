@@ -162,11 +162,12 @@ export function ProductExperiencePage({
       })
     : pageConfig.galleryFrames
   const secondaryHeroHref =
-    category === 'rotulacion'
+    optionDefinition?.hero.secondaryCtaHref
+      ?? (category === 'rotulacion'
       ? publicRoutes.portafolio
       : optionDefinition?.templateRuleKey
         ? publicRoutes.guia
-        : publicRoutes.upload
+        : publicRoutes.upload)
   const primaryActionLabel = editingItem ? 'Guardar cambios' : isDirectFlow ? 'Anadir al carrito' : 'Preparar presupuesto'
   const secondaryActionLabel = isDirectFlow ? 'Solicitar presupuesto' : 'Abrir formulario en blanco'
   const primaryActionDisabled = Boolean(isDirectFlow && (!estimate?.canAddToCart || artworkGateBlocked))

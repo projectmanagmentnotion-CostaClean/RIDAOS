@@ -37,6 +37,7 @@ test('Sticker Lab exposes one catalog product and only V1.1 configurator choices
   assert.match(catalogSource, /legalNotes: \[\s*'sticker_prices_vat_included'[\s\S]*?'sticker_preparation_and_delivery'/)
   assert.match(legalNoticesSource, /sticker_prices_vat_included: 'Todos los precios de Sticker Lab incluyen IVA\.'/)
   assert.match(legalNoticesSource, /sticker_preparation_and_delivery:[^\n]*48 horas laborables/)
+  assert.match(optionsSource, /secondaryCtaHref: 'https:\/\/wa\.me\/34625660343'/)
   assert.doesNotMatch(conversionSource, /Precios sin IVA visibles en el flujo/)
 })
 

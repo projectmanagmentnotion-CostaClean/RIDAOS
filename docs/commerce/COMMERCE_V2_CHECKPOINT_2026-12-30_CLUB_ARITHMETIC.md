@@ -59,3 +59,8 @@ Rama candidata: `feat/ridaos-commerce-v2`
 - Brevo: la sesión quedó autenticada. Está preparado el formulario para una clave `RIDAOS-QUOTE-QA`, restringida al recurso de emails transaccionales y con vencimiento mínimo disponible de 7 días. La clave no se transferirá por chat ni se pegará en código o registros; falta guardarla manualmente como `QUOTE_EMAIL_API_KEY` en Vercel Preview de `feat/ridaos-cinematic-commerce-phase-01` antes de una única prueba sin entrega.
 - Código y checkpoint sincronizados: commit local `60b53c8`; commit remoto `eea9f4d9a2442eb14ab96c955866c4a4c212a30a`, creado con `c59dbfa0ff6fb24dbbc1e3b26acf17ce56736cbc` como padre y sin force push. Vercel confirmó estado **READY** para `eea9f4d9a2442eb14ab96c955866c4a4c212a30a`, deployment `dpl_8M4YVKFSXtrP8VGgysHPeUJqKaKE`, alias estable `https://ridaos-git-f-4b8126-projectmanagmentnotion-costacleans-projects.vercel.app/`.
 - Production y `main` no se modificaron. La integración de correo sigue bloqueada por la verificación de identidad requerida por Brevo; no se ha enviado correo.
+
+## Continuidad — CTA de consulta Sticker Lab
+
+- El botón secundario «Consultar por WhatsApp» abre el número comercial ya confirmado por el propietario; no incluye mensaje preescrito ni envía comunicaciones.
+- Verificación posterior: suite completa **395/395 PASS**, lint y build PASS; `git diff --check` PASS. El cambio está listo para su commit y Preview.

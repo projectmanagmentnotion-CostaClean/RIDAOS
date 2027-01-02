@@ -64,3 +64,10 @@ Rama candidata: `feat/ridaos-commerce-v2`
 
 - El botón secundario «Consultar por WhatsApp» abre el número comercial ya confirmado por el propietario; no incluye mensaje preescrito ni envía comunicaciones.
 - Verificación posterior: suite completa **395/395 PASS**, lint y build PASS; `git diff --check` PASS. El cambio está listo para su commit y Preview.
+
+## Continuidad — guardas de Auth y datos de demostración
+
+- Auth del navegador y sus callbacks solo se activan si la URL pertenece a QA/local permitido y la clave es publishable o anon. Una URL de producción, variable ausente o clave inválida deja el acceso apagado.
+- El fixture del perfil usa `cliente@example.invalid` y no inventa teléfono real. El cambio no asocia perfiles a pedidos ni activa Auth.
+- La nota de Auth registra que el proyecto Web QA referido no está disponible en las conexiones Supabase actuales; por eso OTP/Google no se activan ni se probaron en remoto.
+- Verificación de este conjunto: suite completa **395/395 PASS**, lint y build PASS. Los cambios siguen locales hasta su sincronización a Preview.

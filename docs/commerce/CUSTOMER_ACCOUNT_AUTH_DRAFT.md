@@ -6,10 +6,11 @@ Estado: diseño y flujo de autenticación en código QA; proveedor, variables y 
 
 - `AuthRepository` ofrece sesión, acceso por contraseña, solicitud y verificación de código temporal por correo, recuperación/actualización de contraseña, OAuth con Google y cierre de sesión.
 - El cliente Supabase aplica PKCE, persiste/renueva la sesión y acepta solo los proyectos QA exactos aprobados o Supabase local.
-- Los métodos por código, Google y recuperación se muestran únicamente cuando `VITE_RIDAOS_AUTH_METHODS_MODE=qa`, `VITE_RIDAOS_AUTH_MODE=supabase` y `VITE_SUPABASE_URL` es el proyecto Ridaos Web QA exacto.
+- Los métodos por código, Google y recuperación se muestran únicamente cuando `VITE_RIDAOS_AUTH_METHODS_MODE=qa`, `VITE_RIDAOS_AUTH_MODE=supabase` y la configuración efectiva contiene URL Web QA exacta y clave publishable/anon válida. En la rama exacta de Commerce V2 Preview se seleccionan `VITE_WEB_QA_SUPABASE_URL` y `VITE_WEB_QA_SUPABASE_ANON_KEY`; URL o clave ausentes mantienen Auth apagado.
 - El acceso por código usa `shouldCreateUser: false` y un código de seis cifras. El fallo de solicitud usa un mensaje genérico y no añade cuentas. Google solicita scopes predeterminados y retorna al origen del sitio.
 - La recuperación solicita un retorno HTTPS de origen exacto a `/#/mi-cuenta`; el cliente solo muestra el formulario de nueva contraseña al recibir el evento Auth `PASSWORD_RECOVERY`, no por un parámetro de URL libre. La sesión se conserva con PKCE del cliente Supabase.
 - La bandera no está configurada en Vercel y la interfaz continúa apagada en Preview. Los intentos remotos, SMTP, plantillas OTP, callback de recuperación/OAuth y usuarios QA reales no se han probado.
+- En la revisión del 2027-01-02, el proyecto Web QA referido por el código no apareció en ninguna de las dos cuentas Supabase conectadas. No se asignó el proyecto DTI QA a Auth de clientes, ni se crearon proyectos o credenciales. La ruta de Auth continúa local, sin publicar ni activar.
 - Las lecturas de historial, archivos y aceptaciones conservan sus propios controles opt-in de QA y ownership. La identidad Auth por sí sola no concede rol ni acceso a pedidos.
 - La página general de cuenta lee stores locales con datos de demostración. La página DTI-only usa un acceso de invitado y consulta sus pedidos por el contrato DTI; ese token no es una sesión de cliente.
 - El login/refresh de operaciones DTI es para personal, en `sessionStorage` y con permisos propios. No debe reutilizarse para clientes.
